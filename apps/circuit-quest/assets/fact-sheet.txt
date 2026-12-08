@@ -1,6 +1,6 @@
 CIRCUIT QUEST — PRESS FACT SHEET
 
-Circuit Quest: Learn & Build is an independent electronics-learning app from BlackRaven AI LLC. It combines an Arduino circuit simulator, 3D breadboard design, guided builds and pixel-art quests.
+Circuit Quest: Learn & Build is an independent electronics-learning app from BlackRaven AI LLC. On iPhone and iPad, it combines an Arduino circuit simulator, 3D breadboard design, guided builds, pixel-art quests and turn-based Bug Hunt battles powered by circuit challenges.
 
 Available on Android:
 https://play.google.com/store/apps/details?id=com.blackravenai.circuitquest
@@ -8,7 +8,9 @@ https://play.google.com/store/apps/details?id=com.blackravenai.circuitquest
 Available on iPhone and iPad, iOS 15 or later:
 https://apps.apple.com/us/app/circuit-quest-learn-build/id6819515995
 
-Free download with optional in-app purchases. The core designer, simulator, lessons, progression and 46 templates are free. No account or hardware is required to begin. There are no ads. Circuit Quest Plus offers monthly/yearly subscriptions for advanced missions and included bonus and Showcase builds; prices and eligible offers appear in the app.
+Free download with optional in-app purchases. On iPhone and iPad, the core designer, simulator, lessons, progression, Bug Hunt and 46 project templates are free. No account or hardware is required to begin.
+
+Free play on iPhone may show occasional ads after completed quests and builds. iPad play is ad-free. Optional Circuit Quest Plus removes iPhone ads and unlocks the advanced mission collection and included bonus and Showcase builds. Plus offers monthly or yearly auto-renewing subscriptions; prices and eligible introductory offers appear before purchase.
 
 Try a first puzzle: Hub > Playground > Repair Shop > It never lit.
 
@@ -23,4 +25,4 @@ Please credit Circuit Quest / BlackRaven AI LLC when using these assets to cover
 
 Contact: support@blackravenai.com
 Product page: https://www.blackravenai.com/apps/circuit-quest/
-Updated November 26, 2026.
+Updated December 8, 2026. iOS feature and monetization details checked against the public App Store listing for version 1.2.0.
