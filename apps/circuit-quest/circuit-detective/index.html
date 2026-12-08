@@ -73,8 +73,31 @@
 <p><b>Repair:</b> e12 works. Any shown hole outside a9–e9 works for this connection puzzle. <b>Bonus:</b> g9, h9, i9 or j9.</p>
 <p class="small">Separate strips do not make a complete or safe powered circuit. This is a paper connection puzzle, not wiring instructions.</p>
 </div></details></div>
-<footer><p class="cta">Want to keep experimenting? <a href="https://apps.apple.com/app/apple-store/id6819515995?pt=128392373&amp;ct=cq_detective_kit&amp;mt=8">Explore Circuit Quest on iPhone or iPad ↗</a></p><span class="print-url">https://apps.apple.com/app/apple-store/id6819515995?pt=128392373&amp;ct=cq_detective_kit&amp;mt=8</span><p>Optional app practice: circuit tools, guided builds and quests. The paper activity needs no app, account or purchase. Circuit Quest offers free core features and optional paid Plus.</p><p><strong>Made by Circuit Quest / Black Raven AI.</strong> You may print, share and adapt this original activity for educational or editorial use with credit “Made by Circuit Quest”; label adaptations. No partnership or endorsement is implied. Version 1 · 7 Dec 2026.</p><button class="print-button" type="button" onclick="window.print()">Print one-page activity</button></footer>
-</main><script>
+<footer><p class="cta">Want to keep experimenting? <a href="https://apps.apple.com/app/apple-store/id6819515995?pt=128392373&amp;ct=cq_detective_kit&amp;mt=8">Explore Circuit Quest on iPhone or iPad ↗</a></p><span class="print-url">https://apps.apple.com/app/apple-store/id6819515995?pt=128392373&amp;ct=cq_detective_kit&amp;mt=8</span><p>Optional app practice: circuit tools, guided builds and quests. The paper activity needs no app, account or purchase. Circuit Quest offers free core features and optional paid Plus.</p><p class="small">Optional App Store links may include an education or maker source label for aggregate reporting. This activity sends no visit or answer analytics.</p><p><strong>Made by Circuit Quest / Black Raven AI.</strong> You may print, share and adapt this original activity for educational or editorial use with credit “Made by Circuit Quest”; label adaptations. No partnership or endorsement is implied. Version 1 · 7 Dec 2026.</p><button class="print-button" type="button" onclick="window.print()">Print one-page activity</button></footer>
+</main><script data-campaign-routing>
+// Keep source groups on the optional store link only; no activity telemetry.
+(() => {
+  const query = window.location.search;
+  if (/%(?![0-9a-f]{2})/i.test(query)) return;
+  const sources = new URLSearchParams(query).getAll('cq_source');
+  const campaigns = new Map([
+    ['education', 'cq_kit_education'],
+    ['maker', 'cq_kit_maker']
+  ]);
+  if (sources.length !== 1 || !campaigns.has(sources[0])) return;
+  const link = document.querySelector('footer .cta a');
+  const printUrl = document.querySelector('footer .print-url');
+  if (!link || !printUrl) return;
+  let destination;
+  try { destination = new URL(link.href); } catch (_) { return; }
+  if (destination.origin !== 'https://apps.apple.com' ||
+      destination.pathname !== '/app/apple-store/id6819515995' ||
+      destination.searchParams.get('ct') !== 'cq_detective_kit') return;
+  destination.searchParams.set('ct', campaigns.get(sources[0]));
+  link.href = destination.href;
+  printUrl.textContent = destination.href;
+})();
+</script><script>
 // Keep the paper activity usable when JavaScript is unavailable.
 const quiz = document.getElementById('connection-quiz');
 const checkButton = document.getElementById('check-answers');
