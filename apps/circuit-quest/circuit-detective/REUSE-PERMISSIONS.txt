@@ -1,0 +1,14 @@
+Circuit Detective — free workshop activity
+Made by Circuit Quest / Black Raven AI · 7 December 2026
+
+You may copy, print, share and adapt this original activity and its breadboard diagram for educational or editorial use with credit: “Made by Circuit Quest.” Label adaptations so they are not mistaken for the original.
+
+The supplied pixel wordmark identifies Circuit Quest. It may accompany this activity or accurate coverage of the app. It does not imply a partnership or endorsement and must not be used as another organization's brand.
+
+The activity is for teens 13+ and adults. It works on paper without an app, account, purchase or electronic parts. It is a connection puzzle, not instructions for powering or assembling a complete circuit. No classroom effectiveness or physical-build testing is claimed.
+
+Open circuit-detective.html for the phone-friendly version. Print Circuit-Detective-Free-Workshop.pdf at actual size or fit to page; it is one US Letter page. Cover the answer key until the reveal. Pale answer fields and board areas allow marking with an ordinary dark pen. The HTML also has a Print button and one-page print styling.
+
+The optional App Store link includes Circuit Quest's Apple-generated campaign identifier so the app team can measure aggregate campaign performance in App Store Connect. The activity itself contains no analytics scripts, forms or signups.
+
+This permission covers only the supplied original teaching assets. It does not license app source code, third-party material, music, or a partner's resulting work.
