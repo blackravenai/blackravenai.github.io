@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#10151e">
+  <title>Pick the Resistor. Watch the Hit. | Circuit Quest</title>
+  <meta name="description" content="Try a one-question resistor challenge based on Circuit Quest’s Bug Hunt. Pick an answer, see the current, then watch the real recorded move. No app or parts needed.">
+  <link rel="canonical" href="https://www.blackravenai.com/apps/circuit-quest/resistor-challenge/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Circuit Quest">
+  <meta property="og:title" content="Pick the resistor. Watch the hit.">
+  <meta property="og:description" content="5 V supply. 2.1 V LED. Target: 5–8 mA. Which resistor fits? Try the free challenge, then watch real Bug Hunt gameplay.">
+  <meta property="og:url" content="https://www.blackravenai.com/apps/circuit-quest/resistor-challenge/">
+  <meta property="og:image" content="https://www.blackravenai.com/assets/social/circuit-quest.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:alt" content="Circuit Quest app artwork and an actual circuit puzzle.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Pick the resistor. Watch the hit.">
+  <meta name="twitter:description" content="One resistor choice, a quick explanation, then real Bug Hunt gameplay. No app or parts needed.">
+  <meta name="twitter:image" content="https://www.blackravenai.com/assets/social/circuit-quest.png">
+  <meta name="twitter:image:alt" content="Circuit Quest app artwork and an actual circuit puzzle.">
+  <link rel="stylesheet" href="challenge.css">
+  <script src="challenge.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#challenge">Skip to the challenge</a>
+  <main>
+    <header class="page-header">
+      <a class="brand-link" href="../" aria-label="Circuit Quest app overview"><img class="brand" src="circuit-quest-pixel-wordmark.png" width="583" height="163" alt="Circuit Quest"></a>
+      <a class="back-link" href="../">About the app <span aria-hidden="true">↗</span></a>
+    </header>
+
+    <section class="intro" aria-labelledby="page-title">
+      <p class="eyebrow">One choice · real gameplay</p>
+      <h1 id="page-title">Pick the resistor.<br><span>Watch the hit.</span></h1>
+      <p class="lead">A quick challenge based on Bug Hunt.<br>No app, account or parts needed.</p>
+    </section>
+
+    <section class="challenge-card" id="challenge" aria-labelledby="question-title">
+      <dl class="facts" aria-label="Circuit values">
+        <div><dt>Supply</dt><dd>5 <span>V</span></dd></div>
+        <div><dt>LED drop</dt><dd>2.1 <span>V</span></dd></div>
+        <div class="target"><dt>Target current</dt><dd>5–8 <span>mA</span></dd></div>
+      </dl>
+      <h2 id="question-title">Which resistor fits this target?</h2>
+      <p class="question-note" id="question-note">Assume the LED faces forward and the loop returns to GND.</p>
+      <p class="fallback-choices" id="fallback-choices">Your choices: <strong>220 Ω</strong>, <strong>390 Ω</strong> or <strong>1 kΩ</strong>. Make a prediction, then reveal the answer below.</p>
+      <div class="choices" id="choices" role="group" aria-labelledby="question-title" aria-describedby="question-note" hidden>
+        <button class="choice" type="button" data-ohms="220" aria-pressed="false">220 <span>Ω</span></button>
+        <button class="choice" type="button" data-ohms="390" aria-pressed="false">390 <span>Ω</span></button>
+        <button class="choice" type="button" data-ohms="1000" aria-pressed="false">1 <span>kΩ</span></button>
+      </div>
+      <div class="feedback" id="feedback" role="status" aria-live="polite" aria-atomic="true" hidden>
+        <p class="feedback-title" id="feedback-title">Choose a resistor to check its current.</p>
+        <p class="calculation" id="feedback-math" hidden></p>
+        <p class="feedback-explanation" id="feedback-explanation" hidden></p>
+      </div>
+      <details class="clue">
+        <summary>Need a clue?</summary>
+        <p>The LED accounts for 2.1 V, leaving <strong>5 − 2.1 = 2.9 V</strong> across the resistor.</p>
+        <p class="formula">Current in mA = 1,000 × 2.9 ÷ resistance in Ω.</p>
+      </details>
+      <details class="solution">
+        <summary>Reveal all three answers</summary>
+        <div class="table-wrap"><table>
+          <caption>For this 5 V supply and 2.1 V LED drop</caption>
+          <thead><tr><th scope="col">Resistor</th><th scope="col">Current</th><th scope="col">Target</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">220 Ω</th><td>13.2 mA</td><td>Above</td></tr>
+            <tr class="answer-row"><th scope="row">390 Ω</th><td>7.4 mA</td><td>Inside</td></tr>
+            <tr><th scope="row">1 kΩ</th><td>2.9 mA</td><td>Below</td></tr>
+          </tbody>
+        </table></div>
+        <p><strong>390 Ω fits among these choices.</strong> (5 − 2.1) ÷ 390 ≈ 0.0074 A, or 7.4 mA.</p>
+        <p class="muted">These values belong to this example. A different supply, LED or target can need a different resistor.</p>
+      </details>
+      <p class="adaptation-note">This page isolates the resistor choice. It uses a simplified choice set; the recorded game’s options are different.</p>
+    </section>
+
+    <section class="recorded-section" aria-label="Real Bug Hunt gameplay">
+      <details class="recording" id="recorded-move">
+        <summary><span>Watch the recorded move</span><span class="duration">8 seconds</span></summary>
+        <div class="recording-body">
+          <p>In the app, choose the resistor, LED direction and GND return, then test. Watch those choices become a hit.</p>
+          <div class="video-wrap">
+            <video controls playsinline preload="none" poster="recorded-move-poster.png" width="1080" height="1920" aria-label="Eight-second recorded Circuit Quest Bug Hunt move" aria-describedby="video-context">
+              <source src="recorded-move.mp4" type="video/mp4">
+              <track kind="captions" src="recorded-move.en.vtt" srclang="en" label="English descriptions" default>
+              Your browser does not support this video. <a href="recorded-move.mp4">Open the recorded gameplay clip</a> or read the transcript below.
+            </video>
+          </div>
+          <p class="video-context" id="video-context">Recorded iOS gameplay · November 2026 · silent, normal speed. This recorded move deals 40 damage; results vary by encounter.</p>
+          <details class="transcript">
+            <summary>Read the video transcript</summary>
+            <p>The player selects 390 Ω, points the LED’s long leg toward the resistor, and selects GND for its return. They press “Test circuit.” The circuit charges at 7.4 mA and the attack hits the bug for 40 damage.</p>
+            <p>The recorded tray offers 82 Ω, 3.3 kΩ, wire only and 390 Ω. This page uses a shorter, adapted choice set.</p>
+          </details>
+        </div>
+      </details>
+    </section>
+
+    <section class="download-card" aria-labelledby="download-title">
+      <p class="eyebrow">Your next move</p>
+      <h2 id="download-title">Take your next turn<br>in Circuit Quest.</h2>
+      <p>Free core and Bug Hunt. Optional Plus.</p>
+      <div class="store-links">
+        <a class="store-link" href="https://apps.apple.com/app/apple-store/id6819515995?pt=128392373&amp;ct=cq_resistor_challenge&amp;mt=8">Get it on the App Store <span aria-hidden="true">↗</span></a>
+        <a class="store-link secondary" href="https://play.google.com/store/apps/details?id=com.blackravenai.circuitquest">Get it on Google Play <span aria-hidden="true">↗</span></a>
+      </div>
+      <p class="ad-note">iPhone and Android can show ads after completed quests or builds. iPad is ad-free.</p>
+    </section>
+
+    <section class="share-section" aria-labelledby="share-title">
+      <h2 id="share-title">Let a friend take a turn.</h2>
+      <p>Share the question. Leave the answer for them.</p>
+      <button class="share-button" id="copy-challenge" type="button" hidden>Copy the challenge link</button>
+      <p class="copy-status" id="copy-status" role="status" aria-live="polite"></p>
+      <div class="manual-copy" id="manual-copy" hidden>
+        <label for="share-message">Select and copy this spoiler-free message:</label>
+        <textarea id="share-message" readonly rows="5"></textarea>
+      </div>
+      <noscript><p class="muted">You can share this page’s address. The question and answer key work without JavaScript.</p></noscript>
+    </section>
+
+    <footer>
+      <p><strong>Made by Circuit Quest / BlackRaven AI.</strong> A game-based calculation challenge for teens 13+ and adults.</p>
+      <p>This page sends no visit or answer analytics. Its App Store link includes a campaign label for aggregate reporting. No signup or purchase is needed to solve it.</p>
+      <nav aria-label="More from Circuit Quest"><a href="../circuit-detective/">Try Circuit Detective</a><a href="../">App overview</a><a href="/legal/circuit-quest/privacy.html">App privacy</a><a href="/legal/circuit-quest/support.html">Support</a></nav>
+    </footer>
+  </main>
+</body>
+</html>
