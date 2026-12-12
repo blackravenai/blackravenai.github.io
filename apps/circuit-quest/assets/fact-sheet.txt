@@ -1,6 +1,6 @@
 CIRCUIT QUEST — PRESS FACT SHEET
 
-Circuit Quest: Learn & Build is an independent electronics-learning app from BlackRaven AI LLC. On iPhone and iPad, it combines an Arduino circuit simulator, 3D breadboard design, guided builds, pixel-art quests and turn-based Bug Hunt battles powered by circuit challenges.
+Circuit Quest: Learn & Build is an independent electronics-learning app from BlackRaven AI LLC. It combines an Arduino circuit simulator, 3D breadboard design, guided builds, pixel-art quests and turn-based Bug Hunt battles powered by circuit challenges.
 
 Available on Android:
 https://play.google.com/store/apps/details?id=com.blackravenai.circuitquest
@@ -8,9 +8,22 @@ https://play.google.com/store/apps/details?id=com.blackravenai.circuitquest
 Available on iPhone and iPad, iOS 15 or later:
 https://apps.apple.com/us/app/circuit-quest-learn-build/id6819515995
 
-Free download with optional in-app purchases. On iPhone and iPad, the core designer, simulator, lessons, progression, Bug Hunt and 46 project templates are free. No account or hardware is required to begin.
+Free download with optional in-app purchases. The core designer, simulator, lessons, progression, Bug Hunt and 46 project templates are free. No account or hardware is required to begin.
 
-Free play on iPhone may show occasional ads after completed quests and builds. iPad play is ad-free. Optional Circuit Quest Plus removes iPhone ads and unlocks the advanced mission collection and included bonus and Showcase builds. Plus offers monthly or yearly auto-renewing subscriptions; prices and eligible introductory offers appear before purchase.
+iPhone and iPad
+Plus unlocks 18 advanced missions and the included bonus and Showcase builds. It removes occasional ads after completed quests and builds on iPhone. iPad gameplay is ad-free.
+
+Android
+Users can preview the advanced missions, bonus and Showcase builds, including simulations and build steps, without starting a trial. Plus unlocks copying and saving these builds as their own and removes completion ads.
+
+A rotating featured mission is free to try. Plus offers monthly or yearly subscriptions that renew automatically. Regional prices and eligible introductory offers appear before purchase.
+
+FREE BROWSER ACTIVITIES
+Play Voltage Switch solo or on one shared screen. Vote on a resistor, reveal the current and see what changes when the supply voltage shifts.
+https://www.blackravenai.com/apps/circuit-quest/resistor-challenge/room/
+
+Print Circuit Detective, a 15-minute breadboard activity with an answer key.
+https://www.blackravenai.com/apps/circuit-quest/circuit-detective/
 
 Try a first puzzle: Hub > Playground > Repair Shop > It never lit.
 
@@ -25,4 +38,4 @@ Please credit Circuit Quest / BlackRaven AI LLC when using these assets to cover
 
 Contact: support@blackravenai.com
 Product page: https://www.blackravenai.com/apps/circuit-quest/
-Updated December 8, 2026. iOS feature and monetization details checked against the public App Store listing for version 1.2.0.
+Updated December 12, 2026. Checked against the public App Store listing for version 1.2.0 and the Google Play listing.
