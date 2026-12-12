@@ -10,6 +10,18 @@
 
 [hidden]{display:none!important}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}.interactive .print-choice,.interactive .print-prompt{display:none}.choice-controls{display:flex;flex-wrap:wrap;gap:6px;border:0;padding:0;margin:8px 0 0;min-width:0;font-size:12px;grid-column:2}.answer-option{display:inline-flex;align-items:center;gap:5px;min-height:44px;padding:6px 7px;border:1px solid #65768e;border-radius:6px;cursor:pointer}.answer-option input{margin:0;accent-color:var(--mint)}.answer-option input:focus-visible{outline:3px solid var(--gold);outline-offset:3px}.quiz-actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:0 0 14px}.quiz-button,.share-button{min-height:44px;padding:10px 14px;border:1px solid var(--mint);border-radius:7px;background:var(--mint);color:#102119;font:700 13px Arial,Helvetica,sans-serif;cursor:pointer}.quiz-button:disabled{background:var(--card);color:var(--muted);border-color:#65768e;cursor:not-allowed}.quiz-progress{font-size:12px;color:var(--muted);margin:0}.quiz-feedback{padding:14px;margin:0 0 15px;border:1px solid #65768e;border-radius:9px;background:var(--card)}.quiz-feedback h2{font-size:16px}.quiz-feedback ul{padding-left:18px;margin:0}.quiz-feedback li{font-size:13px;margin-bottom:8px}.quiz-feedback li:last-child{margin-bottom:0}.challenge-share{margin:15px 0;padding:13px 0;border-top:1px solid #425068}.challenge-share p{font-size:12px;color:var(--muted);margin-bottom:9px}.share-button{background:var(--card);color:var(--mint);border-color:#65768e}.copy-status{margin:8px 0 0!important}.manual-copy label{display:block;font-size:12px;margin:10px 0 6px}.manual-copy textarea{display:block;width:100%;min-height:108px;padding:10px;background:var(--bg);color:var(--ink);border:1px solid #65768e;border-radius:6px;font:13px/1.5 Arial,Helvetica,sans-serif;resize:vertical}.manual-copy textarea:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 @media print{.choice-controls,.quiz-actions,.quiz-feedback,.challenge-share,.screen-prompt{display:none!important}.interactive .print-choice{display:inline-block}.interactive .print-prompt{display:inline}}
+@media screen{footer .cta a{display:inline-flex;min-height:44px;align-items:center}}
+.bonus{padding:0 14px;border:1px solid #52677b;border-radius:10px;background:var(--card);margin-bottom:15px}
+.bonus>summary{line-height:1.45;margin:0;padding:13px 0}
+.bonus-content{display:flex;flex-wrap:wrap;align-items:center;gap:15px;padding:0 0 15px}
+.bonus video{display:block;width:min(100%,202px);height:auto;margin:auto;border-radius:8px;background:var(--bg)}
+.bonus-copy{flex:1 1 238px;font-size:14px}
+.bonus-copy .brand{display:block;margin-bottom:12px}
+.bonus-links{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.bonus-links a{display:inline-flex;align-items:center;justify-content:center;padding:8px 12px;min-height:44px;color:var(--mint);border:1px solid var(--mint);border-radius:7px;font-size:13px;font-weight:700;text-decoration:none}
+.bonus-links a:first-child{background:var(--mint);color:#102119}
+.bonus-copy p:last-child{margin-bottom:0}
+@media print{.bonus{display:none!important}}
 </style>
 <!-- Search metadata -->
 <title>Circuit Detective | Free Breadboard Puzzle &amp; Workshop PDF</title>
@@ -57,6 +69,28 @@
 <div class="quiz-actions" data-interactive hidden><button class="quiz-button" id="check-answers" type="submit" disabled>Check answers</button><p class="quiz-progress" id="quiz-progress" role="status">Choose an answer for all three cases.</p></div>
 <section class="quiz-feedback" id="quiz-feedback" role="status" aria-live="polite" hidden><h2 id="quiz-result"></h2><ul id="case-feedback"></ul></section>
 </form>
+<details class="bonus" id="bonus" hidden>
+  <summary>Bonus · Watch a resistor land a hit in Bug Hunt (8 seconds)</summary>
+  <template>
+    <div class="bonus-content">
+      <video controls playsinline preload="none" width="1080" height="1920"
+             poster="../resistor-challenge/recorded-move-poster.png"
+             aria-label="Recorded Circuit Quest battle" aria-describedby="bonus-description">
+        <source src="../resistor-challenge/recorded-move.mp4" type="video/mp4">
+        <track kind="captions" src="../resistor-challenge/recorded-move.en.vtt" srclang="en" label="English" default>
+        <a href="../resistor-challenge/recorded-move.mp4">Open the gameplay clip</a>
+      </video>
+      <div class="bonus-copy">
+        <img class="brand" src="../resistor-challenge/circuit-quest-pixel-wordmark.png" alt="Circuit Quest">
+        <p id="bonus-description">The player picks 390 Ω, sets the LED direction and connects ground. The circuit passes at 7.4 mA. The bug takes 40 damage.</p>
+        <p class="small">iOS gameplay · November 2026 · Silent · Damage varies by battle.</p>
+        <p><strong>Try a battle in Circuit Quest.</strong> Bug Hunt is free. Plus is optional.</p>
+        <div class="bonus-links"><a data-ios>App Store ↗</a><a data-android>Google Play ↗</a></div>
+        <p class="small">iPhone and Android may show ads after a quest or build. iPad is ad-free.</p>
+      </div>
+    </div>
+  </template>
+</details>
 <section class="challenge-share" data-interactive hidden aria-label="Share the challenge"><p>Know someone who would spot the shortcut? Send them the puzzle, with the answers left to discover.</p><button class="share-button" id="copy-challenge" type="button">Copy a challenge for a friend</button><p class="copy-status" id="copy-status" role="status"></p><div class="manual-copy" id="manual-copy" hidden><label for="challenge-message">Copy this message:</label><textarea id="challenge-message" readonly rows="4"></textarea></div></section>
 <div class="repair"><strong>Repair the shortcut:</strong> In Case A, keep the leg at a9. Move only the other leg so the board no longer bypasses the resistor. New hole: <span class="blank"></span><br><span class="small">Bonus: name any other hole on the same strip as f9: <span class="blank"></span></span></div>
 <div class="lower"><section><h2>Run it in 15 minutes</h2><ol>
@@ -66,7 +100,7 @@
 <li><b>10–13</b> Solve the repair and bonus. Explain why the move works.</li>
 <li><b>13–15</b> Reveal the key. Ask: “What would you check before inserting a resistor?”</li>
 </ol><p class="check">Quick learning check: can each person explain the shortcut and choose a separate strip? Record only an optional anonymous group count—no names or signups.</p></section>
-<details><summary>Facilitator answer key<span class="tap-hint"> · tap to reveal</span></summary><div class="answers">
+<details id="answer-key"><summary>Facilitator answer key<span class="tap-hint"> · tap to reveal</span></summary><div class="answers">
 <p><b>A · Connected.</b> a9 and e9 share one strip. It joins the two legs, giving a path around the resistor.</p>
 <p><b>B · Separate.</b> e9 and f9 face each other across the center gap; the board does not join them.</p>
 <p><b>C · Separate.</b> e9 and e12 share a letter, but their different numbers put them on different strips.</p>
@@ -114,6 +148,20 @@ const progress = document.getElementById('quiz-progress');
 const feedback = document.getElementById('quiz-feedback');
 const result = document.getElementById('quiz-result');
 const caseFeedback = document.getElementById('case-feedback');
+const bonus = document.getElementById('bonus');
+bonus.addEventListener('toggle', () => {
+  if (!bonus.open) {
+    bonus.querySelector('video')?.pause();
+    return;
+  }
+  const template = bonus.querySelector('template');
+  if (!template) return;
+  // Reuse the routed links without passing quiz choices to either store.
+  const card = template.content.cloneNode(true);
+  card.querySelector('[data-ios]').href = document.querySelector('footer .cta a').href;
+  card.querySelector('[data-android]').href = document.querySelector('footer .android-download a').href;
+  template.replaceWith(card);
+});
 const cases = [
   {name: 'case-a', answer: 'connected', explanation: 'A · Connected. a9 and e9 share one strip, which gives a path around the resistor.'},
   {name: 'case-b', answer: 'separate', explanation: 'B · Separate. The center gap keeps e9 and f9 on different strips.'},
@@ -127,6 +175,8 @@ function updateQuiz() {
   checkButton.disabled = answered !== cases.length;
   progress.textContent = answered === cases.length ? 'All three selected. Ready to check.' : answered + ' of 3 selected. Choose an answer for every case.';
   feedback.hidden = true;
+  bonus.open = false;
+  bonus.hidden = true;
   result.textContent = '';
   caseFeedback.replaceChildren();
 }
@@ -144,6 +194,7 @@ quiz.addEventListener('submit', event => {
     caseFeedback.append(line);
   });
   feedback.hidden = false;
+  bonus.hidden = correct !== cases.length;
 });
 const challenge = 'Two holes. One hidden shortcut. Can you spot which resistor gets bypassed? Try these three Circuit Detective puzzles — no app or parts needed. https://www.blackravenai.com/apps/circuit-quest/circuit-detective/';
 const copyButton = document.getElementById('copy-challenge');
@@ -171,7 +222,8 @@ copyButton.addEventListener('click', async () => {
 document.querySelectorAll('[data-interactive]').forEach(element => {element.hidden = false;});
 document.documentElement.classList.add('interactive');
 
+const answerKey = document.getElementById('answer-key');
 let wasOpen = false;
-window.addEventListener('beforeprint', () => {const key=document.querySelector('details');wasOpen=key.open;key.open=true;});
-window.addEventListener('afterprint', () => {document.querySelector('details').open=wasOpen;});
+window.addEventListener('beforeprint', () => {wasOpen=answerKey.open;answerKey.open=true;});
+window.addEventListener('afterprint', () => {answerKey.open=wasOpen;});
 </script></body></html>
