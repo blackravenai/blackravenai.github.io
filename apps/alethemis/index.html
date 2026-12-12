@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-N6oYAAv5XkgTPLAd/jT2je8tyml4NyZiNa5ckRHAOYQ='; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+  <title>Alethemis · Private workspace</title>
+  <link rel="icon" href="data:,">
+  <style>
+    :root { color-scheme: dark; font-family: system-ui, sans-serif; background: #0c1512; color: #f0ede6; }
+    body { margin: 0; display: grid; min-height: 100vh; min-height: 100svh; place-items: center; }
+    main { max-width: 26rem; padding: 2rem 1.5rem; text-align: center; }
+    svg { color: #dbc18a; }
+    h1 { font: 400 clamp(1.6rem, 6vw, 2rem) Georgia, serif; letter-spacing: .13em; margin: .75rem 0; }
+    p { color: #bfcdc5; line-height: 1.6; margin: 1rem 0 1.5rem; }
+    a { display: inline-block; background: #e5ce9d; color: #16251f; padding: .9rem 1.35rem; border-radius: .4rem; font-weight: 600; text-decoration: none; }
+    a:hover { background: #f2dbaf; }
+    a:focus-visible { outline: 3px solid #f0ede6; outline-offset: .3rem; }
+  </style>
+</head>
+<body>
+  <main>
+    <svg aria-hidden="true" viewBox="0 0 64 64" width="48" height="48" fill="currentColor">
+      <path d="m32 8 24 46h-8.5L32 23.5 16.5 54H8L32 8Z"/>
+      <path d="M10 36h19v4H10zm25 0h19v4H35z"/>
+    </svg>
+    <h1>ALETHEMIS</h1>
+    <p>Opening your private litigation workspace…</p>
+    <a id="workspace" href="https://alethemis.blackraven-ai.workers.dev/" rel="noreferrer" referrerpolicy="no-referrer">Continue to Alethemis</a>
+  </main>
+  <script>window.location.replace(document.getElementById("workspace").href)</script>
+</body>
+</html>
