@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0d151e">
+  <title>Voltage Switch · Three LED puzzles for one screen | Circuit Quest</title>
+  <meta name="description" content="Three supplies. One LED. Pick the resistor that keeps the current on target. Play solo or run a show-of-hands game with your class or club. No parts, app or account needed.">
+  <link rel="canonical" href="https://www.blackravenai.com/apps/circuit-quest/resistor-challenge/room/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Voltage Switch · Can you get all three?">
+  <meta property="og:description" content="The supply changes each round. Pick a resistor solo or put it on a big screen and vote. Try the Circuit Quest challenge for free.">
+  <meta property="og:url" content="https://www.blackravenai.com/apps/circuit-quest/resistor-challenge/room/">
+  <meta property="og:image" content="https://www.blackravenai.com/apps/circuit-quest/resistor-challenge/assets/resistor-challenge-share.jpg">
+  <meta property="og:image:alt" content="The first Circuit Quest puzzle, with a 5 V supply, 2.1 V LED and target of 5 to 8 mA.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="room.css">
+  <script src="room.js" defer></script>
+</head>
+<body>
+<main>
+  <header>
+    <a href="../../" aria-label="About Circuit Quest"><img class="logo" src="../circuit-quest-pixel-wordmark.png" width="583" height="163" alt="Circuit Quest"></a>
+    <div class="badge">Voltage Switch</div>
+  </header>
+  <div class="layout">
+    <section id="stage" aria-label="Three resistor puzzles" hidden>
+      <div class="progress">
+        <span id="step">Round 1 of 3</span>
+        <div class="ticks" aria-hidden="true"><i></i><i></i><i></i></div>
+      </div>
+      <h1 id="title" tabindex="-1">Which resistor fits?</h1>
+      <p class="lead">Tap your pick or vote with 1, 2 or 3 fingers.</p>
+      <div class="setup">
+        <div class="supply">
+          <div><span>Supply</span><strong id="volts">5 V</strong></div>
+        </div>
+        <div class="led">
+          <svg viewBox="0 0 34 40" width="34" height="40" fill="currentColor" aria-hidden="true" shape-rendering="crispEdges">
+            <path fill="#aec3d5" d="M10 23h4v17h-4zM20 23h4v12h-4z"/>
+            <path d="M11 2h12v3h4v4h3v14h3v5H1v-5h3V9h3V5h4z"/>
+            <path fill="#fff" d="M11 7h6v3h-4v7h-3v-7h1z"/>
+            <path fill="#8a3f2e" d="M4 22h26v3H4z"/>
+          </svg>
+          <div><span>LED drop</span><strong>2.1 V</strong></div>
+        </div>
+        <div class="target"><div><span>Target</span><strong>5–8 mA</strong></div></div>
+      </div>
+      <div class="options" role="group" aria-label="Pick a resistor">
+        <button data-ohms="220"><b>1</b><span class="part" aria-hidden="true"></span><strong>220 Ω</strong><small></small></button>
+        <button data-ohms="390"><b>2</b><span class="part" aria-hidden="true"></span><strong>390 Ω</strong><small></small></button>
+        <button data-ohms="1000"><b>3</b><span class="part" aria-hidden="true"></span><strong>1 kΩ</strong><small></small></button>
+      </div>
+      <div class="result" role="status" aria-atomic="true">
+        <strong id="verdict"></strong>
+        <span id="why"></span>
+      </div>
+      <div class="controls">
+        <button class="primary" id="advance">Reveal answer</button>
+        <button class="plain" id="clue" aria-expanded="false" aria-controls="hint">Get a hint</button>
+      </div>
+      <p id="hint" hidden></p>
+    </section>
+    <section id="finish" aria-label="Results" hidden>
+      <span class="kicker">Three rounds complete</span>
+      <h1 id="score" tabindex="-1">Three rounds complete.</h1>
+      <p class="lead">More voltage across the resistor means you need more resistance to keep the same current.</p>
+      <div class="summary" id="rounds"></div>
+      <div class="ending">
+        <div id="video"></div>
+        <div class="copy">
+          <h2>Turn a resistor into a hit.</h2>
+          <p>Watch the 5 V move in Bug Hunt. The player picks 390 Ω, sets the LED direction and connects ground. At 7.4 mA, the bug takes 40 damage.</p>
+          <p class="fine">8 seconds of recorded iOS gameplay. Silent with captions. The game offers different choices. Damage varies.</p>
+          <div class="links">
+            <a class="primary" href="https://apps.apple.com/app/apple-store/id6819515995?pt=128392373&amp;ct=cq_voltage_switch&amp;mt=8">App Store ↗</a>
+            <a class="outline" href="https://play.google.com/store/apps/details?id=com.blackravenai.circuitquest">Google Play ↗</a>
+          </div>
+          <p class="fine">Bug Hunt is free. Plus is optional. iPhone and Android may show ads after quests or builds. iPad is ad-free.</p>
+        </div>
+      </div>
+      <button class="plain" id="again">Play again</button>
+    </section>
+    <aside>
+      <div class="scan">
+        <img src="room-qr.png" alt="QR code to open Voltage Switch on another device" width="180" height="180">
+        <p>Scan for your own game</p>
+        <small>Each screen plays independently.</small>
+      </div>
+      <details id="guide">
+        <summary>How to host</summary>
+        <p>Put this page on one screen. Everyone votes at once. Select <strong>Reveal answer</strong> after the vote, then ask what changed. Keep one point per correct pick on paper.</p>
+        <p>Playing solo? Pick a resistor in each round for your own score. No parts, app or account needed.</p>
+      </details>
+      <button id="share" class="plain" hidden>Copy game link</button>
+      <p id="note" role="status"></p>
+    </aside>
+  </div>
+  <noscript>
+    <h1>Which resistor fits?</h1>
+    <p>For each supply, choose 220 Ω, 390 Ω or 1 kΩ. The LED drops 2.1 V and the current must be 5–8 mA. Try 5 V, then 9 V, then 3.3 V.</p>
+    <details><summary>Reveal answers</summary><p>5 V → 390 Ω (7.4 mA). 9 V → 1 kΩ (6.9 mA). 3.3 V → 220 Ω (5.5 mA).</p></details>
+    <a href="../">Try the first question with the full working and video</a>
+  </noscript>
+  <footer>
+    <p>Free browser game by <a href="../../">Circuit Quest</a> for ages 13+. A simplified series circuit with a forward-facing LED. Use these values for the puzzle only.</p>
+    <p>Answers stay on this screen. The App Store link carries a campaign label for aggregate reporting. <a href="../../circuit-detective/">Try Circuit Detective</a></p>
+  </footer>
+</main>
+<template id="clip">
+  <video controls playsinline preload="none" width="360" height="640" poster="../recorded-move-poster.png" aria-label="A recorded Circuit Quest Bug Hunt move">
+    <source src="../recorded-move.mp4" type="video/mp4">
+    <track kind="captions" src="../recorded-move.en.vtt" srclang="en" label="English" default>
+    <a href="../recorded-move.mp4">Open the video</a>
+  </video>
+</template>
+</body>
+</html>
