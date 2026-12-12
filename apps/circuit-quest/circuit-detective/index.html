@@ -24,6 +24,16 @@
 @media print{.bonus{display:none!important}}
 @media screen{.room-invite{font-size:15px;margin-bottom:12px}.room-invite a{display:inline-flex;align-items:center;min-height:44px}}
 @media print{.room-invite{display:none!important}}
+
+.phone-stores .scan-prompt,.phone-stores img{display:none}
+@media screen and (min-width:760px){
+  .phone-stores.with-codes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));padding:18px 8px 12px;margin:0 0 14px;background:var(--card);border:1px solid #425068;border-radius:12px;text-align:center}
+  .phone-stores.with-codes .scan-prompt{display:block;grid-column:1/-1;margin:0 0 14px;color:var(--ink);font-size:16px;line-height:1.35}
+  .phone-stores.with-codes .mobile-prompt{display:none}
+  .phone-stores.with-codes .cta{margin:0}
+  .phone-stores.with-codes .cta a{display:inline-flex;flex-direction:column;align-items:center;gap:10px;padding:0 4px 6px}
+  .phone-stores.with-codes img{display:block;width:135px;height:135px;image-rendering:pixelated;border-radius:6px}
+}
 </style>
 <!-- Search metadata -->
 <title>Circuit Detective | Free Breadboard Puzzle &amp; Workshop PDF</title>
@@ -109,7 +119,14 @@
 <p><b>Repair:</b> e12 works. Any shown hole outside a9–e9 works for this connection puzzle. <b>Bonus:</b> g9, h9, i9 or j9.</p>
 <p class="small">Separate strips do not make a complete or safe powered circuit. This is a paper connection puzzle, not wiring instructions.</p>
 </div></details></div>
-<footer><p class="room-invite">Ready for a group vote? <a href="../resistor-challenge/room/">Play three rounds of Voltage Switch ↗</a></p><p class="cta">Want to keep experimenting? <a href="https://apps.apple.com/app/apple-store/id6819515995?pt=128392373&amp;ct=cq_detective_kit&amp;mt=8">Explore Circuit Quest on iPhone or iPad ↗</a></p><span class="print-url">https://apps.apple.com/app/apple-store/id6819515995?pt=128392373&amp;ct=cq_detective_kit&amp;mt=8</span><p class="cta android-download"><a href="https://play.google.com/store/apps/details?id=com.blackravenai.circuitquest">Explore Circuit Quest on Android ↗</a></p><p>Optional app practice: circuit tools, guided builds and quests. The paper activity needs no app, account or purchase. Circuit Quest offers free core features and optional paid Plus.</p><p class="small">Optional App Store links may include an education, maker or newsletter source label for aggregate reporting. This activity sends no visit or answer analytics.</p><p><strong>Made by Circuit Quest / Black Raven AI.</strong> You may print, share and adapt this original activity for educational or editorial use with credit “Made by Circuit Quest”; label adaptations. No partnership or endorsement is implied. Version 1 · 7 Dec 2026.</p><button class="print-button" type="button" onclick="window.print()">Print one-page activity</button></footer>
+<footer><p class="room-invite">Ready for a group vote? <a href="../resistor-challenge/room/">Play three rounds of Voltage Switch ↗</a></p>
+<div class="phone-stores">
+  <p class="scan-prompt"><strong>Play Bug Hunt for free.</strong> Scan with your phone or use a store link.</p>
+  <p class="cta"><span class="mobile-prompt">Want to keep experimenting? </span><a href="https://apps.apple.com/app/apple-store/id6819515995?pt=128392373&amp;ct=cq_detective_kit&amp;mt=8">Explore Circuit Quest on iPhone or iPad ↗</a></p>
+  <span class="print-url">https://apps.apple.com/app/apple-store/id6819515995?pt=128392373&amp;ct=cq_detective_kit&amp;mt=8</span>
+  <p class="cta android-download"><a href="https://play.google.com/store/apps/details?id=com.blackravenai.circuitquest">Explore Circuit Quest on Android ↗</a></p>
+</div>
+<p>Optional app practice: circuit tools, guided builds and quests. The paper activity needs no app, account or purchase. Circuit Quest offers free core features and optional paid Plus.</p><p class="small">Optional App Store links may include an education, maker or newsletter source label for aggregate reporting. This activity sends no visit or answer analytics.</p><p><strong>Made by Circuit Quest / Black Raven AI.</strong> You may print, share and adapt this original activity for educational or editorial use with credit “Made by Circuit Quest”; label adaptations. No partnership or endorsement is implied. Version 1 · 7 Dec 2026.</p><button class="print-button" type="button" onclick="window.print()">Print one-page activity</button></footer>
 </main><script data-campaign-routing>
 // Keep source groups on the optional store link only; no activity telemetry.
 (() => {
@@ -142,7 +159,39 @@
   link.href = destination.href;
   printUrl.textContent = destination.href;
 })();
-</script><script>
+</script>
+<script data-store-codes>
+(() => {
+  if (!window.matchMedia) return;
+  const width = window.matchMedia('(min-width:760px)');
+  const panel = document.querySelector('.phone-stores');
+  const apple = panel.querySelector('.cta a');
+  const google = panel.querySelector('.android-download a');
+  const destinations = new Map([
+    ['https://apps.apple.com/app/apple-store/id6819515995?pt=128392373&ct=cq_detective_kit&mt=8', 'qr-cq_detective_kit.png'],
+    ['https://apps.apple.com/app/apple-store/id6819515995?pt=128392373&ct=cq_kit_maker&mt=8', 'qr-cq_kit_maker.png'],
+    ['https://apps.apple.com/app/apple-store/id6819515995?pt=128392373&ct=cq_kit_education&mt=8', 'qr-cq_kit_education.png'],
+    ['https://apps.apple.com/app/apple-store/id6819515995?pt=128392373&ct=cq_kit_arw&mt=8', 'qr-cq_kit_arw.png'],
+    ['https://play.google.com/store/apps/details?id=com.blackravenai.circuitquest', 'qr-android.png']
+  ]);
+  function showCodes() {
+    if (!width.matches || !destinations.has(apple.href) || !destinations.has(google.href)) return;
+    width.removeEventListener?.('change', showCodes);
+    for (const link of [apple, google]) {
+      const code = new Image(135, 135);
+      code.alt = '';
+      code.loading = 'lazy';
+      code.addEventListener('error', () => panel.classList.remove('with-codes'), {once: true});
+      code.src = destinations.get(link.href);
+      link.prepend(code);
+    }
+    panel.classList.add('with-codes');
+  }
+  if (width.matches) showCodes();
+  else width.addEventListener?.('change', showCodes);
+})();
+</script>
+<script>
 // Keep the paper activity usable when JavaScript is unavailable.
 const quiz = document.getElementById('connection-quiz');
 const checkButton = document.getElementById('check-answers');
