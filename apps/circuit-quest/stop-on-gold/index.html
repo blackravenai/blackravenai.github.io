@@ -237,6 +237,7 @@ Google Play</a>
 </div>
 <p class="route">Hub <span>›</span> Playground <span>›</span> Arcade <span>›</span> Cyclone<br>Tap <strong>the Cyclone build</strong> below the game.</p>
 <p class="fine">This browser challenge is inspired by Circuit Quest’s Arcade. The app has free core features and optional in-app purchases.</p>
+<p class="fine">Store links use an aggregate campaign label for the arrival route.</p>
 </section>
 <details>
 <summary>How to play with sound or a keyboard</summary>
@@ -286,12 +287,19 @@ function setTarget(bits){
   $("status").textContent=["One gold wins it.","Two golds win it.","You need all three to win.","Go for a perfect tie."][n];
 }
 const stores=Array.from(document.querySelectorAll(".stores a"),a=>({a,base:a.href}));
+// Match only the verified directory origin. Never append the referrer URL.
+function arcadeVisit(){
+  if (!document.referrer) return false;
+  try { return new URL(document.referrer).origin === "https://yokily.com"; }
+  catch { return false; }
+}
 function openChallenge(){
   const bits=sharedRun();
   setTarget(bits);
   // Only the incoming link type changes the aggregate store label.
   // Never send the score, a player ID or the link fragment to the store.
-  for(const {a,base} of stores)a.href=bits?base.replace("cq_stop_gold","cq_gold_duel"):base;
+  const label=bits?"cq_gold_duel":arcadeVisit()?"cq_gold_yokily":"cq_stop_gold";
+  for(const {a,base} of stores)a.href=base.replace("cq_stop_gold",label);
 }
 function illuminate(i){
   if(i===lastLamp) return;

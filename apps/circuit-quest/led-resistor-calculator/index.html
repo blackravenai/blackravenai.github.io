@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0c1021">
+<title>LED resistor calculator with tolerance | Circuit Quest</title>
+<meta name="description" content="Find a series resistor range for one LED. Change voltage, current and tolerance, then compare 390 Ω and 430 Ω in a free two-vote classroom puzzle.">
+<link rel="canonical" href="https://www.blackravenai.com/apps/circuit-quest/led-resistor-calculator/">
+<meta property="og:url" content="https://www.blackravenai.com/apps/circuit-quest/led-resistor-calculator/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Circuit Quest">
+<meta property="og:title" content="390 Ω or 430 Ω? Try the LED resistor calculator">
+<meta property="og:description" content="Both work on paper. Which one stays between 5 and 8 mA when the parts vary?">
+<meta property="og:image" content="https://www.blackravenai.com/apps/circuit-quest/led-resistor-calculator/bench.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Circuit Quest LED puzzle. 390 ohms or 430 ohms? Which one stays in range?">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="bench.css">
+<script defer src="calc.js"></script>
+</head>
+<body>
+<main id="vote">
+<header><a href="../"><img width="583" height="163" src="../resistor-challenge/circuit-quest-pixel-wordmark.png" alt="Circuit Quest"></a><a href="../resistor-challenge/room/">Play Voltage Switch ↗</a></header>
+<h1>LED resistor <span>calculator</span></h1>
+<p class="intro">390 Ω and 430 Ω both work on paper. Which one keeps the LED between <strong>5 and 8 mA</strong> when the parts vary?</p>
+<noscript><p>Turn on JavaScript for the calculator. You can also solve the example below on paper.</p></noscript>
+<section id="lab" aria-label="Series resistor experiment" hidden>
+  <div class="board">
+    <div class="row"><span class="tag">One LED in series</span><button id="reset">Reset</button></div>
+    <div class="presets" aria-label="Try a resistor" role="group">
+      <button data-r="220">220 Ω</button><button data-r="390">390 Ω</button><button data-r="430">430 Ω</button><button data-r="1000">1 kΩ</button>
+    </div>
+    <div class="switches" role="group" aria-label="Compare models"><button id="ideal">Exact parts</button><button id="vary">Allow variation</button></div>
+    <p id="assumptions"></p>
+    <div id="feedback" aria-live="polite" aria-atomic="true">
+      <p id="error" hidden></p>
+      <div id="answer">
+        <div class="row"><span id="verdict"></span><span id="target"></span></div>
+        <p id="current"></p>
+        <div class="gauge" aria-hidden="true"><span id="band"></span><span id="extent"></span><b id="point"></b></div>
+        <div class="row scale" aria-hidden="true"><span>0</span><span id="ceiling"></span></div>
+        <p id="nominal"></p>
+        <p id="interval"></p>
+      </div>
+    </div>
+    <details id="controls">
+      <summary>Change the circuit values</summary>
+      <div class="inputs">
+        <label>Supply (V)<input id="vs" type="number" inputmode="decimal" min="1" max="12" step="0.001" value="5"></label>
+        <label>Resistor (Ω)<input id="r" type="number" inputmode="decimal" min="1" max="150000" step="0.001" value="390"></label>
+        <label>Min LED drop (V)<input id="lo" type="number" inputmode="decimal" min="0.1" max="6" step="0.001" value="1.9"></label>
+        <label>Max LED drop (V)<input id="hi" type="number" inputmode="decimal" min="0.1" max="6" step="0.001" value="2.3"></label>
+        <label>Min current (mA)<input id="min" type="number" inputmode="decimal" min="0.1" max="30" step="0.001" value="5"></label>
+        <label>Max current (mA)<input id="max" type="number" inputmode="decimal" min="0.1" max="30" step="0.001" value="8"></label>
+        <label>Tolerance (±%)<input id="tol" type="number" inputmode="decimal" min="0" max="20" step="0.001" value="5"></label>
+        <button id="apply">See result ↑</button>
+      </div>
+      <p class="fine">Exact parts uses the midpoint LED drop and zero tolerance. Allow variation uses the full limits above.</p>
+    </details>
+  </div>
+  <div class="task">
+    <h2>Put it to a vote.</h2>
+    <p>Start with exact parts and a 5 V supply. Try both 390 Ω and 430 Ω. Now allow a 1.9–2.3 V LED drop and ±5% resistance. Vote again before checking.</p>
+    <button id="share">Copy the two-vote puzzle</button>
+    <p id="notice" role="status"></p>
+    <textarea id="manual" aria-label="Puzzle to copy" rows="6" readonly hidden></textarea>
+  </div>
+</section>
+<section class="app">
+  <div class="tag">Circuit Quest · Free core</div>
+  <h2>Can you land a hit?</h2>
+  <p>Use a resistor to battle a bug in Circuit Quest. Try a <a href="../resistor-challenge/">recorded Bug Hunt turn</a> here first.</p>
+  <div class="stores">
+    <a href="https://apps.apple.com/app/apple-store/id6819515995?pt=128392373&amp;ct=cq_led_range&amp;mt=8">App Store ↗</a>
+    <a href="https://play.google.com/store/apps/details?id=com.blackravenai.circuitquest&amp;referrer=utm_source%3Dcircuitquest%26utm_medium%3Dweb%26utm_campaign%3Dcq_led_range">Google Play ↗</a>
+  </div>
+  <p class="fine">Bug Hunt is free. Plus is optional. This calculator is a separate web lesson.</p>
+</section>
+<section class="math">
+<h2>How the calculator works</h2>
+<p>Subtract the LED’s forward voltage from the supply. Divide by the resistance in ohms and multiply by 1,000 to get milliamps.</p>
+<p class="work">1,000 × (5 − 2.1) ÷ 390 ≈ 7.44 mA</p>
+<p>The highest current pairs the lowest LED drop with the lowest resistance. A 390 Ω resistor at −5% is 370.5 Ω. With a 1.9 V drop the current rises to 8.37 mA. It misses the target.</p>
+<p>A 430 Ω resistor under those same limits gives 5.98–7.59 mA. Both ends fit. The calculator checks the limits before rounding the display.</p>
+<p class="fine">This exercise models one LED with an assumed voltage drop and a fixed supply. It ignores temperature, supply variation, component ratings and power limits. Use it for learning. For background, see <a href="https://learn.sparkfun.com/tutorials/resistors/example-applications">SparkFun’s LED current limiting example</a>.</p>
+</section>
+<footer>Made by <a href="../">Circuit Quest</a> · BlackRaven AI<br>Calculations stay on this device. Store links use an aggregate campaign label.</footer>
+</main>
+</body>
+</html>
