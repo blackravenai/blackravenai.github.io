@@ -31,3 +31,12 @@
   .plus-note{padding-top:20px;border-top:1px solid var(--line)}
 }
 @media(max-width:360px){.hunt-section{padding:20px}.hunt-copy .button{padding-inline:14px}}
+.scan-link,.scan-prompt,.scan-code{display:none}
+@media(min-width:960px) and (hover:hover){
+  .scan-link{display:inline-flex;align-items:center;gap:8px;color:var(--cyan)}
+  .download-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;max-width:490px}
+  .download-pair .scan-prompt{display:block;grid-column:1/-1;color:var(--text);margin:0}
+  .download-pair .button{display:grid;grid-template-rows:188px 1fr;justify-items:center;align-items:center;gap:10px;margin:0;height:100%;padding:10px 6px 13px;background:var(--panel);border:1px solid var(--line);color:var(--yellow);font-size:.92rem}
+  .download-pair .button:is(:hover,:focus-visible){border-color:var(--yellow);color:var(--text)}
+  .download-pair .scan-code{display:block;max-width:100%;height:auto;image-rendering:pixelated;border-radius:5px}
+}
