@@ -124,6 +124,12 @@ h1{font:700 clamp(2.1rem,10.8vw,3.3rem)/1 var(--pixel);letter-spacing:-.04em;mar
 h1 span{color:var(--gold);text-shadow:0 4px #815022}
 .instructions{color:var(--muted);font-weight:500;font-size:clamp(.86rem,3.75vw,1rem)}
 .instructions strong{color:var(--ink)}
+#how{scroll-margin-top:clamp(8px,100svh - 450px,180px)}
+#targetRun{display:flex;gap:.7em;align-items:center;justify-content:center;flex-wrap:wrap;margin:8px auto 0;line-height:1.3}
+#targetLabel{color:var(--gold);font:700 .85rem/1.3 var(--mono)}
+#targetMarks{display:flex;gap:5px}
+#targetMarks i{width:18px;height:17px;background:#462040;color:#ffb8cd;border:1px solid #bc7392;border-radius:3px;font:700 .88rem/1 var(--mono)}
+#targetMarks .hit{background:var(--gold);color:#291d10;border-color:#ffeda8}
 .board{width:clamp(210px,min(84vw,40svh),346px);aspect-ratio:1;position:relative;margin:clamp(12px,2.8svh,25px) auto 12px;user-select:none}
 .dial,.dial:before,.dial:after{position:absolute;border-radius:50%;pointer-events:none}
 .dial{inset:2%;border:2px solid #483d84;background:radial-gradient(#110e2b 0 47%,#20183c 48% 49%,#58498a 49.3% 49.7%,#221c46 50% 63%,#17112e 65%);box-shadow:inset 0 0 0 4px #120c2d,0 6px #060418,0 0 0 4px #211a44}
@@ -152,6 +158,9 @@ h1 span{color:var(--gold);text-shadow:0 4px #815022}
 .actions,.stores{display:flex;gap:10px}
 .secondary,.stores a{display:flex;flex:1;align-items:center;justify-content:center;gap:7px;border:1px solid #615592;border-radius:8px;min-height:46px;font-size:.93rem;background:#20193f;color:#f6f4ff;font-weight:650;padding:6px}
 .secondary:first-child{background:#322557;border-color:#9072ce}
+.actions{gap:7px;flex-wrap:wrap}
+.actions button{flex:1 1 5.1rem;font-size:.85rem;line-height:1.15}
+.challenge-hint{margin:0 0 10px;font-size:.83rem;color:var(--muted)}
 #note{font-size:.85rem;color:var(--mint);margin-top:8px}
 #manual{font:inherit;width:100%;color:var(--ink);background:#17112b;border:1px solid var(--mint);padding:8px;margin-top:10px;border-radius:6px}
 .promo{margin:25px auto 0;border-top:1px solid #463c75;padding:19px 0 0}
@@ -195,17 +204,20 @@ details p{max-width:360px;margin:0 auto 5px}
 <p id="how" class="instructions">Stop the light on the <strong>gold star</strong>.<br>Three rounds. Faster each time.</p>
 <noscript>Turn on JavaScript to play the challenge.</noscript>
 <section aria-label="Timing challenge" id="game" hidden>
+<div id="targetRun" hidden><span id="targetLabel"></span><span id="targetMarks" aria-hidden="true"></span></div>
 <div class="board" aria-hidden="true">
 <div class="dial"></div>
 <div id="lights"></div>
 <div class="readout"><span id="round">Round 1 / 3</span><strong id="verdict">Ready?</strong><div id="markers"><i></i><i></i><i></i></div></div>
 </div>
 <p id="status" role="status" aria-atomic="true">Can you hit all three?</p>
-<button class="play" type="button" id="play" aria-keyshortcuts="Space" aria-describedby="how status">Start round 1</button>
+<button class="play" type="button" id="play" aria-keyshortcuts="Space" aria-describedby="how targetLabel status">Start round 1</button>
 <p id="keys">Tap the button or press Space.</p>
 <div id="results" hidden>
+<p class="challenge-hint">Make your score the next player’s target.</p>
 <div class="actions">
-<button type="button" id="share" class="secondary">Challenge a friend</button>
+<button type="button" id="pass" class="secondary">Pass phone</button>
+<button type="button" id="share" class="secondary">Share run</button>
 <button type="button" id="copy" class="secondary">Copy score</button>
 </div>
 <p id="note" role="status"></p>
@@ -230,6 +242,7 @@ Google Play</a>
 <summary>How to play with sound or a keyboard</summary>
 <p>Turn sound on to hear each step. The rising notes lead to a high chime at the top. Let it loop as often as you like, then hit Stop on the chime.</p>
 <p>Use Space to start or stop. If focus is on another control, Tab back to the play button first. Each gold earns one point.</p>
+<p>After three rounds, pass the phone or send a challenge. The link includes only the three hits or misses. The next player can try to beat your total or match a perfect run.</p>
 </details>
 <p style="margin:18px auto"><a href="club-poster.png" download>Get the club poster with QR code</a></p>
 <p style="margin:18px auto"><a href="../">Explore Circuit Quest</a></p>
@@ -249,6 +262,37 @@ const lamps = Array.from({length:STEPS}, (_, i) => {
 const markers = Array.from($("markers").children);
 let state="ready", turns=[], lastLamp=-1, start=0, raf=0, audio=null, sound=false;
 const count = () => turns.filter(Boolean).length;
+const runBits = () => turns.map(hit=>hit?"1":"0").join("");
+const sharedRun = () => /^#run=([01]{3})$/.exec(location.hash)?.[1] ?? null;
+let rival=null;
+const targetScore = () => rival.split("1").length-1;
+function setTarget(bits){
+  rival=bits;
+  $("targetRun").hidden=!bits;
+  $("targetMarks").replaceChildren();
+  $("targetLabel").textContent="";
+  if(!bits){
+    $("status").textContent="Can you hit all three?";
+    return;
+  }
+  const n=targetScore();
+  $("targetLabel").textContent=(n===3?"Match ":"Beat ")+n+"/3";
+  for(const bit of bits){
+    const mark=document.createElement("i");
+    mark.textContent=bit==="1"?"✓":"×";
+    if(bit==="1")mark.className="hit";
+    $("targetMarks").appendChild(mark);
+  }
+  $("status").textContent=["One gold wins it.","Two golds win it.","You need all three to win.","Go for a perfect tie."][n];
+}
+const stores=Array.from(document.querySelectorAll(".stores a"),a=>({a,base:a.href}));
+function openChallenge(){
+  const bits=sharedRun();
+  setTarget(bits);
+  // Only the incoming link type changes the aggregate store label.
+  // Never send the score, a player ID or the link fragment to the store.
+  for(const {a,base} of stores)a.href=bits?base.replace("cq_stop_gold","cq_gold_duel"):base;
+}
 function illuminate(i){
   if(i===lastLamp) return;
   if(lastLamp>=0) lamps[lastLamp].classList.remove("lit");
@@ -296,16 +340,31 @@ function showResults(){
   $("play").textContent="Play again";
   $("keys").hidden=true;
   $("results").hidden=false;
+  if(rival){
+    const mine=count(), theirs=targetScore();
+    const result=mine>theirs?"You win!":mine<theirs?"Try again?":mine===3?"Perfect tie!":"Tie!";
+    $("status").textContent=result+" You "+mine+" · Target "+theirs;
+  }
+}
+function resetRound(){
+  cancelAnimationFrame(raf);
+  state="ready";
+  turns=[];
+  markers.forEach(m=>{m.textContent="";m.className="";});
+  $("results").hidden=true;
+  $("keys").hidden=false;
+  $("manual").hidden=true;
+  $("manual").value="";
+  $("note").textContent="";
+  $("round").textContent="Round 1 / 3";
+  $("verdict").classList.remove("win");
+  $("verdict").textContent="Ready?";
+  $("play").classList.remove("stop");
+  $("play").textContent="Start round 1";
+  illuminate(6);
 }
 function begin(){
-  if(state==="done"){
-    turns=[];
-    markers.forEach(m=>{m.textContent="";m.className="";});
-    $("results").hidden=true;
-    $("keys").hidden=false;
-    $("manual").hidden=true;
-    $("note").textContent="";
-  }
+  if(state==="done")resetRound();
   state="moving";
   $("round").textContent="Round "+(turns.length+1)+" / 3";
   $("verdict").classList.remove("win");
@@ -374,11 +433,12 @@ document.addEventListener("visibilitychange",()=>{
   }
 });
 function publicLink(){
-  // Only the public brand site can supply a challenge URL. Never include
-  // local files, private previews, credentials, query strings or fragments.
+  // Build a fresh link from three local results. Do not echo the incoming URL.
   const here=new URL(location.href);
-  return ["https://www.blackravenai.com","https://blackravenai.com"].includes(here.origin)
-    ? here.origin+here.pathname : "";
+  if(!["https://www.blackravenai.com","https://blackravenai.com"].includes(here.origin)
+    || !/^\/apps\/circuit-quest\/stop-on-gold\/(index\.html)?$/.test(here.pathname)
+    || turns.length!==3)return "";
+  return "https://www.blackravenai.com/apps/circuit-quest/stop-on-gold/#run="+runBits();
 }
 function scoreText(){
   const row=turns.map(hit=>hit?"🟨":"🟪").join("");
@@ -398,6 +458,17 @@ async function copyScore(){
     $("note").textContent="Select and copy your score below.";
   }
 }
+$("pass").addEventListener("click",()=>{
+  if(state!=="done")return;
+  setTarget(runBits());
+  resetRound();
+  $("play").focus({preventScroll:true});
+  $("how").scrollIntoView({block:"start"});
+});
+window.addEventListener("hashchange",()=>{
+  resetRound();
+  openChallenge();
+});
 $("copy").addEventListener("click",copyScore);
 $("share").addEventListener("click",async ()=>{
   if(!navigator.share)return copyScore();
@@ -407,6 +478,7 @@ $("share").addEventListener("click",async ()=>{
   catch(e){if(e.name!=="AbortError")$("note").textContent="Sharing unavailable. Try Copy score.";}
 });
 illuminate(6);
+openChallenge();
 $("game").hidden=false;
 </script>
 </body>
