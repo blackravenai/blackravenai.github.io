@@ -7,7 +7,7 @@
 <meta name="color-scheme" content="dark">
 <meta name="description" content="One moving light. Three chances to hit gold. Play this free browser challenge inspired by Cyclone in Circuit Quest, then see how the game is wired in the app.">
 <meta property="og:title" content="Stop on Gold • Circuit Quest">
-<meta property="og:description" content="Three rounds. Faster every time. Can you stop the light on gold?">
+<meta property="og:description" content="Three rounds. One button. Can you stop the light on gold?">
 <title>Stop on Gold • Circuit Quest</title>
 <style>
 /* Copyright 2021 The Pixelify Sans Project Authors (https://github.com/eifetx/Pixelify-Sans)
@@ -154,6 +154,8 @@ h1 span{color:var(--gold);text-shadow:0 4px #815022}
 .play.stop{background:var(--gold);box-shadow:0 5px 0 #b47523,0 7px 0 #07051b,inset 0 3px 0 #fff2b9}
 .play:active,.secondary:active,.stores a:active{transform:translateY(3px)}
 #keys{font-size:.78rem;color:var(--muted);margin-top:15px}
+#pace{min-height:44px;max-width:100%;color:var(--mint);font-size:.88rem;font-weight:600;text-decoration:underline;text-underline-offset:4px}
+#pace:not([hidden]){margin-bottom:-10px}
 #results{margin-top:18px}
 .actions,.stores{display:flex;gap:10px}
 .secondary,.stores a{display:flex;flex:1;align-items:center;justify-content:center;gap:7px;border:1px solid #615592;border-radius:8px;min-height:46px;font-size:.93rem;background:#20193f;color:#f6f4ff;font-weight:650;padding:6px}
@@ -201,7 +203,7 @@ details p{max-width:360px;margin:0 auto 5px}
 </button>
 </header>
 <h1>Stop on <span>Gold</span></h1>
-<p id="how" class="instructions">Stop the light on the <strong>gold star</strong>.<br>Three rounds. Faster each time.</p>
+<p id="how" class="instructions">Stop the light on the <strong>gold star</strong>.<br><span id="tempo">Three rounds. Faster each time.</span></p>
 <noscript>Turn on JavaScript to play the challenge.</noscript>
 <section aria-label="Timing challenge" id="game" hidden>
 <div id="targetRun" hidden><span id="targetLabel"></span><span id="targetMarks" aria-hidden="true"></span></div>
@@ -223,6 +225,7 @@ details p{max-width:360px;margin:0 auto 5px}
 <p id="note" role="status"></p>
 <textarea hidden id="manual" rows="4" readonly aria-label="Copy this score"></textarea>
 </div>
+<button id="pace" type="button" hidden>Try steady pace · 1 second per light</button>
 </section>
 <section class="promo" aria-labelledby="cta">
 <div class="eyebrow">Free in Circuit Quest</div>
@@ -243,7 +246,8 @@ Google Play</a>
 <summary>How to play with sound or a keyboard</summary>
 <p>Turn sound on to hear each step. The rising notes lead to a high chime at the top. Let it loop as often as you like, then hit Stop on the chime.</p>
 <p>Use Space to start or stop. If focus is on another control, Tab back to the play button first. Each gold earns one point.</p>
-<p>After three rounds, pass the phone or send a challenge. The link includes only the three hits or misses. The next player can try to beat your total or match a perfect run.</p>
+<p>For a slower game, <a href="?pace=steady">open steady pace</a>. Each light stays on for one second in all three rounds. There’s no time limit. Press Space once to start and again to stop. Release between presses.</p>
+<p>After three rounds, pass the phone or send a challenge. The link carries the pace and three hits or misses. The next player can try to beat your total or match a perfect run.</p>
 </details>
 <p style="margin:18px auto"><a href="club-poster.png" download>Get the club poster with QR code</a></p>
 <p style="margin:18px auto"><a href="../">Explore Circuit Quest</a></p>
@@ -251,7 +255,14 @@ Google Play</a>
 <script>
 "use strict";
 const $ = id => document.getElementById(id);
-const STEPS = 12, speeds = [200,1000/7.5,100];
+const STEPS = 12;
+const classic=[200,1000/7.5,100], steady=[1000,1000,1000];
+let speeds=classic;
+function setPace(slow){
+  speeds=slow?steady:classic;
+  $("tempo").textContent=slow?"Steady pace · 1 second per light.":"Three rounds. Faster each time.";
+  $("pace").textContent=slow?"Try classic pace · faster each round":"Try steady pace · 1 second per light";
+}
 const lamps = Array.from({length:STEPS}, (_, i) => {
   const el = document.createElement("span"), angle = i*Math.PI/6;
   el.className = i===0 ? "lamp target" : "lamp";
@@ -269,6 +280,7 @@ let rival=null;
 const targetScore = () => rival.split("1").length-1;
 function setTarget(bits){
   rival=bits;
+  $("pace").hidden=!!bits;
   $("targetRun").hidden=!bits;
   $("targetMarks").replaceChildren();
   $("targetLabel").textContent="";
@@ -295,6 +307,7 @@ function arcadeVisit(){
 }
 function openChallenge(){
   const bits=sharedRun();
+  setPace(new URL(location.href).searchParams.get("pace")==="steady");
   setTarget(bits);
   // Only the incoming link type changes the aggregate store label.
   // Never send the score, a player ID or the link fragment to the store.
@@ -373,10 +386,11 @@ function resetRound(){
 }
 function begin(){
   if(state==="done")resetRound();
+  $("pace").hidden=true;
   state="moving";
   $("round").textContent="Round "+(turns.length+1)+" / 3";
   $("verdict").classList.remove("win");
-  $("verdict").textContent=["Go!","Faster!","Final!"][turns.length];
+  $("verdict").textContent=["Go!",speeds===steady?"Steady!":"Faster!","Final!"][turns.length];
   $("play").textContent="Stop";
   $("play").classList.add("stop");
   $("status").textContent="Round "+(turns.length+1)+" · "+(sound?"Stop on the high chime.":"Stop at the top.");
@@ -398,11 +412,12 @@ function lockResult(){
   $("play").classList.remove("stop");
   if(turns.length===speeds.length){
     state="done";
+    $("pace").hidden=!!rival;
     $("status").textContent=label+" "+score+" "+["Try another run?","You got one!","One more for a sweep.","Perfect run!"][count()];
     showResults();
   }else{
     state="between";
-    $("status").textContent=label+" "+score+" Next round is faster.";
+    $("status").textContent=label+" "+score+(speeds===steady?" Same pace next round.":" Next round is faster.");
     $("verdict").textContent=hit?"Gold!":"Miss";
     $("verdict").classList.toggle("win",hit);
     $("play").textContent="Start round "+(turns.length+1);
@@ -413,6 +428,13 @@ function act(){
   else begin();
 }
 const play=$("play");
+$("pace").addEventListener("click",()=>{
+  if(rival||(state!=="done"&&state!=="ready"))return;
+  setPace(speeds!==steady);
+  resetRound();
+  setTarget(null);
+  play.focus({preventScroll:true});
+});
 play.addEventListener("pointerdown",e=>{
   if(e.button!==0||!e.isPrimary)return;
   e.preventDefault();
@@ -446,11 +468,11 @@ function publicLink(){
   if(!["https://www.blackravenai.com","https://blackravenai.com"].includes(here.origin)
     || !/^\/apps\/circuit-quest\/stop-on-gold\/(index\.html)?$/.test(here.pathname)
     || turns.length!==3)return "";
-  return "https://www.blackravenai.com/apps/circuit-quest/stop-on-gold/#run="+runBits();
+  return "https://www.blackravenai.com/apps/circuit-quest/stop-on-gold/"+(speeds===steady?"?pace=steady":"")+"#run="+runBits();
 }
 function scoreText(){
   const row=turns.map(hit=>hit?"🟨":"🟪").join("");
-  return "Stop on Gold • Circuit Quest\n"+row+"  "+count()+"/3\n"+
+  return "Stop on Gold • Circuit Quest"+(speeds===steady?" • Steady pace":"")+"\n"+row+"  "+count()+"/3\n"+
     (count()===3?"Can you match my perfect run?":"Can you beat my score?");
 }
 async function copyScore(){
