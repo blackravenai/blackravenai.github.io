@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0c1021">
+<meta name="color-scheme" content="dark">
+<title>Spot the Stripe | A resistor color code game by Circuit Quest</title>
+<meta name="description" content="One stripe changes 390 ohms to 3,900. Guess the resistor in three rounds, then try an LED tolerance puzzle. Includes a printable quiz, answer key and QR code.">
+<link rel="canonical" href="https://www.blackravenai.com/apps/circuit-quest/led-resistor-calculator/bands/">
+<meta property="og:url" content="https://www.blackravenai.com/apps/circuit-quest/led-resistor-calculator/bands/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Which one is 390 Ω?">
+<meta property="og:description" content="One stripe makes a tenfold difference. Three rounds, no kit needed.">
+<meta property="og:image" content="https://www.blackravenai.com/apps/circuit-quest/led-resistor-calculator/bands/pair.png">
+<meta property="og:image:alt" content="Two resistors differ by one stripe. A has orange, white, brown and gold. B has orange, white, red and gold.">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../bench.css">
+<link rel="stylesheet" href="game.css">
+<script defer src="game.js"></script>
+</head>
+<body>
+<main>
+<header><a href="../../"><img src="../../resistor-challenge/circuit-quest-pixel-wordmark.png" width="583" height="163" alt="Circuit Quest"></a><a href="#group">Play as a group ↓</a></header>
+<div class="top"><h1>Spot the <span>Stripe</span></h1><output id="score">0 / 3</output></div>
+<noscript>Choose A or B on paper, then check the answer key at the bottom.</noscript>
+<p class="paper">Circuit Quest · Circle A or B in each round. Fold the answer key under first.</p>
+<section data-round="1" data-answer="A" aria-labelledby="r1">
+  <p class="eyebrow">01 / 03 &nbsp;·&nbsp; The lookalikes</p>
+  <h2 id="r1" tabindex="-1">Which one is 390 Ω?</h2>
+  <p>One stripe changes the resistance by a <strong>factor of 10.</strong></p>
+  <button data-pick="A" data-ohms="390" data-bands="orange white brown gold">
+    <b>A</b><span>
+    <svg viewBox="0 0 320 64" aria-hidden="true" focusable="false">
+      <path d="M0 29H320V36H0Z" fill="#8790ac"/><path d="M0 29H320" stroke="#e2e8ff" stroke-width="3"/>
+      <path d="M48 18H55V10H64V5H96V10H106V12H214V10H224V5H256V10H265V18H272V46H265V54H256V59H224V54H214V52H106V54H96V59H64V54H55V46H48Z" fill="#efc691" stroke="#110e23" stroke-width="4"/>
+      <rect x="81" y="9" width="13" height="46" fill="#ff7412" stroke="#2a182e" stroke-width="1.3"/><rect x="115" y="14" width="13" height="36" fill="#fffdf7" stroke="#2a182e" stroke-width="1.3"/><rect x="149" y="14" width="13" height="36" fill="#79351f" stroke="#2a182e" stroke-width="1.3"/><rect x="225" y="9" width="13" height="46" fill="#bc8719" stroke="#2a182e" stroke-width="1.3"/>
+      <path d="M55 39H265V46H254V52H226V47H94V52H66V46H55Z" fill="#301330" opacity=".24"/>
+      <path d="M58 20H262V25H58Z" fill="#fff" opacity=".3"/>
+    </svg>
+    Orange · White · Brown · Gold</span><em></em>
+  </button>
+  <button data-pick="B" data-ohms="3900" data-bands="orange white red gold">
+    <b>B</b><span>
+    <svg viewBox="0 0 320 64" aria-hidden="true" focusable="false">
+      <path d="M0 29H320V36H0Z" fill="#8790ac"/><path d="M0 29H320" stroke="#e2e8ff" stroke-width="3"/>
+      <path d="M48 18H55V10H64V5H96V10H106V12H214V10H224V5H256V10H265V18H272V46H265V54H256V59H224V54H214V52H106V54H96V59H64V54H55V46H48Z" fill="#efc691" stroke="#110e23" stroke-width="4"/>
+      <rect x="81" y="9" width="13" height="46" fill="#ff7412" stroke="#2a182e" stroke-width="1.3"/><rect x="115" y="14" width="13" height="36" fill="#fffdf7" stroke="#2a182e" stroke-width="1.3"/><rect x="149" y="14" width="13" height="36" fill="#d51734" stroke="#2a182e" stroke-width="1.3"/><rect x="225" y="9" width="13" height="46" fill="#bc8719" stroke="#2a182e" stroke-width="1.3"/>
+      <path d="M55 39H265V46H254V52H226V47H94V52H66V46H55Z" fill="#301330" opacity=".24"/>
+      <path d="M58 20H262V25H58Z" fill="#fff" opacity=".3"/>
+    </svg>
+    Orange · White · Red · Gold</span><em></em>
+  </button>
+  <div class="explain" tabindex="-1" hidden><strong><span></span>A is 390 Ω.</strong> Orange and white give you 39. A brown third band means ×10. The red one on B means ×100, so B is 3,900 Ω.</div>
+</section>
+<section data-round="2" data-answer="B" aria-labelledby="r2">
+  <p class="eyebrow">02 / 03 &nbsp;·&nbsp; The red herring</p>
+  <h2 id="r2" tabindex="-1">Can you find 220 Ω?</h2>
+  <p>Same trick. This time the first two bands are identical to each other.</p>
+  <button data-pick="A" data-ohms="2200" data-bands="red red red gold">
+    <b>A</b><span>
+    <svg viewBox="0 0 320 64" aria-hidden="true" focusable="false">
+      <path d="M0 29H320V36H0Z" fill="#8790ac"/><path d="M0 29H320" stroke="#e2e8ff" stroke-width="3"/>
+      <path d="M48 18H55V10H64V5H96V10H106V12H214V10H224V5H256V10H265V18H272V46H265V54H256V59H224V54H214V52H106V54H96V59H64V54H55V46H48Z" fill="#efc691" stroke="#110e23" stroke-width="4"/>
+      <rect x="81" y="9" width="13" height="46" fill="#d51734" stroke="#2a182e" stroke-width="1.3"/><rect x="115" y="14" width="13" height="36" fill="#d51734" stroke="#2a182e" stroke-width="1.3"/><rect x="149" y="14" width="13" height="36" fill="#d51734" stroke="#2a182e" stroke-width="1.3"/><rect x="225" y="9" width="13" height="46" fill="#bc8719" stroke="#2a182e" stroke-width="1.3"/>
+      <path d="M55 39H265V46H254V52H226V47H94V52H66V46H55Z" fill="#301330" opacity=".24"/>
+      <path d="M58 20H262V25H58Z" fill="#fff" opacity=".3"/>
+    </svg>
+    Red · Red · Red · Gold</span><em></em>
+  </button>
+  <button data-pick="B" data-ohms="220" data-bands="red red brown gold">
+    <b>B</b><span>
+    <svg viewBox="0 0 320 64" aria-hidden="true" focusable="false">
+      <path d="M0 29H320V36H0Z" fill="#8790ac"/><path d="M0 29H320" stroke="#e2e8ff" stroke-width="3"/>
+      <path d="M48 18H55V10H64V5H96V10H106V12H214V10H224V5H256V10H265V18H272V46H265V54H256V59H224V54H214V52H106V54H96V59H64V54H55V46H48Z" fill="#efc691" stroke="#110e23" stroke-width="4"/>
+      <rect x="81" y="9" width="13" height="46" fill="#d51734" stroke="#2a182e" stroke-width="1.3"/><rect x="115" y="14" width="13" height="36" fill="#d51734" stroke="#2a182e" stroke-width="1.3"/><rect x="149" y="14" width="13" height="36" fill="#79351f" stroke="#2a182e" stroke-width="1.3"/><rect x="225" y="9" width="13" height="46" fill="#bc8719" stroke="#2a182e" stroke-width="1.3"/>
+      <path d="M55 39H265V46H254V52H226V47H94V52H66V46H55Z" fill="#301330" opacity=".24"/>
+      <path d="M58 20H262V25H58Z" fill="#fff" opacity=".3"/>
+    </svg>
+    Red · Red · Brown · Gold</span><em></em>
+  </button>
+  <div class="explain" tabindex="-1" hidden><strong><span></span>B is 220 Ω.</strong> Red twice gives you 22. Brown takes it to 220 Ω. A third red band takes it all the way to 2,200 Ω.</div>
+</section>
+<section data-round="3" data-answer="B" aria-labelledby="r3">
+  <p class="eyebrow">03 / 03 &nbsp;·&nbsp; The gold band</p>
+  <h2 id="r3" tabindex="-1">Which keeps the LED in range?</h2>
+  <p>At 5 V, aim for <strong>5–8 mA</strong>. The LED drops 1.9–2.3 V. Gold means either resistor can vary by ±5%.</p>
+  <button data-pick="A" data-ohms="390" data-bands="orange white brown gold">
+    <b>A</b><span>
+    <svg viewBox="0 0 320 64" aria-hidden="true" focusable="false">
+      <path d="M0 29H320V36H0Z" fill="#8790ac"/><path d="M0 29H320" stroke="#e2e8ff" stroke-width="3"/>
+      <path d="M48 18H55V10H64V5H96V10H106V12H214V10H224V5H256V10H265V18H272V46H265V54H256V59H224V54H214V52H106V54H96V59H64V54H55V46H48Z" fill="#efc691" stroke="#110e23" stroke-width="4"/>
+      <rect x="81" y="9" width="13" height="46" fill="#ff7412" stroke="#2a182e" stroke-width="1.3"/><rect x="115" y="14" width="13" height="36" fill="#fffdf7" stroke="#2a182e" stroke-width="1.3"/><rect x="149" y="14" width="13" height="36" fill="#79351f" stroke="#2a182e" stroke-width="1.3"/><rect x="225" y="9" width="13" height="46" fill="#bc8719" stroke="#2a182e" stroke-width="1.3"/>
+      <path d="M55 39H265V46H254V52H226V47H94V52H66V46H55Z" fill="#301330" opacity=".24"/>
+      <path d="M58 20H262V25H58Z" fill="#fff" opacity=".3"/>
+    </svg>
+    Orange · White · Brown · Gold</span><em></em>
+  </button>
+  <button data-pick="B" data-ohms="430" data-bands="yellow orange brown gold">
+    <b>B</b><span>
+    <svg viewBox="0 0 320 64" aria-hidden="true" focusable="false">
+      <path d="M0 29H320V36H0Z" fill="#8790ac"/><path d="M0 29H320" stroke="#e2e8ff" stroke-width="3"/>
+      <path d="M48 18H55V10H64V5H96V10H106V12H214V10H224V5H256V10H265V18H272V46H265V54H256V59H224V54H214V52H106V54H96V59H64V54H55V46H48Z" fill="#efc691" stroke="#110e23" stroke-width="4"/>
+      <rect x="81" y="9" width="13" height="46" fill="#ffe529" stroke="#2a182e" stroke-width="1.3"/><rect x="115" y="14" width="13" height="36" fill="#ff7412" stroke="#2a182e" stroke-width="1.3"/><rect x="149" y="14" width="13" height="36" fill="#79351f" stroke="#2a182e" stroke-width="1.3"/><rect x="225" y="9" width="13" height="46" fill="#bc8719" stroke="#2a182e" stroke-width="1.3"/>
+      <path d="M55 39H265V46H254V52H226V47H94V52H66V46H55Z" fill="#301330" opacity=".24"/>
+      <path d="M58 20H262V25H58Z" fill="#fff" opacity=".3"/>
+    </svg>
+    Yellow · Orange · Brown · Gold</span><em></em>
+  </button>
+  <div class="explain" tabindex="-1" hidden><strong><span></span>B is 430 Ω.</strong> Both fit with exact parts at a 2.1 V drop. But A (390 Ω) can reach 8.37 mA. B stays at 5.98–7.59 mA. The highest current comes from the lowest LED drop and the lowest resistance. <a href="../#vote">Try the numbers in the calculator ↗</a></div>
+</section>
+<button id="next" hidden>Next pair →</button>
+<section id="result" hidden>
+ <h2 tabindex="-1" id="final"></h2>
+ <p id="reward"></p>
+ <button id="replay">Play again</button>
+ <button id="copy">Copy score &amp; challenge</button>
+ <p id="copied" role="status"></p>
+ <textarea id="fallback" aria-label="Copy your challenge" hidden readonly rows="5"></textarea>
+</section>
+<details id="key">
+ <summary>How to read the four bands</summary>
+ <p>Read toward the gold band. The first two colors give two digits. Multiply that number by the third band’s value.</p>
+ <p><strong>Digits</strong> &nbsp; Red 2 · Orange 3 · Yellow 4 · White 9</p>
+ <p><strong>Multiplier</strong> &nbsp; Brown ×10 · Red ×100</p>
+ <p><strong>Tolerance</strong> &nbsp; Gold ±5%</p>
+ <p>For the LED, divide 1,000 × (supply voltage − LED drop) by resistance in ohms to find milliamps. Test the highest and lowest possible values.</p>
+</details>
+<section id="app" class="app">
+ <div class="tag">In the app · Bug Hunt</div>
+ <h2>Make the next hit count.</h2>
+ <p>Choose a resistor, finish the circuit and battle a bug in Circuit Quest. <a href="../../#hunt">See gameplay</a></p>
+ <div class="stores"><a href="https://apps.apple.com/app/apple-store/id6819515995?pt=128392373&amp;ct=cq_band_game&amp;mt=8">App Store ↗</a><a href="https://play.google.com/store/apps/details?id=com.blackravenai.circuitquest&amp;referrer=utm_source%3Dcircuitquest%26utm_medium%3Dweb%26utm_campaign%3Dcq_band_game">Google Play ↗</a></div>
+ <p class="fine">Free to start. Plus is optional. Spot the Stripe is a separate web game.</p>
+</section>
+<section id="group">
+ <div><h2>One finger for A. Two for B.</h2>
+ <p>Project one screen. Let everyone vote before you tap. Or scan to play individually.</p>
+ <p class="fine">Free · Ages 13+ · No sign-in</p>
+ <button id="print" hidden>Print quiz &amp; fold-away key</button></div>
+ <a href="https://www.blackravenai.com/apps/circuit-quest/led-resistor-calculator/bands/"><img src="share.png" width="270" height="270" alt="Scan or tap to start Spot the Stripe on your phone"></a>
+</section>
+<section id="answers">
+ <h2>Answer key</h2>
+ <p>1 · A. 39 × 10 = 390 Ω. B is ten times as large.</p>
+ <p>2 · B. 22 × 10 = 220 Ω. A is 2,200 Ω.</p>
+ <p>3 · B. The 430 Ω part stays between 5.98 and 7.59 mA. The 390 Ω part can reach 8.37 mA when the LED drop and resistance are both at their lowest.</p>
+</section>
+<footer>Made by <a href="../../">Circuit Quest</a> · BlackRaven AI<br>Scores stay in this tab unless you share them. Store links carry a shared campaign label. The LED example assumes a fixed supply and a simplified LED model.</footer>
+</main>
+</body>
+</html>
