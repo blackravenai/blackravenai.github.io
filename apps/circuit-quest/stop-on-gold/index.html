@@ -176,6 +176,13 @@ h2{font:700 clamp(1.37rem,6vw,1.63rem)/1.12 var(--pixel);letter-spacing:-.025em;
 h2 em{color:var(--gold);font-style:normal}
 .stores a{text-decoration:none;border-color:#584d87;background:#181432}
 .stores svg{width:18px;height:18px;flex:none;fill:currentColor}
+.stores img,.store-tip{display:none}
+@media(min-width:740px),(min-width:490px) and (pointer:fine){
+  .with-codes .stores a{flex-direction:column;gap:10px;min-width:0;padding:12px 6px;overflow-wrap:anywhere}
+  .with-codes .stores svg{display:none}
+  .stores img{display:block;max-width:100%;height:auto;image-rendering:pixelated}
+  .with-codes .store-tip{display:block;margin:0 0 12px;font-size:.9rem;color:var(--mint)}
+}
 .route{font-size:.83rem;color:#eae6ff;margin-top:15px;line-height:1.6}
 .route span{color:var(--mint);font-weight:bold}
 .fine{margin:12px auto 0;color:var(--muted);font-size:.77rem;max-width:370px}
@@ -245,6 +252,7 @@ details p{max-width:360px;margin:0 auto 5px}
 <section class="promo" aria-labelledby="cta">
 <div class="eyebrow">Free in Circuit Quest</div>
 <h2 id="cta">Play <em>Cyclone</em>, then see how it’s wired.</h2>
+<p class="store-tip">Scan with your phone or choose your store.</p>
 <div class="stores">
 <a href="https://apps.apple.com/app/apple-store/id6819515995?pt=128392373&amp;ct=cq_stop_gold&amp;mt=8" aria-label="Get Circuit Quest on the App Store">
 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.6 1c.1 1.7-.6 3-1.4 3.9-.9.9-2 1.5-3.3 1.4 0-1.3.4-2.5 1.3-3.5.8-1 2.1-1.7 3.4-1.8ZM20.9 8.8a5 5 0 0 0 .7 8.7c-.4 1.2-1.1 2.4-1.9 3.6-1 1.3-1.9 2.2-3.3 2.2-1.4 0-1.8-.8-3.7-.8-1.7 0-2.6.8-3.8.8-1.3 0-2.2-1-3.2-2.3C3.5 18 1.9 12.6 4.1 9.4 5.2 7.6 6.8 6.7 8.6 6.7c1.5 0 2.9.9 3.9.9s2.7-1.1 4.5-1.1c1.6.1 3 .7 3.9 2.3Z"/></svg>
@@ -315,12 +323,32 @@ function setTarget(bits){
   $("status").textContent=["One gold wins it.","Two golds win it.","You need all three to win.","Go for a perfect tie."][n];
 }
 const stores=Array.from(document.querySelectorAll(".stores a"),a=>({a,base:a.href}));
-// Match only the verified directory origin. Never append the referrer URL.
-function arcadeVisit(){
-  if (!document.referrer) return false;
-  try { return new URL(document.referrer).origin === "https://yokily.com"; }
-  catch { return false; }
+// Only exact, known directory origins map to a label. Never forward the referrer.
+function arcadeLabel(){
+  try {
+    const origin=new URL(document.referrer).origin;
+    if(origin==="https://yokily.com")return "cq_gold_yokily";
+    if(origin==="https://playnewt.com")return "cq_gold_newt";
+  } catch {}
+  return "cq_stop_gold";
 }
+const wide=window.matchMedia?.("(min-width:740px),(min-width:490px) and (pointer:fine)");
+let currentLabel;
+function storeCodes(){
+  if(!wide?.matches)return;
+  document.querySelector(".promo").classList.add("with-codes");
+  stores.forEach(({a},i)=>{
+    const code=a.querySelector("img") || document.createElement("img");
+    const file=(i===0?"ios-":"play-")+currentLabel+".png";
+    if(code.getAttribute("src")===file)return;
+    code.alt="";
+    code.width=code.height=i===0?180:183;
+    code.onerror=()=>code.remove();
+    code.src=file;
+    a.prepend(code);
+  });
+}
+wide?.addEventListener?.("change",storeCodes);
 function openChallenge(){
   const bits=sharedRun();
   setPace(new URL(location.href).searchParams.get("pace")==="steady");
@@ -328,8 +356,15 @@ function openChallenge(){
   // Only the incoming link type changes the aggregate store label.
   // Never send the score, a player ID or the link fragment to the store.
   const room=bits && new URL(location.href).searchParams.get("via")==="room";
-  const label=room?"cq_gold_room":bits?"cq_gold_duel":arcadeVisit()?"cq_gold_yokily":"cq_stop_gold";
-  for(const {a,base} of stores)a.href=base.replace("cq_stop_gold",label);
+  currentLabel=room?"cq_gold_room":bits?"cq_gold_duel":arcadeLabel();
+  for(const {a,base} of stores){
+    a.href=base.replace("cq_stop_gold",currentLabel);
+    if(window.self!==window.top){
+      a.target="_blank";
+      a.rel="noopener noreferrer";
+    }
+  }
+  storeCodes();
 }
 function illuminate(i){
   if(i===lastLamp) return;

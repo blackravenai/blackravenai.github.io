@@ -34,6 +34,10 @@
   .phone-stores.with-codes .cta a{display:inline-flex;flex-direction:column;align-items:center;gap:10px;padding:0 4px 6px}
   .phone-stores.with-codes img{display:block;max-width:100%;height:auto;image-rendering:pixelated;border-radius:6px}
 }
+.meter-cases{margin:0 0 16px}
+.meter-cases p{font-size:14px;margin-bottom:8px}
+.meter-cases .resource-links{gap:8px;margin-bottom:0}
+@media print{.meter-cases{display:none!important}}
 </style>
 <!-- Search metadata -->
 <title>Circuit Detective | Free Breadboard Puzzle &amp; Workshop PDF</title>
@@ -103,6 +107,14 @@
     </div>
   </template>
 </details>
+<section class="meter-cases" aria-label="Check the strips" id="meter-cases" hidden>
+  <p><strong>Would the meter beep?</strong> Take out the resistor and test the same two holes on an empty virtual board.</p>
+  <nav class="resource-links" aria-label="Open the virtual meter with these probes">
+    <a href="../breadboard-basics/beep/?via=detective#a9-e9" rel="noreferrer">A · a9 + e9</a>
+    <a href="../breadboard-basics/beep/?via=detective#e9-f9" rel="noreferrer">B · e9 + f9</a>
+    <a href="../breadboard-basics/beep/?via=detective#e9-e12" rel="noreferrer">C · e9 + e12</a>
+  </nav>
+</section>
 <section class="challenge-share" data-interactive hidden aria-label="Share the challenge"><p>Know someone who would spot the shortcut? Send them the puzzle, with the answers left to discover.</p><button class="share-button" id="copy-challenge" type="button">Copy a challenge for a friend</button><p class="copy-status" id="copy-status" role="status"></p><div class="manual-copy" id="manual-copy" hidden><label for="challenge-message">Copy this message:</label><textarea id="challenge-message" readonly rows="4"></textarea></div></section>
 <div class="repair"><strong>Repair the shortcut:</strong> In Case A, keep the leg at a9. Move only the other leg so the board no longer bypasses the resistor. New hole: <span class="blank"></span><br><span class="small">Bonus: name any other hole on the same strip as f9: <span class="blank"></span></span></div>
 <div class="lower"><section><h2>Run it in 15 minutes</h2><ol>
@@ -214,6 +226,7 @@ const feedback = document.getElementById('quiz-feedback');
 const result = document.getElementById('quiz-result');
 const caseFeedback = document.getElementById('case-feedback');
 const bonus = document.getElementById('bonus');
+const meterCases = document.getElementById('meter-cases');
 bonus.addEventListener('toggle', () => {
   if (!bonus.open) {
     bonus.querySelector('video')?.pause();
@@ -240,6 +253,7 @@ function updateQuiz() {
   checkButton.disabled = answered !== cases.length;
   progress.textContent = answered === cases.length ? 'All three selected. Ready to check.' : answered + ' of 3 selected. Choose an answer for every case.';
   feedback.hidden = true;
+  meterCases.hidden = true;
   bonus.open = false;
   bonus.hidden = true;
   result.textContent = '';
@@ -259,6 +273,7 @@ quiz.addEventListener('submit', event => {
     caseFeedback.append(line);
   });
   feedback.hidden = false;
+  meterCases.hidden = false;
   bonus.hidden = correct !== cases.length;
 });
 const challenge = 'Two holes. One hidden shortcut. Can you spot which resistor gets bypassed? Try these three Circuit Detective puzzles — no app or parts needed. https://www.blackravenai.com/apps/circuit-quest/circuit-detective/';

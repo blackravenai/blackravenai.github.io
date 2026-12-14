@@ -1,6 +1,12 @@
 (() => {
   'use strict'
   const el = id => document.getElementById(id)
+  // All three Detective examples use a single label. Never include answers or coordinates.
+  if (location.search === '?via=detective') {
+    for (const link of document.querySelectorAll('.stores a')) {
+      link.href = link.href.replace('cq_beep_test', 'cq_beep_case')
+    }
+  }
   const letters = 'abcdefghij'
   const numbers = [9, 10, 11, 12]
   const examples = [['e9', 'f9'], ['a10', 'e10'], ['d11', 'd12'], ['f12', 'j12'], ['c10', 'h10'], ['b11', 'd11']]
