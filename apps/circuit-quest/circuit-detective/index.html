@@ -32,7 +32,7 @@
   .phone-stores.with-codes .mobile-prompt{display:none}
   .phone-stores.with-codes .cta{margin:0}
   .phone-stores.with-codes .cta a{display:inline-flex;flex-direction:column;align-items:center;gap:10px;padding:0 4px 6px}
-  .phone-stores.with-codes img{display:block;width:135px;height:135px;image-rendering:pixelated;border-radius:6px}
+  .phone-stores.with-codes img{display:block;max-width:100%;height:auto;image-rendering:pixelated;border-radius:6px}
 }
 </style>
 <!-- Search metadata -->
@@ -124,7 +124,7 @@
   <p class="scan-prompt"><strong>Play Bug Hunt for free.</strong> Scan with your phone or use a store link.</p>
   <p class="cta"><span class="mobile-prompt">Want to keep experimenting? </span><a href="https://apps.apple.com/app/apple-store/id6819515995?pt=128392373&amp;ct=cq_detective_kit&amp;mt=8">Explore Circuit Quest on iPhone or iPad ↗</a></p>
   <span class="print-url">https://apps.apple.com/app/apple-store/id6819515995?pt=128392373&amp;ct=cq_detective_kit&amp;mt=8</span>
-  <p class="cta android-download"><a href="https://play.google.com/store/apps/details?id=com.blackravenai.circuitquest">Explore Circuit Quest on Android ↗</a></p>
+  <p class="cta android-download"><a href="https://play.google.com/store/apps/details?id=com.blackravenai.circuitquest&amp;referrer=utm_source%3Dcircuitquest%26utm_medium%3Dweb%26utm_campaign%3Dcq_detective_kit">Explore Circuit Quest on Android ↗</a></p>
 </div>
 <p>Optional app practice: circuit tools, guided builds and quests. The paper activity needs no app, account or purchase. Circuit Quest offers free core features and optional paid Plus.</p><p class="small">Optional App Store links may include an education, maker or newsletter source label for aggregate reporting. This activity sends no visit or answer analytics.</p><p><strong>Made by Circuit Quest / Black Raven AI.</strong> You may print, share and adapt this original activity for educational or editorial use with credit “Made by Circuit Quest”; label adaptations. No partnership or endorsement is implied. Version 1 · 7 Dec 2026.</p><button class="print-button" type="button" onclick="window.print()">Print one-page activity</button></footer>
 </main><script data-campaign-routing>
@@ -158,6 +158,16 @@
   destination.searchParams.set('ct', campaign);
   link.href = destination.href;
   printUrl.textContent = destination.href;
+  // A fixed campaign label is the only variable passed to Google Play.
+  const android = document.querySelector('footer .android-download a');
+  if (android) {
+    const store = new URL(android.href);
+    if (store.origin !== 'https://play.google.com' ||
+        store.pathname !== '/store/apps/details' ||
+        store.searchParams.get('id') !== 'com.blackravenai.circuitquest') return;
+    store.searchParams.set('referrer', 'utm_source=circuitquest&utm_medium=web&utm_campaign=' + campaign);
+    android.href = store.href;
+  }
 })();
 </script>
 <script data-store-codes>
@@ -172,13 +182,17 @@
     ['https://apps.apple.com/app/apple-store/id6819515995?pt=128392373&ct=cq_kit_maker&mt=8', 'qr-cq_kit_maker.png'],
     ['https://apps.apple.com/app/apple-store/id6819515995?pt=128392373&ct=cq_kit_education&mt=8', 'qr-cq_kit_education.png'],
     ['https://apps.apple.com/app/apple-store/id6819515995?pt=128392373&ct=cq_kit_arw&mt=8', 'qr-cq_kit_arw.png'],
-    ['https://play.google.com/store/apps/details?id=com.blackravenai.circuitquest', 'qr-android.png']
+    ['https://play.google.com/store/apps/details?id=com.blackravenai.circuitquest&referrer=utm_source%3Dcircuitquest%26utm_medium%3Dweb%26utm_campaign%3Dcq_detective_kit', 'qr-play-kit.png'],
+    ['https://play.google.com/store/apps/details?id=com.blackravenai.circuitquest&referrer=utm_source%3Dcircuitquest%26utm_medium%3Dweb%26utm_campaign%3Dcq_kit_arw', 'qr-play-arw.png'],
+    ['https://play.google.com/store/apps/details?id=com.blackravenai.circuitquest&referrer=utm_source%3Dcircuitquest%26utm_medium%3Dweb%26utm_campaign%3Dcq_kit_education', 'qr-play-education.png'],
+    ['https://play.google.com/store/apps/details?id=com.blackravenai.circuitquest&referrer=utm_source%3Dcircuitquest%26utm_medium%3Dweb%26utm_campaign%3Dcq_kit_maker', 'qr-play-maker.png']
   ]);
   function showCodes() {
     if (!width.matches || !destinations.has(apple.href) || !destinations.has(google.href)) return;
     width.removeEventListener?.('change', showCodes);
     for (const link of [apple, google]) {
-      const code = new Image(135, 135);
+      const size = link === google ? 183 : 180;
+      const code = new Image(size, size);
       code.alt = '';
       code.loading = 'lazy';
       code.addEventListener('error', () => panel.classList.remove('with-codes'), {once: true});
