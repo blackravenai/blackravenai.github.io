@@ -1,0 +1,176 @@
+(() => {
+  'use strict'
+  const el = id => document.getElementById(id)
+  const letters = 'abcdefghij'
+  const numbers = [9, 10, 11, 12]
+  const examples = [['e9', 'f9'], ['a10', 'e10'], ['d11', 'd12'], ['f12', 'j12'], ['c10', 'h10'], ['b11', 'd11']]
+  const pins = new Map()
+  const strip = address => (letters.indexOf(address[0]) < 5 ? 'a' : 'f') + address.slice(1)
+  const ends = address => {
+    const part = strip(address)
+    return part + '–' + (part[0] === 'a' ? 'e' : 'j') + part.slice(1)
+  }
+  const hole = i => i >= 0 && i < 40
+  let pair, guessing, probe, index = 0, audio, version = 0
+  const activePair = () => pair.join(' + ')
+  const connected = () => strip(pair[0]) === strip(pair[1])
+  const newPair = () => {
+    version++
+    el('manual').hidden = true
+    el('manual').value = ''
+    el('feedback').textContent = 'Your friend gets the pair without the answer.'
+  }
+  function playTone() {
+    if (!el('sound').checked || !connected()) return
+    try {
+      audio ??= new (window.AudioContext || window.webkitAudioContext)()
+      if (audio.state === 'suspended') audio.resume().catch(() => {})
+      const source = audio.createOscillator(), level = audio.createGain(), at = audio.currentTime
+      source.type = 'sine'
+      source.frequency.value = 890
+      level.gain.setValueAtTime(0, at)
+      level.gain.linearRampToValueAtTime(0.065, at + 0.012)
+      level.gain.setValueAtTime(0.065, at + 0.14)
+      level.gain.linearRampToValueAtTime(0, at + 0.18)
+      source.connect(level).connect(audio.destination)
+      source.start(at)
+      source.stop(at + 0.19)
+    } catch {
+      el('sound').checked = false
+      el('sound').disabled = true
+      el('sound').parentElement.append(' unavailable')
+    }
+  }
+  function markPins() {
+    for (const [name, pin] of pins) {
+      const here = pair.indexOf(name)
+      const side = pair.findIndex(v => strip(v) === strip(name))
+      const badge = here === -1 ? '' : 'AB'[here]
+      if (badge) pin.dataset.probe = badge
+      else delete pin.dataset.probe
+      if (!guessing && side !== -1) pin.dataset.band = connected() ? 'joined' : 'AB'[side]
+      else delete pin.dataset.band
+      pin.setAttribute('aria-label', name + (badge ? ', probe ' + badge : '') +
+        (!guessing && side !== -1 ? ', on strip ' + ends(name) : ''))
+      pin.disabled = guessing
+      pin.tabIndex = name === pair[probe] ? 0 : -1
+    }
+    el('pair').textContent = activePair()
+    for (const [i, id] of ['a', 'b'].entries()) {
+      el(id).textContent = id.toUpperCase() + ' · ' + pair[i]
+      el(id).setAttribute('aria-pressed', String(probe === i))
+    }
+    el('board-guide').textContent = guessing ? 'Choose Beep or Silence to reveal the strips.' :
+      'Tap a hole to move ' + 'AB'[probe] + '. Or use arrow keys and Enter.'
+    el('tip').textContent = 'Moving ' + 'AB'[probe] + '. Select the other probe to switch.'
+  }
+  function ask(next) {
+    pair = [...next]
+    guessing = true
+    probe = 1
+    newPair()
+    markPins()
+    el('guess').hidden = false
+    el('explore').hidden = true
+    el('reading').textContent = '?'
+    el('why').textContent = 'Are ' + pair[0] + ' and ' + pair[1] + ' connected under the plastic?'
+  }
+  function reveal(answer) {
+    const first = guessing
+    guessing = false
+    el('guess').hidden = true
+    el('explore').hidden = false
+    markPins()
+    const verdict = first ? (answer === connected() ? 'You got it. ' : 'Here’s why. ') : ''
+    el('reading').textContent = connected() ? 'BEEP' : 'SILENCE'
+    const crossed = strip(pair[0])[0] !== strip(pair[1])[0]
+    const why = connected() ? 'Both probes touch the same strip, ' + ends(pair[0]) + '.' :
+      (crossed ? 'The center gap separates ' : 'Different numbers put the probes on different strips, ') +
+      ends(pair[0]) + ' and ' + ends(pair[1]) + '.'
+    el('why').textContent = verdict + why
+    playTone()
+    if (first) el('b').focus({preventScroll:true})
+  }
+  function choose(name) {
+    if (guessing) return
+    const hit = pair.indexOf(name)
+    if (hit !== -1) {
+      probe = hit
+      markPins()
+      el('tip').textContent = 'Probe ' + 'AB'[probe] + ' selected. Tap an empty hole to move it.'
+      return
+    }
+    pair[probe] = name
+    newPair()
+    reveal()
+  }
+  for (const [row, letter] of [...letters].entries()) {
+    if (letter === 'f') {
+      const gap = document.createElement('div')
+      gap.className = 'trench'
+      gap.setAttribute('aria-hidden', 'true')
+      el('pins').append(gap)
+    }
+    const line = document.createElement('div')
+    line.className = 'pinrow'
+    const label = document.createElement('span')
+    label.textContent = letter
+    label.setAttribute('aria-hidden', 'true')
+    line.append(label)
+    for (const [column, number] of numbers.entries()) {
+      const name = letter + number
+      const pin = document.createElement('button')
+      pin.type = 'button'
+      pin.className = 'pin' + ('af'.includes(letter) ? ' start' : 'ej'.includes(letter) ? ' end' : '')
+      pin.title = name
+      pin.addEventListener('click', () => choose(name))
+      pin.addEventListener('keydown', event => {
+        const delta = {ArrowLeft:-1, ArrowRight:1, ArrowUp:-4, ArrowDown:4}[event.key]
+        if (!delta) return
+        event.preventDefault()
+        const target = row * 4 + column + delta
+        if (!hole(target) || column === 3 && delta === 1 || column === 0 && delta === -1) return
+        const next = pins.get(letters[Math.floor(target / 4)] + numbers[target % 4])
+        for (const button of pins.values()) button.tabIndex = button === next ? 0 : -1
+        next.focus()
+      })
+      pins.set(name, pin)
+      line.append(pin)
+    }
+    el('pins').append(line)
+  }
+  el('yes').addEventListener('click', () => reveal(true))
+  el('no').addEventListener('click', () => reveal(false))
+  for (const [i,id] of ['a','b'].entries()) {
+    el(id).addEventListener('click', () => {probe = i; markPins()})
+  }
+  el('example').addEventListener('click', () => {
+    do {index = (index + 1) % examples.length} while (examples[index].join('+') === pair.join('+'))
+    ask(examples[index])
+    el('yes').focus({preventScroll:true})
+  })
+  el('copy').addEventListener('click', async () => {
+    const stamp = version
+    const link = document.querySelector('link[rel=canonical]').href + '#' + pair.join('-')
+    try {
+      await navigator.clipboard.writeText(link)
+      if (stamp === version) el('feedback').textContent = 'Copied ' + activePair() + ' with the answer hidden.'
+    } catch {
+      if (stamp !== version) return
+      el('feedback').textContent = 'Select and copy this puzzle link.'
+      el('manual').value = link
+      el('manual').hidden = false
+      el('manual').select()
+    }
+  })
+  function readPuzzle() {
+    const incoming = location.hash.slice(1).split('-')
+    const valid = incoming.length === 2 && incoming[0] !== incoming[1] && incoming.every(v => pins.has(v))
+    index = Math.max(0, examples.findIndex(x => x.join('-') === incoming.join('-')))
+    ask(valid ? incoming : examples[0])
+  }
+  window.addEventListener('hashchange', readPuzzle)
+  readPuzzle()
+  document.querySelector('.tester').hidden = false
+  el('challenge').hidden = false
+})()

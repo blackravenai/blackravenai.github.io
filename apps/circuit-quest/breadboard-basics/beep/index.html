@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#100f24">
+<meta name="color-scheme" content="dark">
+<title>Will it beep? Which breadboard holes are connected? | Circuit Quest</title>
+<meta name="description" content="Pick two breadboard holes and test for continuity. See the hidden metal strips, try the center gap and send a friend a puzzle. Free, with no sign-in or parts.">
+<link rel="canonical" href="https://www.blackravenai.com/apps/circuit-quest/breadboard-basics/beep/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Will it beep? Pick two breadboard holes">
+<meta property="og:description" content="Predict what the meter will do. Then lift the lid on the hidden metal strips.">
+<meta property="og:url" content="https://www.blackravenai.com/apps/circuit-quest/breadboard-basics/beep/">
+<meta property="og:image" content="https://www.blackravenai.com/apps/circuit-quest/breadboard-basics/beep/beep.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Will it beep? Two probes on a breadboard. A free Circuit Quest challenge.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://www.blackravenai.com/apps/circuit-quest/breadboard-basics/beep/beep.png">
+<link rel="icon" href="../../assets/icon.png">
+<link rel="stylesheet" href="beep.css">
+<script src="beep.js" defer></script>
+</head>
+<body>
+<main>
+<header>
+<a href="../../"><img width="124" height="35" src="../../resistor-challenge/circuit-quest-pixel-wordmark.png" alt="Circuit Quest"></a>
+<a href="../">Breadboard basics ↗</a>
+</header>
+<section id="bench" aria-labelledby="title">
+<div class="intro">
+<p class="eyebrow">Virtual continuity tester</p>
+<h1 id="title">Will it beep<span>?</span></h1>
+<p>Two probes. One empty breadboard. The meter beeps only if the holes share a metal strip.</p>
+</div>
+<div class="tester" hidden>
+<div class="control">
+<div class="meter" aria-live="polite" aria-atomic="true">
+<div class="screen"><span id="pair">e9 + f9</span><span class="indicator" id="reading">?</span></div>
+<p id="why">The holes are neighbors. Is there metal between them?</p>
+</div>
+<div id="guess" class="actions">
+<button id="yes">Beep</button><button id="no">Silence</button>
+</div>
+<div id="explore" hidden>
+<p class="prompt" id="tip">Select a probe, then tap a new hole.</p>
+<div class="actions" role="group" aria-label="Which probe to move">
+<button id="a" aria-pressed="false">A</button><button id="b" aria-pressed="true">B</button>
+</div>
+</div>
+<div class="extras">
+<label><input type="checkbox" id="sound"> Sound</label>
+<button class="quiet" id="example">Another pair ↻</button>
+</div>
+</div>
+<div class="board" aria-label="Terminal area, positions 9 to 12" role="group">
+<div class="board-labels" aria-hidden="true"><span></span><span>9</span><span>10</span><span>11</span><span>12</span></div>
+<div id="pins"></div>
+<p class="board-foot" id="board-guide">Choose Beep or Silence to reveal the strips.</p>
+</div>
+</div>
+<noscript><p>Try this on paper. Do e9 and f9 share a metal strip?</p><details><summary>Reveal the answer</summary><p>Silence. A gap separates a9–e9 from f9–j9. Move the second probe to a9 and both probes touch the same strip.</p></details></noscript>
+<div id="challenge" hidden>
+<button id="copy" class="quiet">Copy this puzzle</button>
+<span role="status" id="feedback">Your friend gets the pair without the answer.</span>
+<input type="text" id="manual" readonly hidden aria-label="Puzzle link to copy">
+</div>
+</section>
+<section class="next" aria-labelledby="more">
+<div><p class="eyebrow">Inside Circuit Quest</p><h2 id="more">Find the path. Make it blink.</h2>
+<p>Build a light on a virtual breadboard. Try the multimeter, then hunt down a fault in Bug Hunt.</p>
+</div>
+<div class="stores">
+<a href="https://apps.apple.com/app/apple-store/id6819515995?pt=128392373&amp;ct=cq_beep_test&amp;mt=8">App Store ↗</a>
+<a href="https://play.google.com/store/apps/details?id=com.blackravenai.circuitquest&amp;referrer=utm_source%3Dcircuitquest%26utm_medium%3Dweb%26utm_campaign%3Dcq_beep_test">Google Play ↗</a>
+<small>Free to start · Optional Plus</small>
+</div>
+</section>
+<section class="lesson" aria-labelledby="rule">
+<h2 id="rule">Which breadboard holes are connected?</h2>
+<p>On this board, <strong>a9 through e9</strong> share one metal strip. <strong>f9 through j9</strong> share a second strip across the center gap. Move from e9 to e10 and the number changes, so the strip changes too.</p>
+<p><strong>Try a trick.</strong> Find the two holes that are farthest apart on one strip. Then find two neighbors that never share a strip. Can you explain both results without using the word “distance”?</p>
+<p>For a group vote, ask for thumbs up for beep or down for silence. Reveal the strips, then let someone choose the next pair.</p>
+<p class="fine">This free browser exercise models the terminal area of an empty board. It leaves out power rails, wires and components. Layouts can vary. The diagram is a teaching model made by Circuit Quest.</p>
+<p><a href="../">See the actual app walkthrough</a> · <a href="../one-loose-leg/">Try One loose leg</a> · <a href="https://learn.sparkfun.com/tutorials/how-to-use-a-breadboard/anatomy-of-a-breadboard">See the metal strips at SparkFun</a></p>
+</section>
+<footer>Made by Circuit Quest · BlackRaven AI</footer>
+</main>
+</body>
+</html>
