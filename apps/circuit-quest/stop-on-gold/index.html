@@ -323,8 +323,10 @@ function setTarget(bits){
   $("status").textContent=["One gold wins it.","Two golds win it.","You need all three to win.","Go for a perfect tie."][n];
 }
 const stores=Array.from(document.querySelectorAll(".stores a"),a=>({a,base:a.href}));
-// Only exact, known directory origins map to a label. Never forward the referrer.
+// Use the exact public directory link when the browser omits the referrer.
+// Never forward the incoming URL, query or referring page.
 function arcadeLabel(){
+  if(!document.referrer && location.search==="?utm_source=yokily.com")return "cq_gold_yokily";
   try {
     const origin=new URL(document.referrer).origin;
     if(origin==="https://yokily.com")return "cq_gold_yokily";
