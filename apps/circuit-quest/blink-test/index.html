@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#100d20">
+<meta name="color-scheme" content="dark">
+<title>The Blink Test · Can you spot the swapped delays? | Circuit Quest</title>
+<meta name="description" content="Both LEDs blink 24 times a minute. Only one passes each test. Watch two pulses, compare the traces and take a free logic analyzer exercise to your next lab.">
+<link rel="canonical" href="https://www.blackravenai.com/apps/circuit-quest/blink-test/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.blackravenai.com/apps/circuit-quest/blink-test/">
+<meta property="og:title" content="Both LEDs blink 24 times a minute. Which one is wrong?">
+<meta property="og:description" content="Race a friend through three rounds. Can you tell them apart by eye?">
+<meta property="og:image" content="https://www.blackravenai.com/apps/circuit-quest/blink-test/blink.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Blink Test. Two LEDs, two different signals at the same rate.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/icon.png">
+<link rel="stylesheet" href="blink.css">
+<script defer src="blink.js"></script>
+</head>
+<body>
+<header><a href="../"><img src="../resistor-challenge/circuit-quest-pixel-wordmark.png" alt="Circuit Quest" width="126" height="35"></a><a href="#lab">Lab notes</a><a href="#app">Get the app</a></header>
+<main>
+<section aria-label="The Blink Test" id="game">
+<div class="top"><div><p class="tag">The Blink Test</p>
+<h1>Same speed.<br><em>Different blink.</em></h1></div>
+<p class="intro">Both LEDs blink <strong>24 times a minute.</strong> Someone swapped the on and off delays. Watch twice or use the traces. Pick the light that passes.</p></div>
+<noscript>Enable JavaScript to play. You can still read the lab notes and download both traces below.</noscript>
+<div class="panel" id="panel" hidden>
+<div class="row"><span class="tag" id="round">Round 1 / 3</span><span id="score">Score 0 / 3</span></div>
+<h2 tabindex="-1" id="task">Which light stays on for two seconds?</h2>
+<div class="tiles" role="group" aria-labelledby="task">
+<button id="A" aria-label="Pick A"><span class="lamp" aria-hidden="true"></span><span>A</span><small>Ready</small></button>
+<button id="B" aria-label="Pick B"><span class="lamp" aria-hidden="true"></span><span>B</span><small>Ready</small></button>
+</div>
+<div class="track" aria-hidden="true"><i id="bar"></i></div>
+<div class="controls"><button type="button" class="go" id="watch">▶ Play 5 seconds</button><button id="scope" aria-controls="trace" aria-expanded="false">Show traces</button></div>
+<p class="hint" id="hint">No motion until you press play. Traces work with the lights off.</p>
+<div id="trace" hidden>
+<p class="scale">Two cycles · Each grid division is 0.5 s</p>
+<div class="signal a"><span>A</span><svg viewBox="0 0 500 50" preserveAspectRatio="none" aria-hidden="true"><path /></svg></div>
+<p id="timesA"></p>
+<div class="signal b"><span>B</span><svg viewBox="0 0 500 50" preserveAspectRatio="none" aria-hidden="true"><path /></svg></div>
+<p id="timesB"></p>
+</div>
+<div id="result" role="status" aria-atomic="true"></div>
+<div id="advance" hidden><button class="go" id="next">Next round →</button> <a href="../hold-the-light/">Fix the sketch ↗</a></div>
+</div>
+<div class="share"><span>Two players? Vote at the same time before either of you taps.</span><button hidden id="copy">Copy challenge</button></div>
+<p id="notice" role="status"></p><input id="manual" aria-label="Puzzle link" readonly hidden>
+</section>
+<aside id="app"><div><p class="tag">In Circuit Quest</p><h2>Can you fix the blink?</h2>
+<p>Open <strong>Hub → Playground → Tweak Quests</strong>. In <strong>Hold the light</strong>, edit the sketch until pin 13 stays on for two seconds.</p></div>
+<div class="stores"><a href="https://apps.apple.com/app/apple-store/id6819515995?pt=128392373&amp;ct=cq_blink_test&amp;mt=8">App Store ↗</a><a href="https://play.google.com/store/apps/details?id=com.blackravenai.circuitquest&amp;referrer=utm_source%3Dcircuitquest%26utm_medium%3Dweb%26utm_campaign%3Dcq_blink_test">Google Play ↗</a><small>Free to start · Optional Plus</small></div></aside>
+<section id="lab" aria-labelledby="lab-title">
+<p class="tag">Lab notes · Logic analyzer practice</p>
+<h2 id="lab-title">Why counting flashes misses the bug</h2>
+<p>Start with <strong>2,000 ms on</strong> and <strong>500 ms off</strong>. Then swap those two delays. Each cycle still lasts 2,500 ms, so both programs blink at 0.4 Hz. A test that checks only frequency passes both.</p>
+<p>The difference is <strong>duty cycle</strong>, the fraction of a cycle spent on. Divide the time on by the full cycle time. You get 80% for one light and 20% for the other.</p>
+<details><summary>Measure round one yourself</summary>
+<ol>
+<li><a href="two-blinks.vcd" download>Download two-blinks.vcd</a>. This small text file contains two ideal digital traces generated for this exercise. Open it in a VCD waveform viewer such as GTKWave and add signals A and B.</li>
+<li>Time two successive rising edges on each channel. Then time from a rising edge to the next falling edge. Which measurement catches the swapped delays?</li>
+<li>For a partner test, write a rule that accepts a 2,000 ms pulse and rejects a 500 ms pulse. Have someone else try to break your rule by changing only the off-time.</li>
+</ol>
+<p><strong>Check your work.</strong> Both signals rise every 2.5 s. A falls after 0.5 s and B after 2 s. A rule checking pulse width alone misses changes to the off-time. Check both width and period when both matter.</p>
+</details>
+<p><a href="../hold-the-light/">Try changing the two delays in your browser →</a></p>
+</section>
+</main>
+<footer>A free web challenge by Circuit Quest. The signals are ideal examples. Browser playback can vary, so use the traces for precise timing. Scores stay on this page. Store links include a campaign label.</footer>
+</body></html>
