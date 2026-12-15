@@ -1,0 +1,71 @@
+@font-face{font-family:Pixelify;src:url(../assets/pixelify.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Inter;src:url(/assets/fonts/inter-regular-latin.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Inter;src:url(/assets/fonts/inter-medium-latin.woff2) format("woff2");font-weight:500 800;font-display:swap}
+:root{--ink:#140c24;--card:#22163b;--line:#574378;--mist:#cfc3e4;--gold:#ffda60;--sky:#91e6ff;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0 auto;width:min(100% - 36px,1024px);background:var(--ink);color:#faf5ff;font:1rem/1.5 Inter,system-ui,sans-serif}
+a,summary{color:var(--sky);text-underline-offset:4px}
+button,summary{cursor:pointer}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid #fff;outline-offset:4px}
+header,footer,.small,.codes{font-size:.84rem;color:var(--mist)}
+header{display:flex;align-items:center;justify-content:space-between;padding:20px 0;gap:10px;text-align:right}
+header img{width:155px;height:auto;display:block}
+main{display:grid;align-items:start;grid-template-columns:min(40%,max(294px,42vh)) 1fr;column-gap:clamp(32px,6vw,90px);grid-template-areas:"screen prompt" "screen options";grid-template-rows:auto 1fr}
+.prompt{grid-area:prompt;padding-top:clamp(4px,4vh,50px)}
+h1,h2{font:normal clamp(3.6rem,6.4vw,5.6rem)/.96 Pixelify,system-ui,sans-serif;letter-spacing:-.035em;margin:0;text-wrap:balance}
+em{font-style:normal;color:var(--gold)}
+h2{font-size:clamp(1.6rem,3vw,2.3rem);line-height:1.12}
+p{margin:10px 0 0}
+.prompt p{font-size:1.17rem;max-width:26em}
+.screen{grid-area:screen;position:sticky;top:12px;min-width:0}
+video{display:block;width:100%;height:auto;aspect-ratio:9/16;outline:1px solid var(--line);border-radius:16px;box-shadow:0 16px 80px #6b3bad25}
+nav,#vote,.stores,.codes{display:grid;gap:8px}
+nav{grid-template-columns:repeat(4,1fr);margin-top:12px}
+nav a,#vote button{display:block;color:inherit;text-align:center;font:500 .94rem/1.4 Inter,system-ui,sans-serif;text-decoration:none;padding:10px 4px;background:var(--card);border:1px solid var(--line);border-radius:9px}
+nav a{font-size:.88rem;padding:7px 2px}
+nav span,.stores span{display:block;font-size:.73rem;line-height:1.35}
+nav span{color:var(--sky);font-variant-numeric:tabular-nums}
+nav a:hover,#vote button:hover{border-color:var(--sky)}
+nav a[aria-current],#vote button[aria-pressed="true"]{border-color:var(--gold);color:var(--gold)}
+.options{grid-area:options;min-width:0}
+#vote{grid-template-columns:repeat(3,1fr);margin:18px 0 0}
+#verdict:not(:empty){color:var(--gold);border-left:3px solid;padding-left:12px}
+#copied:empty,#help:empty,#verdict:empty{margin:0}
+section{padding:20px 0 8px;border-top:1px solid var(--line);margin-top:22px}
+section p{color:var(--mist);margin:6px 0}
+.stores,.codes{grid-template-columns:1fr 1fr;text-align:center}
+.stores{margin:15px 0 10px}
+.stores a{background:var(--gold);color:var(--ink);text-decoration:none;font-weight:700;border-radius:10px;line-height:1.4;padding:10px 4px}
+.stores a:hover{background:#ffebaa}
+.codes{grid-template-columns:repeat(auto-fit,minmax(min(183px,100%),1fr));gap:15px;align-items:end}
+figure{margin:8px 0}
+figure img{max-width:100%;height:auto}
+summary,#share{padding:10px 0;font:500 .97rem/1.5 Inter,system-ui,sans-serif}
+#share{color:var(--sky);background:transparent;border:none}
+#share:hover,summary:hover{text-decoration:underline}
+#manual input{display:block;width:100%;padding:12px;font:inherit}
+details p{margin:0 0 14px}
+b,strong{color:var(--gold)}
+footer{margin-top:32px;padding:20px 0 40px;border-top:1px solid var(--line)}
+@media(max-width:760px),(max-height:580px) and (max-width:950px){
+  body{width:min(100% - 28px,510px)}
+  header{font-size:.73rem;padding:12px 0}
+  header img{width:115px}
+  main{display:flex;flex-direction:column;align-items:stretch}
+  .prompt{padding:0;text-align:center}
+  h1{font-size:clamp(1.8rem,7.7vw,2.65rem);line-height:1.1}
+  .prompt p{font-size:.96rem;margin:7px auto 12px}
+  .screen{position:static}
+  video{width:min(100%,300px, max(224px,30vh));width:min(100%,300px,max(224px,30svh));margin:auto}
+  nav,#vote{gap:6px;margin-top:10px}
+  #vote button{font-size:.87rem;min-height:46px}
+  section{padding-top:15px;margin-top:14px}
+  h2{font-size:1.75rem}
+  .small{font-size:.8rem}
+
+}
+@media(max-height:650px) and (min-width:951px){
+  main{grid-template-columns:310px 1fr}
+  .screen{position:static}
+}
