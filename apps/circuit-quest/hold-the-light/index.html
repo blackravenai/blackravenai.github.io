@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#100c20">
+<title>Which delay keeps the LED on? A Tweak Quest | Circuit Quest</title>
+<meta name="description" content="Change two numbers in a Blink sketch and see the measured result. Try the two-second LED challenge and see how to write a sketch in Circuit Quest.">
+<link rel="canonical" href="https://www.blackravenai.com/apps/circuit-quest/hold-the-light/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="One LED. Two delays. Which one would you change?">
+<meta property="og:description" content="Keep the LED on for two seconds. Try this Circuit Quest puzzle in your browser.">
+<meta property="og:url" content="https://www.blackravenai.com/apps/circuit-quest/hold-the-light/">
+<meta property="og:image" content="https://www.blackravenai.com/apps/circuit-quest/hold-the-light/sketch-on.jpg">
+<meta property="og:image:alt" content="A custom LED sketch running in Circuit Quest’s Workbench">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/icon.png">
+<link rel="stylesheet" href="hold.css">
+<script src="hold.js" defer></script>
+</head>
+<body>
+<header><a href="../"><img width="124" height="35" alt="Circuit Quest" src="../resistor-challenge/circuit-quest-pixel-wordmark.png"></a><a href="#screens">Game screens</a><a href="#workbench">Write code</a></header>
+<main>
+<section class="lead" aria-labelledby="goal">
+<div>
+<p class="label">Tweak Quest · Hold the light</p>
+<h1 id="goal">Two delays. <br>Which one keeps<br>the light <em>on?</em></h1>
+<p>Keep the LED on for <strong>two seconds</strong> each time it blinks. The sketch counts time in milliseconds.</p>
+<p class="small">A free browser puzzle based on the app’s first Tweak Quest. No kit or account needed.</p>
+</div>
+<div class="bench">
+<div class="cap"><strong>Blink.ino</strong><span>PIN 13</span></div>
+<div class="lines">
+<div>digitalWrite(LED, <b>HIGH</b>);</div>
+<label>delay(<select id="first" aria-label="Delay after HIGH in milliseconds" autocomplete="off" disabled><option>500</option><option>1000</option><option>1500</option><option>2000</option><option>2500</option></select>);</label>
+<div>digitalWrite(LED, <b>LOW</b>);</div>
+<label>delay(<select id="second" aria-label="Delay after LOW in milliseconds" autocomplete="off" disabled><option>500</option><option>1000</option><option>1500</option><option>2000</option><option>2500</option></select>);</label>
+</div>
+<div class="buttons" id="buttons" hidden><button id="test" type="button">Test my edit</button><button id="reset" type="button">Reset</button></div>
+<div id="reply" role="status" aria-atomic="true"><strong id="metric">Goal · 1,950–2,050 ms on</strong><p id="tip">Change a number, then check the on-time.</p></div>
+<noscript><p>Enable JavaScript to play, or compare the four game screens below.</p></noscript>
+</div>
+</section>
+<div class="tools">
+<details><summary>How the reading works</summary>
+<p>Each pair of settings replays a result measured in Circuit Quest’s quest simulator. It samples pin 13 every 5 ms. For example, a 500 ms on-time reads 495 ms. The app checks whether the result falls inside the goal range.</p>
+<p>In the app you can change any number in this sketch. This page lets you try five values for each delay and shows the results without running a live editor.</p></details>
+<button type="button" id="share" hidden>Copy puzzle link</button><span id="note" role="status"></span>
+<input type="text" id="manual" aria-label="Puzzle link" readonly hidden>
+</div>
+<aside id="play"><div><h2>Make the next light flash.</h2>
+<p>Open <strong>Hub → Playground → Tweak Quests</strong> in Circuit Quest. Try <strong>Hold the light</strong>, then <strong>Camera flash</strong>.</p></div>
+<div class="stores">
+<a href="https://apps.apple.com/app/apple-store/id6819515995?pt=128392373&amp;ct=cq_tweak_light&amp;mt=8">App Store ↗</a>
+<a href="https://play.google.com/store/apps/details?id=com.blackravenai.circuitquest&amp;referrer=utm_source%3Dcircuitquest%26utm_medium%3Dweb%26utm_campaign%3Dcq_tweak_light">Google Play ↗</a>
+<small>Free to start · Optional Plus</small>
+</div></aside>
+<section id="screens" aria-labelledby="game-title">
+<p class="label">01 · In the game</p>
+<h2 id="game-title">Same number. Different result.</h2>
+<p>In Tweak Quests, tap a number in the supplied sketch to edit it. The game runs the changed sketch and measures the result. Tap any screen to enlarge it.</p>
+<div class="gallery">
+<figure><a href="start.jpg"><img src="start.jpg" width="428" height="993" loading="lazy" alt="Hold the light at the start. Both delay calls are set to 500."></a><figcaption><strong>Start · 495 ms</strong>Two identical delays.</figcaption></figure>
+<figure><a href="off-time.jpg"><img src="off-time.jpg" width="428" height="993" loading="lazy" alt="Changing the delay after LOW to 2000 leaves the on-time at 495 ms."></a><figcaption><strong>Still 495 ms</strong>The second delay keeps the light off longer.</figcaption></figure>
+<figure><a href="one-second.jpg"><img src="one-second.jpg" width="428" height="993" loading="lazy" alt="First delay changed to 1000. The number controls include a times two button."></a><figcaption><strong>Almost · 995 ms</strong>Reset. Double the first delay once.</figcaption></figure>
+<figure><a href="two-seconds.jpg"><img src="two-seconds.jpg" width="428" height="993" loading="lazy" alt="The first delay is 2000, the second 500. A green check appears and Camera flash is next."></a><figcaption><strong>Clear · 1,995 ms</strong>Double it again to meet the goal.</figcaption></figure>
+</div>
+</section>
+<section id="workbench" aria-labelledby="work-title">
+<p class="label">02 · In the Workbench</p>
+<h2 id="work-title">Write your own sketch.</h2>
+<p>Choose <strong>Workbench → New build → From scratch</strong>. Add a red LED. In <strong>Test</strong>, choose <strong>Write the Arduino code yourself</strong>. You can replace the entire starter sketch with your own.</p>
+<figure class="board"><a href="from-scratch.jpg"><img src="from-scratch.jpg" width="1070" height="825" alt="The new Signal Lab project, its breadboard and the Write the Arduino code yourself button in Test." loading="lazy"></a><figcaption>We started with a blank build and added an LED. Its signal wire landed on D9.</figcaption></figure>
+<p>We wrote a loop that flashes the LED twice, then pauses. Check the pin in your schematic before you try it. In <strong>My code</strong>, wait for <strong>saved</strong>, then choose <strong>Run simulation</strong>.</p>
+<div class="pair">
+<figure><a href="sketch-on.jpg"><img src="sketch-on.jpg" width="1070" height="825" alt="Running your actual sketch. Signal Lab.ino uses a for loop on pin 9. LED1 is on." loading="lazy"></a><figcaption><strong>On · 9.1 mA</strong>The sketch holds the output HIGH for 350 ms.</figcaption></figure>
+<figure><a href="sketch-off.jpg"><img src="sketch-off.jpg" width="1070" height="825" alt="Same user-written sketch and schematic with LED1 off at 0 mA." loading="lazy"></a><figcaption><strong>Off · 0 mA</strong>The LOW interval separates the pulses.</figcaption></figure>
+</div>
+<details><summary>Read the two-pulse sketch</summary>
+<pre><code>const int lamp = 9;
+void setup() {
+  pinMode(lamp, OUTPUT);
+}
+void loop() {
+  for (int i=0; i&lt;2; i++) {
+    digitalWrite(lamp, HIGH);
+    delay(350);
+    digitalWrite(lamp, LOW);
+    delay(250);
+  }
+  delay(1200);
+}</code></pre>
+<p>Try changing <code>i&lt;2</code> to <code>i&lt;3</code>. How many flashes do you get before the long pause?</p></details>
+<p class="small">The Workbench is open-ended. It supports a subset of Arduino sketches. If the runner can’t read your sketch, it flags the fallback to built-in behavior. Copy a read-only mission to edit it.</p>
+<p><a href="#play">Get Circuit Quest ↑</a> · <a href="../morse/#build">Try a two-letter Morse build →</a></p>
+</section>
+</main>
+<footer>Seven unedited screens from the app interface bundled in Circuit Quest for iOS 1.2.0, run locally at phone and tablet widths. All circuits shown are simulated. Store links use a campaign label. Your choices stay on this page. Circuit Quest is independent of Arduino.</footer>
+</body></html>
