@@ -157,6 +157,11 @@ h1 span{color:var(--gold);text-shadow:0 4px #815022}
 #pace{min-height:44px;max-width:100%;color:var(--mint);font-size:.88rem;font-weight:600;text-decoration:underline;text-underline-offset:4px}
 #pace:not([hidden]){margin-bottom:-10px}
 #results{margin-top:18px}
+#compare{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:4px 12px;margin-bottom:12px;padding:6px 8px;background:#191332;border:1px solid #53477c;border-radius:12px}
+#soundScore{color:var(--ink);font:700 .9rem/1.55 var(--mono);white-space:pre-line}
+#swapSound{font-size:.87rem;color:var(--mint);font-weight:650;min-height:44px;text-decoration:underline;text-underline-offset:4px}
+#nextGame{display:flex;align-items:center;justify-content:center;min-height:44px;color:var(--gold);font-size:.91rem;text-underline-offset:4px}
+#cyclone{scroll-margin-top:14px}
 .actions,.stores{display:flex;gap:10px}
 .secondary,.stores a{display:flex;flex:1;align-items:center;justify-content:center;gap:7px;border:1px solid #615592;border-radius:8px;min-height:46px;font-size:.93rem;background:#20193f;color:#f6f4ff;font-weight:650;padding:6px}
 .secondary:first-child{background:#322557;border-color:#9072ce}
@@ -229,6 +234,10 @@ details p{max-width:360px;margin:0 auto 5px}
 <button class="play" type="button" id="play" aria-keyshortcuts="Space" aria-describedby="how targetLabel status">Start round 1</button>
 <p id="keys">Tap the button or press Space.</p>
 <div id="results" hidden>
+<div id="compare" hidden>
+<span id="soundScore" role="status" aria-atomic="true"></span>
+<button type="button" id="swapSound" aria-describedby="soundScore"></button>
+</div>
 <p class="challenge-hint">Make your score the next player’s target.</p>
 <div class="actions">
 <button type="button" id="pass" class="secondary">Pass phone</button>
@@ -246,12 +255,13 @@ details p{max-width:360px;margin:0 auto 5px}
 </details>
 <p id="note" role="status"></p>
 <textarea hidden id="manual" rows="4" readonly aria-label="Copy this score"></textarea>
+<a id="nextGame" href="#cyclone">Can you hit seven in a row in Cyclone? ↓</a>
 </div>
 <button id="pace" type="button" hidden>Try steady pace · 1 second per light</button>
 </section>
-<section class="promo" aria-labelledby="cta">
+<section class="promo" id="cyclone" tabindex="-1" aria-labelledby="cta">
 <div class="eyebrow">Free in Circuit Quest</div>
-<h2 id="cta">Play <em>Cyclone</em>, then see how it’s wired.</h2>
+<h2 id="cta">Seven LEDs. One button.<br>Hit the gold center in <em>Cyclone</em>.</h2>
 <p class="store-tip">Scan with your phone or choose your store.</p>
 <div class="stores">
 <a href="https://apps.apple.com/app/apple-store/id6819515995?pt=128392373&amp;ct=cq_stop_gold&amp;mt=8" aria-label="Get Circuit Quest on the App Store">
@@ -261,13 +271,14 @@ App Store</a>
 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2.6v18.8l9.4-9.4L4 2.6ZM5.6 2.1l9 9 2.6-2.6L5.6 2.1Zm12.8 7-2.9 2.9 2.9 2.9 3.6-2c.8-.5.8-1.3 0-1.8l-3.6-2Zm-1.2 6.4-2.6-2.6-9 9 11.6-6.4Z"/></svg>
 Google Play</a>
 </div>
-<p class="route">Hub <span>›</span> Playground <span>›</span> Arcade <span>›</span> Cyclone<br>Tap <strong>the Cyclone build</strong> below the game.</p>
+<p class="route">Hub <span>›</span> Playground <span>›</span> Arcade <span>›</span> Cyclone<br>Every hit speeds it up. Seven in a row wins.<br>Tap <strong>the Cyclone build</strong> to see how it’s wired.</p>
 <p class="fine">This browser challenge is inspired by Circuit Quest’s Arcade. The app has free core features and optional in-app purchases.</p>
 <p class="fine">Store links use an aggregate campaign label for the arrival route.</p>
 </section>
 <details>
 <summary>How to play with sound or a keyboard</summary>
 <p>Turn sound on to hear each step. The rising notes lead to a high chime at the top. Let it loop as often as you like, then hit Stop on the chime.</p>
+<p>Playing solo or with a room QR code? Try one run on mute and another with sound at the same pace. Compare both scores here. Switching sound during a run skips the comparison. Only the latest run sets the target for friends.</p>
 <p>Use Space to start or stop. If focus is on another control, Tab back to the play button first. Each gold earns one point.</p>
 <p>For a slower game, <a href="?pace=steady">open steady pace</a>. Each light stays on for one second in all three rounds. There’s no time limit. Press Space once to start and again to stop. Release between presses.</p>
 <p>After three rounds, pass the phone or send a challenge. To play together on separate screens, show the QR code after your last round. The link carries the pace and three hits or misses. The next player can try to beat your total or match a perfect run.</p>
@@ -337,7 +348,7 @@ function arcadeLabel(){
   return "cq_stop_gold";
 }
 const wide=window.matchMedia?.("(min-width:740px),(min-width:490px) and (pointer:fine)");
-let currentLabel;
+let currentLabel, canCompare=false;
 function storeCodes(){
   if(!wide?.matches)return;
   document.querySelector(".promo").classList.add("with-codes");
@@ -360,6 +371,7 @@ function openChallenge(){
   // Only the incoming link type changes the aggregate store label.
   // Never send the score, a player ID or the link fragment to the store.
   const room=bits && new URL(location.href).searchParams.get("via")==="room";
+  canCompare=!bits||!!room;
   currentLabel=room?"cq_gold_room":bits?"cq_gold_duel":arcadeLabel();
   for(const {a,base} of stores){
     a.href=base.replace("cq_stop_gold",currentLabel);
@@ -388,18 +400,68 @@ function cue(hz,seconds=.045){
 }
 const AudioEngine=window.AudioContext||window.webkitAudioContext;
 if(!AudioEngine) $("sound").hidden=true;
-$("sound").addEventListener("click",async () => {
+// Compare adjacent runs here. Only a deliberate copy or share includes both results.
+let lastSolo=null, runSound=null, pairText="", changingSound=false;
+function compareScores(){
+  pairText="";
+  $("compare").hidden=true;
+  if(!AudioEngine||!canCompare||runSound===null){
+    lastSolo=null;
+    return;
+  }
+  const previous=lastSolo;
+  lastSolo={sound:runSound,points:count()};
+  if(previous && previous.sound!==runSound){
+    const on=runSound?count():previous.points;
+    const off=runSound?previous.points:count();
+    const result=on===off?"Tie!":on>off?"Sound wins!":"Silence wins!";
+    pairText="Silent "+off+"/3 · Sound "+on+"/3";
+    $("soundScore").textContent=result+"\n"+pairText;
+  }else{
+    $("soundScore").textContent=(runSound?"Sound ":"Silent ")+count()+"/3";
+  }
+  $("swapSound").textContent=runSound?"Try on mute":"Try with sound";
+  $("compare").hidden=false;
+}
+async function toggleSound(){
+  if(changingSound)return false;
+  changingSound=true;
   try{
     if(!audio) audio=new AudioEngine();
-    if(audio.state==="suspended") await audio.resume();
+    if(!sound && audio.state==="suspended") await audio.resume();
+    if(!sound && audio.state && audio.state!=="running")throw new Error("Audio unavailable");
     sound=!sound;
+    if(state==="moving"||state==="paused"||state==="between")runSound=null;
     $("soundLabel").textContent=sound?"Sound on":"Sound off";
     $("sound").setAttribute("aria-pressed",String(sound));
     if(sound) cue(880,.1);
     $("play").focus({preventScroll:true});
+    if(state==="done")$("swapSound").hidden=lastSolo?.sound!==sound;
+    return true;
   }catch{
+    sound=false;
+    $("sound").setAttribute("aria-pressed","false");
     $("soundLabel").textContent="Audio unavailable";
+    $("swapSound").hidden=true;
+    if(state==="done")$("note").textContent="Audio unavailable. You can keep playing on mute.";
+    return false;
+  }finally{
+    changingSound=false;
   }
+}
+$("sound").addEventListener("click",toggleSound);
+$("swapSound").addEventListener("click",async ()=>{
+  if(state!=="done"||!lastSolo||lastSolo.sound!==sound)return;
+  if(!await toggleSound()||state!=="done"||!lastSolo)return;
+  resetRound();
+  $("status").textContent=(sound?"Stop on the high chime.":"Watch the star.")+" Last run "+lastSolo.points+"/3.";
+  $("how").scrollIntoView({block:"start"});
+});
+$("nextGame").addEventListener("click",e=>{
+  // Keep a friend's #run link and the player's score when jumping to the app.
+  e.preventDefault();
+  $("cyclone").focus({preventScroll:true});
+  $("cyclone").scrollIntoView({block:"start"});
 });
 function tick(now){
   if(state!=="moving")return;
@@ -449,6 +511,8 @@ function showResults(){
   $("play").textContent="Play again";
   $("keys").hidden=true;
   $("results").hidden=false;
+  $("swapSound").hidden=false;
+  compareScores();
   prepareRoom();
   if(rival){
     const mine=count(), theirs=targetScore();
@@ -477,6 +541,7 @@ function resetRound(){
 }
 function begin(){
   if(state==="done")resetRound();
+  if(state==="ready")runSound=sound;
   $("pace").hidden=true;
   state="moving";
   $("round").textContent="Round "+(turns.length+1)+" / 3";
@@ -521,6 +586,7 @@ function act(){
 const play=$("play");
 $("pace").addEventListener("click",()=>{
   if(rival||(state!=="done"&&state!=="ready"))return;
+  lastSolo=null;
   setPace(speeds!==steady);
   resetRound();
   setTarget(null);
@@ -563,7 +629,8 @@ function publicLink(){
 }
 function scoreText(){
   const row=turns.map(hit=>hit?"🟨":"🟪").join("");
-  return "Stop on Gold • Circuit Quest"+(speeds===steady?" • Steady pace":"")+"\n"+row+"  "+count()+"/3\n"+
+  const comparison=pairText?pairText+"\nLast run "+(runSound?"with sound":"on mute")+"\n":"";
+  return "Stop on Gold • Circuit Quest"+(speeds===steady?" • Steady pace":"")+"\n"+comparison+row+"  "+count()+"/3\n"+
     (count()===3?"Can you match my perfect run?":"Can you beat my score?");
 }
 async function copyScore(){
@@ -581,12 +648,15 @@ async function copyScore(){
 }
 $("pass").addEventListener("click",()=>{
   if(state!=="done")return;
+  canCompare=false;
+  lastSolo=null;
   setTarget(runBits());
   resetRound();
   $("play").focus({preventScroll:true});
   $("how").scrollIntoView({block:"start"});
 });
 window.addEventListener("hashchange",()=>{
+  lastSolo=null;
   resetRound();
   openChallenge();
 });
