@@ -26,3 +26,10 @@ const form=document.getElementById('project-form');
 if(form){const panel=document.getElementById('brief-preview');const briefText=document.getElementById('brief-text');let brief='';let subject='';form.addEventListener('submit',e=>{e.preventDefault();const messageInput=form.elements.message;messageInput.setCustomValidity(messageInput.value.trim().length<10?'Please tell us a little more about your project.':'');const nameInput=form.elements.name;nameInput.setCustomValidity(nameInput.value.trim()?'':'Please enter your name.');if(!form.reportValidity())return;const d=new FormData(form);subject=`Project enquiry: ${d.get('type')}`;brief=`Hi BlackRaven,\n\n${d.get('message').trim()}\n\nProject type: ${d.get('type')}\nName: ${d.get('name').trim()}\nEmail: ${d.get('email').trim()}${d.get('company').trim()?'\nCompany / project: '+d.get('company').trim():''}`;briefText.textContent=brief;document.getElementById('email-brief').href=`mailto:support@blackravenai.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(brief)}`;form.hidden=true;panel.hidden=false;panel.focus();panel.scrollIntoView({behavior:reduced.matches?'instant':'smooth',block:'center'})});document.getElementById('edit-brief').addEventListener('click',()=>{panel.hidden=true;form.hidden=false;form.querySelector('textarea').focus()});document.getElementById('copy-brief').addEventListener('click',()=>copyText(brief,panel.querySelector('.copy-status')));document.getElementById('download-brief').addEventListener('click',()=>{const url=URL.createObjectURL(new Blob([`To: support@blackravenai.com\nSubject: ${subject}\n\n${brief}`],{type:'text/plain;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download='black-raven-project-brief.txt';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)})}
 
 form?.addEventListener('input',e=>{if(typeof e.target.setCustomValidity==='function')e.target.setCustomValidity('')});
+
+// Keep the address visible and the form inert until the local draft handler is installed.
+if (form) {
+  form.hidden = false;
+  const fallback = document.getElementById('direct-contact');
+  if (fallback) fallback.hidden = true;
+}

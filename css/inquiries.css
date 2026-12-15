@@ -1,0 +1,15 @@
+.mail-help {font-size:.96rem;line-height:1.55;overflow-wrap:anywhere;color:var(--muted,#c5cbd8)}
+.mail-help summary {cursor:pointer;width:fit-content;padding-block:11px;color:var(--cyan,#adc4ff);text-decoration:underline;text-underline-offset:4px}
+.mail-content {margin:4px 0 22px;border:1px solid var(--line,#444b59);padding:18px;display:grid;gap:16px;background:#ffffff05;border-radius:12px}
+.mail-content strong {font-size:.83em;letter-spacing:.04em;color:var(--text,#f0f1f5)}
+.mail-content [data-message] {white-space:pre-line;margin:0;font-size:1em;line-height:1.55}
+.mail-data {display:flex;flex-wrap:wrap;gap:8px 18px;align-items:start;justify-content:space-between}
+.mail-data button {font:inherit;font-size:.89em;color:var(--cyan,#adc4ff);border:1px solid currentColor;border-radius:7px;background:transparent;cursor:pointer;padding:8px 12px;min-height:44px}
+.mail-data button:hover {background:#ffffff0c}
+.mail-content [role="status"] {font-size:.9em}
+.kit-offer {border-top:1px solid var(--line);border-bottom:1px solid var(--line);scroll-margin-top:42px}
+.kit-offer .kit-action {padding-top:3px}
+.kit-offer .kit-action p {font-size:1rem;margin-bottom:16px}
+.kit-offer .mail-help {margin-top:5px}
+.kit-offer .text-link {display:inline-block;min-height:44px}
+@media print { .mail-help, .kit-offer {display:none} }
