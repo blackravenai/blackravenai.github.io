@@ -15,8 +15,8 @@
 <meta property="og:image" content="https://www.blackravenai.com/apps/circuit-quest/assets/icon.png">
 <meta property="og:image:alt" content="Circuit Quest app icon">
 <link rel="icon" href="../assets/icon.png">
-<link rel="stylesheet" href="morse.css?v=signal1">
-<script src="morse.js?v=signal1" defer></script>
+<link rel="stylesheet" href="morse.css?v=letters1">
+<script src="morse.js?v=letters1" defer></script>
 </head>
 <body>
 <header>
@@ -78,11 +78,19 @@
     <p>The player uses a slow practice beat of 0.24 seconds. That’s 6.48 seconds per pair of letters, with no trailing pause. Nothing is transmitted.</p>
     <p><a href="https://www.itu.int/rec/R-REC-M.1677-1-200910-I/en">ITU Morse alphabet and timing</a> · <a href="https://www.arrl.org/making-your-first-contact">What CQ means in amateur radio</a></p>
   </details>
-  <section class="app" id="build" tabindex="-1" aria-label="CQ Signal Light for Circuit Quest">
+  <section class="app" id="build" tabindex="-1" aria-label="Signal Light for Circuit Quest">
     <p class="label">Free build · Circuit Quest</p>
-    <h2>Make an LED flash <em>CQ.</em></h2>
-    <p>Give the quiz to a friend. Can they read a blinking red light without the dots and dashes?</p>
-    <p>Open <strong>CQ Signal Light</strong> on a virtual breadboard in Circuit Quest. No parts or subscription needed.</p>
+    <h2>Make an LED flash <em id="letters-title">CQ.</em></h2>
+    <div id="letter-picker" hidden>
+      <p>Try your initials or a word like HI. Can a friend read the light?</p>
+      <div class="tiles">
+        <label>First letter<select id="first" autocomplete="off"></select><span id="first-marks"></span></label>
+        <label>Second letter<select id="second" autocomplete="off"></select><span id="second-marks"></span></label>
+      </div>
+      <button type="button" id="pass">Hide letters &amp; pass the phone →</button>
+      <p class="hint">Your picks stay in this browser unless you save or copy the build.</p>
+    </div>
+    <p>Open <strong id="project-title">CQ Signal Light</strong> on a virtual breadboard in Circuit Quest. No parts or subscription needed.</p>
     <div class="pair">
       <a href="https://apps.apple.com/app/apple-store/id6819515995?pt=128392373&amp;ct=cq_morse&amp;mt=8">App Store ↗</a>
       <a href="https://play.google.com/store/apps/details?id=com.blackravenai.circuitquest&amp;referrer=utm_source%3Dcircuitquest%26utm_medium%3Dweb%26utm_campaign%3Dcq_morse">Google Play ↗</a>
@@ -95,13 +103,14 @@
         <button id="copy" type="button" hidden>Copy build</button>
       </div>
       <p id="copy-state" role="status"></p>
+      <button id="retry" type="button" hidden>Retry build</button>
       <textarea id="manual" aria-label="Build contents to copy" readonly hidden rows="4"></textarea>
       <ol>
         <li>Save the file or copy the build above.</li>
         <li>In the app, open <strong>Workbench → Import</strong>. Choose the file or paste its contents. Tap <strong>Add to your builds</strong>.</li>
         <li>Choose <strong>Open designer → Test → My code</strong>, then <strong>Run simulation</strong>.</li>
       </ol>
-      <p class="hint">Seeing a steady blink? Switch from Auto to My code. Look for a short flash at the end of C and a long one at the end of Q.</p>
+      <p class="hint">Seeing a steady blink? Switch from Auto to My code. <span id="rhythm">Look for a short flash at the end of C and a long one at the end of Q.</span></p>
       <details><summary>Slow it down</summary>
         <p>In the sketch, change <code>BEAT = 250</code> to <code>BEAT = 400</code>. Run it again. Which part of the signal stays the same?</p>
         <p>The rhythm stays the same. A dash still lasts three times as long as a dot.</p>
@@ -110,6 +119,20 @@
     </div>
   </section>
 </main>
+<dialog id="decode" aria-labelledby="decode-title">
+  <div class="roundbar"><p class="label">Circuit Quest · Partner round</p><button type="button" id="back">Back</button></div>
+  <h2 id="decode-title">Which two letters?</h2>
+  <p>Read the marks or play the light once. The longer pause splits the letters.</p>
+  <div class="receiver">
+    <div id="pilot" aria-hidden="true"></div>
+    <div id="message-marks" role="img"></div>
+  </div>
+  <button type="button" id="flash">▶ Play the light</button>
+  <details id="key-card"><summary>Open the Morse alphabet</summary><div id="decoder-key"></div></details>
+  <button type="button" id="reveal">Show the answer</button>
+  <div id="decoded" role="status"></div>
+  <button type="button" id="swap" hidden>Choose two new letters →</button>
+</dialog>
 <footer>Made by <a href="../">Circuit Quest</a> · BlackRaven AI LLC. No sign-in. Guesses stay on this device. Store links include a campaign label.</footer>
 </body>
 </html>

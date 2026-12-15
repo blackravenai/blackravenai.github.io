@@ -1,7 +1,11 @@
 (() => {
   'use strict';
   const el = id => document.getElementById(id);
-  const alphabet = {C:'-.-.', Q:'--.-', Y:'-.--', X:'-..-'};
+  const alphabet = {
+    A:'.-', B:'-...', C:'-.-.', D:'-..', E:'.', F:'..-.', G:'--.', H:'....', I:'..',
+    J:'.---', K:'-.-', L:'.-..', M:'--', N:'-.', O:'---', P:'.--.', Q:'--.-',
+    R:'.-.', S:'...', T:'-', U:'..-', V:'...-', W:'.--', X:'-..-', Y:'-.--', Z:'--..'
+  };
   const rounds = [
     ['QC','The letters traded places. C ends short, Q ends long.'],
     ['CY','Listen to the second letter. Q starts with two long pulses. Y starts long, short.'],
@@ -192,35 +196,182 @@
     el('club').open = true;
   });
   if (location.hash==='#club') el('club').open = true;
-  // Transfer a fixed public project only when requested. Guesses stay on the page.
-  const copy = el('copy'), manual = el('manual');
+  // Use a single public template for every choice. The two letters never enter a URL.
+  let file = el('file');
+  const copy = el('copy'), manual = el('manual'), notice = el('copy-state');
+  const originalURL = file.href, originalName = file.download, originalHint = el('rhythm').textContent;
+  const selectors = [el('first'), el('second')];
+  const dialog = el('decode'), flash = el('flash'), reveal = el('reveal');
+  const symbols = letter => alphabet[letter].replaceAll('.', '·').replaceAll('-', '−');
+  const words = letter => [...alphabet[letter]].map(mark => mark === '.' ? 'short' : 'long').join(' ');
+  let choice = 'CQ', revision = 0, customURL, customText, template;
+  async function baseProject() {
+    if (template) return template;
+    const response = await fetch(originalURL, {credentials:'omit', redirect:'error'});
+    if (!response.ok) throw new Error();
+    const data = await response.text();
+    const project = JSON.parse(data);
+    if (project.format !== 'ohm.build' || project.version !== 1 ||
+        project.build?.name !== 'CQ Signal Light' || !project.build.code.includes('void loop()')) throw new Error();
+    template = data;
+    return data;
+  }
+  function personalize(text, letters) {
+    const project = JSON.parse(text), build = project.build;
+    build.name = letters+' Signal Light';
+    build.summary = 'Choose Test → My code and run the simulation. Watch the red LED spell '+letters+'. '+
+      [...letters].map(ch => ch+' is '+words(ch)+'.').join(' ');
+    const data = signal(letters);
+    const calls = data.marks.map(({start,length},i) => {
+      const next = data.marks[i+1]?.start ?? data.units+7;
+      return '    flash('+length+', '+(next-start-length)+');';
+    });
+    const header = build.code.slice(0,build.code.indexOf('void loop()')).replace('CQ Signal Light',build.name);
+    build.code = [header+'void loop() {','  while (true) {',...calls,'  }','}'].join('\n');
+    return JSON.stringify(project,null,2)+'\n';
+  }
+  function clearCopy() {
+    manual.hidden = true;
+    manual.value = '';
+    notice.textContent = '';
+  }
+  async function changeLetters() {
+    const next = selectors.map(s=>s.value).join('');
+    if (!/^[A-Z]{2}$/.test(next)) return;
+    const token = ++revision;
+    choice = next;
+    clearCopy();
+    if (customURL) {
+      // Give the next file a fresh anchor. Some URL implementations cache opaque blob URLs.
+      const fresh = file.cloneNode(true);
+      fresh.removeAttribute('href');
+      file.replaceWith(fresh);
+      file = fresh;
+      URL.revokeObjectURL(customURL);
+    }
+    customURL = customText = undefined;
+    el('retry').hidden = true;
+    file.hidden = false;
+    copy.disabled = false;
+    el('letters-title').textContent = next+'.';
+    el('project-title').textContent = next+' Signal Light';
+    selectors.forEach((s,i) => {
+      const marks = el(s.id+'-marks');
+      marks.textContent = symbols(next[i]);
+      marks.setAttribute('aria-label',words(next[i]));
+    });
+    if (next === 'CQ') {
+      el('rhythm').textContent = originalHint;
+      file.href = originalURL;
+      file.download = originalName;
+      return;
+    }
+    el('rhythm').textContent = 'Watch for '+words(next[0])+', then '+words(next[1])+'.';
+    file.hidden = copy.disabled = true;
+    file.removeAttribute('href');
+    notice.textContent = 'Preparing your build…';
+    try {
+      const text = await baseProject();
+      if (token !== revision) return;
+      customText = personalize(text,next);
+      copy.disabled = false;
+      notice.textContent = '';
+      if (!URL.createObjectURL) {
+        notice.textContent = 'Use Copy build to move your letters into Circuit Quest.';
+        return;
+      }
+      customURL = URL.createObjectURL(new Blob([customText],{type:'application/json'}));
+      file.href = customURL;
+      file.download = next.toLowerCase()+'-signal-light.ohm.json';
+      file.hidden = false;
+    } catch {
+      if (token !== revision) return;
+      notice.textContent = 'Couldn’t prepare the build. Try again or choose C and Q to save the original.';
+      el('retry').hidden = false;
+    }
+  }
+  el('retry').onclick = changeLetters;
   copy.hidden = false;
   copy.onclick = async () => {
+    const token = revision;
     copy.disabled = true;
-    manual.hidden = true;
-    const notice = el('copy-state');
-    notice.textContent = 'Opening CQ Signal Light…';
+    clearCopy();
+    notice.textContent = 'Opening '+choice+' Signal Light…';
     try {
-      const response = await fetch(el('file').href, {credentials:'omit', redirect:'error'});
-      if (!response.ok) throw new Error();
-      const data = await response.text();
-      const project = JSON.parse(data);
-      if (project.format !== 'ohm.build' || project.build?.name !== 'CQ Signal Light') throw new Error();
+      const data = customText ?? await baseProject();
+      if (token !== revision) return;
       try {
         await navigator.clipboard.writeText(data);
-        notice.textContent = 'Build copied. Paste it in Workbench → Import.';
+        if (token === revision) notice.textContent = 'Build copied. Paste it in Workbench → Import.';
       } catch {
+        if (token !== revision) return;
         manual.value = data;
         manual.hidden = false;
         manual.select();
         notice.textContent = 'Copy the selected text, then paste it in Workbench → Import.';
       }
     } catch {
-      notice.textContent = 'Couldn’t load the build. Try Save build file or check your connection.';
+      if (token === revision) notice.textContent = 'Couldn’t load the build. Try Save build file or check your connection.';
     } finally {
-      copy.disabled = false;
+      if (token === revision) copy.disabled = false;
     }
   };
+  // Partner round. No autoplay. The printed marks work with no light or sound.
+  let pulseFrame = null;
+  function stopPreview() {
+    if (pulseFrame !== null) cancelAnimationFrame(pulseFrame);
+    pulseFrame = null;
+    el('pilot').classList.remove('on');
+    flash.textContent = '▶ Play the light';
+  }
+  flash.onclick = () => {
+    if (pulseFrame !== null) {stopPreview();return;}
+    const data = signal(choice), startTime = performance.now();
+    flash.textContent = 'Stop the light';
+    function update(now) {
+      const position = (now-startTime)/250;
+      if (position >= data.units || !dialog.open) {stopPreview();return;}
+      el('pilot').classList.toggle('on',data.marks.some(m => position>=m.start && position<m.start+m.length));
+      pulseFrame = requestAnimationFrame(update);
+    }
+    pulseFrame = requestAnimationFrame(update);
+  };
+  el('pass').onclick = () => {
+    halt();
+    stopPreview();
+    el('message-marks').textContent = [...choice].map(symbols).join('  /  ');
+    el('message-marks').setAttribute('aria-label',[...choice].map(words).join(', pause, '));
+    el('key-card').open = false;
+    el('decoded').textContent = '';
+    el('swap').hidden = true;
+    reveal.hidden = false;
+    dialog.showModal();
+    dialog.scrollTop = 0;
+  };
+  reveal.onclick = () => {
+    stopPreview();
+    el('key-card').open = false;
+    el('decoded').textContent = choice;
+    reveal.hidden = true;
+    el('swap').hidden = false;
+    el('swap').focus();
+  };
+  el('back').onclick = () => dialog.close();
+  el('swap').onclick = () => { dialog.close(); selectors[0].focus(); };
+  dialog.addEventListener('close',stopPreview);
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)stopPreview();});
+  for (const letter of Object.keys(alphabet)) {
+    selectors.forEach(s => s.add(new Option(letter,letter)));
+    const row = document.createElement('div'), marks = document.createElement('span');
+    marks.textContent = symbols(letter);
+    marks.setAttribute('aria-label',words(letter));
+    row.append(letter, marks);
+    el('decoder-key').append(row);
+  }
+  selectors.forEach((s,i) => {s.value=choice[i];s.onchange=changeLetters;});
+  changeLetters();
+  el('pass').hidden = !dialog.showModal;
+  el('letter-picker').hidden = false;
   reset();
   el('panel').hidden = false;
 })();
