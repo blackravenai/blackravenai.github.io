@@ -37,7 +37,15 @@
 .meter-cases{margin:0 0 16px}
 .meter-cases p{font-size:14px;margin-bottom:8px}
 .meter-cases .resource-links{gap:8px;margin-bottom:0}
-@media print{.meter-cases{display:none!important}}
+.blink-step{display:grid;grid-template-columns:35% 1fr;align-items:center;gap:16px;margin:0 0 16px;padding:16px;background:var(--card);border:1px solid #52677b;border-radius:12px;font-size:14px}
+.blink-step img{display:block;width:100%;height:auto;border-radius:8px}
+.blink-step .eyebrow{color:var(--gold);margin-bottom:5px}
+.blink-step h2{font-size:21px;line-height:1.15;letter-spacing:-.4px}
+.blink-step .bonus-links{margin:10px 0 0}
+.blink-step .scan-link{display:none}
+@media screen and (min-width:760px){.blink-step .scan-link{display:inline-flex}}
+@media(max-width:570px){.blink-step{grid-template-columns:1fr;gap:10px;padding:12px}.blink-step img{max-width:230px;margin:auto}}
+@media print{.meter-cases,.blink-step{display:none!important}}
 </style>
 <!-- Search metadata -->
 <title>Circuit Detective | Free Breadboard Puzzle &amp; Workshop PDF</title>
@@ -85,6 +93,19 @@
 <div class="quiz-actions" data-interactive hidden><button class="quiz-button" id="check-answers" type="submit" disabled>Check answers</button><p class="quiz-progress" id="quiz-progress" role="status">Choose an answer for all three cases.</p></div>
 <section class="quiz-feedback" id="quiz-feedback" role="status" aria-live="polite" hidden><h2 id="quiz-result"></h2><ul id="case-feedback"></ul></section>
 </form>
+<section class="blink-step" id="blink-step" aria-labelledby="blink-title" hidden>
+  <img src="../breadboard-basics/assets/03-resistor-strips-closeup.png" loading="lazy" width="650" height="470" alt="Circuit Quest’s Blink guide highlights two separate strips under the resistor at e9 and e12.">
+  <div>
+    <p class="eyebrow">Circuit Quest · Free build</p>
+    <h2 id="blink-title">Case C is step 3 of Blink.</h2>
+    <p>See the 220 Ω resistor at <strong>e9</strong> and <strong>e12</strong>? It’s part of a working light.</p>
+    <p>In Circuit Quest, choose <strong>Or build your first light</strong> at the end of the welcome. Watch it blink, then open <strong>Board → Ready to build</strong> to find step 3.</p>
+    <div class="bonus-links">
+      <a data-ios>App Store ↗</a><a data-android>Google Play ↗</a>
+      <a class="scan-link" href="#phone-stores" hidden>Scan with a phone ↓</a>
+    </div>
+  </div>
+</section>
 <details class="bonus" id="bonus" hidden>
   <summary>Bonus · Watch a resistor land a hit in Bug Hunt (8 seconds)</summary>
   <template>
@@ -134,8 +155,8 @@
 <footer><p class="room-invite">Ready for a group vote? <a href="../resistor-challenge/room/">Play three rounds of Voltage Switch ↗</a></p>
 <p class="room-invite">At a radio club? <a href="../morse/">Spot CQ in three rounds of Morse ↗</a> · Play by eye or ear.</p>
 <p class="room-invite">One laptop and no Wi-Fi? <a href="https://github.com/blackravenai/circuit-quest-breadboard-lab/releases/download/v1.0.0/Circuit-Quest-Breadboard-Lab.zip" rel="noreferrer">Download three more puzzles (ZIP · 30 KB)</a><br>Unzip the folder and open <strong>index.html</strong> before the group arrives.</p>
-<div class="phone-stores">
-  <p class="scan-prompt"><strong>Play Bug Hunt for free.</strong> Scan with your phone or use a store link.</p>
+<div class="phone-stores" id="phone-stores">
+  <p class="scan-prompt"><strong>Try Blink or Bug Hunt for free.</strong> Scan with your phone or use a store link.</p>
   <p class="cta"><span class="mobile-prompt">Want to keep experimenting? </span><a href="https://apps.apple.com/app/apple-store/id6819515995?pt=128392373&amp;ct=cq_detective_kit&amp;mt=8">Explore Circuit Quest on iPhone or iPad ↗</a></p>
   <span class="print-url">https://apps.apple.com/app/apple-store/id6819515995?pt=128392373&amp;ct=cq_detective_kit&amp;mt=8</span>
   <p class="cta android-download"><a href="https://play.google.com/store/apps/details?id=com.blackravenai.circuitquest&amp;referrer=utm_source%3Dcircuitquest%26utm_medium%3Dweb%26utm_campaign%3Dcq_detective_kit">Explore Circuit Quest on Android ↗</a></p>
@@ -209,11 +230,15 @@
       const code = new Image(size, size);
       code.alt = '';
       code.loading = 'lazy';
-      code.addEventListener('error', () => panel.classList.remove('with-codes'), {once: true});
+      code.addEventListener('error', () => {
+        panel.classList.remove('with-codes');
+        document.querySelector('.blink-step .scan-link').hidden = true;
+      }, {once: true});
       code.src = destinations.get(link.href);
       link.prepend(code);
     }
     panel.classList.add('with-codes');
+    document.querySelector('.blink-step .scan-link').hidden = false;
   }
   if (width.matches) showCodes();
   else width.addEventListener?.('change', showCodes);
@@ -229,6 +254,10 @@ const result = document.getElementById('quiz-result');
 const caseFeedback = document.getElementById('case-feedback');
 const bonus = document.getElementById('bonus');
 const meterCases = document.getElementById('meter-cases');
+const blinkStep = document.getElementById('blink-step');
+// Reuse the two routed links so every way into the same activity keeps its source.
+blinkStep.querySelector('[data-ios]').href = document.querySelector('footer .cta a').href;
+blinkStep.querySelector('[data-android]').href = document.querySelector('footer .android-download a').href;
 bonus.addEventListener('toggle', () => {
   if (!bonus.open) {
     bonus.querySelector('video')?.pause();
@@ -255,6 +284,7 @@ function updateQuiz() {
   checkButton.disabled = answered !== cases.length;
   progress.textContent = answered === cases.length ? 'All three selected. Ready to check.' : answered + ' of 3 selected. Choose an answer for every case.';
   feedback.hidden = true;
+  blinkStep.hidden = true;
   meterCases.hidden = true;
   bonus.open = false;
   bonus.hidden = true;
@@ -275,6 +305,7 @@ quiz.addEventListener('submit', event => {
     caseFeedback.append(line);
   });
   feedback.hidden = false;
+  blinkStep.hidden = false;
   meterCases.hidden = false;
   bonus.hidden = correct !== cases.length;
 });
