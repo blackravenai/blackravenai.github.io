@@ -327,8 +327,10 @@ const stores=Array.from(document.querySelectorAll(".stores a"),a=>({a,base:a.hre
 // Never forward the incoming URL, query or referring page.
 function arcadeLabel(){
   if(!document.referrer && location.search==="?utm_source=yokily.com")return "cq_gold_yokily";
+  if(!document.referrer && location.search==="?utm_source=arcadeindex&utm_medium=referral&utm_campaign=game_na58ko&utm_content=play_external")return "cq_gold_arcade";
   try {
     const origin=new URL(document.referrer).origin;
+    if(origin==="https://arcadeindex.io")return "cq_gold_arcade";
     if(origin==="https://yokily.com")return "cq_gold_yokily";
     if(origin==="https://playnewt.com")return "cq_gold_newt";
   } catch {}
