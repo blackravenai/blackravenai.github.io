@@ -1,4 +1,5 @@
 [
+  {"file": "migration-check/index.html", "url": "/migration-check/", "type": "WebPage", "title": "Anything migration checklist and app testing | BlackRaven", "description": "Compare a customer task before and after moving off Anything.com. Use the free private worksheet or request a $149 independent web app check.", "image": "studio", "sitemap": true},
   {"file": "launch-check/index.html", "url": "/launch-check/", "type": "WebPage", "title": "App launch checks and custom screenshots | BlackRaven", "description": "For agencies launching branded apps. Get a website-to-store link check, corrected listing copy and three custom iPhone graphics for one app. $450 pilot.", "image": "studio", "sitemap": true},
   {
     "file": "index.html", "url": "/", "type": "WebPage",
