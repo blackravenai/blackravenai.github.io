@@ -51,13 +51,13 @@
     <nav class="doc"><span class="on">Privacy</span><a href="support.html">Support</a><a href="terms.html">Terms</a></nav>
     <main>
       <h1>Privacy Policy</h1>
-<p class="updated">Last updated 2026-12-13</p>
+<p class="updated">Last updated 2026-12-14</p>
       <p class="lead">Songlens is a music-practice tool made by BlackRaven AI LLC. It runs on your device. We designed it to need as little of your information as possible — there are no accounts and no sign-in.</p>
       <section>
         <h2>The short version</h2>
         <ul>
       <li>No account, no login, no name or email required.</li>
-<li>Your transcriptions, practice history and settings are saved <b>on your device</b>. Recognition and purchase services are described below.</li>
+<li>Your recordings, saved audio clips, transcriptions, practice history and settings stay <b>on your device</b> unless you choose to export or share them. Recognition and purchase services are described below.</li>
       <li>Optional usage analytics is off until you opt in, as described below.</li>
 <li>The microphone is used when you start recording, tuning or microphone-assisted practice. Audio analysis runs on-device. On iOS, song recognition sends an audio fingerprint to Apple, not your recording.</li>
 <li>Songlens shows no ads. Apple and RevenueCat process purchases and anonymous purchase records; their policies are linked below.</li>
@@ -69,7 +69,10 @@
       </section>
       <section>
         <h2>Data stored on your device</h2>
-        <p>Your saved transcriptions, practice history and settings are stored locally on your device. Original audio retained for practice is stored in the app’s local audio storage. This content is not transmitted to us. Delete songs in the app to remove their charts and saved audio, or uninstall the app to remove its local data. Export backup in the You tab saves charts, history and settings; it does not include original audio or separation models. Keep source audio files separately. Device backups are governed by your device and cloud-backup settings.</p>
+        <p>SongLens keeps your charts, original recordings, practice history and settings in the app on your device. When you mark a passage with <b>Catch that part</b> and choose <b>Finish &amp; save</b>, or use <b>Save clip</b> in a song, the app stores a separate WAV copy of the selected audio. This content is not transmitted to us.</p>
+        <p>Deleting a song removes its chart, full recording and practice history. Its clips remain available in <b>My music → Clips</b>. To remove a clip, open it and choose <b>Delete clip</b>. Uninstalling SongLens removes the app’s local data.</p>
+        <p><b>Save to Files</b> places a separate copy in the location you choose. If you select a cloud storage provider, that provider handles the exported copy. Delete exported files separately in the location where you saved them.</p>
+        <p><b>You → Export backup</b> saves charts, practice history and settings. The backup excludes recordings, saved audio clips and separation models. Importing a backup leaves existing clips on the device. Your device and cloud backup settings govern system backups.</p>
       </section>
       <section>
         <h2>Microphone & audio</h2>
@@ -77,7 +80,7 @@
       </section>
       <section>
         <h2>Song recognition and offline separation</h2>
-        <p>On iOS, after a listening take or file import, Songlens uses Apple ShazamKit to try to identify the song. A short audio sample is converted locally into a non-reversible acoustic signature (fingerprint), which is sent to Apple for matching. The raw audio is not sent to Apple. A match can return the title, artist, artwork and an Apple Music link. Recognition requires connectivity; if it fails, you can name the song yourself. Apple handles service requests under its <a href="https://www.apple.com/legal/privacy/">Privacy Policy</a>.</p>
+        <p>When you choose Find title and confirm on iOS, SongLens uses Apple ShazamKit to try to identify the song. A short audio sample is converted locally into a non-reversible acoustic signature (fingerprint), which is sent to Apple for matching. The raw audio is not sent to Apple. A match can return the title, artist, artwork and an Apple Music link. Recognition requires connectivity; if it fails, you can name the song yourself. Apple handles service requests under its <a href="https://www.apple.com/legal/privacy/">Privacy Policy</a>.</p>
         <p>From iOS 1.0 build 10, Studio separates parts using Open-Unmix HQ models included in SongLens. The models run on your device without a network request. Quick separation also runs locally. Earlier test builds could request optional models from GitHub Pages. Those requests could send network information such as your IP address to the hosting provider. They did not send your audio for processing. See <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub’s privacy statement</a>.</p>
       </section>
       <section>
