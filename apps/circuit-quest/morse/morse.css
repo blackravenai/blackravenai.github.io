@@ -38,7 +38,7 @@ button:disabled{cursor:default;opacity:.5}
 .trace i{border-radius:3px;background:var(--ice);height:15px}
 .signal:nth-child(2) i{background:#ffabcb}
 .tools button,#sound{color:var(--ice);background:none;border-color:transparent;font-weight:550;font-size:.9rem;padding:8px 0}
-.tools button{min-height:44px}
+.tools button{min-height:44px;min-width:44px}
 .signal:last-child{margin-bottom:0}
 fieldset{padding:0;margin:14px 0 0;border:0;min-width:0}
 legend{padding:0 0 8px;font-weight:bold}

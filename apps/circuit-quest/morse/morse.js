@@ -186,6 +186,9 @@
   let wasOpen;
   window.addEventListener('beforeprint',()=>{wasOpen=el('club').open;el('club').open=true;});
   window.addEventListener('afterprint',()=>{el('club').open=wasOpen;});
+  document.querySelector('header a[href="#club"]').addEventListener('click', () => {
+    el('club').open = true;
+  });
   if (location.hash==='#club') el('club').open = true;
   reset();
   el('panel').hidden = false;
