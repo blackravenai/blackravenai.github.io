@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Brindlequay · A fictional district calendar | BlackRaven</title>
+<style>
+:root{--ink:#163e3e;--muted:#516663;--line:#cbd5ce;--paper:#f8f8f3;--tide:#00665b;--clay:#993d21;--sun:#ffcd69}
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);margin:0;font:16px/1.48 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+.wrap{width:min(1200px,93vw);margin:auto}
+button,select{color:inherit;font:inherit;cursor:pointer}
+button{border:0;background:none;padding:0}
+:focus-visible{outline:3px solid #7929e2;outline-offset:4px}
+a{color:inherit;text-decoration-thickness:1px;text-underline-offset:4px}
+h1,h2,p,figure{margin:0}
+header{background:var(--ink);color:#fff}
+header .wrap,footer,.row,.brand,.key,.heading,.intro,.tag{display:flex;align-items:center;gap:12px}
+header .wrap,footer,.row,.heading,.intro{justify-content:space-between}
+header .wrap{padding:15px 0}
+.brand{font:700 24px/1.1 Georgia,serif;letter-spacing:-.6px}
+.brand svg{width:44px}
+.eyebrow,.tag,.legend{font-size:12px;line-height:1.4;font-weight:750;letter-spacing:1.3px;text-transform:uppercase}
+header .eyebrow{color:#ffe4ac;text-align:right}
+.intro{padding:32px 0 24px;align-items:flex-end}
+h1{font:normal clamp(40px,4.8vw,64px)/1.06 Georgia,serif;letter-spacing:-.05em}
+.intro p{margin-top:8px;color:var(--muted)}
+.month{font-weight:700;white-space:nowrap;padding-bottom:3px}
+.filters{display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:15px;align-items:end;padding:18px 0 22px;border-top:1px solid var(--line)}
+label{display:grid;gap:6px}
+select{width:100%;height:46px;border:1px solid #899d98;background:white;border-radius:7px;padding:0 10px;font-weight:550}
+.clear{border-bottom:1px solid currentColor;font-size:15px;font-weight:650;padding:2px 0;margin:0 8px 10px}
+main{display:grid;grid-template-columns:minmax(0,1.46fr) minmax(330px,1fr);gap:30px;align-items:start}
+.map{position:relative;isolation:isolate;overflow:hidden;background:#eee9dd;border-radius:14px;border:1px solid var(--line)}
+.base{display:block;width:100%;height:auto}
+.pin{position:absolute;transform:translate(-50%,-50%);width:44px;height:44px;display:grid;place-items:center;border-radius:50%;font-size:16px;font-weight:800;color:white;z-index:2}
+.pin span,.num{display:grid;place-items:center;width:32px;height:32px;background:var(--tide);border-radius:50%;font-weight:750;color:white}
+.pin span{box-shadow:0 0 0 3px white,0 3px 8px 3px #1b323047}
+.pin.closed span,.item.closed .num{background:var(--clay);border-radius:7px}
+.pin:hover span,.pin[aria-pressed=true] span{box-shadow:0 0 0 3px #fff,0 0 0 7px var(--ink),0 5px 10px 5px #0f433940}
+.pin[aria-pressed=true]{z-index:3}
+.base text{font-family:system-ui,sans-serif;fill:#405b56;letter-spacing:2px;font-size:18px;font-weight:780}
+.base .river{fill:#195e6d;font:italic 23px Georgia,serif;letter-spacing:3px}
+figcaption{display:flex;gap:16px;flex-wrap:wrap;padding:12px 2px 16px;color:var(--muted);font-size:14px;font-weight:590}
+.key{gap:7px}
+.key:before{content:"";display:block;width:13px;height:13px;border-radius:50%;background:var(--tide)}
+.key:nth-child(2):before{background:var(--clay);border-radius:3px}
+.key:nth-child(3){margin-left:auto;font-weight:450}
+.key:nth-child(3):before{display:none}
+.heading{margin:3px 0 14px}
+h2{font:normal 30px/1.1 Georgia,serif;letter-spacing:-.7px}
+#count{color:var(--muted);font-size:14px}
+#rows{display:grid;gap:10px}
+.item{display:grid;grid-template-columns:34px 1fr auto;align-items:start;text-align:left;gap:12px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:15px}
+.item:hover{border-color:var(--ink)}
+.item[aria-pressed=true]{background:#e4f1e9;border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.item.closed[aria-pressed=true]{background:#fff1de}
+.item strong{display:block;font-size:18px;line-height:1.24;letter-spacing:-.3px;margin:4px 0}
+.tag{color:var(--tide);font-size:11px;letter-spacing:.95px;gap:5px}
+.closed .tag{color:var(--clay)}
+.meta{color:var(--muted);font-size:14px}
+.item .pointer{align-self:center;line-height:1;font-size:22px}
+#details{background:var(--ink);color:white;padding:22px 24px;border-radius:14px}
+#details .eyebrow{color:#ffdb93}
+#details h2{margin:8px 0}
+#details p{margin:10px 0 0;color:#e7f3ed}
+#details .when{color:#fff;font-weight:650}
+.notice{border-top:1px solid #60807e;margin-top:18px;padding-top:16px}
+summary{cursor:pointer;font-weight:700;text-underline-offset:4px;line-height:1.5;color:#ffe5af}
+summary:hover{text-decoration:underline}
+.preview{margin-top:14px;border-radius:8px;background:white;padding:14px;color:var(--ink)}
+#details .preview p{margin-top:6px;color:inherit}
+.preview small{font-weight:650;color:var(--muted)}
+.empty{padding:26px 0}
+.empty button{display:block;margin:15px 0 0;font-weight:700;text-decoration:underline}
+footer{margin-top:36px;padding:20px 0 30px;border-top:1px solid var(--line);font-size:14px}
+footer a{font-weight:650}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+[hidden]{display:none!important}
+@media(max-width:875px){
+ main{grid-template-columns:minmax(0,1fr) minmax(305px,.83fr);gap:18px}
+ .item{padding:12px;gap:8px}.key:nth-child(3){display:none}.item strong{font-size:16px}.pin span{width:28px;height:28px}
+}
+@media(max-width:735px){
+ .wrap{width:calc(100% - 32px);max-width:575px}
+ .intro{padding:22px 0 18px}.month{display:none}.brand{font-size:20px;gap:8px}.brand svg{width:36px}
+ header .eyebrow{font-size:10px;letter-spacing:1px;max-width:145px}
+ .intro p{font-size:15px}
+ .filters{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px 12px;padding:14px 0 18px}
+ .filters label:first-child{grid-column:1/-1;grid-row:1;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:10px}
+ .filters label:first-child select{grid-column:2;margin-right:0;width:calc(100% - 47px)}
+ .clear{grid-column:2;grid-row:1;justify-self:end;margin:0;align-self:center}
+ select{font-size:16px;padding:0 5px}
+ main{display:block}.base text{font-size:20px;letter-spacing:1px}
+ #details{padding:18px}#details h2{font-size:26px}
+ .heading{margin-top:24px}.item{grid-template-columns:34px 1fr auto;gap:10px;padding:14px}
+ footer{flex-direction:column;align-items:flex-start;gap:16px}
+}
+@media(max-width:385px){.pin span{width:25px;height:25px;font-size:14px}.intro h1{font-size:35px}.filters .eyebrow{font-size:11px}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<div class="brand"><svg aria-hidden="true" viewBox="0 0 50 38" fill="none" stroke-width="3.6" stroke-linecap="round"><circle cx="25" cy="11" r="9" fill="#ffcd69"/><path d="M3 28Q25 0 47 28M3 21H47M8 22V30M42 22V30M2 34Q8 30 14 34T26 34T38 34T48 34" stroke="#f8f8f3"/></svg>Brindlequay</div>
+<div class="eyebrow">Fictional district · Demo only</div>
+</div></header>
+<div class="wrap">
+<div class="intro"><div><h1>Weekend on the water</h1><p>Find an event or check road closures. All places, dates and notices are illustrative.</p></div><span class="month">June 12–13, 2027</span></div>
+<noscript>Enable JavaScript to explore this fictional calendar.</noscript>
+<div class="filters" role="group" aria-label="Filter the calendar">
+<label><span class="eyebrow">Date</span><select id="date"><option value="">June 12–13, 2027</option><option value="sat">Sat, June 12</option><option value="sun">Sun, June 13</option></select></label>
+<label><span class="eyebrow">Area</span><select id="area"><option value="">All areas</option><option>Glassbend</option><option>Loomreach</option><option>Fernwake</option></select></label>
+<label><span class="eyebrow">Show</span><select id="kind"><option value="">All notices</option><option value="event">Events</option><option value="closure">Closures</option></select></label>
+<button type="button" class="clear" id="clear">Reset</button>
+</div>
+<main>
+<div>
+<figure aria-label="Fictional map with numbered locations">
+<div class="map" id="map">
+<svg class="base" viewBox="0 0 660 365" role="img" aria-label="Brindlequay sketch. Glassbend and Loomreach are north of the river, Fernwake is south. Numbered locations match the list.">
+<defs>
+<pattern id="lots" width="98" height="64" patternUnits="userSpaceOnUse" patternTransform="rotate(-12)">
+<rect width="98" height="64" fill="#fffdf6"/><rect x="4" y="4" width="90" height="56" rx="5" fill="#e7e3d7"/>
+<path d="M13 12h29v16H13z M49 12h35v10H49z M13 35h18v15H13z M37 35h47v15H37z" fill="#dcd7c9"/>
+</pattern>
+<pattern id="park" width="19" height="18" patternUnits="userSpaceOnUse"><circle cx="7" cy="8" r="4" fill="#9ebf97"/></pattern>
+<pattern id="barricade" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><rect width="14" height="14" fill="#f9ce77"/><rect width="7" height="14" fill="#a74825"/></pattern>
+<path id="water" d="M-45 196C115 188 146 303 294 251S492 134 715 167"/>
+</defs>
+<rect width="660" height="365" fill="url(#lots)"/>
+<path d="M10 51L148 21 177 145 37 170Z M464 290L602 260 630 384 489 405Z" fill="#b6d6a4"/>
+<path d="M17 56L144 27 167 140 42 160Z M475 297L595 270 617 379 497 399Z" fill="url(#park)"/>
+<g fill="none" stroke-linecap="round">
+<path d="M-2 160L658 20M105 373L675 252M220 -24L312 378" stroke="#fffef6" stroke-width="15"/>
+<use href="#water" stroke="#fffdf5" stroke-width="85"/>
+<use href="#water" stroke="#81c7cf" stroke-width="69"/>
+<use href="#water" stroke="#99d3d6" stroke-width="65"/>
+<g stroke="#829493" stroke-width="25"><path d="M254 170L292 342 M475 101L513 267"/></g>
+<path d="M253 164L293 348 M474 95L514 273" stroke="#fffdf5" stroke-width="19"/>
+<path d="M253 164L293 348 M474 95L514 273" stroke="#a2aaa1" stroke-dasharray="7 8" stroke-width="2"/>
+<path d="M36 199l30 7m-19 9 29 7m387 -58 24 -4m88 4 42 -1m-33 11 22 1" stroke="#d8f2ed" stroke-width="2"/>
+</g>
+<text x="116" y="58">GLASSBEND</text><text x="353" y="65">LOOMREACH</text>
+<text x="331" y="320">FERNWAKE</text>
+<text class="river" x="97" y="231" transform="rotate(20 97 231)">River Plume</text>
+<g id="route1"><path d="M257 181L288 321" fill="none" stroke="#993d21" stroke-width="14"/><path d="M257 181L288 321" fill="none" stroke="url(#barricade)" stroke-width="10"/></g>
+<g id="route4"><path d="M376 242L482 208" stroke="#993d21" stroke-width="14"/><path d="M376 242L482 208" stroke="url(#barricade)" stroke-width="10"/></g>
+<g transform="translate(617 43)"><circle r="24" fill="#fffdf5" stroke="#8b9a91"/><path d="M0-17L9 13 0 7 -9 13Z" fill="#163e3e"/></g>
+</svg>
+</div>
+<figcaption><span class="key">Event</span><span class="key">Road closure</span><span class="key">Select a number for details</span></figcaption>
+</figure>
+<section id="details" aria-label="Selected notice" tabindex="-1" aria-live="polite"></section>
+</div>
+<section aria-labelledby="list-title"><div class="heading"><h2 id="list-title">On the calendar</h2><span id="count" role="status"></span></div>
+<div id="rows"></div></section>
+</main>
+<footer><span>A fictional prototype by <a href="https://www.blackravenai.com/">BlackRaven</a>.</span><a href="mailto:support@blackravenai.com?subject=District%20calendar%20prototype">Discuss a district calendar ↗</a></footer>
+</div>
+<script>
+const entries=[
+ {id:1,date:'sat',area:'Glassbend',kind:'closure',title:'Larkglass Bridge closed',time:'7 am – 2 pm',location:'Glassbend approach',point:[272,243],note:'Crews are setting up for the market. Use the east crossing at Loomreach. The riverside path stays open.'},
+ {id:2,date:'sat',area:'Glassbend',kind:'event',title:'Quayside makers market',time:'9 am – 1 pm',location:'Glassbend Orchard',point:[94,117],note:'Find local ceramics, textiles and fresh bread under the trees. Approach from the north while Larkglass Bridge is closed.'},
+ {id:3,date:'sat',area:'Loomreach',kind:'event',title:'Music at the old sail loft',time:'6 – 8 pm',location:'Loomreach Terrace',point:[552,103],note:'An acoustic trio plays on the terrace. Seating opens at 5 pm. The entrance faces the river.'},
+ {id:4,date:'sun',area:'Fernwake',kind:'closure',title:'Plumewalk traffic change',time:'8 am – noon',location:'Fernwake waterfront',point:[417,229],note:'The south quay is closed to vehicles for the lantern workshop. Both bridges remain open. Use the inland route along Fernwake Gardens.'},
+ {id:5,date:'sun',area:'Fernwake',kind:'event',title:'Paper lantern workshop',time:'10 – 11 am',location:'Fernwake Gardens',point:[557,320],note:'Fold a paper lantern at the garden pavilion. Enter from the south gate. The waterfront is closed to vehicles until noon.'}
+];
+const $=id=>document.getElementById(id);
+const filters=['date','area','kind'];
+const weekday=e=>e.date==='sat'?'Sat, June 12':'Sun, June 13';
+const label=e=>e.kind==='closure'?'Road closure':'Event';
+let selected=1;
+function choose(id,fromList=false){
+ selected=id;
+ document.querySelectorAll('[data-item]').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.item)===id)));
+ const e=entries.find(item=>item.id===id);
+ const d=$('details');
+ if(!e){d.hidden=true;d.replaceChildren();return}
+ d.hidden=false;
+ const time=weekday(e)+' · '+e.time;
+ d.innerHTML='<div class="eyebrow">'+e.id+' / '+label(e)+' · '+e.area+'</div><h2>'+e.title+'</h2><p class="when">'+time+' · '+e.location+'</p><p>'+e.note+'</p><details class="notice"><summary>Preview a text alert</summary><div class="preview"><small>Simulation only. Nothing will be sent.</small><p>Brindlequay demo · '+e.title+' · '+time+'. '+e.note+'</p></div></details>';
+ if(fromList){d.focus({preventScroll:true});d.scrollIntoView({block:'nearest'})}
+}
+function render(){
+ const visible=entries.filter(e=>filters.every(f=>!$(f).value||$(f).value===e[f]));
+ $('count').textContent=visible.length+' of '+entries.length+' shown';
+ document.querySelectorAll('.pin').forEach(b=>b.remove());$('rows').replaceChildren();
+ for(const e of entries)if(e.kind==='closure')$('route'+e.id).style.display=visible.includes(e)?'':'none';
+ for(const e of visible){
+  const extra=e.kind==='closure'?' closed':'';
+  const pin=document.createElement('button');pin.className='pin'+extra;pin.dataset.item=e.id;
+  pin.style.left=e.point[0]/660*100+'%';pin.style.top=e.point[1]/365*100+'%';
+  pin.setAttribute('aria-label',e.id+'. '+e.title+', '+weekday(e)+', '+e.area);
+  pin.setAttribute('aria-controls','details');pin.innerHTML='<span>'+e.id+'</span>';
+  pin.onclick=()=>choose(e.id);$('map').append(pin);
+  const row=document.createElement('button');row.className='item'+extra;row.dataset.item=e.id;row.setAttribute('aria-controls','details');
+  row.innerHTML='<span class="num">'+e.id+'</span><span><span class="tag">'+label(e)+' · '+e.area+'</span><strong>'+e.title+'</strong><span class="meta">'+weekday(e)+' · '+e.time+'</span></span><span class="pointer" aria-hidden="true">↗</span>';
+  row.onclick=()=>choose(e.id,true);$('rows').append(row);
+ }
+ if(!visible.length){$('rows').innerHTML='<div class="empty">No notices match these filters.<button id="again">Show all notices</button></div>';$('again').onclick=reset}
+ choose(visible.some(e=>e.id===selected)?selected:visible[0]?.id);
+}
+function reset(){for(const f of filters)$(f).value='';selected=1;render();$('date').focus()}
+filters.forEach(f=>$(f).onchange=render);$('clear').onclick=reset;render();
+</script>
+</body>
+</html>

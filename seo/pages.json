@@ -1,4 +1,5 @@
 [
+  {"file": "launch-check/index.html", "url": "/launch-check/", "type": "WebPage", "title": "App launch checks and custom screenshots | BlackRaven", "description": "For agencies launching branded apps. Get a website-to-store link check, corrected listing copy and three custom iPhone graphics for one app. $450 pilot.", "image": "studio", "sitemap": true},
   {
     "file": "index.html", "url": "/", "type": "WebPage",
     "title": "BlackRaven | Custom Software, App Development & AI",
@@ -28,7 +29,7 @@
     "url": "/apps/",
     "type": "CollectionPage",
     "title": "Mobile Apps & Games by BlackRaven",
-    "description": "Explore BlackRaven’s mobile apps and games. Learn electronics with Circuit Quest, available free on Android, iPhone and iPad, and discover our other projects.",
+    "description": "Download BlackRaven apps and games for iOS and Android, including Circuit Quest, Mochi Cat, Mochi Pup, Fidgetopia, Stop Brainrot, Squeezy Fish and Doodle Legs.",
     "image": "studio",
     "sitemap": true,
     "apps": [
@@ -65,13 +66,13 @@
   {
     "file": "apps/squeezy-fish/index.html", "url": "/apps/squeezy-fish/", "type": "WebPage",
     "title": "Squeezy Fish | One-Touch Ocean Survival Game | BlackRaven",
-    "description": "Hold to puff. Release to dive. Explore Squeezy Fish, BlackRaven’s mobile ocean survival game in development, with gameplay screenshots and launch information.",
+    "description": "Hold to puff. Release to dive. Slip past coral and outrun Chomps in Squeezy Fish, a free arcade game for iPhone, iPad and Android.",
     "image": "squeezy-fish", "sitemap": true
   },
   {
     "file": "apps/doodlegs/index.html", "url": "/apps/doodlegs/", "type": "WebPage",
-    "title": "DoodleLegs | Draw-and-Run Game for iPhone & iPad",
-    "description": "Draw a pair of legs and watch your scribble run. Explore real DoodleLegs gameplay on iPhone and iPad, drawing mechanics, and launch updates from BlackRaven.",
+    "title": "Doodle Legs | Draw-and-Run Game for iOS and Android",
+    "description": "Draw a pair of legs and watch your scribble run. Redraw to dodge spikes, clear gaps and take on the Daily Sprint. Play free on iPhone, iPad and Android.",
     "image": "doodlegs", "sitemap": true
   },
   {
