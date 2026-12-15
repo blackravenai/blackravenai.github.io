@@ -1,0 +1,116 @@
+{
+  "format": "ohm.build",
+  "version": 1,
+  "catalogVersion": 1,
+  "build": {
+    "name": "CQ Signal Light",
+    "summary": "Watch the red LED spell CQ. In Test, choose My code and run the simulation. C ends with a short flash and Q ends with a long one.",
+    "difficulty": "starter",
+    "icon": "bulb",
+    "accent": "flux",
+    "supplyVoltage": 5,
+    "simProgram": "blink",
+    "placements": [
+      {
+        "ref": "UNO",
+        "partId": "arduino-uno",
+        "slot": {
+          "surface": "free",
+          "col": 0
+        },
+        "position": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "ref": "BB",
+        "partId": "breadboard-half",
+        "slot": {
+          "surface": "free",
+          "col": 0
+        },
+        "position": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "ref": "R1",
+        "partId": "resistor",
+        "slot": {
+          "surface": "breadboard",
+          "col": 10,
+          "row": "e"
+        },
+        "position": [
+          -5.5,
+          0,
+          0
+        ],
+        "value": 220
+      },
+      {
+        "ref": "LED1",
+        "partId": "led-red",
+        "slot": {
+          "surface": "breadboard",
+          "col": 12,
+          "row": "e"
+        },
+        "position": [
+          -3.5,
+          0,
+          0
+        ]
+      }
+    ],
+    "connections": [
+      {
+        "from": {
+          "p": 0,
+          "pin": "D13"
+        },
+        "to": {
+          "p": 2,
+          "pin": "a"
+        },
+        "color": "#5ac8fa",
+        "kind": "wire"
+      },
+      {
+        "from": {
+          "p": 2,
+          "pin": "b"
+        },
+        "to": {
+          "p": 3,
+          "pin": "anode"
+        },
+        "color": "#ffc93c",
+        "kind": "wire"
+      },
+      {
+        "from": {
+          "p": 3,
+          "pin": "cathode"
+        },
+        "to": {
+          "p": 0,
+          "pin": "GND"
+        },
+        "color": "#2b3446",
+        "kind": "wire"
+      }
+    ],
+    "code": "// CQ Signal Light | Circuit Quest\n// In Test, select My code. Watch the red LED.\n// Try changing BEAT from 250 to 400 to slow the pattern.\nconst int LED = 13;\nconst int BEAT = 250;\n\nvoid setup() {\n  pinMode(LED, OUTPUT);\n}\n\n// First number: length of flash. Second: length of pause.\nvoid flash(int onBeats, int offBeats) {\n  digitalWrite(LED, HIGH);\n  delay(onBeats * BEAT);\n  digitalWrite(LED, LOW);\n  delay(offBeats * BEAT);\n}\n\nvoid loop() {\n  while (true) {\n    // C   dash dot dash dot\n    flash(3, 1);\n    flash(1, 1);\n    flash(3, 1);\n    flash(1, 3); // Between letters\n\n    // Q   dash dash dot dash\n    flash(3, 1);\n    flash(3, 1);\n    flash(1, 1);\n    flash(3, 7); // Pause before repeating CQ\n  }\n}",
+    "tags": [
+      "morse",
+      "timing",
+      "led"
+    ],
+    "estMinutes": 3
+  }
+}

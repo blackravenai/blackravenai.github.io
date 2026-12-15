@@ -75,6 +75,7 @@
     picks.forEach(b => b.classList.remove('correct'));
     el('round').textContent = 'Round '+(current+1)+' of 3';
     el('answer').textContent = '';
+    el('finish').hidden = true;
     el('next').hidden = true;
     tell('Play A and B or show both patterns.');
   }
@@ -169,6 +170,7 @@
       picks[right].classList.add('correct');
       tell(side(right)+' calls CQ. '+side(1-right)+' sends '+rounds[current][0]+'.');
       const end = current === rounds.length-1;
+      el('finish').hidden = !end;
       el('answer').textContent = (i===right ? 'You got it. ' : 'Close! ')+rounds[current][1] +
         (end ? ' Final score '+score+'/3.' : '');
       el('next').hidden = false;
@@ -190,6 +192,35 @@
     el('club').open = true;
   });
   if (location.hash==='#club') el('club').open = true;
+  // Transfer a fixed public project only when requested. Guesses stay on the page.
+  const copy = el('copy'), manual = el('manual');
+  copy.hidden = false;
+  copy.onclick = async () => {
+    copy.disabled = true;
+    manual.hidden = true;
+    const notice = el('copy-state');
+    notice.textContent = 'Opening CQ Signal Light…';
+    try {
+      const response = await fetch(el('file').href, {credentials:'omit', redirect:'error'});
+      if (!response.ok) throw new Error();
+      const data = await response.text();
+      const project = JSON.parse(data);
+      if (project.format !== 'ohm.build' || project.build?.name !== 'CQ Signal Light') throw new Error();
+      try {
+        await navigator.clipboard.writeText(data);
+        notice.textContent = 'Build copied. Paste it in Workbench → Import.';
+      } catch {
+        manual.value = data;
+        manual.hidden = false;
+        manual.select();
+        notice.textContent = 'Copy the selected text, then paste it in Workbench → Import.';
+      }
+    } catch {
+      notice.textContent = 'Couldn’t load the build. Try Save build file or check your connection.';
+    } finally {
+      copy.disabled = false;
+    }
+  };
   reset();
   el('panel').hidden = false;
 })();
