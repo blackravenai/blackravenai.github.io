@@ -26,6 +26,12 @@ function calculate(p) {
   const format = x => x >= 0.01 ? x.toFixed(2) : x.toPrecision(3);
   const mark = (btn, active) => btn.setAttribute("aria-pressed", String(active));
   let varied = location.hash !== "#vote";
+  // Only the fixed print link selects this aggregate label. Copies use the original puzzle URL.
+  if (location.search === "?via=print" && location.hash === "#vote") {
+    document.querySelectorAll(".stores a").forEach(link => {
+      link.href = link.href.replace("cq_led_range", "cq_led_print");
+    });
+  }
   function render() {
     const p = Object.fromEntries(fields.map(f => [f.id, f.valueAsNumber]));
     choices.forEach(b => mark(b, Number(b.dataset.r) === p.r));
