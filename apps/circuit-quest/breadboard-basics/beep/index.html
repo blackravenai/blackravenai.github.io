@@ -19,8 +19,8 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://www.blackravenai.com/apps/circuit-quest/breadboard-basics/beep/beep.png">
 <link rel="icon" href="../../assets/icon.png">
-<link rel="stylesheet" href="beep.css">
-<script src="beep.js" defer></script>
+<link rel="stylesheet" href="beep.css?v=text1">
+<script src="beep.js?v=text1" defer></script>
 <style>.kit-seller{margin:1.5em 0 0;font-size:.94em}.kit-seller a{display:flex;align-items:center;width:fit-content;min-height:44px;padding-block:5px}@media print{.kit-seller{display:none}}</style>
 </head>
 <body>
@@ -37,11 +37,20 @@
 </div>
 <div class="tester" hidden>
 <div class="control">
+<label class="text-toggle"><input id="text-mode" type="checkbox" autocomplete="off" aria-controls="addresses board"> Play without the diagram</label>
+<div id="addresses" hidden>
+<p id="choice-help">Pick two different holes. Changing either probe hides the answer.</p>
+<div class="actions">
+<label>Probe A<select id="address-a" aria-describedby="choice-help" autocomplete="off"></select></label>
+<label>Probe B<select id="address-b" aria-describedby="choice-help" autocomplete="off"></select></label>
+</div>
+</div>
 <div class="meter" aria-live="polite" aria-atomic="true">
 <div class="screen"><span id="pair">e9 + f9</span><span class="indicator" id="reading">?</span></div>
 <p id="why">The holes are neighbors. Is there metal between them?</p>
+<ul id="connections" hidden></ul>
 </div>
-<div id="guess" class="actions">
+<div id="guess" class="actions" role="group" aria-labelledby="why">
 <button id="yes">Beep</button><button id="no">Silence</button>
 </div>
 <div id="explore" hidden>
@@ -55,7 +64,7 @@
 <button class="quiet" id="example">Another pair ↻</button>
 </div>
 </div>
-<div class="board" aria-label="Terminal area, positions 9 to 12" role="group">
+<div class="board" id="board" aria-label="Terminal area, positions 9 to 12" role="group">
 <div class="board-labels" aria-hidden="true"><span></span><span>9</span><span>10</span><span>11</span><span>12</span></div>
 <div id="pins"></div>
 <p class="board-foot" id="board-guide">Choose Beep or Silence to reveal the strips.</p>
@@ -88,6 +97,7 @@
 <h2 id="rule">Which breadboard holes are connected?</h2>
 <p>On this board, <strong>a9 through e9</strong> share one metal strip. <strong>f9 through j9</strong> share a second strip across the center gap. Move from e9 to e10 and the number changes, so the strip changes too.</p>
 <p><strong>Try a trick.</strong> Find the two holes that are farthest apart on one strip. Then find two neighbors that never share a strip. Can you explain both results without using the word “distance”?</p>
+<p><strong>Play by address.</strong> With JavaScript on, choose “Play without the diagram” to set the probes by name. Guess first, then read every hole on each strip. Copy the puzzle to give someone else the same pair with the answer hidden.</p>
 <p>For a group vote, ask for thumbs up for beep or down for silence. Reveal the strips, then let someone choose the next pair.</p>
 <p class="fine">This free browser exercise models the terminal area of an empty board. It leaves out power rails, wires and components. Layouts can vary. The diagram is a teaching model made by Circuit Quest.</p>
 <p><a href="../">See the actual app walkthrough</a> · <a href="../one-loose-leg/">Try One loose leg</a> · <a href="https://learn.sparkfun.com/tutorials/how-to-use-a-breadboard/anatomy-of-a-breadboard">See the metal strips at SparkFun</a></p>

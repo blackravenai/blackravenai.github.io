@@ -11,6 +11,9 @@
   const numbers = [9, 10, 11, 12]
   const examples = [['e9', 'f9'], ['a10', 'e10'], ['d11', 'd12'], ['f12', 'j12'], ['c10', 'h10'], ['b11', 'd11']]
   const pins = new Map()
+  const textMode = el('text-mode')
+  const fields = [el('address-a'), el('address-b')]
+  const rows = el('connections')
   const strip = address => (letters.indexOf(address[0]) < 5 ? 'a' : 'f') + address.slice(1)
   const ends = address => {
     const part = strip(address)
@@ -24,7 +27,9 @@
     version++
     el('manual').hidden = true
     el('manual').value = ''
-    el('feedback').textContent = 'Your friend gets the pair without the answer.'
+    el('feedback').textContent = textMode.checked
+      ? 'Shares this pair in text mode with the answer hidden.'
+      : 'Your friend gets the pair without the answer.'
   }
   function playTone() {
     if (!el('sound').checked || !connected()) return
@@ -47,7 +52,38 @@
       el('sound').parentElement.append(' unavailable')
     }
   }
+  function showAddresses() {
+    const on = textMode.checked
+    el('bench').classList.toggle('by-address', on)
+    el('addresses').hidden = !on
+    el('board').hidden = on
+    el('explore').hidden = on || guessing
+    const reading = el('reading')
+    rows.replaceChildren()
+    rows.hidden = !on || guessing
+    reading.removeAttribute('tabindex')
+    reading.removeAttribute('aria-describedby')
+    if (!on) return
+    fields.forEach((field, i) => {
+      for (const option of field.options) option.disabled = option.value === pair[1-i]
+      field.value = pair[i]
+    })
+    if (guessing) return
+    // Group the occupied strips, with every hole named explicitly after the guess.
+    for (const [i, address] of pair.entries()) {
+      if (i === 1 && connected()) break
+      const names = [...pins.keys()].filter(name => strip(name) === strip(address))
+      const item = document.createElement('li')
+      const title = document.createElement('strong')
+      title.textContent = connected() ? 'Both probes' : 'Probe ' + 'AB'[i]
+      item.append(title, connected() ? ' touch' : ' touches', ' the strip connecting ' + names.join(', ') + '.')
+      rows.append(item)
+    }
+    reading.tabIndex = -1
+    reading.setAttribute('aria-describedby', 'why connections')
+  }
   function markPins() {
+    showAddresses()
     for (const [name, pin] of pins) {
       const here = pair.indexOf(name)
       const side = pair.findIndex(v => strip(v) === strip(name))
@@ -95,7 +131,7 @@
       ends(pair[0]) + ' and ' + ends(pair[1]) + '.'
     el('why').textContent = verdict + why
     playTone()
-    if (first) el('b').focus({preventScroll:true})
+    if (first) el(textMode.checked ? 'reading' : 'b').focus({preventScroll:true})
   }
   function choose(name) {
     if (guessing) return
@@ -145,6 +181,22 @@
     }
     el('pins').append(line)
   }
+  for (const [i, field] of fields.entries()) {
+    for (const name of pins.keys()) field.add(new Option(name, name))
+    field.addEventListener('change', () => {
+      const next = [...pair]
+      if (!pins.has(field.value) || field.value === next[1-i]) {
+        field.value = pair[i]
+        return
+      }
+      next[i] = field.value
+      ask(next)
+    })
+  }
+  textMode.addEventListener('change', () => {
+    newPair()
+    showAddresses()
+  })
   el('yes').addEventListener('click', () => reveal(true))
   el('no').addEventListener('click', () => reveal(false))
   for (const [i,id] of ['a','b'].entries()) {
@@ -157,7 +209,8 @@
   })
   el('copy').addEventListener('click', async () => {
     const stamp = version
-    const link = document.querySelector('link[rel=canonical]').href + '#' + pair.join('-')
+    const link = document.querySelector('link[rel=canonical]').href +
+      (textMode.checked ? '#text-' : '#') + pair.join('-')
     try {
       await navigator.clipboard.writeText(link)
       if (stamp === version) el('feedback').textContent = 'Copied ' + activePair() + ' with the answer hidden.'
@@ -171,7 +224,10 @@
   })
   function readPuzzle() {
     const incoming = location.hash.slice(1).split('-')
+    const isText = incoming[0] === 'text'
+    if (isText) incoming.shift()
     const valid = incoming.length === 2 && incoming[0] !== incoming[1] && incoming.every(v => pins.has(v))
+    textMode.checked = valid && isText
     index = Math.max(0, examples.findIndex(x => x.join('-') === incoming.join('-')))
     ask(valid ? incoming : examples[0])
   }

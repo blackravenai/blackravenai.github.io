@@ -79,3 +79,17 @@ body{font-size:16px}main{max-width:490px}header{font-size:.82rem;margin-bottom:1
 #bench noscript details:target{border-color:var(--gold)}
 #bench noscript summary{line-height:1.45;cursor:pointer;padding:12px 0;color:var(--blue)}
 #bench noscript details p{padding-bottom:14px}
+.text-toggle{display:flex;gap:9px;align-items:center;min-height:44px;font-size:.92rem;color:var(--blue);width:fit-content;margin:-6px 0 6px}
+#text-mode{width:19px;height:19px;margin:0;accent-color:var(--mint)}
+#bench.by-address{display:block;max-width:550px;margin:auto}
+.by-address .text-toggle{margin:6px 0}
+.by-address .extras{margin:4px 0 10px}
+#addresses{margin-bottom:16px}
+#choice-help{font-size:.92rem;color:var(--dim);margin-bottom:8px}
+#addresses label{font-weight:700;color:var(--gold);min-width:0}
+#addresses label+label{color:var(--blue)}
+#addresses select{width:100%;display:block;min-height:46px;font:700 1.12rem var(--mono);color:#fff;background:var(--panel);padding:8px;border:1px solid #948cad;border-radius:10px;margin-top:4px}
+#addresses select:focus-visible,#reading:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+#connections{padding:10px 0 0;margin:10px 0 0;list-style:none;border-top:1px solid var(--line);font-size:.94rem;line-height:1.55}
+#connections li+li{margin-top:5px}
+#connections strong{color:var(--mint)}
