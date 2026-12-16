@@ -26,6 +26,15 @@ h1{font-size:clamp(2rem,5.8vw,3.4rem)}.lead,footer{color:var(--muted);font-size:
 .choice:enabled:hover{border-color:var(--mint);background:#352a58}.choice:disabled{cursor:default;opacity:1}.choice.correct{border-color:var(--mint);background:#123638}.choice.missed{border-color:#ffadbd;background:#432338}.choice.correct .letter{background:var(--mint);color:var(--bg)}.choice.missed .letter{background:#ffadbd;color:var(--bg)}.result{padding-top:4px;font-size:.94rem}.result b{display:block;color:var(--mint);margin-bottom:4px}
 .next,.stores a{display:inline-flex;align-items:center;justify-content:center;font-weight:760;min-height:48px;padding:12px 18px;text-decoration:none;background:var(--mint);color:#150e28;border-radius:11px}.next{margin-top:6px}.end,#teachers{background:var(--s);padding:clamp(16px,4vw,32px);border:1px solid var(--edge);border-radius:18px}.end h2{font-size:2.25rem;margin:10px 0}.end li{margin:.65em 0}.end ol{padding-left:1.2rem}summary{cursor:pointer;font-weight:700;color:var(--mint);padding:12px 0}#teachers{margin-top:20px}#teachers>summary{font-size:1.12rem;padding:0}#teachers p,#teachers ol{margin:12px 0}#teachers h3{font-size:1.15rem;margin:1.2rem 0 .65rem}#teachers li{margin:.5em 0}#teachers ol{padding-left:1.3em}.stores{justify-content:start}.stores a{background:#332856;color:var(--mint);border:1px solid var(--edge)}footer{padding:20px 0 40px;line-height:1.6}.sheet li{margin:14px 0}
 [hidden]{display:none!important}@media(max-width:690px){.play{grid-template-columns:1fr;gap:15px}.diagram{margin-top:12px}.diagram svg{max-height:116px}.intro{padding:15px 0}.intro p{font-size:.86rem}.choice{min-height:48px;padding:9px 12px}.actions{gap:8px}header{padding:9px 0}.eyebrow{font-size:.74rem}#steps{padding-bottom:12px}header img{width:99px}nav{gap:12px}}
+.class-share{margin:16px 0;padding:clamp(12px,3vw,20px);border-radius:14px;background:var(--bg);border:1px solid var(--edge);overflow-wrap:anywhere}
+#teachers .class-share p:first-child{margin-top:0}
+.class-share .row{justify-content:flex-start;gap:8px}
+.class-share button,.class-share a{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:10px 13px;font-weight:720;font-size:.92rem;border:1px solid var(--edge);border-radius:9px;background:var(--s);text-align:center}
+.class-share button:first-child{background:var(--mint);color:var(--bg)}
+.class-share textarea{display:block;width:100%;font:inherit;line-height:1.45;padding:10px;color:var(--ink);background:var(--s);border-radius:10px;border:1px solid var(--mint);margin:.6em 0}
+.class-share textarea:focus-visible{outline:3px solid var(--hot);outline-offset:3px}
+#teachers #copyState{margin:8px 0 0;color:var(--mint)}
+#copyState:empty{display:none}
 @media screen{.active .sheet{display:none}}@media print{body,html{background:none!important;color:#101010!important;font:10.5pt/1.32 Arial,sans-serif}header,footer,.intro,#steps,#stage,#teachers,nav,noscript{display:none!important}main{width:auto}.sheet{display:block}.sheet h2{font-size:16pt}.sheet p{margin:6pt 0}.sheet ol{padding-left:18pt}.sheet li{break-inside:avoid;margin:9pt 0}.sheet li div{margin-top:3pt}*{box-shadow:none!important}@page{margin:14mm}}
 </style>
 </head>
@@ -33,9 +42,21 @@ h1{font-size:clamp(2rem,5.8vw,3.4rem)}.lead,footer{color:var(--muted);font-size:
 <header><img src="data:image/png;base64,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" alt="Circuit Quest" width="116" height="32"><nav><a href="#teachers" id="guide">Teacher kit</a><button id="print" type="button" hidden>Print sheet</button></nav></header>
 <main>
 <details id="teachers">
-<summary>For teachers · Downloads and answer key</summary>
+<summary>For teachers · Share, print and import</summary>
 <p>Try this as a five-minute check after <a href="../">Breadboard basics</a> or the <a href="https://github.com/blackravenai/circuit-quest-breadboard-lab/releases/tag/v1.0.0">offline lab</a>. Use one screen, a calculator and a show of hands. Ask the class to defend the least popular choice before you reveal the answer.</p>
 <h3>Share the practice version</h3>
+<div class="class-share">
+<p class="eyebrow">Five-minute assignment</p>
+<p id="promptText">Before you start, predict which hole shares a metal strip with e9. Is it f9, a9 or e10? Try the six questions. Then sketch the strip under e9 and explain one choice that looked right at first.</p>
+<div class="row">
+<button hidden id="withLink" type="button">Copy prompt + link</button>
+<button hidden id="promptOnly" type="button">Copy prompt</button>
+<a id="openClassroom" href="https://classroom.google.com/share?url=https%3A%2F%2Fwww.blackravenai.com%2Fapps%2Fcircuit-quest%2Fbreadboard-basics%2Fexit-ticket%2F" target="_blank" rel="noopener noreferrer" aria-describedby="shareHelp">Share to Google Classroom ↗</a>
+</div>
+<p id="copyState" role="status" aria-live="polite"></p>
+<textarea hidden id="manualCopy" readonly rows="7" aria-label="Select and copy the assignment"></textarea>
+<p class="lead" id="shareHelp">Classroom opens in a new tab with just the quiz link. Paste the prompt there if you like, then choose where to post. The quiz is public practice with explanations and a teacher key. It sends no grades.</p>
+</div>
 <p class="row"><a href="https://www.blackravenai.com/apps/circuit-quest/breadboard-basics/exit-ticket/" id="join"><img style="display:block;image-rendering:pixelated" width="180" height="180" src="data:image/png;base64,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" alt="Open the six practice questions"></a><span style="flex:1 1 12rem">Show this code so everyone can play on a phone. It opens the quiz with no names, scores or answers in the link.</span></p>
 <p><a href="https://github.com/blackravenai/circuit-quest-breadboard-lab/releases/download/v1.1.0/Circuit-Quest-Gap-Trick.html" rel="noreferrer">Download the offline quiz (HTML)</a> or <a href="https://www.blackravenai.com/apps/circuit-quest/breadboard-basics/exit-ticket/">open the learner link</a>. Save the HTML file, then open it in a browser. No sign-in, app, parts or connection needed after download. Use Print sheet for an answer-free handout.</p>
 <h3>Import into your course</h3>
@@ -104,6 +125,27 @@ function finish(){
  stage.append(review,button('Try again ↻',()=>{pos=0;picks=[];paint(true)},'next'));focus(title);steps.scrollIntoView({block:'start'})
 }
 $('print').hidden=false;$('print').onclick=()=>window.print();steps.hidden=false;paint(false);document.body.classList.add('active');
+// The assignment is the same for every class. Never include a score or the current page address.
+let copyRequest=0;
+async function copyAssignment(includeLink){
+ const request=++copyRequest,field=$('manualCopy'),status=$('copyState');
+ const prompt=$('promptText').textContent;
+ const text=includeLink?prompt+'\n\n'+$('join').href:prompt;
+ field.hidden=true;field.value='';status.textContent='';
+ try{
+  await navigator.clipboard.writeText(text);
+  if(request===copyRequest)status.textContent=includeLink?'Prompt and quiz link copied.':'Prompt copied.';
+ }catch{
+  if(request!==copyRequest)return;
+  field.value=text;field.hidden=false;
+  status.textContent='Select all and copy the text below.';
+  field.focus();field.select();
+ }
+}
+for(const id of ['withLink','promptOnly']){
+ $(id).hidden=false;
+ $(id).onclick=()=>copyAssignment(id==='withLink');
+}
 function guide(){if(location.hash==='#teachers'){$('teachers').open=true;$('teachers').scrollIntoView({block:'start'})}}
 $('guide').addEventListener('click',()=>{$('teachers').open=true});window.addEventListener('hashchange',guide);guide();
 </script>
