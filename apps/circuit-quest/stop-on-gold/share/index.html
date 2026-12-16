@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Put Stop on Gold on your site • Circuit Quest</title>
-<meta name="description" content="Give your readers three shots at a gold star. Copy a free timing game for a web page or share a sound vs. silence challenge in your newsletter.">
+<title>Share Stop on Gold with your group • Circuit Quest</title>
+<meta name="description" content="Challenge a friend to stop the light on gold. Get a Story card, a playable link, newsletter copy or a free game for your website.">
 <link rel="canonical" href="https://www.blackravenai.com/apps/circuit-quest/stop-on-gold/share/">
 <link rel="icon" href="../../assets/icon.png">
 <meta property="og:type" content="website">
@@ -150,6 +150,10 @@ footer p{max-width:76ch}
 :focus-visible{outline:3px solid var(--gold);outline-offset:4px}
 @media(max-width:800px){main{grid-template-columns:minmax(0,1fr)}aside{max-width:520px;width:100%;justify-self:center}header{padding:16px 0}h1{font-size:clamp(2.3rem,10vw,4rem)}}
 @media(max-width:370px){header img{width:134px}header{font-size:.93rem;gap:10px}main{width:94%}}
+.storyAsset{display:grid;grid-template-columns:minmax(82px,26%) 1fr;align-items:center;gap:16px}
+.storyAsset img{display:block;width:100%;height:auto;border-radius:8px;border:1px solid var(--line)}
+.storyAsset p{font-size:.94rem;margin:.55em 0}
+#group{scroll-margin-top:18px}
 </style>
 </head>
 <body>
@@ -162,7 +166,7 @@ footer p{max-width:76ch}
 <p class="eyebrow">Stop on Gold &nbsp; / &nbsp; Host kit</p>
 <h1>Can your ears<br><span>beat your eyes?</span></h1>
 <p class="lead">Let your readers try it. Stop a moving light on the gold star three times. Then turn on the chime and see if the score changes.</p>
-<noscript><p><a href="../?via=host">Share the free game</a> or <a href="../?via=host&amp;pace=steady">share the slower version</a>. JavaScript is needed to play.</p></noscript>
+<noscript><p><a href="../?via=host">Share the free game</a> or <a href="../?via=host&amp;pace=steady">share the slower version</a>. JavaScript is needed to play. <a href="stop-on-gold.png" download>Download the Story card</a>.</p></noscript>
 <div id="tools" hidden>
 <fieldset>
 <legend>Choose the starting pace</legend>
@@ -170,6 +174,18 @@ footer p{max-width:76ch}
 <label><input name="pace" type="radio" value="steady">1 second per light</label>
 </fieldset>
 <p id="reset" role="status"></p>
+<section aria-labelledby="story-card" id="group">
+<h2 id="story-card">For your group chat or Story</h2>
+<p id="hook"></p>
+<div class="controls"><button id="copyInvite" type="button">Copy challenge</button><button id="copySticker" type="button">Copy game link</button></div>
+<p id="inviteStatus" class="output" role="status"></p>
+<details id="showInvite"><summary>Show challenge and link</summary><textarea id="invite" rows="6" readonly aria-label="Challenge text and game link"></textarea></details>
+<div class="storyAsset">
+<a href="stop-on-gold.png" download aria-label="Download the vertical Stop on Gold card"><img src="stop-on-gold.png" width="1080" height="1920" loading="lazy" alt="Who has the fastest thumb? Pass the phone. Best score wins."></a>
+<div><a href="stop-on-gold.png" download>Save Story card</a><p>Use the game link for your link sticker. Leave the star visible.</p>
+<a href="https://www.youtube.com/shorts/ig3T-_c7zaY" rel="noopener noreferrer" target="_blank">Try the pause challenge on YouTube ↗</a></div>
+</div>
+</section>
 <section aria-labelledby="story">
 <h2 id="story">For a newsletter</h2>
 <p id="blurb"></p>
@@ -208,6 +224,9 @@ function refresh(changed){
   const url=root+(steady?'?via=host&pace=steady':'?via=host');
   if(el('game').src!==url)el('game').src=url;
   el('open').href=url;
+  el('hook').textContent='Three rounds. Stop the light on gold. '+(steady?'One second per light. ':'It gets faster. ')+'Pass the phone to whoever said “easy.” Play Stop on Gold by Circuit Quest.';
+  el('invite').value=el('hook').textContent+'\n'+url;
+  el('inviteStatus').textContent='';
   el('blurb').textContent='Can your ears beat your eyes? Play Stop on Gold by Circuit Quest. '+(steady?'The light moves once a second.':'The light gets faster each round.')+' Try three rounds on mute, then three with the chime at the same pace. Which score wins?';
   el('letter').value=el('blurb').textContent+'\n'+url;
   const safe=url.replaceAll('&','&amp;');
@@ -216,22 +235,25 @@ function refresh(changed){
   if(changed)el('reset').textContent=(steady?'Steady':'Classic')+' pace selected. Preview restarted.';
 }
 async function copy(kind){
-  const web=kind==='HTML',field=el(web?'snippet':'letter'),note=el(web?'webStatus':'newsStatus');
-  const url=el('open').href,value=kind==='link'?url:field.value;
+  const web=kind==='HTML',social=kind==='invite'||kind==='sticker';
+  const field=el(web?'snippet':social?'invite':'letter'),note=el(web?'webStatus':social?'inviteStatus':'newsStatus');
+  const url=el('open').href,linkOnly=kind==='link'||kind==='sticker',value=linkOnly?url:field.value;
   const token=++version;
   try{
     await navigator.clipboard.writeText(value);
-    if(token===version)note.textContent=({HTML:'Embed code copied.',link:'Game link copied.',text:'Text and game link copied.'})[kind];
+    if(token===version)note.textContent=({invite:'Challenge and link copied.',sticker:'Game link copied.',HTML:'Embed code copied.',link:'Game link copied.',text:'Text and game link copied.'})[kind];
   }catch{
     if(token!==version)return;
-    el(web?'code':'news').open=true;
+    el(web?'code':social?'showInvite':'news').open=true;
     field.focus();
     field.select();
-    if(kind==='link')field.setSelectionRange(field.value.length-url.length,field.value.length);
-    note.textContent='Use Copy on the selected '+(kind==='link'?'link.':'text.');
+    if(linkOnly)field.setSelectionRange(field.value.length-url.length,field.value.length);
+    note.textContent='Use Copy on the selected '+(linkOnly?'link.':'text.');
   }
 }
 document.querySelectorAll('input[name=pace]').forEach(input=>input.addEventListener('change',()=>refresh(true)));
+el('copyInvite').addEventListener('click',()=>copy('invite'));
+el('copySticker').addEventListener('click',()=>copy('sticker'));
 el('copyText').addEventListener('click',()=>copy('text'));
 el('copyLink').addEventListener('click',()=>copy('link'));
 el('copyHTML').addEventListener('click',()=>copy('HTML'));

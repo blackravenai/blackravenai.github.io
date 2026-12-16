@@ -187,6 +187,13 @@ h1 span{color:var(--gold);text-shadow:0 4px #815022}
 .actions{gap:7px;flex-wrap:wrap}
 .actions button{flex:1 1 5.1rem;font-size:.85rem;line-height:1.15}
 .challenge-hint{margin:0 0 10px;font-size:.83rem;color:var(--muted)}
+#runCard{margin:12px auto 0;border:1px solid #5b4a8b;border-radius:10px;background:#181334;padding:0 10px}
+#runCard summary{color:var(--gold);font-weight:700;line-height:1.35;padding:13px 0}
+#cardPreview{display:block;width:min(100%,225px);height:auto;margin:0 auto 12px;border:1px solid #584588;border-radius:10px}
+#runCard .secondary{font-size:.9rem;text-decoration:none;flex:1 1 7.4rem}
+#runCard p{margin:8px auto 12px}
+#runCard #cardCopy{width:100%;margin-top:7px}
+#cardURL{display:block;width:100%;margin:0 auto 12px;padding:8px;background:var(--bg);color:var(--ink)}
 #room{margin:6px 0 0}
 #room summary{color:var(--mint);font-weight:650;line-height:1.35;padding:13px 4px}
 #room .ticket{padding:15px 8px 17px;border:1px solid #62548f;border-radius:12px;background:#1c153b}
@@ -288,6 +295,17 @@ details p{max-width:360px;margin:0 auto 5px}
 <button type="button" id="share" class="secondary">Share run</button>
 <button type="button" id="copy" class="secondary">Copy score</button>
 </div>
+<details id="runCard" hidden>
+<summary>Make a scorecard for your friends</summary>
+<img id="cardPreview" width="1080" height="1920" alt="" hidden>
+<div class="actions">
+<a class="secondary" id="cardSave" hidden>Save PNG</a>
+<button class="secondary" type="button" id="cardSend" hidden>Share card</button>
+</div>
+<button class="secondary" type="button" id="cardCopy">Copy rematch link</button>
+<p id="cardStatus" role="status"></p>
+<textarea id="cardURL" rows="3" readonly hidden aria-label="Select and copy your rematch link"></textarea>
+</details>
 <details id="room" hidden>
 <summary>Show QR · Play or build on your phone</summary>
 <div class="ticket">
@@ -356,7 +374,7 @@ Google Play</a>
 <p>After three rounds, pass the phone or send a challenge. To play together on separate screens, show the QR code after your last round. The link carries the pace and three hits or misses. The next player can try to beat your total or match a perfect run. They can also turn the shared score into an LED project without playing first.</p>
 </details>
 <p style="margin:18px auto"><a href="room/">Host a sound vs. silence experiment</a></p>
-<p style="margin:18px auto"><a href="share/" target="_blank" rel="noopener noreferrer">Add the game to a site or newsletter ↗</a></p>
+<p style="margin:18px auto"><a href="share/" target="_blank" rel="noopener noreferrer">Get a Story card, newsletter text or embed ↗</a></p>
 <p style="margin:18px auto"><a href="club-poster.png" download>Get the club poster with QR code</a></p>
 <p style="margin:18px auto"><a href="../">Explore Circuit Quest</a></p>
 </main>
@@ -448,7 +466,8 @@ function openChallenge(){
   // Never send the score, a player ID or the link fragment to the store.
   const room=bits && new URL(location.href).searchParams.get("via")==="room";
   canCompare=!bits||!!room;
-  currentLabel=room?"cq_gold_room":bits?"cq_gold_duel":arcadeLabel();
+  const card=bits && (location.search==="?via=card" || location.search==="?via=card&pace=steady");
+  currentLabel=room?"cq_gold_room":card?"cq_gold_card":bits?"cq_gold_duel":arcadeLabel();
   for(const {a,base} of stores){
     a.href=base.replace("cq_stop_gold",currentLabel);
     if(window.self!==window.top){
@@ -671,6 +690,7 @@ function showResults(){
   $("swapSound").hidden=false;
   compareScores();
   prepareRoom();
+  scoreCard.ready();
   prepareBuild();
   if(rival){
     const mine=count(), theirs=targetScore();
@@ -683,6 +703,7 @@ function resetRound(){
   state="ready";
   turns=[];
   clearBuild();
+  scoreCard.clear();
   markers.forEach(m=>{m.textContent="";m.className="";});
   $("results").hidden=true;
   $("room").open=false;
@@ -786,6 +807,165 @@ function publicLink(){
     || turns.length!==3)return "";
   return "https://www.blackravenai.com/apps/circuit-quest/stop-on-gold/"+(speeds===steady?"?pace=steady":"")+"#run="+runBits();
 }
+// Render a rematch from the local run. The wordmark, type and all sixteen
+// possible rematch codes are already embedded, so no score goes to a server.
+const cardCodes={
+  "classic-000": "f/m/3j/Ibo8KdsmfEd2urUKr21V02XWDOhKk4F9VVfUHeFPFANED7eHzwoibZ2lzQi8WX9jb4qaUIx7mEwMJdcZa6XDvsXgURy3YAmzMXtHr9iPZJw0uANgUX2SGbT2WbhaKB3kT3Tip9xEcDKssxfm5ZbYhh1RhAO/DZh4e21kiuwyiml8AOgsh0l+s9FUI8jStOF0zbPGviyFc2nZRBZqBIAaXpPa3upfqAQ==",
+  "classic-001": "f8KG0D+IQUgLdr2BVt2uY6Gj21X4OnWDdmO44F9VVfUHiGpLAH2G1c/nspxcFo0hXujnRVo42ggsrf3eDcB4aYFeLwHzPrkNyc5e41RCHbH1MVIdcxHp8UCWvFwo1bN1VgpNdmWU1fbY6wbcNSXPYhyB63V0k5MQ9N3foe+CUboaFTQseX8Auno91p9qhVUPOg6j2F23VP+t6zWbq3ZFGV3wIIx0nPiXNHTSAQ==",
+  "classic-010": "f4qH0D+IU0gLdv2FVt2uZ6Gj21X4OnWDumO44F9VVfUHqGlLAH2m1c+nM59cFq1nXujnxV442ggsrf3eL8R8aUHSvwHztpguyc5O51RCXRH0MVItFRHp8cSWvFxo1bN1VipNdmVUUf/Y6x79NCXPcmyB6zVEkZMQ1P/foe+EWboaVbwseX8Avno91h9zhVUPOg+j2F2jVP+t6zebq3YFGV3wIIx0nPgXNHTSAQ==",
+  "classic-011": "f7G+3j/IfI8KdombEd2uqUKr21V02XWD9hKk4F9VVfUHWFDFANEj7eGzQ4ubZ0k1Qi8W39zb4qaUIx7mMQcNdQbWeXDvOVk3Ry3IBmzMHnHq9iPpQQ0uAFwUX2TGbT2WbjaKB3nTWTGp9wk9Dass1Ym5ZfYRhVRhIM3DZh4Y01ki+4Siml8APgsh0t+19FUI8jWtOF0nbPGviyNc2nYRBZqBIAaXpPY3upfqAQ==",
+  "classic-100": "f5qG0D+IU0gLdp2FVt2uZ6Gj21X6OnWD+mO44F9VVfUHqGhLAH2i089nIp1cFo1nXujnw1I42gisrf3eL4B4aYFaLwDzPrkvyc51wFRCnZH3MVItERHp8QaavFwoVbN1VioNdmXU1e7Y6w7dNSXPah2B6/XhkJMQ1P3foe9GWboaVbQseX8Avno91h9zhVUPKg2j2F3hVP+tazebq3ZlGV3wIIR0nPiXNHTSAQ==",
+  "classic-101": "f6G/3j/IfI8KdumbEd2uqUKr21V22XWDthKk4F9VVfUHWFHFANEn6+FzUombZ2k1Qi8W2dDb4qYUIx7mMUMJdcZe6XHvsXg2Ry3zIWzM3vHp9iPpRQ0uAJ4YX2SG7T2WbjbKB3lT3SCp9xkdDKsszfi5ZTa0hFRhIM/DZh7a01ki+4yiml8APgsh0t+19FUI4jetOF1lbPGvCyNc2nZxBZqBIA6XpPa3upfqAQ==",
+  "classic-110": "f+m+3j/Ibo8KdqmfEd2urUKr21V22XWDehKk4F9VVfUHeFLFANEH6+Ez04qbZ0lzQi8WWdTb4qYUIx7mE0cNdQbSeXHvOVkVRy3jJWzMnlHo9iPZIw0uABoYX2TG7T2WbhbKB3mTWSmp9wE8Dass3Yi5ZXaEhlRhAO3DZh7c21kiuwSiml8AOgsh0l+s9FUI4jatOF1xbPGvCyFc2nYxBZqBIA6XpPY3upfqAQ==",
+  "classic-111": "f9KH0D+IQUgLdt2BVt2uY6Gj21X6OnWDNmO44F9VVfUHiGtLAH2C088no55cFq0hXujnQ1Y42gisrf3eDYR8aUHWvwDztpgMyc5lxFRC3TH2MVIddxHp8YKavFxoVbN1VgoNdmUUUefY6xb8NCXPem2B67XRkpMQ9N/foe9AUboaFTwseX8Auno91p9qhVUPKgyj2F31VP+tazWbq3YlGV3wIIR0nPgXNHTSAQ==",
+  "steady-000": "f/RDBvyDjugiCnbtIxTX7ZqrIK7bJbtrXTeIs4Cm4F9VVVV/gOQoQABBzUcn5wqKHVkx7U1INCWYaQVOXNFdk8lREKUNKoLvVWkKiIwMmYakaUjuWyZLHzI8vf12jaen+4xQuZaOHFyTU4xUA+mRWcO36RROCZRSBsrIws2YGC0dVDo1eXKFkbE1CAVuTsZPJuF5u26jroDM7z+LUrvEgvBggFpBhNK/XwEO+Pti/ClU5dYI0o8hi91F5Or6u4tYkwtRl9Ccrp8g+YYMun+TT298AA==",
+  "steady-001": "f9RDBvyDwugiCnb1IxTX7bqpIK7bJbtrXTeIs4Cm4F9VVVV/gOQoQABBzUcn5wiKHVkx7U1INCWIaAVOXOFcgslRUKEuKoLvVQ0KiIwMXYakaUhmWyZLHzI8vf12Faan+4xwupaMnDyTU4xUMumRWcOU6RROCZRSBsrIws2YGC09VDo1ebKFkbE1mAVuTsZvJvF5uy6jjoDM7z/tUrvEgjBggFpBhNK/XwEK+Pti/ClU5dYI8o0hi90l4Or6u4tQkwtRl9Ccrp8g+YYMun+TT298AA==",
+  "steady-010": "f5iYsP2DjKkyCnZ1IhTX7Zonw6bbdbtrXTfoo4Sn4F9VVVV/gKU4RAB9zEcnfRAE/mG/ok1INCVAeAEPTIWFJaSKRuQ8LsP/VQkKiIyC/r4qikjmWyZLDzZ97fmvI8r8Tclwv9eeGHyVU4xUQNkfuvuV6RROCVQTFs6JcKBDrkAuUHslffOFkbE1aDzgrf5RJfF5u27inoSNf1IU5Nafhv1whBtBjNK/XwHGG8Pi/zFU5dYI6otgi9nVUIfxrWtIl0pB19Ccrp8gGr6CWX+TT298AA==",
+  "steady-011": "f7iYsP2DwKkyCnZtIhTX7bolw6bbdbtrXTfoo4Sn4F9VVVV/gKU4RAB9zEcnfRIE/mG/ok1INCVQeQEPTLWENKSKBuAfLsP/VW0KiIyCOr4qikhuWyZLDzZ97fmvu8v8TclQvNecmByVU4xUcdkfuvu26RROCVQTFs6JcKBDrkAOUHslfTOFkbE1+Dzgrf5xJeF5uy7ivoSNf1Jy5Nafhj1whBtBjNK/XwHCG8Pi/zFU5dYIyolgi9m1VIfxrWtAl0pB19Ccrp8gGr6CWX+TT298AA==",
+  "steady-100": "f5iYsP2DDKkyCnb1IhTX7Zomw6XbNbtrXTfoo4Sn4F9VVVV/gKU4RAB9zEcnfTAE/mG/ok1INCXQeQEPTIWGJKSKBuQtLsP/VQsKiIyC8r4qikjmWyZLDzJ9rfmvO8p8TMlgvNeemDyXU4xUYNkfuvuV6RROCRITFs6J9KBDrkAMUHslfb+FkbE18D3grf5RJPB5u27mrISNf1JQ5NafhrlwhBtBBNK/XwHCG8Pi/ylV5dYI+olgi9n1UofxrWtIl0pB19Ccrp8gGr6CWX+TT298AA==",
+  "steady-101": "f1ugPvyDhNguCXaZPtPW7VocTabbFTWIRTeov0OW4F9VVVV/gCvbfADRL3+pPi/Dj314Zz1U81RMmTmBr12/u0eyiJES6bKjWah7lEuauF0SBMaNY6ioE/UMsT5q09e7PUWhh1l/8GQZsLSaIMXYy6e6LmVSzgqd9fYHekN7IKMwlwo5urr1jXZE7NzYIx2ZHG6ag+CXkEP8I17xlcpYnveTvJXP5+oxvwECat8j/l1JItcMMrPuiNG12GT5owtcUDtdlxftstgglF26139xd+GfAA==",
+  "steady-110": "f3ugPvyDzNguCXYZP9PW7UocTabbVTWIRTeov0OW4F9VVVV/gCvbfADRL3+pPg/Dj314Kz1U81TEmTmBr129qkeyiJUQ6bKjWax7lEua+F0SBMYNY6ioE/UM8T5qU9Y7PUWxhll9cCQfsLQasc3Yy6e7LmVSzs6d9fYHfkN7IKMylwo5uvr1jXZE/N3YIx2pH26ag6CXkEP8I17TlcpYnnuTvJXP7+oxvwFCat8j/kVJItcMMrHuiNGV3mT5o4tUUDtdlxftstgglF26139xd+GfAA==",
+  "steady-111": "f9VDBvyDgtguCXblB13V7bKoIK3b9Z8iTzcI0pig4F9VVVV/ANQkgwD56Q610ymKHVkxfWkBpgGZCB3IPelfg8lR0JEz6bJjcUaYrMUMUYakaWwvyQICfy66nOV0DaYn+rxseqaAPzUDd8VGEumRWcPdezAHG8rUZ9JORs2YGC0Tlwo5urYXtfinBARuTsYvtdQwKSoh3ZhKzj+pUrvEQURsQ2rTKJstfwAO+Pti/BUcd9YJipenitUV4ur6u6tcUDtdl5kOitYg+YYMun/b3Us1AA=="
+};
+function cardLink(){
+  if(!publicLink())return "";
+  return "https://www.blackravenai.com/apps/circuit-quest/stop-on-gold/?via=card"+(speeds===steady?"&pace=steady":"")+"#run="+runBits();
+}
+function drawRunCard(canvas,bits,slow,logo){
+  const g=canvas.getContext("2d");
+  if(!g)throw Error("Canvas unavailable");
+  const score=bits.split("1").length-1;
+  const ink="#fff8e6",mint="#54f3cb",gold="#ffd254",lilac="#b8a5e9",bg="#100b29";
+  function box(x,y,w,h,color){
+    g.fillStyle=color;
+    g.fillRect(x,y,w,h);
+  }
+  function label(t,cx,y,px,width,color){
+    g.textAlign="center";
+    g.textBaseline="middle";
+    g.fillStyle=color;
+    g.font="700 "+px+"px Pixelify, monospace";
+    g.fillText(t,cx,y,width);
+  }
+  function glyph(rows,x,y,u,tint){
+    rows.forEach((line,j)=>{
+      for(let i=0;i<line.length;i++)if(line[i]==="#")box(x+i*u,y+j*u,u,u,tint);
+    });
+  }
+  const star=[".....#.....","....###....","....###....","###########",".#########.","..#######..","..#######..","..###.###..",".###...###.",".##.....##."];
+  const cross=["##.....##","###...###",".###.###.","..#####..","...###...","..#####..",".###.###.","###...###","##.....##"];
+  const spark=["..#..",".###.","#####",".###.","..#.."];
+  const wash=g.createRadialGradient(540,690,20,540,690,1220);
+  wash.addColorStop(0,"#352269");
+  wash.addColorStop(1,bg);
+  box(0,0,1080,1920,wash);
+  for(let y=14;y<1920;y+=32)for(let x=13;x<1080;x+=32)box(x,y,3,3,"#b49cf52b");
+  for(const [x,y,size,c] of [[98,230,10,mint],[925,312,8,gold],[35,1153,6,lilac],[983,1150,9,mint],[244,1678,6,gold],[815,1670,7,lilac]])glyph(spark,x,y,size,c);
+  g.imageSmoothingEnabled=false;
+  g.drawImage(logo,350,191,380,106);
+  label("STOP ON GOLD",540,398,96,920,gold);
+  label(["ONE HIT BEATS ME","TWO HITS BEAT ME","YOU NEED ALL 3","CAN YOU MATCH IT?"][score],540,499,66,936,ink);
+  box(102,600,876,526,"#0c0824");
+  box(94,587,876,526,"#7253ad");
+  box(100,593,864,514,"#191335");
+  label("MY RUN   /   "+(slow?"STEADY":"CLASSIC"),540,669,43,762,mint);
+  label(score+" / 3",540,823,225,700,ink);
+  Array.from(bits).forEach((v,i)=>{
+    const x=287+i*253,hit=v==="1",c=hit?gold:lilac;
+    box(x-108,957,216,102,hit?"#463026":"#2a214a");
+    box(x-108,1059,216,6,hit?"#fbaf3c":"#4c3d73");
+    glyph(hit?star:cross,x-(hit?33:27),hit?976:979,6,c);
+  });
+  label("Stop the light on the star.",540,1172,53,880,ink);
+  label("Scan to play my run",540,1240,47,788,mint);
+  // Pack every version into this page. Draw the modules at integer coordinates
+  // with a four-module quiet zone. The fragment never becomes a store parameter.
+  const raw=atob(cardCodes[(slow?"steady-":"classic-")+bits]);
+  const side=slow?41:37,size=(side+8)*8,left=540-size/2,top=1478-size/2;
+  box(left,top,size,size,"#fff");
+  for(let i=0;i<side*side;i++){
+    if(raw.charCodeAt(i>>3)&(1<<(i&7))){
+      box(left+32+(i%side)*8,top+32+Math.floor(i/side)*8,8,8,"#100b29");
+    }
+  }
+}
+const scoreCard=(()=>{
+  let revision=0,file=null,objectURL="";
+  const panel=$("runCard"),preview=$("cardPreview"),save=$("cardSave"),send=$("cardSend"),message=$("cardStatus");
+  function clear(){
+    revision++;
+    panel.open=false;
+    $("cardURL").hidden=true;
+    $("cardURL").value="";
+    panel.hidden=true;
+    file=null;
+    if(objectURL)URL.revokeObjectURL(objectURL);
+    objectURL="";
+    preview.hidden=save.hidden=send.hidden=true;
+    preview.removeAttribute("src");
+    save.removeAttribute("href");
+    save.removeAttribute("download");
+    message.textContent="";
+  }
+  function ready(){
+    clear();
+    panel.hidden=!publicLink();
+  }
+  panel.addEventListener("toggle",async()=>{
+    if(!panel.open||panel.hidden||objectURL||state!=="done")return;
+    const id=++revision,bits=runBits(),slow=speeds===steady;
+    const logo=document.querySelector("header img");
+    message.textContent="Making your scorecard…";
+    try{
+      await Promise.all([logo.decode(),document.fonts?.ready]);
+      if(id!==revision)return;
+      const canvas=document.createElement("canvas");
+      canvas.width=1080;
+      canvas.height=1920;
+      drawRunCard(canvas,bits,slow,logo);
+      const blob=await new Promise(resolve=>canvas.toBlob(resolve,"image/png"));
+      if(id!==revision)return;
+      if(!blob)throw Error("Missing PNG");
+      objectURL=URL.createObjectURL(blob);
+      preview.alt="Stop on Gold. "+(slow?"Steady":"Classic")+" pace. "+Array.from(bits,b=>b==="1"?"Hit":"Miss").join(", ")+". "+count()+" of 3. QR code for a rematch.";
+      preview.src=save.href=objectURL;
+      save.download="circuit-quest-"+(slow?"steady":"classic")+"-"+bits+".png";
+      preview.hidden=save.hidden=false;
+      message.textContent="For a Story, add the rematch link as a sticker. It carries your pace and three results.";
+      if(navigator.share&&navigator.canShare&&typeof File==="function"){
+        try{
+          file=new File([blob],save.download,{type:"image/png"});
+          send.hidden=!navigator.canShare({files:[file]});
+        }catch{file=null;}
+      }
+    }catch{
+      if(id===revision)message.textContent="Can’t make a card here. Choose Copy score or Show QR instead.";
+    }
+  });
+  $("cardCopy").addEventListener("click",async()=>{
+    const url=cardLink(),id=revision;
+    if(!url||panel.hidden||state!=="done")return;
+    try{
+      await navigator.clipboard.writeText(url);
+      if(id===revision)message.textContent="Rematch link copied.";
+    }catch{
+      if(id!==revision)return;
+      const field=$("cardURL");
+      field.value=url;
+      field.hidden=false;
+      field.focus();
+      field.select();
+      message.textContent="Copy the selected link.";
+    }
+  });
+  send.addEventListener("click",async()=>{
+    if(send.hidden||!file||state!=="done")return;
+    const id=revision;
+    try{await navigator.share({files:[file]});}
+    catch(e){if(id===revision&&e.name!=="AbortError")message.textContent="Choose Save PNG to share the card manually.";}
+  });
+  return {clear,ready};
+})();
 function scoreText(){
   const row=turns.map(hit=>hit?"🟨":"🟪").join("");
   const comparison=pairText?pairText+"\nLast run "+(runSound?"with sound":"on mute")+"\n":"";
