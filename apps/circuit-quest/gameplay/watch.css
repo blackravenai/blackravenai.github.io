@@ -29,6 +29,13 @@ nav span{color:var(--sky);font-variant-numeric:tabular-nums}
 nav a:hover,#vote button:hover{border-color:var(--sky)}
 nav a[aria-current],#vote button[aria-pressed="true"]{border-color:var(--gold);color:var(--gold)}
 .options{grid-area:options;min-width:0}
+#host{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:clamp(22px,5vw,64px);margin-top:36px;padding-top:32px;scroll-margin-top:16px}
+#host>div{min-width:0}
+#host img{width:100%;height:auto;display:block;border-radius:10px;border:1px solid var(--line)}
+#host details{margin-top:10px}
+#host label,#host [role=status]{font-size:.91rem;color:var(--mist)}
+#host textarea{display:block;width:100%;font:inherit;color:inherit;line-height:1.45;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:10px;margin:10px 0;resize:vertical}
+#host button{background:var(--gold);color:var(--ink);border:0;font:inherit;font-weight:700;padding:12px 16px;border-radius:8px;margin-right:10px}
 #vote{grid-template-columns:repeat(3,1fr);margin:18px 0 0}
 #verdict:not(:empty){color:var(--gold);border-left:3px solid;padding-left:12px}
 #copied:empty,#help:empty,#verdict:empty{margin:0}

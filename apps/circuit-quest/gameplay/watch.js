@@ -35,7 +35,7 @@
       choices.forEach(b => b.setAttribute('aria-pressed', String(b === choice)));
       const lead = {battle:'You caught it!',blink:'The LED build used the smaller one.',tie:'They differ by 170 Ω.'};
       document.querySelector('#verdict').textContent = lead[choice.value] +
-        ' Bug Hunt used 390 Ω at 0:04. The blink project used 220 Ω at 0:14.';
+        ' Bug Hunt used 390 Ω at 0:04.5. The blink project used 220 Ω at 0:14.';
     });
   }
   quiz.hidden = false;
@@ -65,4 +65,20 @@
     }
   });
   share.hidden = false;
+  for (const button of document.querySelectorAll('#host [data-copy]')) {
+    const field = document.getElementById(button.dataset.copy);
+    const notice = button.parentElement.querySelector('[role="status"]');
+    button.hidden = false;
+    button.addEventListener('click', async () => {
+      notice.textContent = '';
+      try {
+        await navigator.clipboard.writeText(field.value);
+        notice.textContent = 'Copied.';
+      } catch {
+        field.focus();
+        field.select();
+        notice.textContent = 'Text selected. Choose Copy on your device.';
+      }
+    });
+  }
 })();

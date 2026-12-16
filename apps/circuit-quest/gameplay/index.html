@@ -11,17 +11,19 @@
   <link rel="canonical" href="https://www.blackravenai.com/apps/circuit-quest/gameplay/">
   <link rel="icon" href="../assets/icon.png">
   <link rel="preload" href="../assets/pixelify.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="watch.css">
+  <link rel="stylesheet" href="watch.css?v=2">
   <meta property="og:type" content="video.other">
   <meta property="og:site_name" content="Circuit Quest">
   <meta property="og:url" content="https://www.blackravenai.com/apps/circuit-quest/gameplay/">
   <meta property="og:title" content="Spot the resistor swap | Circuit Quest">
   <meta property="og:description" content="One bug battle. One blinking LED. Which used the bigger resistor value? You have 30 seconds of gameplay to find out.">
-  <meta property="og:image" content="https://www.blackravenai.com/apps/circuit-quest/assets/bug-hunt-preview.jpg">
-  <meta property="og:image:width" content="1080">
-  <meta property="og:image:height" content="1920">
-  <meta property="og:image:alt" content="Spark Kid faces Flipwick in Circuit Quest’s pixel-art Bug Hunt.">
-  <meta name="twitter:card" content="summary">
+  <meta property="og:image" content="https://www.blackravenai.com/apps/circuit-quest/gameplay/watch-and-vote.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Spark Kid faces Flipwick beside a virtual LED build. Which resistor has the higher value?">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://www.blackravenai.com/apps/circuit-quest/gameplay/watch-and-vote.jpg">
+  <meta name="twitter:image:alt" content="Bug Hunt or the LED build? Watch both scenes for the Ω symbol.">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -44,7 +46,7 @@
     ]
   }
   </script>
-  <script src="watch.js" defer></script>
+  <script src="watch.js?v=2" defer></script>
 </head>
 <body>
   <header>
@@ -78,7 +80,7 @@
         <button type="button" value="tie">Same value</button>
       </div>
       <p id="verdict" role="status" aria-atomic="true"></p>
-      <noscript><p>Use the video controls to pause at 0:04 and 0:14. Check your answer in the transcript below.</p></noscript>
+      <noscript><p>Use the video controls to pause at 0:04.5 and 0:14. Check your answer in the transcript below.</p></noscript>
       <section aria-labelledby="install">
         <h2 id="install">Take your turn in Bug Hunt</h2>
         <p>Play free on your phone. No kit or account needed.</p>
@@ -97,6 +99,7 @@
       </section>
       <p><a href="../resistor-challenge/#blind">Three LEDs. One test each. Try Blind Build in your browser →</a></p>
       <button id="share" type="button" hidden>Challenge a friend ↗</button>
+      <p class="small"><a href="#host">Run a group vote or embed the video ↓</a></p>
       <p id="copied" role="status"></p>
       <label id="manual" hidden>Copy this challenge link<input readonly type="url" value="https://www.blackravenai.com/apps/circuit-quest/gameplay/"></label>
       <details>
@@ -110,6 +113,33 @@
       </details>
     </div>
   </main>
+  <section id="host" aria-labelledby="host-title">
+    <div>
+      <h2 id="host-title">One screen. <em>Everyone votes.</em></h2>
+      <p>Play the clip once. Have everyone hold up one finger for Bug Hunt, two for the LED build or three for a tie. Reveal both values, then switch the question to current.</p>
+      <p><a href="poll/">Open the watch party →</a></p>
+      <p><a href="Circuit-Quest-Watch-Party.html" download>Download the offline version · 3.7 MB</a></p>
+      <p class="small">Save the HTML file and open it in a desktop browser. The video, captions, text clues and answers are built in. Links and the QR code need internet. No votes are collected.</p>
+    </div>
+    <div>
+      <img src="watch-and-vote.jpg" width="1200" height="630" loading="lazy" alt="Spark Kid faces Flipwick beside a virtual LED build. Which resistor has the higher value?">
+      <p><a href="watch-and-vote.jpg" download>Download the question card · JPG</a></p>
+      <details>
+        <summary>Share in a newsletter or group chat</summary>
+        <label for="blurb">Link the card to this challenge or share the text below.</label>
+        <textarea id="blurb" readonly rows="5">Two resistors flash by in 30 seconds of Circuit Quest. Which has the higher value, the one in Bug Hunt or the one in the blinking LED build? Watch for Ω and cast your vote. https://www.blackravenai.com/apps/circuit-quest/gameplay/</textarea>
+        <button data-copy="blurb" type="button" hidden>Copy invitation</button>
+        <span role="status"></span>
+      </details>
+      <details>
+        <summary>Embed on a website or course page</summary>
+        <label for="embed">Paste into a custom HTML block that accepts iframes. For email or a site that blocks iframes, share the invitation instead.</label>
+        <textarea id="embed" spellcheck="false" readonly rows="5">&lt;iframe title="Circuit Quest watch party. Which resistor has the higher value?" src="https://www.blackravenai.com/apps/circuit-quest/gameplay/poll/" width="100%" height="820" style="border:0" loading="lazy" referrerpolicy="no-referrer" sandbox="allow-same-origin allow-popups allow-popups-to-escape-sandbox" allowfullscreen&gt;&lt;/iframe&gt;</textarea>
+        <button data-copy="embed" type="button" hidden>Copy embed code</button>
+        <span role="status"></span>
+      </details>
+    </div>
+  </section>
   <footer>Recorded on iOS · Published November 28, 2026 · <a href="https://www.youtube.com/watch?v=ax-B0FK2AqQ">Watch on YouTube</a> · <a href="../assets/circuit-quest-gameplay-overview.mp4">Open MP4</a> · <a href="../assets/circuit-quest-press.zip" download>Get the Bug Hunt clip and press kit (ZIP)</a>
     <p>Made by BlackRaven AI LLC. Your answer stays on this device. Store links include a campaign label. <a href="../">About Circuit Quest</a></p>
   </footer>
