@@ -284,6 +284,7 @@ Google Play</a>
 <p>After three rounds, pass the phone or send a challenge. To play together on separate screens, show the QR code after your last round. The link carries the pace and three hits or misses. The next player can try to beat your total or match a perfect run.</p>
 </details>
 <p style="margin:18px auto"><a href="room/">Host a sound vs. silence experiment</a></p>
+<p style="margin:18px auto"><a href="share/" target="_blank" rel="noopener noreferrer">Add the game to a site or newsletter ↗</a></p>
 <p style="margin:18px auto"><a href="club-poster.png" download>Get the club poster with QR code</a></p>
 <p style="margin:18px auto"><a href="../">Explore Circuit Quest</a></p>
 </main>
@@ -337,6 +338,8 @@ const stores=Array.from(document.querySelectorAll(".stores a"),a=>({a,base:a.hre
 // Use the exact public directory link when the browser omits the referrer.
 // Never forward the incoming URL, query or referring page.
 function arcadeLabel(){
+  // Only the two URLs supplied by the host kit use this pooled label.
+  if(location.search==="?via=host" || location.search==="?via=host&pace=steady")return "cq_gold_host";
   if(!document.referrer && location.search==="?utm_source=yokily.com")return "cq_gold_yokily";
   if(!document.referrer && location.search==="?utm_source=arcadeindex&utm_medium=referral&utm_campaign=game_na58ko&utm_content=play_external")return "cq_gold_arcade";
   try {
