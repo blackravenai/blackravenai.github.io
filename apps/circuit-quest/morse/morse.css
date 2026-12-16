@@ -75,7 +75,7 @@ summary{cursor:pointer;padding:12px 0;font-weight:600}
 #manual{width:100%;background:var(--bg);padding:8px;border:1px solid var(--edge);color:white;font-size:16px}
 footer{padding:22px 0 36px}
 @media(max-width:390px){body{font-size:.95rem;width:calc(100% - 24px)}header{padding:14px 0 18px}.console{padding:10px 10px 3px}.signal{gap:10px;grid-template-columns:5.2rem minmax(0,1fr)}button{padding-inline:6px}.app{padding:15px}.app .pair a{font-size:.87rem;padding:12px 2px}}
-@media print{header,#panel,details:not(#club),.app,footer{display:none}body{color:black;background:none}#club{display:block}#club::details-content{content-visibility:visible}#club>summary{display:none}strong,em,.paper,small,.label{color:black}}
+@media print{header,#panel,details:not(#club),.app,.share-card,footer{display:none}body{color:black;background:none}#club{display:block}#club::details-content{content-visibility:visible}#club>summary{display:none}strong,em,.paper,small,.label{color:black}}
 .tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .tiles label{padding:10px;background:var(--bg);border:1px solid var(--edge);border-radius:12px;text-align:center;font-size:.86rem;color:var(--muted)}
 .tiles select{display:block;width:100%;margin:5px 0 3px;border:1px solid var(--edge);border-radius:9px;cursor:pointer;text-align:center;background:#322554;color:var(--gold);font:normal 2rem/1.25 Pixelify,monospace;min-height:48px}
