@@ -7,7 +7,7 @@
   <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#10151e">
   <title>Pick the Resistor. Watch the Hit. | Circuit Quest</title>
-  <meta name="description" content="Try a one-question resistor challenge based on Circuit Quest’s Bug Hunt. Pick an answer, see the current, then watch the real recorded move. No app or parts needed.">
+  <meta name="description" content="Pick a resistor or play three Blind Build practice rounds. Choose the LED direction and return, test once, then compare with real Circuit Quest gameplay.">
   <link rel="canonical" href="https://www.blackravenai.com/apps/circuit-quest/resistor-challenge/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Circuit Quest">
@@ -25,7 +25,9 @@
   <meta name="twitter:image" content="https://www.blackravenai.com/apps/circuit-quest/resistor-challenge/assets/resistor-challenge-share.jpg">
   <meta name="twitter:image:alt" content="Circuit Quest free browser challenge: Which resistor lands the hit? 5 V supply, 2.1 V LED, target 5–8 mA; unselected choices 220 Ω, 390 Ω and 1 kΩ.">
   <link rel="stylesheet" href="challenge.css?v=2">
+  <link rel="stylesheet" href="blind.css">
   <script src="challenge.js?v=2" defer></script>
+  <script src="blind.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#challenge">Skip to the challenge</a>
@@ -39,6 +41,52 @@
       <p class="eyebrow">One choice · real gameplay</p>
       <h1 id="page-title">Pick the resistor.<br><span>Watch the hit.</span></h1>
       <p class="lead">A quick challenge based on Bug Hunt.<br>No app, account or parts needed.</p>
+      <a id="blind-start" href="#blind" hidden>Skip the warm-up · Play Blind Build →</a>
+      <noscript><p>For the three-round practice game, turn on JavaScript. You can still play the warm-up and check your answer here.</p></noscript>
+    </section>
+
+    <section id="blind" class="challenge-card" aria-labelledby="blind-title" hidden>
+      <header class="b-top">
+        <p id="b-level" class="eyebrow"></p>
+        <span id="b-total"></span>
+      </header>
+      <h2 id="blind-title" tabindex="-1"></h2>
+      <p class="b-muted" id="b-match" hidden></p>
+      <div class="b-stats">
+        <div id="b-lamp" aria-hidden="true"><i></i></div>
+        <div><small>Supply</small><b id="b-supply"></b></div>
+        <div><small>LED drop</small><b id="b-drop"></b></div>
+        <div><small>Target</small><b id="b-target"></b></div>
+      </div>
+      <p class="b-muted">Change your picks until you test. No hints or readings until then.</p>
+      <div id="b-tray"></div>
+      <button id="b-test" type="button" disabled>Choose all three</button>
+      <div id="b-answer" hidden>
+        <h3 id="b-verdict" tabindex="-1"></h3>
+        <p id="b-why"></p>
+        <p id="b-fix"></p>
+        <button type="button" id="b-next"></button>
+      </div>
+      <div id="b-end" hidden>
+        <h3 id="b-result" tabindex="-1"></h3>
+        <p id="b-summary"></p>
+        <p class="b-muted">The game changes the parts and targets. Can you land your next hit in Bug Hunt?</p>
+        <div id="b-stores">
+          <a id="b-ios" rel="noopener noreferrer">App Store ↗</a>
+          <a id="b-android" rel="noopener noreferrer">Google Play ↗</a>
+        </div>
+        <p class="b-muted">Free in Circuit Quest · Optional purchases</p>
+        <button type="button" id="b-copy" class="share-button">Copy a rematch</button>
+        <button type="button" id="b-reset">Play again</button>
+        <p class="b-muted" id="b-status" role="status"></p>
+        <textarea id="b-manual" hidden readonly rows="4" aria-label="Select and copy this rematch"></textarea>
+      </div>
+      <div class="b-links">
+        <button type="button" id="b-watch" hidden>Watch the recorded hit · 8 sec ▶</button>
+        <a href="#get-game">Find Blind Build in the app ↓</a>
+        <a href="#challenge">Back to the warm-up</a>
+      </div>
+      <p class="b-small">Browser practice inspired by Circuit Quest. The yellow round uses the choices from a recorded turn. This exercise does not affect your in-app progress.</p>
     </section>
 
     <section class="challenge-card" id="challenge" aria-labelledby="question-title">
@@ -62,6 +110,7 @@
       </div>
       <div id="next-step" hidden>
         <button id="play-move" type="button" aria-controls="recorded-move">Watch the hit · 8 sec <span aria-hidden="true">▶</span></button>
+        <a id="blind-after" href="#blind" hidden>Try all three choices →</a>
         <a href="#get-game">Play Bug Hunt in the app ↓</a>
       </div>
       <details class="clue">
@@ -114,6 +163,7 @@
       <p class="eyebrow">Your next move</p>
       <h2 id="download-title">Build your attack<br>in Circuit Quest.</h2>
       <p>Pick a resistor, turn the LED and close the loop. Bug Hunt is free to play. Plus is optional.</p>
+      <p id="b-route" hidden>After the welcome, open <strong>Quest → Bug Hunt</strong>. Pick a hunt and enter battle. Choose <strong>Attack → Blind Build</strong>. The first circuit move includes a practice build with its own target.</p>
       <p class="scan-instruction">Scan with your phone or choose a store.</p>
       <div class="store-links">
         <a class="store-link" href="https://apps.apple.com/app/apple-store/id6819515995?pt=128392373&amp;ct=cq_resistor_challenge&amp;mt=8"><img src="assets/scan-ios.png" width="180" height="180" alt="" loading="lazy"><span>Get it on the App Store <span aria-hidden="true">↗</span></span></a>

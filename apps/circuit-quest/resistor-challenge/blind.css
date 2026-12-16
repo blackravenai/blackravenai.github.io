@@ -1,0 +1,51 @@
+#blind-start{display:inline-flex;align-items:center;min-height:46px;padding:9px 14px;margin:0 0 18px;font-size:.94rem;font-weight:700;border:1px solid #8370b1;border-radius:10px;background:#231d38;text-decoration:none;color:#e2d4ff}
+#blind-start:hover{background:#352b51}
+.intro .lead{margin-bottom:12px}
+.intro .lead[hidden]+#blind-start{margin:0}
+#blind{--violet:#c4acff;scroll-margin:12px;overflow-wrap:anywhere;color:var(--ink);background:linear-gradient(140deg,#231d3b,#161c2c 64%);border-color:#625787}
+#blind h2,#blind h3{margin:0;line-height:1.2;letter-spacing:-.025em}
+#blind h2{font-size:clamp(1.35rem,5.3vw,1.83rem)}
+#blind h3{font-size:1.34rem;color:var(--gold)}
+#blind .b-top,#blind .b-links,#b-stores{display:flex;align-items:center;justify-content:space-between;gap:5px 14px;flex-wrap:wrap}
+#blind .b-top{margin-bottom:11px;font:bold .81rem ui-monospace,monospace}
+#blind .b-top p{margin:0}
+#blind p{margin:10px 0;line-height:1.45}
+#blind .b-muted,#blind .b-small{font-size:.89rem;color:var(--muted)}
+#blind .b-small{font-size:.78rem;margin:3px 0 0}
+#blind #b-match{font-weight:bold;color:var(--gold)}
+#blind .b-stats{display:grid;grid-template-columns:auto 1fr 1fr 1.3fr;align-items:center;gap:10px;background:#0f1222;border-radius:10px;padding:12px;margin:15px 0 10px}
+#blind .b-stats small{display:block;color:var(--muted);font-size:.76rem}
+#blind .b-stats b{display:block;font-size:clamp(.96rem,4vw,1.28rem)}
+#blind .b-stats div:last-child b{color:var(--gold)}
+#b-lamp{display:grid;place-items:center;width:40px}
+#b-lamp i{display:block;width:22px;height:24px;border:3px solid currentColor;border-radius:12px 12px 2px 2px;position:relative;margin-bottom:11px;background:#252338}
+#b-lamp i:before,#b-lamp i:after{content:"";position:absolute;background:currentColor}
+#b-lamp i:after{height:4px;bottom:-3px;left:-6px;width:28px}
+#b-lamp i:before{width:3px;height:10px;bottom:-13px;left:2px;box-shadow:9px 0 currentColor}
+#b-lamp.on i{background:currentColor;box-shadow:0 0 18px currentColor}
+#blind fieldset{border:0;min-inline-size:0;padding:0;margin:14px 0}
+#blind legend{font-weight:bold;padding:0;margin-bottom:6px;font-size:.94rem}
+.b-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.b-options label{display:flex;align-items:center;justify-content:center;gap:7px;font-size:.96rem;padding:9px 5px;min-height:48px;cursor:pointer;border:2px solid #65718a;background:#121827;border-radius:9px;font-weight:bold;line-height:1.2}
+.b-options label:focus-within{outline:3px solid var(--mint);outline-offset:2px}
+.b-options label.chosen{color:#ffeba4;background:#40334a;border-color:var(--gold)}
+.b-options input{margin:0;accent-color:var(--gold);width:16px;height:16px;flex:none}
+#blind fieldset:disabled label{cursor:default}
+#blind fieldset:disabled label:not(.chosen){color:var(--muted);border-color:var(--line)}
+#b-test,#b-next,#b-stores a{display:flex;align-items:center;justify-content:center;width:100%;min-height:48px;border:0;background:var(--gold);color:#171322;font-weight:800;border-radius:9px;padding:12px}
+#b-test:disabled{cursor:default;background:#34374f;color:#e2dff3}
+#b-answer{padding:16px 0 0;border-top:2px dashed #645c80}
+#b-answer h3[data-hit="yes"],#blind #b-result{color:var(--mint)}
+#b-stores{gap:8px;margin-top:14px}
+#b-stores a{flex:1 1 7.5rem;background:var(--mint);text-align:center;text-decoration:none;font-size:.92rem}
+#b-reset,#b-watch{border:0;background:none;color:var(--mint);padding:0;min-height:44px;text-decoration:underline;text-underline-offset:4px}
+#b-reset{margin-left:10px}
+#blind .b-links{justify-content:start;margin-top:8px;font-size:.91rem}
+#blind .b-links a{display:inline-flex;align-items:center;min-height:44px}
+#b-manual{width:100%;color:var(--ink);padding:8px;background:var(--bg);border:1px solid var(--mint);border-radius:8px}
+#b-status:empty{display:none}
+#blind [tabindex="-1"]{scroll-margin:18px}
+#blind [tabindex="-1"]:focus-visible{outline:2px solid var(--mint);outline-offset:3px}
+@media(min-width:600px){#b-tray fieldset:first-child .b-options{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:420px){#blind{padding:15px 12px}.b-options label{font-size:.87rem;gap:5px}#blind .b-stats{gap:6px;padding:10px 7px}#b-lamp{width:32px}#blind .b-stats small{font-size:.7rem}#blind .b-stats b{font-size:.94rem}}
+@media(max-width:340px){#blind .b-stats{grid-template-columns:1fr 1fr 1.25fr}#b-lamp{display:none}}
