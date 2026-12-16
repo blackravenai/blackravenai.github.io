@@ -19,8 +19,8 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://www.blackravenai.com/apps/circuit-quest/breadboard-basics/beep/beep.png">
 <link rel="icon" href="../../assets/icon.png">
-<link rel="stylesheet" href="beep.css?v=text1">
-<script src="beep.js?v=text1" defer></script>
+<link rel="stylesheet" href="beep.css?v=probe1">
+<script src="beep.js?v=probe1" defer></script>
 <style>.kit-seller{margin:1.5em 0 0;font-size:.94em}.kit-seller a{display:flex;align-items:center;width:fit-content;min-height:44px;padding-block:5px}@media print{.kit-seller{display:none}}</style>
 </head>
 <body>
@@ -46,6 +46,7 @@
 </div>
 </div>
 <div class="meter" aria-live="polite" aria-atomic="true">
+<p id="trial" class="eyebrow" hidden></p>
 <div class="screen"><span id="pair">e9 + f9</span><span class="indicator" id="reading">?</span></div>
 <p id="why">The holes are neighbors. Is there metal between them?</p>
 <ul id="connections" hidden></ul>
@@ -58,6 +59,10 @@
 <div class="actions" role="group" aria-label="Which probe to move">
 <button id="a" aria-pressed="false">A</button><button id="b" aria-pressed="true">B</button>
 </div>
+</div>
+<div id="compare" hidden>
+<p id="compare-hint"></p>
+<button type="button" id="compare-next"></button>
 </div>
 <div class="extras">
 <label><input type="checkbox" id="sound"> Sound</label>

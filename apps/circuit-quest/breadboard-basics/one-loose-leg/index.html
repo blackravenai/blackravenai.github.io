@@ -59,11 +59,13 @@ button{font-size:1.1rem;border:1px solid var(--line);border-radius:12px;backgrou
 .pick b{background:var(--gold);color:var(--hole);font-size:.9rem;display:inline-grid;place-items:center;width:1.45em;height:1.45em;border-radius:50%}
 button:hover,button[aria-pressed=true]{border-color:var(--gold);color:var(--gold)}
 button[aria-pressed=true]{box-shadow:inset 0 0 0 1px var(--gold)}
-button:focus-visible,summary:focus-visible{outline:3px solid var(--blue);outline-offset:4px}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--blue);outline-offset:4px}
 #feedback{min-height:7em;padding:13px 15px;background:var(--panel);border-left:3px solid var(--blue);border-radius:2px 9px 9px 2px}
 #feedback strong{color:var(--mint)}
 #feedback p{margin:4px 0 0;font-size:.95rem}
 .bar{margin-top:8px}
+#compare{margin:12px 0 0;font-size:.94rem;color:var(--quiet)}
+#compare a{display:inline-flex;align-items:center;min-height:44px;color:var(--mint);font-weight:700;text-underline-offset:4px}
 .util{padding:4px 0;border:0;background:none;color:var(--quiet);font:600 .92rem system-ui,sans-serif;min-height:44px;text-decoration:underline;text-underline-offset:4px}
 details,footer{border-top:1px solid var(--line);padding-top:14px}
 summary{cursor:pointer;font-weight:650;color:var(--mint);min-height:40px}
@@ -86,7 +88,7 @@ footer{margin-top:15px;font-size:.81rem;color:var(--quiet)}
  .split{display:block;margin:7pt 0}
  h1{font-size:22pt;margin:5pt 0}.route{width:220pt;margin:6pt 0}
  figure{width:280pt;max-width:100%;margin:10pt auto}
- .pick,.bar,#feedback,details,noscript,.spot,.mark img{display:none}
+ .pick,.bar,#feedback,#compare,details,noscript,.spot,.mark img{display:none}
  .mark::before{content:"Circuit Quest"}
  .trace .track,#lead{opacity:0}.connected .target{opacity:1}
  .paper,#printkey{display:block}.paper{margin:8pt 0}
@@ -154,6 +156,7 @@ footer{margin-top:15px;font-size:.81rem;color:var(--quiet)}
    <button type="button" aria-pressed="false" data-pick="g11"><b>3</b>g11</button>
   </div>
   <div id="feedback" role="status" aria-atomic="true"><strong>Trace it with your finger.</strong><p>Start at X. Follow R1 to b9. Which strip connects that hole to the first leg of R2?</p></div>
+  <p id="compare" hidden>Take the resistors out. Leave one probe at Y (a11). Which holes still connect? <br><a href="https://www.blackravenai.com/apps/circuit-quest/breadboard-basics/beep/#a11-g11" rel="noreferrer">Try three virtual meter readings online →</a></p>
   <div class="bar"><button class="util" id="again" type="button">Reset for the next player</button><button class="util" id="print" type="button">Print puzzle</button></div>
   <p class="paper"><strong>Circle one</strong>　 1. e9　　 2. e11　　 3. g11</p>
   <p class="paper">Trace the path from X to Y. Which two holes join R1 to R2? ___________________</p>
@@ -189,6 +192,7 @@ function show(pick){
  wire.setAttribute('d','M372 162'+path);
  feedback.querySelector('strong').textContent=message;
  feedback.querySelector('p').textContent=hint;
+ document.getElementById('compare').hidden=pick!=='e11';
 }
 for(const dot of board.querySelectorAll('[data-hole]')){
  dot.addEventListener('click',()=>show(dot.dataset.hole));
