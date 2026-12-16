@@ -32,6 +32,19 @@
 }
 @media(max-width:360px){.hunt-section{padding:20px}.hunt-copy .button{padding-inline:14px}}
 .scan-link,.scan-prompt,.scan-code{display:none}
+.start-section>div{min-width:0}
+.mission-sample{padding:clamp(15px,3vw,24px);border:1px solid var(--line);border-radius:12px;background:var(--panel);margin:0 0 24px}
+.mission-sample h4{font-size:1.25rem;line-height:1.24;margin:0 0 12px}
+.mission-sample p{margin:0 0 12px;color:var(--muted)}
+.mission-sample .eyebrow{font-size:.74rem;margin:0 0 8px;color:var(--cyan)}
+.mission-sample summary{cursor:pointer;list-style:none;font-weight:500;color:var(--yellow)}
+.mission-sample summary::-webkit-details-marker{display:none}
+.mission-sample summary span{display:block;line-height:1.45;padding-bottom:13px}
+.mission-sample summary img{width:100%;border-radius:6px;margin-bottom:13px}
+.mission-sample details:not([open]) .gate-after,.mission-sample details[open] .gate-before{display:none}
+.mission-sample small{display:block;font-size:.8rem;line-height:1.5;color:var(--muted)}
+.mission-stores{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 14px}
+.mission-stores .button{min-height:46px;flex:1 0 118px;margin:0;padding:10px 8px;font-size:.94rem;text-align:center}
 @media(min-width:960px) and (hover:hover){
   .scan-link{display:inline-flex;align-items:center;gap:8px;color:var(--cyan)}
   .download-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;max-width:490px}
