@@ -7,6 +7,22 @@
   const math = document.getElementById('feedback-math');
   const explanation = document.getElementById('feedback-explanation');
   const options = new Set([220, 390, 1000]);
+  const nextStep = document.getElementById('next-step');
+  const move = document.getElementById('recorded-move');
+  const clip = move.querySelector('video');
+  const note = document.getElementById('player-note');
+  document.getElementById('play-move').addEventListener('click', () => {
+    move.open = true;
+    note.hidden = true;
+    clip.focus({preventScroll: true});
+    clip.scrollIntoView({behavior: 'instant', block: 'center'});
+    if (clip.ended) clip.currentTime = 0;
+    clip.play().catch(() => { note.hidden = false; });
+  });
+  clip.addEventListener('playing', () => { note.hidden = true; });
+  move.addEventListener('toggle', () => {
+    if (!move.open && !clip.paused) clip.pause();
+  });
 
   buttons.forEach(button => {
     button.addEventListener('click', () => {
@@ -19,12 +35,13 @@
       title.textContent = current.toFixed(1) + ' mA — ' + verdict + ' this target.';
       math.textContent = '1,000 × (5 − 2.1) ÷ ' + resistance.toLocaleString('en-US') + ' = ' + current.toFixed(1) + ' mA';
       explanation.textContent = verdict === 'inside'
-        ? '390 Ω fits among these choices. Open “Watch the recorded move” below to see the full in-app action.'
+        ? '390 Ω fits. Watch the player place the LED. Which leg faces the resistor?'
         : verdict === 'above'
           ? 'More resistance lowers the current. Try another choice, or reveal the answers.'
           : 'Less resistance raises the current. Try another choice, or reveal the answers.';
       math.hidden = false;
       explanation.hidden = false;
+      nextStep.hidden = verdict !== 'inside';
     });
   });
   choices.hidden = false;
