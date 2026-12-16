@@ -98,6 +98,19 @@ summary{cursor:pointer;font-weight:bold;padding:5px 0}
 footer{padding:23px 0 34px;flex-wrap:wrap}
 @media(max-width:355px){body{padding:0 11px}.scope{padding:11px}.device{padding-inline:5px}.strip{font-size:.74rem}.strip span:last-child{font-size:.9rem}}
 @media print{.actions,#fix,footer{display:none}*{print-color-adjust:exact}.scope,.pair,.launch{break-inside:avoid}}
+
+#cards{border-top:1px solid var(--line);padding:23px 0 14px;margin-top:24px;scroll-margin-top:18px}
+#cards .formats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(235px,100%),1fr));gap:10px;margin:14px 0 18px}
+.formats a{background:var(--panel);border:1px solid var(--line);padding:12px 14px;border-radius:12px;text-decoration:none;color:var(--mint);line-height:1.3}
+.formats a:hover{border-color:var(--mint)}
+.formats b{font-size:1.03rem}
+.formats span{font-size:.84rem;color:var(--mist);display:block;margin-top:5px}
+#cards button{color:var(--ink);background:var(--blue);font-weight:700}
+#cards .row{justify-content:flex-start;flex-wrap:wrap;margin-top:12px}
+#cards textarea{font:inherit;font-size:.94rem;background:var(--panel);color:inherit;display:block;width:100%;border-radius:8px;min-height:136px;margin-top:12px;padding:10px}
+#cards output{color:var(--mint);display:block;font-size:.9rem}
+#cards output:not(:empty){margin-top:10px}
+@media print{#cards{display:none}}
 </style>
 </head>
 <body>
@@ -151,7 +164,7 @@ footer{padding:23px 0 34px;flex-wrap:wrap}
 <p><strong>B.</strong> The chip’s internal resistor pulls D2 up. A press connects D2 to ground. Use <code>pinMode(2, INPUT_PULLUP)</code> and test for <code>LOW</code>.</p>
 <p>Arduino examples · <a href="https://docs.arduino.cc/built-in-examples/digital/Button/">Button</a> and <a href="https://docs.arduino.cc/built-in-examples/digital/InputPullupSerial/">Input Pull-up Serial</a></p>
 </details>
-<p class="small">Playing with a group? <a href="question.png" download>Save the question card</a>.</p>
+<p class="small">Playing with a group? <a href="question.png" download>Save the question card</a> or <a href="#cards">get 12 practice cards</a>.</p>
 <details>
 <summary>One tap counts twice. Is that floating?</summary>
 <p>Look at the timing. A pin with no defined idle level can drift while untouched. Several quick changes right as a switch closes or opens can be <strong>contact bounce</strong>. A pull resistor sets the idle level. Debouncing filters out brief extra changes.</p>
@@ -163,6 +176,26 @@ footer{padding:23px 0 34px;flex-wrap:wrap}
 <p>Open <strong>Button-Controlled Light</strong> in Circuit Quest. Run the virtual build and press the button. Can you find the line that turns a zero into light?</p>
 <div class="stores"><a href="https://apps.apple.com/app/apple-store/id6819515995?pt=128392373&amp;ct=cq_haunted_button&amp;mt=8">App Store<span>iPhone &amp; iPad</span></a><a href="https://play.google.com/store/apps/details?id=com.blackravenai.circuitquest&amp;referrer=utm_source%3Dcircuitquest%26utm_medium%3Dweb%26utm_campaign%3Dcq_haunted_button">Google Play<span>Android</span></a></div>
 <p class="small">Start free with the simulator and Bug Hunt. No kit or account required. Optional Plus subscription. <a href="../#plus">Compare features by device</a>.</p>
+</section>
+<section id="cards" aria-labelledby="cardTitle">
+<p class="tag">Study solo or lead a class</p>
+<h2 id="cardTitle">Who pressed that?</h2>
+<p>Try 12 short puzzles. Tell a ghost press from a double tap, read a pin and fix an LED that lights at the wrong time.</p>
+<div class="formats">
+<a href="https://github.com/blackravenai/circuit-quest-breadboard-lab/releases/download/v1.2.0/Who-Pressed-That.html" rel="noreferrer"><b>Get the offline game ↓</b><span>HTML · Review misses or print a round</span></a>
+<a href="https://github.com/blackravenai/circuit-quest-breadboard-lab/releases/download/v1.2.0/Who-Pressed-That.apkg" rel="noreferrer"><b>Get the Anki deck ↓</b><span>APKG · 12 cards with explanations</span></a>
+</div>
+<details id="imports">
+<summary>Copy into Blooket or Quizlet</summary>
+<p>Each set includes the answers. Preview the 12 pairs in a private set before sharing. We checked the files locally. The hosted imports are untested.</p>
+<p><strong>Blooket</strong> · Choose Quizlet Import. Paste the pairs with answers on the left and questions on the right. The first answer is “Floating”.</p>
+<div class="row"><button data-deck="Blooket" type="button" hidden>Copy for Blooket</button><a href="https://github.com/blackravenai/circuit-quest-breadboard-lab/releases/download/v1.2.0/Who-Pressed-That-Blooket.txt" rel="noreferrer">Answer first · TXT</a></div>
+<p><strong>Quizlet</strong> · On the website choose Import. Pick a tab between sides and a new line between cards. Each question comes first.</p>
+<div class="row"><button data-deck="Quizlet" type="button" hidden>Copy for Quizlet</button><a href="https://github.com/blackravenai/circuit-quest-breadboard-lab/releases/download/v1.2.0/Who-Pressed-That-Quizlet.txt" rel="noreferrer">Question first · TXT</a></div>
+<output id="pairsStatus" role="status" aria-live="polite"></output>
+<textarea id="pairSelection" aria-label="Study set to copy" hidden readonly></textarea>
+</details>
+<p class="small"><a href="https://github.com/blackravenai/circuit-quest-breadboard-lab/tree/v1.2.0/haunted-button" rel="noreferrer">Read the five-minute host guide</a> · <a href="#build">Try the build in Circuit Quest ↑</a></p>
 </section>
 </main>
 <footer><a href="../circuit-detective/">Try Circuit Detective →</a><a href="../">About Circuit Quest</a><span>By BlackRaven AI LLC</span></footer>
@@ -215,6 +248,37 @@ el('share').onclick=async()=>{
   catch(e){msg.textContent=text+' '+url}
   msg.hidden=false;
 };
+
+(() => {
+  const cards = [["A switch is open. Its input has no pull resistor or other connection. What is that state called?", "Floating", "There is no defined idle level. The pin can return either value, even if it looks steady for a while."], ["What can give a disconnected digital input a defined idle level instead of letting it float?", "A pull-up or pull-down", "An internal or external pull resistor gives the input a default reading while the switch is open."], ["A 5 V Uno button closes to +5 V. With a pull-down, what does the released input read?", "LOW", "The open switch disconnects +5 V. The pull-down links the input to ground."], ["An input has a pull-up and a button to ground. What does it read while released?", "HIGH", "The open switch disconnects ground. The pull-up holds the input high."], ["A button closes to +5 V on a 5 V Uno with a pull-down. Read idle, pressed, released in order.", "0 → 1 → 0", "The button overrides the pull-down during a press. Zero is LOW and one is HIGH."], ["A button connects an INPUT_PULLUP pin to ground. Read idle, pressed, released in order.", "1 → 0 → 1", "The built-in resistor holds the input high at rest. Pressing connects it to ground."], ["Which Arduino pin mode switches on the built-in pull-up resistor?", "INPUT_PULLUP", "For digital pin 2, use pinMode(2, INPUT_PULLUP). A button to ground can now register a press as LOW."], ["Button to ground on pin 2 with INPUT_PULLUP. Which code test is true during a press?", "digitalRead(2) == LOW", "Grounding pin 2 produces a zero. Comparing that reading with LOW turns it into a true pressed flag."], ["Button to ground with INPUT_PULLUP. Code lights an LED on a HIGH input. When will it glow?", "While released", "The test is backwards for a press. Change the test to LOW to light the LED while the button is down."], ["A closes to 5 V with a pull-down. B closes to ground with a pull-up. On a 5 V Uno, press both. Read A and B.", "A = 1 and B = 0", "The readings are opposite. Both LEDs can still turn on if each program tests for its own pressed state."], ["An idle pin is stable. Its signal flickers as the switch closes. Which contact fault fits?", "Contact bounce", "The contacts can briefly separate and reconnect during one physical tap. A floating pin can drift even while untouched."], ["One tap counts twice because the contacts bounce. Which technique filters the extra changes?", "Debouncing", "Wait for the new reading to settle before accepting the transition. The pull resistor has a different job, setting the idle level."]];
+  const result = document.getElementById('pairsStatus');
+  const manual = document.getElementById('pairSelection');
+  const buttons = [...document.querySelectorAll('[data-deck]')];
+  for (const button of buttons) {
+    button.hidden = false;
+    button.addEventListener('click', async () => {
+      const target = button.dataset.deck;
+      const data = cards.map(([q, a, why]) =>
+        target === 'Blooket' ? a + '\t' + q : q + '\t' + a + '. ' + why
+      ).join('\n');
+      manual.hidden = true;
+      result.textContent = '';
+      buttons.forEach(b => b.disabled = true);
+      try {
+        await navigator.clipboard.writeText(data);
+        result.textContent = 'Copied 12 pairs for ' + target + '.';
+      } catch {
+        manual.value = data;
+        manual.hidden = false;
+        manual.focus();
+        manual.select();
+        result.textContent = target + ' text selected. Choose Copy on your device.';
+      } finally {
+        buttons.forEach(b => b.disabled = false);
+      }
+    });
+  }
+})();
 </script>
 </body>
 </html>
