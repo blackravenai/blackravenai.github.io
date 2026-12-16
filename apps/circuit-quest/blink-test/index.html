@@ -20,6 +20,7 @@
 <link rel="icon" href="../assets/icon.png">
 <link rel="stylesheet" href="blink.css">
 <script defer src="blink.js"></script>
+<script defer src="build.js"></script>
 </head>
 <body>
 <header><a href="../"><img src="../resistor-challenge/circuit-quest-pixel-wordmark.png" alt="Circuit Quest" width="126" height="35"></a><a href="#lab">Lab notes</a><a href="#app">Get the app</a></header>
@@ -47,14 +48,28 @@
 <p id="timesB"></p>
 </div>
 <div id="result" role="status" aria-atomic="true"></div>
-<div id="advance" hidden><button class="go" id="next">Next round →</button> <a href="../hold-the-light/">Fix the sketch ↗</a></div>
+<div id="advance" hidden><button class="go" id="next">Next round →</button> <a href="#build">Run both LEDs in the app ↓</a></div>
 </div>
 <div class="share"><span>Two players? Vote at the same time before either of you taps.</span><button hidden id="copy">Copy challenge</button></div>
 <p id="notice" role="status"></p><input id="manual" aria-label="Puzzle link" readonly hidden>
 </section>
-<aside id="app"><div><p class="tag">In Circuit Quest</p><h2>Can you fix the blink?</h2>
-<p>Open <strong>Hub → Playground → Tweak Quests</strong>. In <strong>Hold the light</strong>, edit the sketch until pin 13 stays on for two seconds.</p></div>
+<section id="build" aria-labelledby="build-title" tabindex="-1">
+<aside id="app"><div><p class="tag">Twin Blinks · Circuit Quest</p><h2 id="build-title">Can you reverse the result?</h2>
+<p>Take round one into the simulator. This time A is the red LED and B is green. Swap the short and long flashes without moving a wire.</p></div>
 <div class="stores"><a href="https://apps.apple.com/app/apple-store/id6819515995?pt=128392373&amp;ct=cq_blink_test&amp;mt=8">App Store ↗</a><a href="https://play.google.com/store/apps/details?id=com.blackravenai.circuitquest&amp;referrer=utm_source%3Dcircuitquest%26utm_medium%3Dweb%26utm_campaign%3Dcq_blink_test">Google Play ↗</a><small>Free to start · Optional Plus</small></div></aside>
+<div class="kit">
+<div class="take"><a id="save-build" href="twin-blinks.ohm.json" download="twin-blinks.ohm.json">Save build file ↓</a><button id="copy-build" type="button" hidden>Copy build</button></div>
+<p id="build-state" role="status"></p>
+<textarea id="build-text" aria-label="Twin Blinks build to copy" rows="4" readonly hidden></textarea>
+<ol>
+<li>Save the file or copy the build. In Circuit Quest, open <strong>Workbench → Import</strong>. Choose the file or paste the build, then tap <strong>Add to your builds</strong>.</li>
+<li>Choose <strong>Open designer → Test → My code</strong>, then <strong>Run simulation</strong>. Which LED goes dark first?</li>
+<li>Swap <strong>13</strong> and <strong>12</strong> in the two <code>const int</code> lines. Run it again. Does the number of blinks per minute change?</li>
+</ol>
+<details><summary>Check your prediction</summary><p>The red LED goes dark first. After the swap, the green one does. Both still blink 24 times a minute because none of the delays changed.</p></details>
+<p class="hint">Prefer one LED? Try <strong>Hub → Playground → Tweak Quests → Hold the light</strong> in the app, or <a href="../hold-the-light/">fix the sketch in your browser</a>.</p>
+</div>
+</section>
 <section id="lab" aria-labelledby="lab-title">
 <p class="tag">Lab notes · Logic analyzer practice</p>
 <h2 id="lab-title">Why counting flashes misses the bug</h2>
