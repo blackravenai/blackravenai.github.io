@@ -26,6 +26,8 @@ SITE = {'@type': 'WebSite', '@id': ORIGIN + '/#website', 'url': ORIGIN + '/',
         'publisher': {'@id': ORGANIZATION['@id']}}
 IMAGES = {
     'circuit-quest': 'Circuit Quest electronics learning app, with an actual circuit puzzle and free iPhone and iPad availability.',
+    'circuit-quest-breadboard': 'Move one leg. Same circuit? A Circuit Quest breadboard shows a resistor at e9 and e12. Would moving e9 to a9 change its connections?',
+    'circuit-quest-play': 'Circuit Quest shows an LED build and a Bug Hunt battle. Free to start on Android, iPhone and iPad with optional Plus.',
     'studio': 'BlackRaven raven symbol with Make something matter, software, design and AI.',
     'squeezy-fish': 'Squeezy Fish ocean survival gameplay by BlackRaven.',
     'doodlegs': 'DoodleLegs draw-and-run gameplay by BlackRaven.',
