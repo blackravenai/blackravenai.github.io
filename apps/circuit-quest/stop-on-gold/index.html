@@ -161,6 +161,22 @@ h1 span{color:var(--gold);text-shadow:0 4px #815022}
 #soundScore{color:var(--ink);font:700 .9rem/1.55 var(--mono);white-space:pre-line}
 #swapSound{font-size:.87rem;color:var(--mint);font-weight:650;min-height:44px;text-decoration:underline;text-underline-offset:4px}
 #nextGame{display:flex;align-items:center;justify-content:center;min-height:44px;color:var(--gold);font-size:.91rem;text-underline-offset:4px}
+#scoreLights{background:#181335;border:1px solid #53477c;border-radius:14px;margin:8px 0;padding:13px 10px 4px}
+#scoreLights h2{margin:0 0 9px;font-size:1.35rem}
+#scoreLights p{font-size:.88rem;color:var(--muted)}
+#scoreLights .run-stores{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+#scoreLights .secondary{text-decoration:none;flex:1 1 6.5rem;font-size:.88rem;min-width:0;overflow-wrap:anywhere}
+#scoreLights details{margin:2px 0}
+#scoreLights summary{color:var(--mint);font-weight:650;line-height:1.35;padding:13px 0}
+#scoreLights ol{text-align:left;padding:0 3px 0 21px;line-height:1.6}
+#scoreLights li{margin:6px 0}
+#scoreLights strong{color:var(--ink)}
+#scoreLights .sequence{display:flex;gap:10px;justify-content:center;margin-bottom:7px;font:700 .84rem/1.5 var(--mono)}
+.sequence span{color:#ff959c}
+.sequence .hit{color:var(--mint)}
+.sequence span:before{content:"";display:inline-block;vertical-align:1px;background:currentColor;border-radius:50%;box-shadow:0 0 8px currentColor;width:.56em;height:.56em;margin-right:5px}
+#buildText{width:100%;font:inherit;color:var(--ink);border:1px solid var(--mint);background:#100e28;border-radius:8px}
+#scoreLights #buildNote{color:var(--mint);margin:5px 0}
 #cyclone{scroll-margin-top:14px}
 .actions,.stores{display:flex;gap:10px}
 .secondary,.stores a{display:flex;flex:1;align-items:center;justify-content:center;gap:7px;border:1px solid #615592;border-radius:8px;min-height:46px;font-size:.93rem;background:#20193f;color:#f6f4ff;font-weight:650;padding:6px}
@@ -255,6 +271,33 @@ details p{max-width:360px;margin:0 auto 5px}
 </details>
 <p id="note" role="status"></p>
 <textarea hidden id="manual" rows="4" readonly aria-label="Copy this score"></textarea>
+<section id="scoreLights" hidden aria-labelledby="lightsTitle">
+<h2 id="lightsTitle">Your run in <em>lights</em></h2>
+<div class="sequence" aria-label="Round results" role="group">
+<span id="pulse0"></span><span id="pulse1"></span><span id="pulse2"></span>
+</div>
+<p>Replay your three rounds on two virtual LEDs in Circuit Quest. Then change the code.</p>
+<div class="run-stores">
+<a id="runIOS" class="secondary" rel="noopener noreferrer" aria-label="Get Circuit Quest on the App Store">App Store</a>
+<a id="runPlay" class="secondary" rel="noopener noreferrer" aria-label="Get Circuit Quest on Google Play">Google Play</a>
+</div>
+<details id="buildSteps">
+<summary>Get my free LED project</summary>
+<div class="actions">
+<a id="saveBuild" class="secondary">Save file</a>
+<button type="button" id="copyBuild" class="secondary">Copy build</button>
+</div>
+<p id="buildNote" role="status"></p>
+<textarea id="buildText" hidden rows="4" readonly aria-label="Select and copy your project"></textarea>
+<ol>
+<li>Save the file or copy the build. In Circuit Quest, open <strong>Workbench → Import</strong>.</li>
+<li>Choose the file or paste the build. Tap <strong>Add to your builds</strong>.</li>
+<li>Choose <strong>Open designer → Test → My code</strong> and tap <strong>Run simulation</strong>.</li>
+</ol>
+<p>Green means a hit. Red means a miss. After three flashes, the pattern repeats.</p>
+<p>Try changing ROUND_2 from 12 to 13 or vice versa. Which flash changes?</p>
+</details>
+</section>
 <a id="nextGame" href="#cyclone">Can you hit seven in a row in Cyclone? ↓</a>
 </div>
 <button id="pace" type="button" hidden>Try steady pace · 1 second per light</button>
@@ -383,6 +426,10 @@ function openChallenge(){
       a.rel="noopener noreferrer";
     }
   }
+  [$("runIOS"),$("runPlay")].forEach((link,i)=>{
+    link.href=stores[i].a.href;
+    if(window.self!==window.top)link.target="_blank";
+  });
   storeCodes();
 }
 function illuminate(i){
@@ -507,6 +554,64 @@ function prepareRoom(){
   qr.width=qr.height=slow?294:270;
   qr.src="data:image/png;base64,"+encoded;
 }
+// A portable project for the current player. The three results stay on this device.
+const boardTemplate={"format":"ohm.build","version":1,"catalogVersion":1,"build":{"difficulty":"starter","icon":"bulb","accent":"flux","supplyVoltage":5,"simProgram":"blink","placements":[{"ref":"UNO","partId":"arduino-uno","slot":{"surface":"free","col":0},"position":[0,0,0]},{"ref":"BB","partId":"breadboard-half","slot":{"surface":"free","col":0},"position":[0,0,0]},{"ref":"R1","partId":"resistor","slot":{"surface":"breadboard","col":10,"row":"e"},"position":[-5.5,0,0],"value":220},{"ref":"LED1","partId":"led-red","slot":{"surface":"breadboard","col":12,"row":"e"},"position":[-3.5,0,0]},{"ref":"R2","partId":"resistor","slot":{"surface":"breadboard","col":18,"row":"e"},"position":[2.5,0,0],"value":220},{"ref":"LED2","partId":"led-green","slot":{"surface":"breadboard","col":20,"row":"e"},"position":[4.5,0,0]}],"connections":[{"from":{"p":0,"pin":"D13"},"to":{"p":2,"pin":"a"},"color":"#5ac8fa","kind":"wire"},{"from":{"p":2,"pin":"b"},"to":{"p":3,"pin":"anode"},"color":"#ffc93c","kind":"wire"},{"from":{"p":3,"pin":"cathode"},"to":{"p":0,"pin":"GND"},"color":"#2b3446","kind":"wire"},{"from":{"p":0,"pin":"D12"},"to":{"p":4,"pin":"a"},"color":"#5ac8fa","kind":"wire"},{"from":{"p":4,"pin":"b"},"to":{"p":5,"pin":"anode"},"color":"#28bd80","kind":"wire"},{"from":{"p":5,"pin":"cathode"},"to":{"p":0,"pin":"GND2"},"color":"#2b3446","kind":"wire"}],"tags":["timing","led"],"estMinutes":2}};
+let buildText="", copyVersion=0;
+function clearBuild(){
+  copyVersion++;
+  buildText="";
+  $("buildSteps").open=false;
+  $("scoreLights").hidden=true;
+  $("buildNote").textContent="";
+  $("buildText").value="";
+  $("buildText").hidden=true;
+  $("saveBuild").href="#scoreLights";
+  $("saveBuild").download="";
+}
+function prepareBuild(){
+  clearBuild();
+  const bits=runBits();
+  if(!/^[01]{3}$/.test(bits))return;
+  const setup=[],flashes=[];
+  turns.forEach((hit,i)=>{
+    const label=$("pulse"+i),pin="ROUND_"+(i+1);
+    label.textContent=hit?"HIT":"MISS";
+    label.classList.toggle("hit",hit);
+    setup.push("const int "+pin+" = "+(hit?12:13)+";");
+    flashes.push("    digitalWrite("+pin+", HIGH);","    delay(600);",
+      "    digitalWrite("+pin+", LOW);","    delay(400);");
+  });
+  const code=[
+    "// Stop on Gold | Circuit Quest",
+    "// Pin 12 = green (hit). Pin 13 = red (miss).",
+    "// Change ROUND_2 to the other pin and run again.",
+    ...setup,"","void setup() {","  pinMode(12, OUTPUT);","  pinMode(13, OUTPUT);","}","",
+    "void loop() {","  while (true) {",...flashes,"    delay(2000);  // Pause before the next run.","  }","}"
+  ].join("\n");
+  const build={...boardTemplate.build,name:"Score lights "+bits,code,
+    summary:"Stop on Gold. In Test, choose My code and run the simulation. Green means a hit. Red means a miss. Three flashes, then a pause. Can you flip just the middle light?"};
+  buildText=JSON.stringify({...boardTemplate,build});
+  $("saveBuild").download="score-lights-"+bits+".ohm.json";
+  $("saveBuild").href="data:application/json;charset=utf-8,"+encodeURIComponent(buildText);
+  $("scoreLights").hidden=false;
+}
+$("copyBuild").addEventListener("click",async()=>{
+  if(state!=="done"||!buildText)return;
+  const version=++copyVersion;
+  $("buildText").hidden=true;
+  try{
+    await navigator.clipboard.writeText(buildText);
+    if(version===copyVersion)$("buildNote").textContent="Copied. Open Workbench → Import to paste it.";
+  }catch{
+    if(version!==copyVersion)return;
+    const field=$("buildText");
+    field.value=buildText;
+    field.hidden=false;
+    $("buildNote").textContent="Select all and copy this build, or save the file.";
+    field.focus();
+    field.select();
+  }
+});
 function showResults(){
   $("round").textContent="Final score";
   $("verdict").textContent=count()+" / 3";
@@ -517,6 +622,7 @@ function showResults(){
   $("swapSound").hidden=false;
   compareScores();
   prepareRoom();
+  prepareBuild();
   if(rival){
     const mine=count(), theirs=targetScore();
     const result=mine>theirs?"You win!":mine<theirs?"Try again?":mine===3?"Perfect tie!":"Tie!";
@@ -527,6 +633,7 @@ function resetRound(){
   cancelAnimationFrame(raf);
   state="ready";
   turns=[];
+  clearBuild();
   markers.forEach(m=>{m.textContent="";m.className="";});
   $("results").hidden=true;
   $("room").open=false;
