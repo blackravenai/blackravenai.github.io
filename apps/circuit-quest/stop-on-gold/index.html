@@ -173,6 +173,7 @@ h1 span{color:var(--gold);text-shadow:0 4px #815022}
 #scoreLights ol,#sharedLights ol{text-align:left;padding:0 3px 0 21px;line-height:1.6}
 #scoreLights li,#sharedLights li{margin:6px 0}
 #scoreLights strong,#sharedLights strong{color:var(--ink)}
+#passBlink{color:var(--mint);min-height:44px;display:inline-flex;align-items:center;line-height:1.35;text-underline-offset:4px;font-size:.9rem}
 #scoreLights .sequence,#sharedLights .sequence{display:flex;gap:10px;justify-content:center;margin-bottom:7px;font:700 .84rem/1.5 var(--mono)}
 .sequence span{color:#ff959c}
 .sequence .hit{color:var(--mint)}
@@ -324,6 +325,7 @@ details p{max-width:360px;margin:0 auto 5px}
 <p>Green means a hit. Red means a miss. After three flashes, the pattern repeats.</p>
 <p>Try changing ROUND_2 from 12 to 13 or vice versa. Which flash changes?</p>
 </details>
+<a id="passBlink" href="pass-the-blink/" target="_blank" rel="noopener noreferrer">Try this pattern on micro:bit or Arduino ↗</a>
 </section>
 <a id="nextGame" href="#cyclone">Can you hit seven in a row in Cyclone? ↓</a>
 </div>
@@ -640,12 +642,14 @@ const localProject=projectPanel("saveBuild","copyBuild","buildNote","buildText",
 const sharedProject=projectPanel("sharedFile","sharedCopy","sharedNote","sharedText","sharedPulse");
 function clearBuild(){
   localProject(null);
+  $("passBlink").href="pass-the-blink/";
   $("buildSteps").open=false;
   $("scoreLights").hidden=true;
 }
 function prepareBuild(){
   $("buildSteps").open=false;
   $("scoreLights").hidden=!localProject(runBits());
+  if(!$("scoreLights").hidden)$("passBlink").href="pass-the-blink/#run="+runBits();
 }
 function prepareShared(bits){
   $("sharedLights").open=false;

@@ -6,9 +6,17 @@
     <description>Short electronics puzzles for maker clubs, classrooms and curious beginners. Predict a result, test it in your browser and compare notes. No hardware needed. Made by BlackRaven AI LLC.</description>
     <language>en-us</language>
     <copyright>BlackRaven AI LLC</copyright>
-    <lastBuildDate>Wed, 16 Dec 2026 15:28:19 GMT</lastBuildDate>
+    <lastBuildDate>Wed, 16 Dec 2026 18:28:46 GMT</lastBuildDate>
     <atom:link rel="self" type="application/rss+xml" href="https://www.blackravenai.com/apps/circuit-quest/challenges.xml"/>
     <atom:link rel="hub" href="https://pubsubhubbub.appspot.com/"/>
+    <item>
+      <title>Pass the Blink. Can your partner read a three-bit message?</title>
+      <link>https://www.blackravenai.com/apps/circuit-quest/stop-on-gold/pass-the-blink/</link>
+      <guid isPermaLink="true">https://www.blackravenai.com/apps/circuit-quest/stop-on-gold/pass-the-blink/</guid>
+      <pubDate>Wed, 16 Dec 2026 18:28:46 GMT</pubDate>
+      <category>Creative coding</category>
+      <description><![CDATA[<p>Draw three dots on separate grids, first left, then right, then left. Ask a partner to tap the same message on a desk. Left means a long tap and right means a short one. Which tap changes if you move only the middle dot?</p><p>The message is 101. Move the middle dot left and all three taps become long. <a href="https://www.blackravenai.com/apps/circuit-quest/stop-on-gold/pass-the-blink/">Try another pattern</a> or use the free files for micro:bit Python, Arduino Uno R3 or Circuit Quest. The browser puzzle needs no hardware or app.</p>]]></description>
+    </item>
     <item>
       <title>Battle, build or tie? Catch two resistors in 30 seconds</title>
       <link>https://www.blackravenai.com/apps/circuit-quest/gameplay/</link>

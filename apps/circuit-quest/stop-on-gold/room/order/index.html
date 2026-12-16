@@ -154,6 +154,12 @@ button[aria-pressed=true]{border-color:var(--mint);color:#121029;background:var(
 details{margin:20px 0}
 summary{cursor:pointer;font-weight:700;padding:.6em 0;color:var(--mint)}
 details p{margin:9px 0;max-width:72ch}
+.lab{max-width:72ch;margin:8px 0 20px}
+.lab h3{font-size:1.12rem}
+.lab .tools{gap:6px 18px}
+.lab a{display:inline-flex;align-items:center;min-height:44px;overflow-wrap:anywhere;font-weight:650}
+.lab a:first-child{padding:8px 14px;border-radius:10px;background:var(--mint);color:#121029;text-decoration:none}
+.lab a:hover{text-decoration:underline}
 :focus-visible{outline:3px solid var(--gold);outline-offset:4px}
 [hidden],.paper{display:none!important}
 @media(max-width:730px){.grid{grid-template-columns:minmax(0,1fr);gap:16px}h1{font-size:clamp(2.5rem,9vw,4rem);margin:6px 0 10px}th,td{padding:6px 2px}.card{padding:12px}header img{width:118px}header{gap:10px}.tools{gap:9px}h2{font-size:1.8rem}.vote button{flex:1 1 auto;padding:9px;font-size:.97rem}}
@@ -245,9 +251,20 @@ details p{margin:9px 0;max-width:72ch}
 </div>
 <details>
 <summary>Host notes and answer key</summary>
+<section class="card lab" aria-labelledby="lab-title">
+<h3 id="lab-title">Can you make the second try lose?</h3>
+<p>Each row is one fictional player. <strong>SecondA</strong> and <strong>SecondB</strong> name the setting played second in each order. For player 2, which score came second in A? What about B?</p>
+<p>Count how many players improved in each order. Now change just one entry in SecondB. Can you make fewer than half improve without touching a score?</p>
+<div class="tools">
+<a href="https://codap.concord.org/app/?url=https://www.blackravenai.com/apps/circuit-quest/stop-on-gold/room/order/scores.csv" target="_blank" rel="noopener noreferrer">Open in CODAP ↗</a>
+<a id="csv" href="https://www.blackravenai.com/apps/circuit-quest/stop-on-gold/room/order/scores.csv" download="Circuit-Quest-Chime-Scores.csv">Download CSV</a>
+</div>
+<p class="note">If CODAP doesn’t load the six rows, download the CSV and open it in a spreadsheet.</p>
+</section>
 <p><strong>Ask for a vote before showing the order.</strong> A show of hands works. The six scores add up to 11 hits with the chime and 9 on mute. Here, 4–2 counts players, not total hits. Ask someone to trace player 2 in both versions. The numbers stay put. Only the order changes.</p>
 <p><strong>Order A.</strong> Players 1, 3, 4 and 6 heard the chime second. The other two played on mute second. All six scored higher on try two. A practice effect alone could explain that pattern.</p>
 <p><strong>Order B.</strong> Players 1, 2 and 4 heard the chime second. Now only 1, 4 and 5 improved on try two. Sound wins two of three pairs in each group. This pattern is consistent with a benefit from sound, but chance remains possible.</p>
+<p><strong>One possible edit.</strong> For player 1, switch SecondB from Chime to Mute. Now only players 4 and 5 improve. The chime still wins four pairs.</p>
 <p><strong>Counterbalancing</strong> means varying the order across people. For an even group, shuffle equal numbers of “mute first” and “chime first” cards. Have each player draw one. Keep the same device and pace for both runs. Use headphones or take turns. Keep ties separate. Count hits, not milliseconds.</p>
 <p>The puzzle works without audio or hardware. For optional live play, <a href="https://www.blackravenai.com/apps/circuit-quest/stop-on-gold/room/">open the group challenge</a>. Players can also tally instead of playing. The game links to our app with optional purchases.</p>
 <p>Further reading &nbsp; <a href="https://opentextbc.ca/researchmethods/chapter/experimental-design/" rel="noreferrer">Experimental Design · Research Methods in Psychology</a></p>
@@ -297,7 +314,13 @@ get('again').addEventListener('click',()=>{
 for(const key of ['a','b'])get(key).addEventListener('click',()=>order(key));
 get('print').hidden=get('vote').hidden=false;
 get('print').addEventListener('click',()=>window.print());
-if(location.protocol==='file:')document.querySelector('.online').hidden=true;
+if(location.protocol==='file:'){
+  document.querySelector('.online').hidden=true;
+  // Build the same CSV locally so the saved lesson needs no companion file.
+  const data=rows.map((row,i)=>[i+1,row.cells[1].textContent,row.cells[2].textContent,
+    ...['a','b'].map(order=>soundLast[order].includes(i+1)?'Chime':'Mute')].join(','));
+  get('csv').href='data:text/csv;charset=utf-8,'+encodeURIComponent(['Player,Mute,Chime,SecondA,SecondB',...data,''].join('\n'));
+}
 </script>
 </body>
 </html>

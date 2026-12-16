@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#110e22">
+<title>Pass the Blink · A three-bit LED puzzle for micro:bit and Arduino | Circuit Quest</title>
+<meta name="description" content="Decode three flashes. Pass the pattern to a friend with a micro:bit Python simulation, an Arduino Uno sketch or a Circuit Quest build. Free files and a browser puzzle.">
+<link rel="canonical" href="https://www.blackravenai.com/apps/circuit-quest/stop-on-gold/pass-the-blink/">
+<link rel="alternate" type="application/rss+xml" title="Electronics warm-ups" href="../../challenges.xml">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Pass the Blink · Can you read three flashes?">
+<meta property="og:description" content="Trade a three-bit message with a friend. Turn the same code into position, color or time. No kit needed.">
+<meta property="og:image" content="https://www.blackravenai.com/apps/circuit-quest/stop-on-gold/pass-the-blink/signals.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Circuit Quest. Pass the Blink. Three LED grids show left, right, left. Can you read the code?">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://www.blackravenai.com/apps/circuit-quest/stop-on-gold/pass-the-blink/signals.png">
+<meta property="og:url" content="https://www.blackravenai.com/apps/circuit-quest/stop-on-gold/pass-the-blink/">
+<link rel="stylesheet" href="blink.css">
+<script src="patterns.js" defer></script>
+<script src="blink.js" defer></script>
+</head>
+<body>
+<main>
+<nav><a href="../../"><img width="150" height="42" alt="Circuit Quest" src="../../resistor-challenge/circuit-quest-pixel-wordmark.png"></a><a href="../">Play Stop on Gold ↗</a></nav>
+<header><p class="tag">5-minute lab &nbsp; / &nbsp; No kit needed</p>
+<h1>Pass the <em>Blink</em></h1>
+<p class="intro">Three flashes. One secret message. Can your partner read it when you change the lights?</p></header>
+<noscript><p>For a paper round, draw left, right, left. A left dot means 1. A right dot means 0. Ask a friend to write the digits, then translate them into long, short, long. Download the files below for all eight combinations.</p></noscript>
+<section class="puzzle" id="game" aria-labelledby="question" hidden>
+<h2 id="question">What’s the three-digit code?</h2>
+<p class="key"><b>← Left = 1</b><span>Right = 0 →</span></p>
+<p class="help">Read the snapshots in order. Pick one digit below each flash.</p>
+<div class="frames" id="frames"></div>
+<p role="status" aria-live="polite" aria-atomic="true" id="reply">Choose three digits to check your answer.</p>
+<div class="actions"><button class="strong" id="again">New pattern</button><button id="share">Copy puzzle link</button></div>
+<p id="note" role="status"></p><input id="manual" aria-label="Copy puzzle address" readonly hidden>
+</section>
+<section id="make" hidden>
+<div class="tag">Your turn to send</div>
+<h2>Keep the code. Change the signal.</h2>
+<p>Choose one tool. Let a friend see the lights, hide the code and ask them to send the same message back another way.</p>
+<div class="tools">
+<details open id="phone">
+<summary>Color <span>•</span> Circuit Quest</summary>
+<div class="inside">
+<p><b>Green is 1. Red is 0.</b> Import this pattern as a two-LED project in Circuit Quest.</p>
+<div class="actions"><button class="strong" id="copy">Copy project</button><a id="save" class="button">Save file</a></div>
+<p role="status" id="clip"></p><textarea id="manualBuild" aria-label="Copy project text" rows="4" readonly hidden></textarea>
+<ol><li>Open <b>Workbench → Import</b>. Paste or select the file.</li><li>Tap <b>Add to your builds → Open designer</b>.</li><li>In <b>Test → My code</b>, tap <b>Run simulation</b>.</li></ol>
+<div class="actions"><a class="button mint" href="https://apps.apple.com/app/apple-store/id6819515995?pt=128392373&amp;ct=cq_pass_blink&amp;mt=8" rel="noreferrer">App Store ↗</a><a class="button mint" href="https://play.google.com/store/apps/details?id=com.blackravenai.circuitquest&amp;referrer=utm_source%3Dcircuitquest%26utm_medium%3Dweb%26utm_campaign%3Dcq_pass_blink" rel="noreferrer">Google Play ↗</a></div>
+<p class="small">Free project · Optional in-app purchases</p>
+<div class="transfer"><img id="qr" width="180" height="180" alt="Open this pattern on a phone"><p>Scan to move this puzzle to your phone. Open <b>Color</b> and copy the project there.</p></div>
+</div>
+</details>
+<details id="python">
+<summary>Position <span>•</span> micro:bit Python</summary>
+<div class="inside"><p><b>Left is 1. Right is 0.</b> Save any existing work in the Python editor first. Open the pattern, then press Play on the simulator.</p>
+<div class="actions"><a class="button strong" id="editor" target="_blank" rel="noopener noreferrer">Open editor ↗</a><a class="button" id="py">Save .py</a></div>
+<p class="small">The editor link carries the sample code. If it opens a blank project, import the .py file. <a target="_blank" rel="noopener noreferrer" href="https://support.microbit.org/support/solutions/articles/19000135210-python-editor-guide">Editor guide ↗</a></p>
+</div></details>
+<details id="arduino">
+<summary>Time <span>•</span> Arduino Uno R3</summary>
+<div class="inside"><p><b>Long is 1. Short is 0.</b> The built-in L LED stays on for 700 or 200 milliseconds. A new flash starts every second with an extra two-second pause between messages.</p>
+<a class="button strong" id="ino">Save Arduino sketch</a>
+<p>On a spare Uno R3 with no external circuit, open the sketch in Arduino IDE. Let the IDE create its matching folder if asked. Select the board and port. Save your previous sketch first. <b>Upload</b> replaces the program on the board.</p>
+<p class="small">Compiled for Uno R3. No physical board test. <a href="https://support.arduino.cc/hc/en-us/articles/4733418441116-Upload-a-sketch-in-Arduino-IDE" rel="noopener noreferrer" target="_blank">Upload guide ↗</a></p>
+</div></details>
+</div>
+<aside><h3>Change just the middle flash.</h3><p>In Circuit Quest, swap 12 and 13 on the <code>ROUND_2</code> line. In Python or Arduino, flip the middle digit of <code>pattern</code>. Which two flashes stay the same?</p></aside>
+</section>
+<section class="host">
+<p class="tag">For a club or classroom</p>
+<h2>One screen. Two teams.</h2>
+<p>One team calls out three directions. The other taps out the matching rhythm on the desk. Swap teams. There are eight possible messages because each of three positions has two choices.</p>
+<a class="button" href="pass-the-blink.zip" download>Get all eight patterns · ZIP ↓</a>
+<p class="small">Includes a facilitator guide, eight Python files, eight Uno sketches and eight Circuit Quest projects. No student sign-in here.</p>
+</section>
+<footer>Made by <a href="../../">Circuit Quest</a> · BlackRaven AI LLC. Independent activity. Your choices stay on this device. Share links carry only the three digits. <a href="../../#warmups">More warm-ups</a></footer>
+</main>
+</body>
+</html>

@@ -1,0 +1,7 @@
+Player,Mute,Chime,SecondA,SecondB
+1,1,2,Chime,Chime
+2,3,2,Mute,Chime
+3,0,1,Chime,Mute
+4,2,3,Chime,Chime
+5,2,1,Mute,Mute
+6,1,2,Chime,Mute
