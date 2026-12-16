@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss xmlns:atom="http://www.w3.org/2005/Atom" version="2.0">
+  <channel>
+    <title>Circuit Quest | Electronics warm-ups</title>
+    <link>https://www.blackravenai.com/apps/circuit-quest/#warmups</link>
+    <description>Short electronics puzzles for maker clubs, classrooms and curious beginners. Predict a result, test it in your browser and compare notes. No hardware needed. Made by BlackRaven AI LLC.</description>
+    <language>en-us</language>
+    <copyright>BlackRaven AI LLC</copyright>
+    <lastBuildDate>Wed, 16 Dec 2026 15:28:19 GMT</lastBuildDate>
+    <atom:link rel="self" type="application/rss+xml" href="https://www.blackravenai.com/apps/circuit-quest/challenges.xml"/>
+    <atom:link rel="hub" href="https://pubsubhubbub.appspot.com/"/>
+    <item>
+      <title>Battle, build or tie? Catch two resistors in 30 seconds</title>
+      <link>https://www.blackravenai.com/apps/circuit-quest/gameplay/</link>
+      <guid isPermaLink="true">https://www.blackravenai.com/apps/circuit-quest/gameplay/</guid>
+      <pubDate>Wed, 16 Dec 2026 14:26:09 GMT</pubDate>
+      <category>Group vote</category>
+      <description><![CDATA[<p>Ask everyone to watch for the Ω symbol. Which resistor has the higher value? Hold up one finger for Bug Hunt, two for the blinking LED or three for a tie.</p><p>Replay the clip at 4.5 seconds and 14 seconds. The two numbers differ by 170 Ω. For a second vote, ask which resistor would pass more current at the same voltage.</p><p><a href="https://www.blackravenai.com/apps/circuit-quest/gameplay/#host">Run the watch party or save it offline</a></p><p>Try Bug Hunt free in Circuit Quest. <a href="https://apps.apple.com/app/apple-store/id6819515995?pt=128392373&amp;ct=cq_challenge_feed&amp;mt=8">App Store</a> · <a href="https://play.google.com/store/apps/details?id=com.blackravenai.circuitquest&amp;referrer=utm_source%3Dcircuitquest%26utm_medium%3Drss%26utm_campaign%3Dcq_challenge_feed">Google Play</a>. Optional Plus subscription.</p>]]></description>
+    </item>
+    <item>
+      <title>One test left. Which resistor gets the red LED into range?</title>
+      <link>https://www.blackravenai.com/apps/circuit-quest/resistor-challenge/</link>
+      <guid isPermaLink="true">https://www.blackravenai.com/apps/circuit-quest/resistor-challenge/</guid>
+      <pubDate>Wed, 16 Dec 2026 12:25:16 GMT</pubDate>
+      <category>Circuit puzzle</category>
+      <description><![CDATA[<p>Your virtual supply is 3.3 V. The red LED drops 2 V. Pick a resistor for 5 to 6 mA. Would you choose 47 Ω, 220 Ω or 1.8 kΩ?</p><p>There’s 1.3 V left across the resistor. Divide by the resistance in ohms, then multiply by 1,000 to get milliamps. The red LED is round two. Can you solve all three in one try each?</p><p><a href="https://www.blackravenai.com/apps/circuit-quest/resistor-challenge/#blind">Play Blind Build</a></p>]]></description>
+    </item>
+    <item>
+      <title>Four holes, one hidden strip. Which pair connects?</title>
+      <link>https://www.blackravenai.com/apps/circuit-quest/breadboard-basics/exit-ticket/</link>
+      <guid isPermaLink="true">https://www.blackravenai.com/apps/circuit-quest/breadboard-basics/exit-ticket/</guid>
+      <pubDate>Wed, 16 Dec 2026 11:22:27 GMT</pubDate>
+      <category>Classroom quiz</category>
+      <description><![CDATA[<p>Picture a breadboard with a center gap. One probe sits in e9. Where should the other go to touch the same hidden strip? Pick f9, a9 or e10.</p><p>Sketch the metal strip before you check. Then give someone else a pair that looks connected but isn’t. The six-question quiz includes a printable version and teacher files for Moodle and Canvas.</p><p><a href="https://www.blackravenai.com/apps/circuit-quest/breadboard-basics/exit-ticket/">Take the gap quiz</a></p>]]></description>
+    </item>
+    <item>
+      <title>Do your ears beat your eyes?</title>
+      <link>https://www.blackravenai.com/apps/circuit-quest/stop-on-gold/</link>
+      <guid isPermaLink="true">https://www.blackravenai.com/apps/circuit-quest/stop-on-gold/</guid>
+      <pubDate>Wed, 16 Dec 2026 10:25:11 GMT</pubDate>
+      <category>Timing experiment</category>
+      <description><![CDATA[<p>Stop the moving light on gold. Play three rounds on mute. Keep the same pace, turn on the chime and try again.</p><p>Let a partner try sound first. Did the sound help, or did the second attempt go better both times? Compare notes before drawing a conclusion. You can also turn your three results into an editable two-LED project.</p><p><a href="https://www.blackravenai.com/apps/circuit-quest/stop-on-gold/">Play Stop on Gold</a></p><p>Open the optional LED project in Circuit Quest. <a href="https://apps.apple.com/app/apple-store/id6819515995?pt=128392373&amp;ct=cq_challenge_feed&amp;mt=8">App Store</a> · <a href="https://play.google.com/store/apps/details?id=com.blackravenai.circuitquest&amp;referrer=utm_source%3Dcircuitquest%26utm_medium%3Drss%26utm_campaign%3Dcq_challenge_feed">Google Play</a>. Free download with optional Plus.</p>]]></description>
+    </item>
+    <item>
+      <title>Two different messages. Exactly the same length.</title>
+      <link>https://www.blackravenai.com/apps/circuit-quest/morse/</link>
+      <guid isPermaLink="true">https://www.blackravenai.com/apps/circuit-quest/morse/</guid>
+      <pubDate>Wed, 16 Dec 2026 07:18:56 GMT</pubDate>
+      <category>Signal puzzle</category>
+      <description><![CDATA[<p>One light flashes CQ. The other flashes QC. Both use five dashes and three dots. Can you tell them apart without counting the total flashes?</p><p>Watch the second mark. C starts with a dash and a dot. Q starts with two dashes. Once you’ve cracked it, choose two new letters, hide them and pass the phone.</p><p><a href="https://www.blackravenai.com/apps/circuit-quest/morse/">Try the two-letter challenge</a></p>]]></description>
+    </item>
+    <item>
+      <title>Both LEDs blink 24 times a minute. Which stays lit longer?</title>
+      <link>https://www.blackravenai.com/apps/circuit-quest/blink-test/</link>
+      <guid isPermaLink="true">https://www.blackravenai.com/apps/circuit-quest/blink-test/</guid>
+      <pubDate>Wed, 16 Dec 2026 01:07:54 GMT</pubDate>
+      <category>Code puzzle</category>
+      <description><![CDATA[<p>One LED spends two seconds on and half a second off. Reverse those delays for the other LED. Would a test that only counts flashes catch the difference?</p><p>Both cycles take 2.5 seconds. A better test measures the fraction of each cycle spent on. Try sketching both signals, then compare them with the timing traces.</p><p><a href="https://www.blackravenai.com/apps/circuit-quest/blink-test/">Run the Blink Test</a></p>]]></description>
+    </item>
+  </channel>
+</rss>
