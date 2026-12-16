@@ -12,7 +12,7 @@
   <link rel="canonical" href="https://www.blackravenai.com/apps/circuit-quest/gameplay/">
   <link rel="icon" href="../assets/icon.png">
   <link rel="preload" href="../assets/pixelify.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="watch.css?v=2">
+  <link rel="stylesheet" href="watch.css?v=3">
   <meta property="og:type" content="video.other">
   <meta property="og:site_name" content="Circuit Quest">
   <meta property="og:url" content="https://www.blackravenai.com/apps/circuit-quest/gameplay/">
@@ -43,11 +43,12 @@
       {"@type":"Clip","name":"Pick the Bug Hunt resistor","startOffset":3,"endOffset":8,"url":"https://www.blackravenai.com/apps/circuit-quest/gameplay/?t=3"},
       {"@type":"Clip","name":"See the hit on Flipwick","startOffset":8,"endOffset":10,"url":"https://www.blackravenai.com/apps/circuit-quest/gameplay/?t=8"},
       {"@type":"Clip","name":"Place the breadboard resistor","startOffset":13,"endOffset":16,"url":"https://www.blackravenai.com/apps/circuit-quest/gameplay/?t=13"},
-      {"@type":"Clip","name":"Run the LED simulation","startOffset":16,"endOffset":20,"url":"https://www.blackravenai.com/apps/circuit-quest/gameplay/?t=16"}
+      {"@type":"Clip","name":"Run the LED simulation","startOffset":16,"endOffset":20,"url":"https://www.blackravenai.com/apps/circuit-quest/gameplay/?t=16"},
+      {"@type":"Clip","name":"Open the silver chest in Bug Hunt","startOffset":20,"endOffset":26,"url":"https://www.blackravenai.com/apps/circuit-quest/gameplay/?t=20"}
     ]
   }
   </script>
-  <script src="watch.js?v=2" defer></script>
+  <script src="watch.js?v=3" defer></script>
 </head>
 <body>
   <header>
@@ -56,14 +57,14 @@
   </header>
   <main>
     <div class="prompt">
-      <h1>Spot the <em>resistor swap.</em></h1>
+      <h1><span>Spot the</span> <em>resistor swap.</em></h1>
       <p>A bug battle and a blinking LED. Which uses the higher resistance?</p>
     </div>
     <div class="screen">
       <video id="movie" controls playsinline preload="metadata" width="1080" height="1920"
         aria-label="Circuit Quest gameplay, 30 seconds" poster="../assets/bug-hunt-preview.jpg">
         <source type="video/mp4" src="../assets/circuit-quest-gameplay-overview.mp4">
-        <track kind="captions" src="gameplay.en.vtt" srclang="en" label="English descriptions">
+        <track kind="captions" src="gameplay.en.vtt?v=2" srclang="en" label="English descriptions">
         <a href="../assets/circuit-quest-gameplay-overview.mp4">Open the video</a>
       </video>
       <nav aria-label="Replay a moment">
@@ -71,6 +72,7 @@
         <a href="?t=8" aria-label="See the hit on Flipwick at 8 seconds"><span>0:08</span> Hit</a>
         <a href="?t=13" aria-label="Place the breadboard resistor at 13 seconds"><span>0:13</span> Place</a>
         <a href="?t=16" aria-label="Run the LED simulation at 16 seconds"><span>0:16</span> Blink</a>
+        <a href="?t=20" aria-label="Open the silver chest at 20 seconds"><span>0:20</span> Chest</a>
       </nav>
       <p id="help" role="status"></p>
     </div>
@@ -81,10 +83,11 @@
         <button type="button" value="tie">Same value</button>
       </div>
       <p id="verdict" role="status" aria-atomic="true"></p>
+      <p class="small" id="again" hidden><a href="?t=20">Try the silver chest question →</a></p>
       <noscript><p>Use the video controls to pause at 0:04.5 and 0:14. Check your answer in the transcript below.</p></noscript>
       <section aria-labelledby="install">
         <h2 id="install">Take your turn in Bug Hunt</h2>
-        <p>Play free on your phone. No kit or account needed.</p>
+        <p id="install-note">Play free on your phone. No kit or account needed.</p>
         <div class="stores">
           <a href="https://apps.apple.com/app/apple-store/id6819515995?pt=128392373&amp;ct=cq_gameplay_watch&amp;mt=8">App Store<span>iPhone &amp; iPad</span></a>
           <a href="https://play.google.com/store/apps/details?id=com.blackravenai.circuitquest&amp;referrer=utm_source%3Dcircuitquest%26utm_medium%3Dweb%26utm_campaign%3Dcq_gameplay_watch">Google Play<span>Android</span></a>
@@ -107,10 +110,11 @@
         <summary>Read the play-by-play and answer</summary>
         <p><b>0:00–0:10</b> Spark Kid battles Flipwick. The player picks <strong>390 Ω</strong> for a yellow LED, orients the long leg toward the resistor and closes the loop. The hit at 0:08 deals 40 damage.</p>
         <p><b>0:10–0:20</b> The quest map leads to a different circuit. The build guide puts a <strong>220 Ω</strong> resistor in e9 and e12. The simulator runs the blinking LED on a virtual breadboard.</p>
-        <p><b>0:20–0:30</b> A reward chest reveals Wire Whip. The Circuit Quest logo and an App Store invitation close the video.</p>
+        <p><b>0:20–0:30</b> A silver chest reveals Wire Whip. Its blue bonus line reads +4% damage and +12% Overload per hit. The larger listed percentage is Overload. Rewards vary by hunt. The Circuit Quest logo and an App Store invitation close the video.</p>
         <p><strong>The battle wins by 170 Ω.</strong> The two scenes have different goals. The battle aims for 5–8 mA. With 5 V and a 2.1 V LED drop, 390 Ω gives about 7.4 mA. Using 220 Ω in that same battle would give about 13.2 mA and miss the target.</p>
         <a href="../resistor-challenge/">Try the battle calculation in your browser →</a>
         <p>Both LEDs blink 24 times a minute. <a href="../blink-test/">Which one stays on longer?</a></p>
+        <p>Can a button press itself? <a href="../haunted-button/">Catch the floating input and fix it two ways.</a></p>
       </details>
     </div>
   </main>

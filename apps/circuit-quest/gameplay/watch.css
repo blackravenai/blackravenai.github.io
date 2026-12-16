@@ -21,7 +21,7 @@ p{margin:10px 0 0}
 .screen{grid-area:screen;position:sticky;top:12px;min-width:0}
 video{display:block;width:100%;height:auto;aspect-ratio:9/16;outline:1px solid var(--line);border-radius:16px;box-shadow:0 16px 80px #6b3bad25}
 nav,#vote,.stores,.codes{display:grid;gap:8px}
-nav{grid-template-columns:repeat(4,1fr);margin-top:12px}
+nav{grid-template-columns:repeat(5,minmax(0,1fr));margin-top:12px}
 nav a,#vote button{display:block;color:inherit;text-align:center;font:500 .94rem/1.4 Inter,system-ui,sans-serif;text-decoration:none;padding:10px 4px;background:var(--card);border:1px solid var(--line);border-radius:9px}
 nav a{font-size:.88rem;padding:7px 2px}
 nav span,.stores span{display:block;font-size:.73rem;line-height:1.35}
@@ -76,3 +76,8 @@ footer{margin-top:32px;padding:20px 0 40px;border-top:1px solid var(--line)}
   main{grid-template-columns:310px 1fr}
   .screen{position:static}
 }
+
+nav a{min-width:0;display:grid;place-content:center;min-height:48px}
+#vote button{min-width:0;overflow-wrap:anywhere}
+#again a{display:inline-block;padding:6px 0}
+@media(max-width:365px){nav a,#vote button{font-size:.78rem}nav span{font-size:.68rem}}

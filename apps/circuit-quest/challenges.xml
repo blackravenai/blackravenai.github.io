@@ -6,9 +6,17 @@
     <description>Short electronics puzzles for maker clubs, classrooms and curious beginners. Predict a result, test it in your browser and compare notes. No hardware needed. Made by BlackRaven AI LLC.</description>
     <language>en-us</language>
     <copyright>BlackRaven AI LLC</copyright>
-    <lastBuildDate>Wed, 16 Dec 2026 18:28:46 GMT</lastBuildDate>
+    <lastBuildDate>Wed, 16 Dec 2026 20:31:35 GMT</lastBuildDate>
     <atom:link rel="self" type="application/rss+xml" href="https://www.blackravenai.com/apps/circuit-quest/challenges.xml"/>
     <atom:link rel="hub" href="https://pubsubhubbub.appspot.com/"/>
+    <item>
+      <title>Which button reads zero when pressed?</title>
+      <link>https://www.blackravenai.com/apps/circuit-quest/haunted-button/</link>
+      <guid isPermaLink="true">https://www.blackravenai.com/apps/circuit-quest/haunted-button/</guid>
+      <pubDate>Wed, 16 Dec 2026 20:31:35 GMT</pubDate>
+      <category>Digital inputs</category>
+      <description><![CDATA[<p>The light came on by itself. Before blaming the switch, check what the pin reads when nobody touches it.</p><p>Give half the room a pull-down and the other half a pull-up. Which group expects a zero when they press? <a href="https://www.blackravenai.com/apps/circuit-quest/haunted-button/">Test both buttons</a>, then explain why either one can turn on an LED. No board or app needed.</p><p><a href="https://www.blackravenai.com/apps/circuit-quest/haunted-button/question.png">Show the question card</a> before revealing the circuits.</p>]]></description>
+    </item>
     <item>
       <title>Pass the Blink. Can your partner read a three-bit message?</title>
       <link>https://www.blackravenai.com/apps/circuit-quest/stop-on-gold/pass-the-blink/</link>

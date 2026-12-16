@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#140c24">
+<meta name="color-scheme" content="dark">
+<meta name="apple-itunes-app" content="app-id=6819515995, affiliate-data=pt=128392373&amp;ct=cq_haunted_button">
+<title>Why does my Arduino button press itself? | Circuit Quest</title>
+<meta name="description" content="Fix a floating Arduino input, then compare two switches. See why pressing a button reads LOW with INPUT_PULLUP and HIGH with a pull-down. Try it without parts.">
+<link rel="canonical" href="https://www.blackravenai.com/apps/circuit-quest/haunted-button/">
+<link rel="alternate" type="application/rss+xml" title="Circuit Quest | Electronics warm-ups" href="https://www.blackravenai.com/apps/circuit-quest/challenges.xml">
+<link rel="icon" href="../assets/icon.png">
+<link rel="preload" href="../assets/pixelify.woff2" as="font" type="font/woff2" crossorigin>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Circuit Quest">
+<meta property="og:url" content="https://www.blackravenai.com/apps/circuit-quest/haunted-button/">
+<meta property="og:title" content="Two buttons. Which one reads zero when pressed?">
+<meta property="og:description" content="Catch a ghost press, then test two opposite ways to light an LED. No hardware needed.">
+<meta property="og:image" content="https://www.blackravenai.com/apps/circuit-quest/haunted-button/question.png">
+<meta property="og:image:alt" content="Two buttons. Which one reads zero when pressed?">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Two buttons. Which one reads zero when pressed?">
+<meta name="twitter:description" content="Catch a ghost press, then test two opposite ways to light an LED. No hardware needed.">
+<meta name="twitter:image" content="https://www.blackravenai.com/apps/circuit-quest/haunted-button/question.png">
+<meta name="twitter:image:alt" content="Two buttons. Which one reads zero when pressed?">
+<style>
+@font-face{font-family:Pixelify;src:url(../assets/pixelify.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Inter;src:url(/assets/fonts/inter-regular-latin.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Inter;src:url(/assets/fonts/inter-medium-latin.woff2) format("woff2");font-weight:500 800;font-display:swap}
+:root{--ink:#140c24;--mist:#d5caec;--line:#594779;--gold:#ffda60;--mint:#82f4ce;--blue:#99e8ff;--pink:#ff99ce;--panel:#25193c}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0 auto;padding:0 16px;width:min(100%,732px);font:1rem/1.5 Inter,system-ui,sans-serif;background:radial-gradient(ellipse at 50% 150px,#301b51,transparent 460px) no-repeat,var(--ink);color:#fbf7ff}
+header,footer,.row,.strip,.bar,.actions{display:flex;align-items:center;justify-content:space-between;gap:10px}
+header{padding:18px 0 14px}
+header img{width:clamp(115px,36vw,158px);height:auto;image-rendering:pixelated;display:block}
+a{color:var(--blue);text-underline-offset:4px}
+a,button,summary{touch-action:manipulation}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid white;outline-offset:4px}
+h1,h2,p{margin:0}
+h1,h2{line-height:1.08;text-wrap:balance;letter-spacing:-.03em}
+h1{font-size:clamp(1.78rem,6.55vw,2.65rem)}
+h2{font-size:clamp(1.34rem,4.9vw,1.85rem)}
+h1 span,strong,summary{color:var(--gold)}
+header a,footer,.note,details,.small{font-size:.875rem}
+p,footer,details{color:var(--mist)}
+p{margin-top:9px}
+code,.tag,.state,.lamp,.poll,.trace{font-family:ui-monospace,Menlo,monospace}
+.tag{text-transform:uppercase;font-weight:bold;letter-spacing:.11em;color:var(--mint);font-size:.72rem;margin:0 0 7px}
+code{color:var(--mint);overflow-wrap:anywhere}
+.ghost{width:clamp(58px,17vw,98px);flex:none;filter:drop-shadow(0 0 13px #bb92ff69)}
+@media(prefers-reduced-motion:no-preference){.ghost{animation:drift 2.3s ease-in-out 2 alternate}@keyframes drift{to{transform:translateY(-6px)}}}
+.scope,.launch,.device{border:1px solid var(--line);border-radius:18px;background:var(--panel)}
+.scope{margin:15px 0 24px;padding:15px}
+.strip{color:var(--pink);font-size:.8rem;font-weight:600}
+.strip span:last-child{font:700 1rem Pixelify,monospace;letter-spacing:.04em}
+.trace{margin:9px 0 10px;display:flex;align-items:center;gap:9px;font-size:.78rem;background:linear-gradient(#ccbafa0c 1px,transparent 1px),linear-gradient(90deg,#ccbafa0c 1px,transparent 1px),#130c23;background-size:15px 15px;padding:9px 12px;border-radius:10px;color:var(--pink)}
+.trace div{line-height:2.15}
+.trace svg{width:100%;min-width:0;height:48px}
+.fixed .strip,.fixed .trace{color:var(--mint)}
+button{display:block;cursor:pointer;border:1px solid var(--line);border-radius:11px;min-height:46px;font:600 .94rem/1.3 Inter,system-ui,sans-serif;padding:10px 14px;color:#faf6ff;background:#382950}
+button:active{transform:translateY(2px)}
+#fix{background:var(--gold);color:var(--ink);border:0;width:100%}
+.fixed #fix{background:#3c3057;color:#fff}
+.pair,.stores{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(8px,2.1vw,16px);margin-top:13px}
+.device{--accent:var(--blue);--shadow:#368399;width:100%;padding:13px 9px 16px;text-align:center;position:relative}
+#b{--accent:var(--mint);--shadow:#23836f}
+.device[aria-pressed=true]{border-color:var(--accent);background:linear-gradient(#3e3351,#261a3c)}
+.device span{display:block}
+.device .title{font-family:Pixelify,ui-monospace,monospace;color:var(--accent);font-size:clamp(.95rem,4.5vw,1.35rem);font-weight:500}
+.drawing{width:100%;max-width:185px;display:block;margin:6px auto 4px;color:var(--accent);font:600 14px ui-monospace,monospace}
+.drawing .closed,.device[aria-pressed=true] .open{display:none}
+.device[aria-pressed=true] .closed{display:inline}
+.drawing text{fill:currentColor}
+.drawing path{stroke:currentColor;stroke-width:2.5;fill:none;stroke-linejoin:round;stroke-linecap:round}
+.drawing circle{fill:currentColor}
+.state{font-size:clamp(.86rem,4.5vw,1.15rem)}
+.lamp{margin:5px auto 11px;font-size:.81rem;color:var(--mist)}
+.lamp:before{content:"";display:inline-block;width:10px;height:10px;margin-right:7px;border-radius:50%;border:1px solid #beacce;background:#322442}
+.device[aria-pressed=true] .lamp{color:var(--gold)}
+.device[aria-pressed=true] .lamp:before{background:var(--gold);box-shadow:0 0 14px #ffce51;border-color:#fff59b}
+.key{color:var(--ink);background:var(--accent);border-radius:10px;padding:12px 2px;box-shadow:0 5px 0 var(--shadow),0 7px 0 #100820}
+.device[aria-pressed=true] .key{box-shadow:0 1px 0 var(--shadow);transform:translateY(4px)}
+#result{color:var(--gold);margin-top:12px;line-height:1.4}
+.actions{margin:13px 0;justify-content:flex-start;flex-wrap:wrap}
+#share{color:var(--blue);flex:1}
+#sharemsg{overflow-wrap:anywhere}
+details{padding:12px 0;border-top:1px solid var(--line)}
+summary{cursor:pointer;font-weight:bold;padding:5px 0}
+.launch{padding:clamp(16px,4vw,26px);margin-top:22px;background:linear-gradient(130deg,#342051,#211538)}
+.stores a{color:var(--ink);background:var(--gold);padding:11px 4px;text-align:center;border-radius:11px;font-weight:700;text-decoration:none}
+.stores a+a{background:var(--mint)}
+.stores span{display:block;font-size:.78rem}
+.launch .small{font-size:.8rem}
+footer{padding:23px 0 34px;flex-wrap:wrap}
+@media(max-width:355px){body{padding:0 11px}.scope{padding:11px}.device{padding-inline:5px}.strip{font-size:.74rem}.strip span:last-child{font-size:.9rem}}
+@media print{.actions,#fix,footer{display:none}*{print-color-adjust:exact}.scope,.pair,.launch{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header><a href="../"><img src="../resistor-challenge/circuit-quest-pixel-wordmark.png" alt="Circuit Quest" width="583" height="163"></a><a href="../gameplay/">Bug Hunt ↗</a></header>
+<main>
+<div class="row">
+<div><p class="tag">Bug Hunt · Floatling</p><h1>Why does my Arduino button <span>press itself?</span></h1></div>
+<svg viewBox="0 0 16 16" class="ghost" role="img" aria-label="Floatling, the ghost with a loose wire" shape-rendering="crispEdges"><path d="M5 0h6v1h-6zM4 1h1v1h-1zM11 1h1v1h-1zM3 2h1v1h-1zM12 2h1v1h-1zM2 3h1v1h-1zM13 3h1v1h-1zM2 4h1v1h-1zM5 4h2v1h-2zM9 4h2v1h-2zM13 4h1v1h-1zM2 5h1v1h-1zM5 5h1v1h-1zM9 5h1v1h-1zM13 5h1v1h-1zM2 6h1v1h-1zM13 6h1v1h-1zM2 7h1v1h-1zM7 7h2v1h-2zM13 7h1v1h-1zM1 8h1v1h-1zM7 8h2v1h-2zM14 8h1v1h-1zM1 9h1v1h-1zM14 9h1v1h-1zM1 10h1v1h-1zM14 10h1v1h-1zM1 11h1v1h-1zM4 11h1v1h-1zM9 11h1v1h-1zM14 11h1v1h-1zM1 12h1v1h-1zM3 12h1v1h-1zM5 12h1v1h-1zM8 12h1v1h-1zM10 12h1v1h-1zM13 12h1v1h-1zM2 13h1v1h-1zM6 13h1v1h-1zM8 13h1v1h-1zM12 13h1v1h-1zM6 14h1v1h-1zM8 14h1v1h-1z" fill="#0a0515"/><path d="M5 2h2v1h-2zM4 3h1v1h-1z" fill="#ffffff"/><path d="M5 1h6v1h-6zM4 2h1v1h-1zM7 2h5v1h-5zM3 3h1v1h-1zM5 3h8v1h-8zM3 4h2v1h-2zM7 4h2v1h-2zM11 4h2v1h-2zM3 5h2v1h-2zM7 5h2v1h-2zM11 5h2v1h-2zM3 6h10v1h-10zM3 7h1v1h-1zM5 7h2v1h-2zM9 7h2v1h-2zM12 7h1v1h-1zM2 8h5v1h-5zM9 8h5v1h-5zM2 9h11v1h-11zM2 10h10v1h-10zM2 11h2v1h-2zM5 11h4v1h-4zM10 11h3v1h-3zM2 12h1v1h-1zM6 12h2v1h-2zM11 12h1v1h-1z" fill="#e6dcff"/><path d="M4 7h1v1h-1zM11 7h1v1h-1z" fill="#ff9ad5"/><path d="M6 5h1v1h-1zM10 5h1v1h-1z" fill="#5ac8fa"/><path d="M7 13h1v1h-1zM7 14h1v1h-1z" fill="#5be37d"/><path d="M13 9h1v1h-1zM12 10h2v1h-2zM13 11h1v1h-1zM12 12h1v1h-1z" fill="#c387ff"/><path d="M7 15h1v1h-1z" fill="#7d8197"/></svg>
+</div>
+<p>The switch is open. Nobody touched it. Yet pin 2 reads HIGH twice. A disconnected input can <strong>float</strong>, picking up electrical noise.</p>
+<section class="scope" id="scope" aria-label="Example digital readings with the button released">
+<div class="strip"><span>D2 · Button released</span><span id="fault">FLOATING</span></div>
+<div class="trace" aria-hidden="true"><div>1<br>0</div><svg viewBox="0 0 300 48" preserveAspectRatio="none"><path id="wave" d="M0 40H54V8H91V40H196V8H213V40H300" stroke="currentColor" stroke-width="3" fill="none" vector-effect="non-scaling-stroke"/></svg></div>
+<button id="fix" type="button">Add a 10 kΩ pull-down ↓</button>
+<p class="small" id="explain" role="status">Two phantom pulses in this example. Real floating readings can change or stay put.</p>
+</section>
+<section aria-labelledby="challenge">
+<p class="tag">Your turn · Two separate circuits</p>
+<h2 id="challenge">Which button reads zero when pressed?</h2>
+<p class="small">Tap your pick first. Tap again to release. Each sketch lights its LED on a press.</p>
+<div class="pair">
+<button type="button" class="device" id="a" aria-pressed="false" aria-labelledby="key-a title-a" aria-describedby="signal-a lamp-a">
+<span class="title" id="title-a">A · Pull-down</span>
+<svg class="drawing" viewBox="0 0 160 122" aria-hidden="true">
+<text x="7" y="16">+5V</text><text x="7" y="117">GND</text><text x="122" y="66">D2</text>
+<path d="M40 11H71V23M71 52V71L64 75L78 81L64 87L78 93L71 97V112H40M71 61H114"/>
+<path d="M71 52L51 28" class="open"/><path d="M71 52V23" class="closed"/>
+<circle cx="71" cy="23" r="4"/><circle cx="71" cy="52" r="4"/><circle cx="71" cy="61" r="4"/>
+</svg>
+<span class="state" id="signal-a">0 · LOW</span><span class="lamp" id="lamp-a">LED OFF</span><span class="key" id="key-a">Press A</span>
+</button>
+<button type="button" class="device" id="b" aria-pressed="false" aria-labelledby="key-b title-b" aria-describedby="signal-b lamp-b">
+<span class="title" id="title-b">B · Pull-up</span>
+<svg class="drawing" viewBox="0 0 160 122" aria-hidden="true">
+<text x="7" y="16">+5V</text><text x="7" y="117">GND</text><text x="122" y="66">D2</text>
+<path d="M40 11H71V24L64 28L78 34L64 40L78 46L71 50V70M71 99V112H40M71 61H114"/>
+<path d="M71 70L51 94" class="open"/><path d="M71 70V99" class="closed"/>
+<circle cx="71" cy="70" r="4"/><circle cx="71" cy="99" r="4"/><circle cx="71" cy="61" r="4"/>
+</svg>
+<span class="state" id="signal-b">1 · HIGH</span><span class="lamp" id="lamp-b">LED OFF</span><span class="key" id="key-b">Press B</span>
+</button>
+</div>
+<p id="result" role="status">A starts LOW. B starts HIGH. Watch the switch close.</p>
+<div class="actions"><button type="button" id="reset">Reset</button><button type="button" id="share">Challenge a friend ↗</button></div>
+<p class="small" id="sharemsg" role="status" hidden></p>
+<noscript><p>Answer B. The pull-up makes the resting input HIGH. Closing the switch ties the input to ground. Enable JavaScript to try the switches.</p></noscript>
+<details>
+<summary>Why do both LEDs turn on?</summary>
+<p>These diagrams show only the inputs of two separate 5 V Uno circuits. The zigzag is a resistor. Each sketch controls its LED on another pin.</p>
+<p><strong>A.</strong> The 10 kΩ resistor connects D2 to ground (GND). A press connects D2 to +5 V. Use <code>pinMode(2, INPUT)</code> and test for <code>HIGH</code>.</p>
+<p><strong>B.</strong> The chip’s internal resistor pulls D2 up. A press connects D2 to ground. Use <code>pinMode(2, INPUT_PULLUP)</code> and test for <code>LOW</code>.</p>
+<p>Arduino examples · <a href="https://docs.arduino.cc/built-in-examples/digital/Button/">Button</a> and <a href="https://docs.arduino.cc/built-in-examples/digital/InputPullupSerial/">Input Pull-up Serial</a></p>
+</details>
+<p class="small">Playing with a group? <a href="question.png" download>Save the question card</a>.</p>
+<details>
+<summary>One tap counts twice. Is that floating?</summary>
+<p>Look at the timing. A pin with no defined idle level can drift while untouched. Several quick changes right as a switch closes or opens can be <strong>contact bounce</strong>. A pull resistor sets the idle level. Debouncing filters out brief extra changes.</p>
+</details>
+</section>
+<section class="launch" aria-labelledby="build">
+<p class="tag">Next build · Circuit Quest</p>
+<h2 id="build">Make LOW light the LED.</h2>
+<p>Open <strong>Button-Controlled Light</strong> in Circuit Quest. Run the virtual build and press the button. Can you find the line that turns a zero into light?</p>
+<div class="stores"><a href="https://apps.apple.com/app/apple-store/id6819515995?pt=128392373&amp;ct=cq_haunted_button&amp;mt=8">App Store<span>iPhone &amp; iPad</span></a><a href="https://play.google.com/store/apps/details?id=com.blackravenai.circuitquest&amp;referrer=utm_source%3Dcircuitquest%26utm_medium%3Dweb%26utm_campaign%3Dcq_haunted_button">Google Play<span>Android</span></a></div>
+<p class="small">Start free with the simulator and Bug Hunt. No kit or account required. Optional Plus subscription. <a href="../#plus">Compare features by device</a>.</p>
+</section>
+</main>
+<footer><a href="../circuit-detective/">Try Circuit Detective →</a><a href="../">About Circuit Quest</a><span>By BlackRaven AI LLC</span></footer>
+<script>
+'use strict';
+const el=id=>document.getElementById(id);
+const controls=[el('a'),el('b')];
+const original=el('wave').getAttribute('d'), intro=el('explain').textContent, hint=el('result').textContent;
+const seen=new Set();
+function trace(fixed){
+  el('scope').classList.toggle('fixed',fixed);
+  el('fault').textContent=fixed?'STEADY LOW':'FLOATING';
+  el('wave').setAttribute('d',fixed?'M0 40H300':original);
+  el('fix').textContent=fixed?'Remove the pull-down':'Add a 10 kΩ pull-down ↓';
+  el('explain').textContent=fixed?'Zero phantom pulses. The resistor holds D2 at LOW while the switch is open. Try circuit A below.':intro;
+}
+el('fix').onclick=()=>trace(!el('scope').classList.contains('fixed'));
+function render(button,pressed){
+  const high=button.id==='a'?pressed:!pressed;
+  const key=button.id.toUpperCase(),reading=high?'1 · HIGH':'0 · LOW';
+  button.setAttribute('aria-pressed',String(pressed));
+  button.querySelector('.state').textContent=reading;
+  button.querySelector('.lamp').textContent=pressed?'LED ON':'LED OFF';
+  button.querySelector('.key').textContent=(pressed?'Release ':'Press ')+key;
+  return key+(pressed?' pressed. ':' released. ')+reading+'. LED '+(pressed?'on.':'off.');
+}
+controls.forEach(button=>button.onclick=()=>{
+  const pressed=button.getAttribute('aria-pressed')==='false';
+  const message=render(button,pressed);
+  seen.add(button.id);
+  let why='';
+  if(seen.size===2)why='Both light up on a press. Only B connects D2 to ground and reads zero.';
+  else if(button.id==='b')why='B is the one! Pressing it connects D2 to ground. Try A.';
+  else why='A connects D2 to +5 V on a press. Try B.';
+  el('result').textContent=message+' '+why;
+});
+el('reset').onclick=()=>{
+  controls.forEach(b=>render(b,false));seen.clear();trace(false);
+  el('result').textContent=hint;el('sharemsg').hidden=true;
+};
+el('share').onclick=async()=>{
+  const url=document.querySelector('link[rel=canonical]').href;
+  const text='Two buttons light the same kind of LED. Only one reads zero when pressed. A or B?';
+  const msg=el('sharemsg');msg.hidden=true;
+  if(navigator.share){
+    try{await navigator.share({title:'The haunted button · Circuit Quest',text,url});return}
+    catch(e){if(e.name==='AbortError')return}
+  }
+  try{await navigator.clipboard.writeText(text+' '+url);msg.textContent='Challenge copied. Let your friend pick first.'}
+  catch(e){msg.textContent=text+' '+url}
+  msg.hidden=false;
+};
+</script>
+</body>
+</html>
