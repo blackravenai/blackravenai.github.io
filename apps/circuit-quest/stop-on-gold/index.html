@@ -160,7 +160,10 @@ h1 span{color:var(--gold);text-shadow:0 4px #815022}
 #compare{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:4px 12px;margin-bottom:12px;padding:6px 8px;background:#191332;border:1px solid #53477c;border-radius:12px}
 #soundScore{color:var(--ink);font:700 .9rem/1.55 var(--mono);white-space:pre-line}
 #swapSound{font-size:.87rem;color:var(--mint);font-weight:650;min-height:44px;text-decoration:underline;text-underline-offset:4px}
-#nextGame{display:flex;align-items:center;justify-content:center;min-height:44px;color:var(--gold);font-size:.91rem;text-underline-offset:4px}
+#nextGame{display:block;min-height:44px;padding:6px 4px 10px;margin-bottom:6px;font-size:.92rem;line-height:1.45;text-decoration:none}
+#streakHint{display:block;color:var(--ink);font-weight:600}
+#nextGame span{display:inline-block;color:var(--gold);text-decoration:underline;text-underline-offset:4px}
+#nextGame:hover span{color:var(--mint)}
 #sharedLights{margin:3px 0 0;border:1px solid #53477c;border-radius:14px;background:#181335;padding:0 10px}
 #sharedLights[open]{padding-bottom:10px}
 #scoreLights{background:#181335;border:1px solid #53477c;border-radius:14px;margin:8px 0;padding:13px 10px 4px}
@@ -181,6 +184,13 @@ h1 span{color:var(--gold);text-shadow:0 4px #815022}
 #buildText,#sharedText{width:100%;font:inherit;color:var(--ink);border:1px solid var(--mint);background:#100e28;border-radius:8px}
 #scoreLights #buildNote,#sharedNote{color:var(--mint);margin:5px 0}
 #cyclone{scroll-margin-top:14px}
+#hitSpeed{margin:8px auto 0;padding:0;border:0}
+#hitSpeed summary{min-height:44px;padding:12px 0;font-weight:600;font-size:.9rem;color:var(--mint);line-height:1.4}
+#hitSpeed p{color:var(--muted);font-size:.86rem;line-height:1.5;margin:0 auto 8px}
+#hitSpeed .times{display:flex;justify-content:center;gap:clamp(3px,1vw,6px);max-width:360px;margin:10px auto 12px;align-items:end}
+#hitSpeed .times span{flex:1 1 0;min-width:0;color:var(--ink);font:700 clamp(.7rem,3.5vw,.91rem)/1.4 var(--mono)}
+#hitSpeed .times span:before{content:"";display:block;height:var(--bar);border-radius:3px 3px 0 0;background:#9685ec;margin:0 2px 4px}
+#hitSpeed .times span:last-child:before{background:var(--gold)}
 .actions,.stores{display:flex;gap:10px}
 .secondary,.stores a{display:flex;flex:1;align-items:center;justify-content:center;gap:7px;border:1px solid #615592;border-radius:8px;min-height:46px;font-size:.93rem;background:#20193f;color:#f6f4ff;font-weight:650;padding:6px}
 .secondary:first-child{background:#322557;border-color:#9072ce}
@@ -285,6 +295,7 @@ details p{max-width:360px;margin:0 auto 5px}
 <button class="play" type="button" id="play" aria-keyshortcuts="Space" aria-describedby="how targetLabel status">Start round 1</button>
 <p id="keys">Tap the button or press Space.</p>
 <div id="results" hidden>
+<a id="nextGame" href="#cyclone"><strong id="streakHint">Can you hit seven in a row?</strong><span>Try Cyclone in Circuit Quest ↓</span></a>
 <div id="compare" hidden>
 <span id="soundScore" role="status" aria-atomic="true"></span>
 <button type="button" id="swapSound" aria-describedby="soundScore"></button>
@@ -345,7 +356,6 @@ details p{max-width:360px;margin:0 auto 5px}
 </details>
 <a id="passBlink" href="pass-the-blink/" target="_blank" rel="noopener noreferrer">Try this pattern on micro:bit or Arduino ↗</a>
 </section>
-<a id="nextGame" href="#cyclone">Can you hit seven in a row in Cyclone? ↓</a>
 </div>
 <button id="pace" type="button" hidden>Try steady pace · 1 second per light</button>
 </section>
@@ -362,6 +372,12 @@ App Store</a>
 Google Play</a>
 </div>
 <p class="route">Hub <span>›</span> Playground <span>›</span> Arcade <span>›</span> Cyclone<br>Every hit speeds it up. Seven in a row wins.<br>Tap <strong>the Cyclone build</strong> to see how it’s wired.</p>
+<details id="hitSpeed">
+<summary>How fast is the seventh hit?</summary>
+<p>Each hit shortens the next step. Here’s the time per LED in Cyclone’s code, in milliseconds.</p>
+<div class="times" role="img" aria-label="Time per LED for hits one through seven in milliseconds. 180, 153, 130, 110, 93, 79, 67."><span style="--bar:60.0px">180</span><span style="--bar:51.0px">153</span><span style="--bar:43.3px">130</span><span style="--bar:36.7px">110</span><span style="--bar:31.0px">93</span><span style="--bar:26.3px">79</span><span style="--bar:22.3px">67</span></div>
+<p>Just 67 ms by the seventh hit. The sketch keeps 85% of the previous time and rounds down.</p>
+</details>
 <p class="fine">This browser challenge is inspired by Circuit Quest’s Arcade. The app has free core features and optional in-app purchases.</p>
 <p class="fine">Store links use an aggregate campaign label for the arrival route.</p>
 </section>
@@ -691,6 +707,13 @@ function showResults(){
   $("verdict").classList.toggle("win",count()===3);
   $("play").textContent="Play again";
   $("keys").hidden=true;
+  // A split pair (101) scores two, but does not make a two-hit streak.
+  const bits=runBits();
+  $("streakHint").textContent=bits==="111"?"Three straight! Can you hit seven?"
+    :bits.includes("11")?"Two in a row. Can you make it seven?"
+    :bits==="101"?"Gold, miss, gold. Can you hit two in a row?"
+    :bits.includes("1")?"You found gold. Now try for a streak."
+    :"Try a straight line instead of a circle.";
   $("results").hidden=false;
   $("swapSound").hidden=false;
   compareScores();
