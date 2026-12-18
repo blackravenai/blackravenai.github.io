@@ -21,6 +21,21 @@
 <link rel="stylesheet" href="blink.css">
 <script src="patterns.js" defer></script>
 <script src="blink.js" defer></script>
+<style>
+#missing-line{margin-top:32px;scroll-margin-top:12px;overflow-wrap:anywhere}
+#mlAnswers{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin:14px 0}
+#mlAnswers button{min-width:0;padding:8px}
+#mlResult,#mlRows b{font-weight:750;color:var(--mint)}
+#mlFix{margin:14px auto}
+#mlSolved details{text-align:left}
+#mlSolved h3{margin:26px auto 12px}
+#mlPick [aria-pressed=true]{color:#071d20;background:var(--mint);border-color:transparent}
+#mlPick [aria-pressed=true]::before{content:"✓ ";padding-right:5px}
+#missing-line p:empty{display:none}
+#mlFrames{font-size:.85rem;font-weight:700;color:var(--muted)}
+#mlRows{background:var(--bg);border-radius:12px;margin:12px auto;padding:12px}
+#mlRows p{margin:3px auto;font-size:clamp(.82rem,3.7vw,1.05rem)}
+</style>
 </head>
 <body>
 <main>
@@ -28,6 +43,7 @@
 <header><p class="tag">5-minute lab &nbsp; / &nbsp; No kit needed</p>
 <h1>Pass the <em>Blink</em></h1>
 <p class="intro">Three flashes. One secret message. Can your partner read it when you change the lights?</p></header>
+<p class="small" style="text-align:center"><a href="#missing-line">Two messages. Same lights. Find the missing line ↓</a></p>
 <noscript><p>For a paper round, draw left, right, left. A left dot means 1. A right dot means 0. Ask a friend to write the digits, then translate them into long, short, long. Download the files below for all eight combinations.</p></noscript>
 <section class="puzzle" id="game" aria-labelledby="question" hidden>
 <h2 id="question">What’s the three-digit code?</h2>
@@ -71,6 +87,42 @@
 </div>
 <aside><h3>Change just the middle flash.</h3><p>In Circuit Quest, swap 12 and 13 on the <code>ROUND_2</code> line. In Python or Arduino, flip the middle digit of <code>pattern</code>. Which two flashes stay the same?</p></aside>
 </section>
+<section class="puzzle" id="missing-line" aria-labelledby="missing-title">
+<p class="tag">Bonus round &nbsp; / &nbsp; The missing line</p>
+<h2 id="missing-title">Which message did I send?</h2>
+<p>I deleted one line of code. Here’s the first run from a blank screen.</p>
+<p class="key"><b>← Left = 1</b><span>Right = 0 →</span></p>
+<div id="mlFrames" class="frames"></div>
+<div class="actions" id="mlAnswers"><button id="mlA">100</button><button id="mlB">101</button><button id="mlBoth">Either</button></div>
+<p id="mlResult" role="status" aria-live="polite">Pick a message. Can you be sure?</p>
+<div id="mlExplain" hidden>
+<p>By the second beat both lights are on. A light that’s already on can’t tell you it just got switched on again.</p>
+<button class="strong" id="mlFix" aria-expanded="false" aria-controls="mlSolved">Put back display.clear()</button>
+<div id="mlSolved" hidden>
+<div id="mlRows"></div>
+<p class="small">Now the screen goes blank between beats. The last light gives the message away.</p>
+<details><summary>How many of the eight codes survived the bug?</summary>
+<div class="inside"><b>Six distinct sequences.</b> Start each message from blank. 100 looks like 101, and 010 looks like 011. The other four each have a unique sequence. Without a reset, both lights can stay on through the next message.</div></details>
+<h3>Try breaking it yourself</h3>
+<div class="actions" id="mlPick" role="group" aria-label="Pick a project to debug"><button id="mlFirst"></button><button id="mlSecond"></button></div>
+<details id="mlApp" open>
+<summary>Fix the LEDs in Circuit Quest</summary>
+<div class="inside">
+<p>Same bug, two colors. Green is 1 and red is 0.</p>
+<div class="actions"><button id="mlCopy" class="strong">Copy project</button><a class="button" id="mlSave">Save file</a></div>
+<p class="small" id="mlCopyNote" role="status"></p><textarea id="mlText" aria-label="Project text" rows="4" readonly hidden></textarea>
+<ol><li>Open <b>Workbench → Import</b>. Paste the project or select the file.</li><li>Tap <b>Add to your builds → Open designer</b>. In <b>Test → My code</b>, tap <b>Run simulation</b>.</li><li>Stop the run. Change <code>CLEAR_LIGHTS</code> from <b>0</b> to <b>1</b>. Run again. What color comes last?</li></ol>
+<div class="actions"><a class="button mint" href="https://apps.apple.com/app/apple-store/id6819515995?pt=128392373&amp;ct=cq_missing_line&amp;mt=8" rel="noreferrer">App Store ↗</a><a class="button mint" href="https://play.google.com/store/apps/details?id=com.blackravenai.circuitquest&amp;referrer=utm_source%3Dcircuitquest%26utm_medium%3Dweb%26utm_campaign%3Dcq_missing_line" rel="noreferrer">Google Play ↗</a></div>
+<p class="small">Free project · Optional in-app purchases</p>
+</div></details>
+<details id="mlMicro"><summary>Try the micro:bit simulator</summary>
+<div class="inside"><p>Save your editor work first. Run this broken example from a fresh start. Then add <code>display.clear()</code> between <code>sleep(600)</code> and <code>sleep(400)</code> at the same indentation. Restart and compare.</p>
+<div class="actions"><a id="mlEditor" class="button strong" target="_blank" rel="noopener noreferrer">Open editor ↗</a><a class="button" id="mlPy">Save .py</a></div>
+<p class="small">The link includes the code. If the editor opens a blank project, import the .py file.</p></div></details>
+</div></div>
+<div class="actions"><button id="mlSwap">Try the other pair</button><button id="mlShare">Copy challenge link</button></div>
+<p class="small" id="mlShareNote" role="status"></p><textarea id="mlUrl" aria-label="Challenge link" rows="2" readonly hidden></textarea>
+</section>
 <section class="host">
 <p class="tag">For a club or classroom</p>
 <h2>One screen. Two teams.</h2>
@@ -80,5 +132,96 @@
 </section>
 <footer>Made by <a href="../../">Circuit Quest</a> · BlackRaven AI LLC. Independent activity. Your choices stay on this device. Share links carry only the three digits. <a href="../../#warmups">More warm-ups</a></footer>
 </main>
+<script id="missingScript">
+(() => {
+  "use strict";
+  const samples={"100":{"build":"{\"format\":\"ohm.build\",\"version\":1,\"catalogVersion\":1,\"build\":{\"difficulty\":\"starter\",\"icon\":\"bulb\",\"accent\":\"flux\",\"supplyVoltage\":5,\"simProgram\":\"blink\",\"placements\":[{\"ref\":\"UNO\",\"partId\":\"arduino-uno\",\"slot\":{\"surface\":\"free\",\"col\":0},\"position\":[0,0,0]},{\"ref\":\"BB\",\"partId\":\"breadboard-half\",\"slot\":{\"surface\":\"free\",\"col\":0},\"position\":[0,0,0]},{\"ref\":\"R1\",\"partId\":\"resistor\",\"slot\":{\"surface\":\"breadboard\",\"col\":10,\"row\":\"e\"},\"position\":[-5.5,0,0],\"value\":220},{\"ref\":\"LED1\",\"partId\":\"led-red\",\"slot\":{\"surface\":\"breadboard\",\"col\":12,\"row\":\"e\"},\"position\":[-3.5,0,0]},{\"ref\":\"R2\",\"partId\":\"resistor\",\"slot\":{\"surface\":\"breadboard\",\"col\":18,\"row\":\"e\"},\"position\":[2.5,0,0],\"value\":220},{\"ref\":\"LED2\",\"partId\":\"led-green\",\"slot\":{\"surface\":\"breadboard\",\"col\":20,\"row\":\"e\"},\"position\":[4.5,0,0]}],\"connections\":[{\"from\":{\"p\":0,\"pin\":\"D13\"},\"to\":{\"p\":2,\"pin\":\"a\"},\"color\":\"#5ac8fa\",\"kind\":\"wire\"},{\"from\":{\"p\":2,\"pin\":\"b\"},\"to\":{\"p\":3,\"pin\":\"anode\"},\"color\":\"#ffc93c\",\"kind\":\"wire\"},{\"from\":{\"p\":3,\"pin\":\"cathode\"},\"to\":{\"p\":0,\"pin\":\"GND\"},\"color\":\"#2b3446\",\"kind\":\"wire\"},{\"from\":{\"p\":0,\"pin\":\"D12\"},\"to\":{\"p\":4,\"pin\":\"a\"},\"color\":\"#5ac8fa\",\"kind\":\"wire\"},{\"from\":{\"p\":4,\"pin\":\"b\"},\"to\":{\"p\":5,\"pin\":\"anode\"},\"color\":\"#28bd80\",\"kind\":\"wire\"},{\"from\":{\"p\":5,\"pin\":\"cathode\"},\"to\":{\"p\":0,\"pin\":\"GND2\"},\"color\":\"#2b3446\",\"kind\":\"wire\"}],\"tags\":[\"timing\",\"led\"],\"estMinutes\":2,\"name\":\"The missing line 100\",\"code\":\"// The missing line | Circuit Quest\\n// Pin 12 = green (1). Pin 13 = red (0).\\n// Change the zero to one to clear the LEDs between symbols.\\nconst int CLEAR_LIGHTS = 0;\\nconst int ROUND_1 = 12;\\nconst int ROUND_2 = 13;\\nconst int ROUND_3 = 13;\\n\\nvoid setup() {\\n  pinMode(12, OUTPUT);\\n  pinMode(13, OUTPUT);\\n}\\n\\nvoid loop() {\\n  while (true) {\\n    digitalWrite(ROUND_1, HIGH);\\n    delay(600);\\n    if (CLEAR_LIGHTS == 1) { digitalWrite(ROUND_1, LOW); }\\n    delay(400);\\n    digitalWrite(ROUND_2, HIGH);\\n    delay(600);\\n    if (CLEAR_LIGHTS == 1) { digitalWrite(ROUND_2, LOW); }\\n    delay(400);\\n    digitalWrite(ROUND_3, HIGH);\\n    delay(600);\\n    if (CLEAR_LIGHTS == 1) { digitalWrite(ROUND_3, LOW); }\\n    delay(400);\\n    delay(2000);  // Pause before the next run.\\n  }\\n}\",\"summary\":\"The lights stay on. In Test, choose My code. Run the simulation, then change CLEAR_LIGHTS from 0 to 1 and run again. Green means 1 and red means 0.\"}}","link":"https://python.microbit.org/v/3/#import:#project:XQAAgAB+AQAAAAAAAAA9iImmlGSt1R++5O3lQMGaDRG2AC1Z0fQJ6au4MSiymlxpBKJhQuKkQxR/JQxg0FlfP1EENxMYhvdu6Wc8TA5aBLlXW1sYPtXUiFmHqVLbkBbvShClQn6o0Lj448bPLkZsO7f1xfFRCPv1T+pEazICd8u+78U4k7hq+U/anvYXn97xgg8RFZZodjChbC9LJqtJuez4NItt81ZzGfewV7ENtjzniuD1ziK9taldco9eECLFu8jyTWdy2Wd5si8tE7jjYXmqgeHnWATZZ7/wl38P8WC8tbMm2AP+4TtRn/uhJXcWjCPk/2lD7tOMFj2/IX+4ED+uzOBsu+e6P/Og5P/rSMnW","bad":"# Pass the Blink | Circuit Quest\n# 1 on the left, 0 on the right. Why do the lights stay on?\nfrom microbit import display, sleep\n\npattern = \"100\"\n\nwhile True:\n    for bit in pattern:\n        column = 0 if bit == \"1\" else 4\n        display.set_pixel(column, 2, 9)\n        sleep(600)\n        sleep(400)\n    sleep(2000)\n"},"101":{"build":"{\"format\":\"ohm.build\",\"version\":1,\"catalogVersion\":1,\"build\":{\"difficulty\":\"starter\",\"icon\":\"bulb\",\"accent\":\"flux\",\"supplyVoltage\":5,\"simProgram\":\"blink\",\"placements\":[{\"ref\":\"UNO\",\"partId\":\"arduino-uno\",\"slot\":{\"surface\":\"free\",\"col\":0},\"position\":[0,0,0]},{\"ref\":\"BB\",\"partId\":\"breadboard-half\",\"slot\":{\"surface\":\"free\",\"col\":0},\"position\":[0,0,0]},{\"ref\":\"R1\",\"partId\":\"resistor\",\"slot\":{\"surface\":\"breadboard\",\"col\":10,\"row\":\"e\"},\"position\":[-5.5,0,0],\"value\":220},{\"ref\":\"LED1\",\"partId\":\"led-red\",\"slot\":{\"surface\":\"breadboard\",\"col\":12,\"row\":\"e\"},\"position\":[-3.5,0,0]},{\"ref\":\"R2\",\"partId\":\"resistor\",\"slot\":{\"surface\":\"breadboard\",\"col\":18,\"row\":\"e\"},\"position\":[2.5,0,0],\"value\":220},{\"ref\":\"LED2\",\"partId\":\"led-green\",\"slot\":{\"surface\":\"breadboard\",\"col\":20,\"row\":\"e\"},\"position\":[4.5,0,0]}],\"connections\":[{\"from\":{\"p\":0,\"pin\":\"D13\"},\"to\":{\"p\":2,\"pin\":\"a\"},\"color\":\"#5ac8fa\",\"kind\":\"wire\"},{\"from\":{\"p\":2,\"pin\":\"b\"},\"to\":{\"p\":3,\"pin\":\"anode\"},\"color\":\"#ffc93c\",\"kind\":\"wire\"},{\"from\":{\"p\":3,\"pin\":\"cathode\"},\"to\":{\"p\":0,\"pin\":\"GND\"},\"color\":\"#2b3446\",\"kind\":\"wire\"},{\"from\":{\"p\":0,\"pin\":\"D12\"},\"to\":{\"p\":4,\"pin\":\"a\"},\"color\":\"#5ac8fa\",\"kind\":\"wire\"},{\"from\":{\"p\":4,\"pin\":\"b\"},\"to\":{\"p\":5,\"pin\":\"anode\"},\"color\":\"#28bd80\",\"kind\":\"wire\"},{\"from\":{\"p\":5,\"pin\":\"cathode\"},\"to\":{\"p\":0,\"pin\":\"GND2\"},\"color\":\"#2b3446\",\"kind\":\"wire\"}],\"tags\":[\"timing\",\"led\"],\"estMinutes\":2,\"name\":\"The missing line 101\",\"code\":\"// The missing line | Circuit Quest\\n// Pin 12 = green (1). Pin 13 = red (0).\\n// Change the zero to one to clear the LEDs between symbols.\\nconst int CLEAR_LIGHTS = 0;\\nconst int ROUND_1 = 12;\\nconst int ROUND_2 = 13;\\nconst int ROUND_3 = 12;\\n\\nvoid setup() {\\n  pinMode(12, OUTPUT);\\n  pinMode(13, OUTPUT);\\n}\\n\\nvoid loop() {\\n  while (true) {\\n    digitalWrite(ROUND_1, HIGH);\\n    delay(600);\\n    if (CLEAR_LIGHTS == 1) { digitalWrite(ROUND_1, LOW); }\\n    delay(400);\\n    digitalWrite(ROUND_2, HIGH);\\n    delay(600);\\n    if (CLEAR_LIGHTS == 1) { digitalWrite(ROUND_2, LOW); }\\n    delay(400);\\n    digitalWrite(ROUND_3, HIGH);\\n    delay(600);\\n    if (CLEAR_LIGHTS == 1) { digitalWrite(ROUND_3, LOW); }\\n    delay(400);\\n    delay(2000);  // Pause before the next run.\\n  }\\n}\",\"summary\":\"The lights stay on. In Test, choose My code. Run the simulation, then change CLEAR_LIGHTS from 0 to 1 and run again. Green means 1 and red means 0.\"}}","link":"https://python.microbit.org/v/3/#import:#project:XQAAgAB+AQAAAAAAAAA9iImmlGSt1R++5O3lQMGaDRG2AC1Z0fQJ6au4MSiymmdo3DrmKwztlWDzAwYHzhS/S/x6eYnlF1vSqCLM5eLmbQYj2uaMIuu1jMo4fxu1gHwLOuezh/IZG19x9pVxfkCLgapNqFaevTKjScHyhgaIq/jr/hvnIsmeemLh8T5UXHpw0CtQx+JTptzUUywsbXUGY1W4AHs2jP33dbrorWVzxLd0EQ4l79/oB4IcMJmc1Q33oNlOtCrJURlZbqEEhV73zvtCQTl0D2QeFGTmweVKPvnK2LSM+ef3TYNXH5c8gO4j0yysXclibn+1pLsp4wXl7AusFVkuvONNttPrWv/uiRD9","bad":"# Pass the Blink | Circuit Quest\n# 1 on the left, 0 on the right. Why do the lights stay on?\nfrom microbit import display, sleep\n\npattern = \"101\"\n\nwhile True:\n    for bit in pattern:\n        column = 0 if bit == \"1\" else 4\n        display.set_pixel(column, 2, 9)\n        sleep(600)\n        sleep(400)\n    sleep(2000)\n"},"010":{"build":"{\"format\":\"ohm.build\",\"version\":1,\"catalogVersion\":1,\"build\":{\"difficulty\":\"starter\",\"icon\":\"bulb\",\"accent\":\"flux\",\"supplyVoltage\":5,\"simProgram\":\"blink\",\"placements\":[{\"ref\":\"UNO\",\"partId\":\"arduino-uno\",\"slot\":{\"surface\":\"free\",\"col\":0},\"position\":[0,0,0]},{\"ref\":\"BB\",\"partId\":\"breadboard-half\",\"slot\":{\"surface\":\"free\",\"col\":0},\"position\":[0,0,0]},{\"ref\":\"R1\",\"partId\":\"resistor\",\"slot\":{\"surface\":\"breadboard\",\"col\":10,\"row\":\"e\"},\"position\":[-5.5,0,0],\"value\":220},{\"ref\":\"LED1\",\"partId\":\"led-red\",\"slot\":{\"surface\":\"breadboard\",\"col\":12,\"row\":\"e\"},\"position\":[-3.5,0,0]},{\"ref\":\"R2\",\"partId\":\"resistor\",\"slot\":{\"surface\":\"breadboard\",\"col\":18,\"row\":\"e\"},\"position\":[2.5,0,0],\"value\":220},{\"ref\":\"LED2\",\"partId\":\"led-green\",\"slot\":{\"surface\":\"breadboard\",\"col\":20,\"row\":\"e\"},\"position\":[4.5,0,0]}],\"connections\":[{\"from\":{\"p\":0,\"pin\":\"D13\"},\"to\":{\"p\":2,\"pin\":\"a\"},\"color\":\"#5ac8fa\",\"kind\":\"wire\"},{\"from\":{\"p\":2,\"pin\":\"b\"},\"to\":{\"p\":3,\"pin\":\"anode\"},\"color\":\"#ffc93c\",\"kind\":\"wire\"},{\"from\":{\"p\":3,\"pin\":\"cathode\"},\"to\":{\"p\":0,\"pin\":\"GND\"},\"color\":\"#2b3446\",\"kind\":\"wire\"},{\"from\":{\"p\":0,\"pin\":\"D12\"},\"to\":{\"p\":4,\"pin\":\"a\"},\"color\":\"#5ac8fa\",\"kind\":\"wire\"},{\"from\":{\"p\":4,\"pin\":\"b\"},\"to\":{\"p\":5,\"pin\":\"anode\"},\"color\":\"#28bd80\",\"kind\":\"wire\"},{\"from\":{\"p\":5,\"pin\":\"cathode\"},\"to\":{\"p\":0,\"pin\":\"GND2\"},\"color\":\"#2b3446\",\"kind\":\"wire\"}],\"tags\":[\"timing\",\"led\"],\"estMinutes\":2,\"name\":\"The missing line 010\",\"code\":\"// The missing line | Circuit Quest\\n// Pin 12 = green (1). Pin 13 = red (0).\\n// Change the zero to one to clear the LEDs between symbols.\\nconst int CLEAR_LIGHTS = 0;\\nconst int ROUND_1 = 13;\\nconst int ROUND_2 = 12;\\nconst int ROUND_3 = 13;\\n\\nvoid setup() {\\n  pinMode(12, OUTPUT);\\n  pinMode(13, OUTPUT);\\n}\\n\\nvoid loop() {\\n  while (true) {\\n    digitalWrite(ROUND_1, HIGH);\\n    delay(600);\\n    if (CLEAR_LIGHTS == 1) { digitalWrite(ROUND_1, LOW); }\\n    delay(400);\\n    digitalWrite(ROUND_2, HIGH);\\n    delay(600);\\n    if (CLEAR_LIGHTS == 1) { digitalWrite(ROUND_2, LOW); }\\n    delay(400);\\n    digitalWrite(ROUND_3, HIGH);\\n    delay(600);\\n    if (CLEAR_LIGHTS == 1) { digitalWrite(ROUND_3, LOW); }\\n    delay(400);\\n    delay(2000);  // Pause before the next run.\\n  }\\n}\",\"summary\":\"The lights stay on. In Test, choose My code. Run the simulation, then change CLEAR_LIGHTS from 0 to 1 and run again. Green means 1 and red means 0.\"}}","link":"https://python.microbit.org/v/3/#import:#project:XQAAgAB+AQAAAAAAAAA9iImmlGSt1R++5O3lQMGaDRG2AC1Z0fQJ6au4MSibLvrW+NnmKwztlWDzAwYHzhS/S/x6eYnlF1vSqCLM5eLmbQYj2uaMIuu1jMo4fxu11wnQoLzlMjwXqIQiN2+IHjWSFkigVrV/vpSDX8JalMwCZ5BvjVuq++0lq+WkuuQHEcdV/RJndBswF1VjiFdNtA8K9F/xzovxJq0ARlb3461iJDU42DoaR8oLrkz27jc8zKyuDbZwM08Bwd1ku1NZaVcpPw8WBgyerUdvBTk5ZC5xQUtmgSGiVAIHXq/vQWMyrgVMsV3r1thmcCXF10+Kz2FF/2XDMkK1fZjI54ullNT/9DfLlQ==","bad":"# Pass the Blink | Circuit Quest\n# 1 on the left, 0 on the right. Why do the lights stay on?\nfrom microbit import display, sleep\n\npattern = \"010\"\n\nwhile True:\n    for bit in pattern:\n        column = 0 if bit == \"1\" else 4\n        display.set_pixel(column, 2, 9)\n        sleep(600)\n        sleep(400)\n    sleep(2000)\n"},"011":{"build":"{\"format\":\"ohm.build\",\"version\":1,\"catalogVersion\":1,\"build\":{\"difficulty\":\"starter\",\"icon\":\"bulb\",\"accent\":\"flux\",\"supplyVoltage\":5,\"simProgram\":\"blink\",\"placements\":[{\"ref\":\"UNO\",\"partId\":\"arduino-uno\",\"slot\":{\"surface\":\"free\",\"col\":0},\"position\":[0,0,0]},{\"ref\":\"BB\",\"partId\":\"breadboard-half\",\"slot\":{\"surface\":\"free\",\"col\":0},\"position\":[0,0,0]},{\"ref\":\"R1\",\"partId\":\"resistor\",\"slot\":{\"surface\":\"breadboard\",\"col\":10,\"row\":\"e\"},\"position\":[-5.5,0,0],\"value\":220},{\"ref\":\"LED1\",\"partId\":\"led-red\",\"slot\":{\"surface\":\"breadboard\",\"col\":12,\"row\":\"e\"},\"position\":[-3.5,0,0]},{\"ref\":\"R2\",\"partId\":\"resistor\",\"slot\":{\"surface\":\"breadboard\",\"col\":18,\"row\":\"e\"},\"position\":[2.5,0,0],\"value\":220},{\"ref\":\"LED2\",\"partId\":\"led-green\",\"slot\":{\"surface\":\"breadboard\",\"col\":20,\"row\":\"e\"},\"position\":[4.5,0,0]}],\"connections\":[{\"from\":{\"p\":0,\"pin\":\"D13\"},\"to\":{\"p\":2,\"pin\":\"a\"},\"color\":\"#5ac8fa\",\"kind\":\"wire\"},{\"from\":{\"p\":2,\"pin\":\"b\"},\"to\":{\"p\":3,\"pin\":\"anode\"},\"color\":\"#ffc93c\",\"kind\":\"wire\"},{\"from\":{\"p\":3,\"pin\":\"cathode\"},\"to\":{\"p\":0,\"pin\":\"GND\"},\"color\":\"#2b3446\",\"kind\":\"wire\"},{\"from\":{\"p\":0,\"pin\":\"D12\"},\"to\":{\"p\":4,\"pin\":\"a\"},\"color\":\"#5ac8fa\",\"kind\":\"wire\"},{\"from\":{\"p\":4,\"pin\":\"b\"},\"to\":{\"p\":5,\"pin\":\"anode\"},\"color\":\"#28bd80\",\"kind\":\"wire\"},{\"from\":{\"p\":5,\"pin\":\"cathode\"},\"to\":{\"p\":0,\"pin\":\"GND2\"},\"color\":\"#2b3446\",\"kind\":\"wire\"}],\"tags\":[\"timing\",\"led\"],\"estMinutes\":2,\"name\":\"The missing line 011\",\"code\":\"// The missing line | Circuit Quest\\n// Pin 12 = green (1). Pin 13 = red (0).\\n// Change the zero to one to clear the LEDs between symbols.\\nconst int CLEAR_LIGHTS = 0;\\nconst int ROUND_1 = 13;\\nconst int ROUND_2 = 12;\\nconst int ROUND_3 = 12;\\n\\nvoid setup() {\\n  pinMode(12, OUTPUT);\\n  pinMode(13, OUTPUT);\\n}\\n\\nvoid loop() {\\n  while (true) {\\n    digitalWrite(ROUND_1, HIGH);\\n    delay(600);\\n    if (CLEAR_LIGHTS == 1) { digitalWrite(ROUND_1, LOW); }\\n    delay(400);\\n    digitalWrite(ROUND_2, HIGH);\\n    delay(600);\\n    if (CLEAR_LIGHTS == 1) { digitalWrite(ROUND_2, LOW); }\\n    delay(400);\\n    digitalWrite(ROUND_3, HIGH);\\n    delay(600);\\n    if (CLEAR_LIGHTS == 1) { digitalWrite(ROUND_3, LOW); }\\n    delay(400);\\n    delay(2000);  // Pause before the next run.\\n  }\\n}\",\"summary\":\"The lights stay on. In Test, choose My code. Run the simulation, then change CLEAR_LIGHTS from 0 to 1 and run again. Green means 1 and red means 0.\"}}","link":"https://python.microbit.org/v/3/#import:#project:XQAAgAB+AQAAAAAAAAA9iImmlGSt1R++5O3lQMGaDRG2AC1Z0fQJ6au4MSibLwXSKUFhQuKkQxR/JQxg0FlfP1EENxMYhvdu6Wc8TA5aBLlXW1sYPtXUiFmHqVLbNpqkP4ghspI98M3YOMAx6ZYMSf339h2zhm3j8OYOI4uXyDrRlmrbEC/7CtLNT2yKH0sYzJGHI4CH4DGkKlspb5O+Zw6hk308fhDzX089NRz0D0r53TJ71Rx4NwPvzR5SqfFhLwl4+QPwaKNPBZ3rbR2jgOsiZ3co7qgokLy1SB2xPS/m6BIH1K0t01J07X/7FBaHN1LuCJV1HM6HBSiLYFS9zL1OEs3SVuhxS2A/fVD/8BBKlg==","bad":"# Pass the Blink | Circuit Quest\n# 1 on the left, 0 on the right. Why do the lights stay on?\nfrom microbit import display, sleep\n\npattern = \"011\"\n\nwhile True:\n    for bit in pattern:\n        column = 0 if bit == \"1\" else 4\n        display.set_pixel(column, 2, 9)\n        sleep(600)\n        sleep(400)\n    sleep(2000)\n"}};
+  const by=id=>document.getElementById("ml"+id);
+  const base=document.querySelector('link[rel="canonical"]').href;
+  let pair, selected, copyId=0;
+  function frame(state,index){
+    const holder=document.createElement("div"),grid=document.createElement("div");
+    grid.className="matrix";
+    grid.setAttribute("aria-hidden","true");
+    for(let i=0;i<25;i++){
+      const dot=document.createElement("i");
+      dot.className="dot"+((i===10&&state!=="0"||i===14&&state!=="1")?" lit":"");
+      grid.append(dot);
+    }
+    holder.append(grid,(index+1)+" · "+(state==="1"?"Left":state==="0"?"Right":"Both"));
+    return holder;
+  }
+  function choose(bits){
+    selected=bits;
+    ++copyId;
+    by("Text").hidden=true;
+    by("Text").value=by("CopyNote").textContent="";
+    for(const which of ["First","Second"]){
+      const key=pair[which==="First"?0:1];
+      by(which).textContent="Test "+key;
+      by(which).setAttribute("aria-pressed",key===bits?"true":"false");
+    }
+    const project=samples[bits];
+    by("Editor").href=project.link;
+    for(const [id,mime,body,ext] of [["Save","application/json",project.build,".ohm.json"],["Py","text/plain",project.bad,".py"]]){
+      by(id).href="data:"+mime+";charset=utf-8,"+encodeURIComponent(body);
+      by(id).download="MissingLine"+bits+ext;
+    }
+  }
+  function load(reverse){
+    pair=reverse?["010","011"]:["100","101"];
+    by("Frames").replaceChildren(...[pair[0][0],"x","x"].map(frame));
+    by("A").textContent=pair[0];by("B").textContent=pair[1];
+    by("Result").textContent="Pick a message. Can you be sure?";
+    by("Explain").hidden=by("Solved").hidden=true;
+    by("Fix").setAttribute("aria-expanded","false");
+    by("Fix").textContent="Put back display.clear()";
+    by("Rows").replaceChildren();
+    for(const bits of pair){
+      const row=document.createElement("p");
+      const code=document.createElement("b");
+      code.textContent=bits;
+      row.append(code,"  ·  "+Array.from(bits,b=>b==="1"?"Left":"Right").join(" → "));
+      by("Rows").append(row);
+    }
+    by("Url").hidden=true;
+    by("ShareNote").textContent="";
+    choose(pair[0]);
+  }
+  for(const id of ["A","B","Both"])by(id).onclick=()=>{
+    by("Result").textContent=(id==="Both"?"Exactly! ":"That fits, but so does the other one. ")+pair.join(" and ")+" look identical.";
+    by("Explain").hidden=false;
+  };
+  by("Fix").onclick=()=>{
+    const open=by("Solved").hidden;
+    by("Solved").hidden=!open;
+    by("Fix").textContent=open?"Remove display.clear()":"Put back display.clear()";
+    by("Fix").setAttribute("aria-expanded",String(open));
+  };
+  by("First").onclick=()=>choose(pair[0]);
+  by("Second").onclick=()=>choose(pair[1]);
+  by("Swap").onclick=()=>{
+    load(pair[0]==="100");
+    by("A").focus({preventScroll:true});
+    document.getElementById("missing-line").scrollIntoView({block:"start"});
+  };
+  async function copy(body,field,status,note){
+    const version=copyId;
+    by(field).hidden=true;
+    try{
+      await navigator.clipboard.writeText(body);
+      if(version===copyId)by(status).textContent=note;
+    }catch{
+      if(version!==copyId)return;
+      by(field).value=body;by(field).hidden=false;
+      by(field).focus();by(field).select();
+      by(status).textContent="Select all and copy the text below.";
+    }
+  }
+  by("Copy").onclick=()=>copy(samples[selected].build,"Text","CopyNote","Copied "+selected+". Open Workbench → Import.");
+  by("Share").onclick=()=>copy(base+"#missing-line","Url","ShareNote","Copied. Your friend starts at the first pair with the answer hidden.");
+  load(false);
+})();
+</script>
 </body>
 </html>
