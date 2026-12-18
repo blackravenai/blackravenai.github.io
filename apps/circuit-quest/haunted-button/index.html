@@ -111,6 +111,23 @@ footer{padding:23px 0 34px;flex-wrap:wrap}
 #cards output{color:var(--mint);display:block;font-size:.9rem}
 #cards output:not(:empty){margin-top:10px}
 @media print{#cards{display:none}}
+#patch{padding:16px;border:1px solid var(--line);border-radius:15px;background:#1a1030;margin:14px 0 8px}
+#patch h3{font-size:1.18rem;line-height:1.23;margin:0}
+#patch .code-line{font:clamp(.86rem,3.8vw,1.02rem)/1.5 ui-monospace,monospace;padding:10px;border-radius:9px;background:#100a20;margin-top:12px}
+#patch .code-line strong{display:inline-block;min-width:4ch}
+#patch button{font-family:ui-monospace,monospace}
+#patch button[aria-pressed=true]{border-color:var(--gold);color:var(--gold);box-shadow:inset 0 0 0 1px var(--gold)}
+#patchReply[data-win=yes]{color:var(--mint)}
+#nextBuild{display:inline-flex;align-items:center;min-height:46px;line-height:1.35;font-size:.96rem;font-weight:600;margin-top:5px}
+#build{scroll-margin-top:48px}
+.stores img,.scan-note{display:none}
+@media screen and (min-width:740px),screen and (min-width:540px) and (pointer:fine){
+ .scan-note{display:block}
+ .stores a{display:flex;flex-direction:column;justify-content:flex-end;align-items:center}
+ .stores a+a img{margin-bottom:15.5px;margin-top:9.5px}
+ .stores img{display:block;margin:3px auto 9px;max-width:100%;height:auto;image-rendering:pixelated;border-radius:5px}
+}
+@media print{#patch{display:none}}
 </style>
 </head>
 <body>
@@ -154,6 +171,18 @@ footer{padding:23px 0 34px;flex-wrap:wrap}
 </button>
 </div>
 <p id="result" role="status">A starts LOW. B starts HIGH. Watch the switch close.</p>
+<section id="patch" aria-labelledby="patchTitle" hidden>
+<p class="tag">Bonus · Button B</p>
+<h3 id="patchTitle">Fill in the missing word.</h3>
+<p class="small">Make the LED light only while B is pressed. Which reading means “pressed”?</p>
+<div class="code-line"><code>bool pressed =<br>digitalRead(BUTTON) == <strong id="choice">____</strong>;</code></div>
+<div class="pair" role="group" aria-label="Choose the input level for button B">
+<button type="button" id="chooseHigh" aria-pressed="false">HIGH</button>
+<button type="button" id="chooseLow" aria-pressed="false">LOW</button>
+</div>
+<p class="small" role="status" id="patchReply"></p>
+<a href="#build" id="nextBuild" hidden>Test it in Circuit Quest →</a>
+</section>
 <div class="actions"><button type="button" id="reset">Reset</button><button type="button" id="share">Challenge a friend ↗</button></div>
 <p class="small" id="sharemsg" role="status" hidden></p>
 <noscript><p>Answer B. The pull-up makes the resting input HIGH. Closing the switch ties the input to ground. Enable JavaScript to try the switches.</p></noscript>
@@ -173,8 +202,9 @@ footer{padding:23px 0 34px;flex-wrap:wrap}
 <section class="launch" aria-labelledby="build">
 <p class="tag">Next build · Circuit Quest</p>
 <h2 id="build">Make LOW light the LED.</h2>
-<p>Open <strong>Button-Controlled Light</strong> in Circuit Quest. Run the virtual build and press the button. Can you find the line that turns a zero into light?</p>
-<div class="stores"><a href="https://apps.apple.com/app/apple-store/id6819515995?pt=128392373&amp;ct=cq_haunted_button&amp;mt=8">App Store<span>iPhone &amp; iPad</span></a><a href="https://play.google.com/store/apps/details?id=com.blackravenai.circuitquest&amp;referrer=utm_source%3Dcircuitquest%26utm_medium%3Dweb%26utm_campaign%3Dcq_haunted_button">Google Play<span>Android</span></a></div>
+<p>Open <strong>Button-Controlled Light</strong> in Circuit Quest. Find the line that checks for LOW. Run the simulation, press the button and see what happens when you let go.</p>
+<p class="scan-note small">Scan with your phone to open the store.</p>
+<div class="stores"><a href="https://apps.apple.com/app/apple-store/id6819515995?pt=128392373&amp;ct=cq_haunted_button&amp;mt=8"><img src="scan-ios.png" width="196" height="196" alt="" loading="lazy">App Store<span>iPhone &amp; iPad</span></a><a href="https://play.google.com/store/apps/details?id=com.blackravenai.circuitquest&amp;referrer=utm_source%3Dcircuitquest%26utm_medium%3Dweb%26utm_campaign%3Dcq_haunted_button"><img src="scan-play.png" width="183" height="183" alt="" loading="lazy">Google Play<span>Android</span></a></div>
 <p class="small">Start free with the simulator and Bug Hunt. No kit or account required. Optional Plus subscription. <a href="../#plus">Compare features by device</a>.</p>
 </section>
 <section id="cards" aria-labelledby="cardTitle">
@@ -222,18 +252,33 @@ function render(button,pressed){
   button.querySelector('.key').textContent=(pressed?'Release ':'Press ')+key;
   return key+(pressed?' pressed. ':' released. ')+reading+'. LED '+(pressed?'on.':'off.');
 }
+function answer(level){
+  const win=level==='LOW';
+  el('choice').textContent=level||'____';
+  el('chooseLow').setAttribute('aria-pressed',String(win));
+  el('chooseHigh').setAttribute('aria-pressed',String(level==='HIGH'));
+  el('patchReply').dataset.win=win?'yes':'no';
+  el('patchReply').textContent=!level?'':win?
+    'Correct. Pressing B connects pin 2 to ground. LOW turns the LED on.':
+    'HIGH means B is released. That would light the LED at rest. Try again.';
+  el('nextBuild').hidden=!win;
+}
+el('chooseLow').onclick=()=>answer('LOW');
+el('chooseHigh').onclick=()=>answer('HIGH');
 controls.forEach(button=>button.onclick=()=>{
   const pressed=button.getAttribute('aria-pressed')==='false';
   const message=render(button,pressed);
   seen.add(button.id);
+  el('patch').hidden=seen.size<2;
   let why='';
-  if(seen.size===2)why='Both light up on a press. Only B connects D2 to ground and reads zero.';
+  if(seen.size===2)why='Both light up on a press. Only B connects D2 to ground and reads zero. Try the bonus below.';
   else if(button.id==='b')why='B is the one! Pressing it connects D2 to ground. Try A.';
   else why='A connects D2 to +5 V on a press. Try B.';
   el('result').textContent=message+' '+why;
 });
 el('reset').onclick=()=>{
   controls.forEach(b=>render(b,false));seen.clear();trace(false);
+  el('patch').hidden=true;answer('');
   el('result').textContent=hint;el('sharemsg').hidden=true;
 };
 el('share').onclick=async()=>{
