@@ -21,8 +21,8 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://www.blackravenai.com/apps/circuit-quest/morse/relay/radio.png">
 <link rel="stylesheet" href="../morse.css?v=card1">
-<link rel="stylesheet" href="relay.css">
-<script defer src="relay.js"></script>
+<link rel="stylesheet" href="relay.css?v=2a6116bf2">
+<script defer src="relay.js?v=c41deb1d1"></script>
 </head>
 <body>
 <header>
@@ -33,6 +33,12 @@
   <p class="label" id="date">Daily sound puzzle · Midnight UTC reset</p>
   <h1>Morse <em>Relay</em></h1>
   <p id="lead">Three signals. Two letters each. In the last round, the only clue is the pause.</p>
+  <details id="rules">
+    <summary>How to play · No Morse experience needed</summary>
+    <p>Listen or tap <strong>Show dots and dashes</strong>. A short tone is a dot. A long tone is a dash. A longer silence marks the start of the second letter.</p>
+    <p>Try this example. One dot is E. One dash is T. Hear a dot, a long pause and a dash? That spells <strong>ET</strong>. With a short pause instead, dot-dash is a single A.</p>
+    <p>Use the letter key as often as you like. Pick one answer per signal. Everyone gets the same three signals each day. A new set arrives at <strong>00:00 UTC</strong>. Links from friends can also hold a separate one-signal challenge.</p>
+  </details>
   <noscript>Enable JavaScript to play Morse Relay. You can also try the <a href="../#club">paper puzzle</a>.</noscript>
   <p id="invalid" role="status" hidden>This link is incomplete. You’re playing today’s puzzle instead.</p>
   <section class="card" id="receiver" aria-label="Received Morse message" hidden>
@@ -66,14 +72,38 @@
   <section id="bridge" class="app" hidden>
     <p class="label">Try it in Circuit Quest</p>
     <h2>Flash <em id="signalLetters"></em> on an LED.</h2>
-    <p>Use the same rhythm on a virtual breadboard. No parts needed.</p>
+    <p id="intro">Make this two-letter pattern blink on a virtual breadboard. No parts needed.</p>
     <div class="pair">
       <a href="https://apps.apple.com/app/apple-store/id6819515995?pt=128392373&amp;ct=cq_morse_relay&amp;mt=8">App Store ↗</a>
       <a href="https://play.google.com/store/apps/details?id=com.blackravenai.circuitquest&amp;referrer=utm_source%3Dcircuitquest%26utm_medium%3Dweb%26utm_campaign%3Dcq_morse_relay">Google Play ↗</a>
     </div>
-    <p class="hint">Free download · Optional Plus. This listening game runs in your browser.</p>
-    <p><a id="build">Get my Signal Light build →</a></p>
-    <p class="hint">Choose Copy build on the next page. In Circuit Quest open Workbench → Import and paste.</p>
+    <p class="hint">Free download · Optional Plus · The app may show ads.</p>
+      <details id="take">
+        <summary>Scan for the app and this build</summary>
+        <div class="join">
+          <img id="qr" width="225" height="225" hidden alt="">
+          <div>
+            <p id="qrStatus" class="hint" role="status"></p>
+            <p>Scan with a phone camera or send yourself the <a id="phoneLink" target="_blank" rel="noopener">project link</a>. The link includes the two letters. Anyone with it can see them.</p>
+          </div>
+        </div>
+      </details>
+    <div class="transfer">
+      <h3>Already have Circuit Quest?</h3>
+      <div class="files">
+        <button id="copyFile" type="button">Copy build</button>
+        <a id="saveFile" download hidden>Save build ↓</a>
+      </div>
+      <p id="projectStatus" role="status" class="hint"></p>
+      <textarea id="projectManual" rows="4" aria-label="Build text to copy" readonly hidden></textarea>
+      <ol>
+        <li>In Circuit Quest, open <strong>Workbench → Import</strong>. Paste the build or choose the saved file.</li>
+        <li>Tap <strong>Add to your builds</strong>, then <strong>Open designer</strong>.</li>
+        <li>Choose <strong>Test → My code → Run simulation</strong>. Watch for the long pause between letters.</li>
+      </ol>
+      <p><a id="build">Choose different letters →</a></p>
+      <a id="returnDaily" href="./" hidden>Play today’s Morse Relay →</a>
+    </div>
   </section>
   <details id="reply" hidden>
     <summary>Make a two-letter message</summary>
@@ -102,5 +132,6 @@
   </details>
 </main>
 <footer>Made by <a href="../../">Circuit Quest</a> · BlackRaven AI LLC. Audio is made on this device. Guesses stay here. Store links use a campaign label.</footer>
+<script id="baseFile" type="application/json">{"format":"ohm.build","version":1,"catalogVersion":1,"build":{"name":"CQ Signal Light","summary":"Watch the red LED spell CQ. In Test, choose My code and run the simulation. C ends with a short flash and Q ends with a long one.","difficulty":"starter","icon":"bulb","accent":"flux","supplyVoltage":5,"simProgram":"blink","placements":[{"ref":"UNO","partId":"arduino-uno","slot":{"surface":"free","col":0},"position":[0,0,0]},{"ref":"BB","partId":"breadboard-half","slot":{"surface":"free","col":0},"position":[0,0,0]},{"ref":"R1","partId":"resistor","slot":{"surface":"breadboard","col":10,"row":"e"},"position":[-5.5,0,0],"value":220},{"ref":"LED1","partId":"led-red","slot":{"surface":"breadboard","col":12,"row":"e"},"position":[-3.5,0,0]}],"connections":[{"from":{"p":0,"pin":"D13"},"to":{"p":2,"pin":"a"},"color":"#5ac8fa","kind":"wire"},{"from":{"p":2,"pin":"b"},"to":{"p":3,"pin":"anode"},"color":"#ffc93c","kind":"wire"},{"from":{"p":3,"pin":"cathode"},"to":{"p":0,"pin":"GND"},"color":"#2b3446","kind":"wire"}],"code":"// CQ Signal Light | Circuit Quest\n// In Test, select My code. Watch the red LED.\n// Try changing BEAT from 250 to 400 to slow the pattern.\nconst int LED = 13;\nconst int BEAT = 250;\n\nvoid setup() {\n  pinMode(LED, OUTPUT);\n}\n\n// First number: length of flash. Second: length of pause.\nvoid flash(int onBeats, int offBeats) {\n  digitalWrite(LED, HIGH);\n  delay(onBeats * BEAT);\n  digitalWrite(LED, LOW);\n  delay(offBeats * BEAT);\n}\n\nvoid loop() {\n  while (true) {\n    // C   dash dot dash dot\n    flash(3, 1);\n    flash(1, 1);\n    flash(3, 1);\n    flash(1, 3); // Between letters\n\n    // Q   dash dash dot dash\n    flash(3, 1);\n    flash(3, 1);\n    flash(1, 1);\n    flash(3, 7); // Pause before repeating CQ\n  }\n}","tags":["morse","timing","led"],"estMinutes":3}}</script>
 </body>
 </html>

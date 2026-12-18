@@ -137,11 +137,133 @@
   get("reply").addEventListener("toggle",()=>{
     if (!get("reply").open) get("preview").pause();
   });
+  // The complete Signal Light template is public and bundled with the game.
+  // Build it locally so a copy tap retains the browser's user gesture.
+  let transfer, projectText, download, qrSet, version=0;
+  const ledPage = text => url+"#led="+index(text);
+  const storeButtons = [...get("bridge").querySelectorAll(".pair a")].map(a=>[a,a.href]);
+  function storeGroup(receiving) {
+    if (receiving) return "cq_relay_transfer";
+    // The directory might add its documented tags. Only classify a known
+    // origin or a precise pair of public tags if the referrer was stripped.
+    let origin="";
+    try { origin=new URL(document.referrer).origin; } catch {}
+    if (origin==="https://bestdaily.games" || (!document.referrer &&
+      location.search==="?utm_source=bestdaily.games&utm_medium=referral")) return "cq_relay_bdg";
+    if (origin==="https://guilyx.github.io") return "cq_relay_gdm";
+    return "cq_morse_relay";
+  }
+  function prepareLED(text) {
+    const project=JSON.parse(get("baseFile").textContent);
+    const b=project.build, data=rhythm(text);
+    b.name=text+" Signal Light";
+    b.summary="In Test, choose My code and run the simulation. Watch the LED spell "+text+". "+say(text)+".";
+    const setup=b.code.split("void loop()")[0].replace("CQ Signal Light",b.name)
+      .replaceAll("BEAT = 250","BEAT = 240").replace("from 250 to 400","from 240 to 400");
+    const steps=data.notes.map(([start,length],i)=>{
+      const gap=(data.notes[i+1]?.[0] ?? data.units+7)-start-length;
+      return "    flash("+length+", "+gap+");";
+    });
+    b.code=[setup+"void loop() {","  while (true) {",...steps,"  }","}"].join("\n");
+    return JSON.stringify(project,null,2)+"\n";
+  }
+  function clearProject(){
+    version++;
+    if(download)URL.revokeObjectURL(download);
+    projectText=download=null;
+    get("saveFile").hidden=true;
+    get("saveFile").removeAttribute("href");
+    get("copyFile").disabled=false;
+    get("projectManual").hidden=true;
+    get("projectManual").value="";
+    write("projectStatus","");
+    get("take").open=false;
+    get("qr").hidden=true;
+    get("qr").removeAttribute("src");
+    write("qrStatus","");
+  }
+  function showProject(text,receiving) {
+    clearProject();
+    get("bridge").hidden=false;
+    write("signalLetters",text);
+    write("copyFile","Copy "+text+" build");
+    get("build").href=blink(text);
+    get("returnDaily").hidden=!receiving;
+    get("take").hidden=receiving;
+    get("phoneLink").href=ledPage(text);
+    const group=storeGroup(receiving);
+    for(const [a,base] of storeButtons)a.href=base.replace("cq_morse_relay",group);
+    projectText=prepareLED(text);
+    try {
+      download=URL.createObjectURL(new Blob([projectText],{type:"application/json"}));
+      get("saveFile").href=download;
+      get("saveFile").download=text.toLowerCase()+"-signal-light.ohm.json";
+      get("saveFile").hidden=false;
+    } catch { /* The clipboard and text fallback also work without object URLs. */ }
+  }
+  get("copyFile").onclick=async()=>{
+    if(!projectText)return;
+    const id=version, data=projectText;
+    const btn=get("copyFile");
+    btn.disabled=true;
+    get("projectManual").hidden=true;
+    try {
+      await navigator.clipboard.writeText(data);
+      if(id===version)write("projectStatus","Build copied. Paste it in Workbench → Import.");
+    } catch {
+      if(id!==version)return;
+      const box=get("projectManual");
+      box.value=data;box.hidden=false;box.focus();box.select();
+      write("projectStatus","Copy the selected build below. Paste it in Workbench → Import.");
+    } finally {
+      if(id===version)btn.disabled=false;
+    }
+  };
+  // All 676 printable QR grids travel in a single, fixed file. The server
+  // receives no choice, letters or scores. Each code includes a 4-cell border.
+  function transferQR(s) {
+    const bits=atob(s);
+    if(bits.length!==172)throw Error("Invalid grid");
+    let d="";
+    for(let i=0;i<1369;i++)if(bits.charCodeAt(i>>3)&(1<<(i%8))){
+      d+="M"+(4+i%37)+" "+(4+Math.floor(i/37))+"h1v1h-1z";
+    }
+    return "data:image/svg+xml,"+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="225" height="225" viewBox="0 0 45 45" shape-rendering="crispEdges"><rect width="45" height="45" fill="white"/><path d="'+d+'"/></svg>');
+  }
+  get("take").ontoggle=async()=>{
+    const id=version;
+    if(!get("take").open || get("take").hidden || !projectText || !get("qr").hidden)return;
+    write("qrStatus","Preparing code…");
+    try {
+      if(!qrSet) {
+        const req=await fetch("transfer.json",{credentials:"omit",redirect:"error",referrerPolicy:"no-referrer"});
+        if(!req.ok)throw Error("Unavailable");
+        const data=await req.json();
+        if(!Array.isArray(data)||data.length!==676)throw Error("Incomplete file");
+        qrSet=data;
+      }
+      if(id!==version || !get("take").open)return;
+      const text=get("signalLetters").textContent;
+      const img=get("qr");
+      img.src=transferQR(qrSet[pairs.indexOf(text)]);
+      img.alt="Open the "+text+" Signal Light project on your phone";
+      img.hidden=false;
+      write("qrStatus","");
+    } catch {
+      if(id===version)write("qrStatus","Code unavailable. Use the project link below.");
+    }
+  };
   function start(focus) {
+    clearProject();
+    get("listen").pause();
+    const match=/^#led=([0-9]{3})$/.exec(location.hash);
+    transfer=match ? pairs[Number(match[1])-1] : null;
+    get("rules").hidden=!!transfer;
+    get("rules").open=location.hash==="#rules";
     get("preview").pause();
     const code=/^#note=([0-9]{3})$/.exec(location.hash);
     personal=code ? pairs[Number(code[1])-1] : null;
-    get("invalid").hidden=!!personal || !location.hash.startsWith("#note");
+    get("invalid").hidden=!!(transfer||personal) || !/^#(note|led)/.test(location.hash);
     day=utc();
     stamp=new Date(day*86400000).toISOString().slice(0,10);
     rounds=personal ? custom(personal) : daily(day);
@@ -153,10 +275,19 @@
     get("receiver").hidden=false;
     get("reply").open=false;
     get("today").hidden=!personal;
+    if(transfer){
+      get("receiver").hidden=true;
+      write("date","Signal Light · Two-letter project");
+      write("lead","Your project is ready. Copy it here, then open Circuit Quest to make it blink.");
+      showProject(transfer,true);
+      write("intro","Run your two-letter pattern on a virtual breadboard. No parts needed.");
+      if(focus)get("copyFile").focus();
+      return;
+    }
     render(focus);
   }
   function updateDay() {
-    if (!personal && utc()!==day) { start(false); return true; }
+    if (!transfer && !personal && utc()!==day) { start(false); return true; }
     return false;
   }
   function showPattern(show) {
@@ -215,8 +346,8 @@
       write("summary",personal?"Make a new puzzle below or try today’s three signals.":
         "Order, pattern, pause · "+answers.map(x=>x?"✓":"×").join("  ")+" · New set at midnight UTC.");
       write("copyRound",personal?"Copy puzzle link":"Copy score without answers");
-      write("signalLetters",text);
-      get("build").href=blink(text);
+      write("intro","Make this two-letter pattern blink on a virtual breadboard. No parts needed.");
+      showProject(text,false);
     }
     get("verdict").focus();
   }
@@ -284,7 +415,10 @@
   compose();
   get("reply").hidden=false;
   start(false);
-  window.addEventListener("hashchange",()=>start(true));
+  window.addEventListener("hashchange",()=>{
+    if(location.hash==="#rules"&&!transfer&&!personal){get("rules").open=true;return;}
+    start(true);
+  });
   document.addEventListener("visibilitychange",()=>{
     if(document.hidden){get("listen").pause();get("preview").pause();}
     else updateDay();
