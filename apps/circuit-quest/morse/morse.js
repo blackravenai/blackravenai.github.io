@@ -196,7 +196,7 @@
     el('club').open = true;
   });
   if (location.hash==='#club') el('club').open = true;
-  // Use a single public template for every choice. The two letters never enter a URL.
+  // Use a single public template for every choice. The build fetch never includes the two letters. Only puzzle links encode them.
   let file = el('file');
   const copy = el('copy'), manual = el('manual'), notice = el('copy-state');
   const originalURL = file.href, originalName = file.download, originalHint = el('rhythm').textContent;
@@ -240,6 +240,8 @@
     if (!/^[A-Z]{2}$/.test(next)) return;
     const token = ++revision;
     choice = next;
+    const id = (next.charCodeAt(0)-65)*26 + next.charCodeAt(1)-64;
+    el('relay-note').href = 'relay/#note='+String(id).padStart(3,'0');
     clearCopy();
     if (customURL) {
       // Give the next file a fresh anchor. Some URL implementations cache opaque blob URLs.
@@ -369,9 +371,21 @@
     el('decoder-key').append(row);
   }
   selectors.forEach((s,i) => {s.value=choice[i];s.onchange=changeLetters;});
-  changeLetters();
+  function openSignal() {
+    const match = /^#flash=([0-9]{3})$/.exec(location.hash);
+    if (!match || +match[1]<1 || +match[1]>676) return false;
+    const n = Number(match[1])-1;
+    selectors[0].value = String.fromCharCode(65+Math.floor(n/26));
+    selectors[1].value = String.fromCharCode(65+n%26);
+    changeLetters();
+    el('build').focus();
+    el('build').scrollIntoView({block:'start'});
+    return true;
+  }
+  window.addEventListener('hashchange', openSignal);
   el('pass').hidden = !dialog.showModal;
   el('letter-picker').hidden = false;
   reset();
   el('panel').hidden = false;
+  if (!openSignal()) changeLetters();
 })();

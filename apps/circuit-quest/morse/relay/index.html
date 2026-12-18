@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#100d23">
+<title>Morse Relay | A daily sound puzzle by Circuit Quest</title>
+<meta name="description" content="Decode three two-letter Morse messages each day. Listen or read the dots and dashes. In the last round only the pause changes. No sign-in or hardware needed.">
+<link rel="canonical" href="https://www.blackravenai.com/apps/circuit-quest/morse/relay/">
+<link rel="icon" href="../../assets/icon.png">
+<meta property="og:site_name" content="Circuit Quest">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.blackravenai.com/apps/circuit-quest/morse/relay/">
+<meta property="og:title" content="Morse Relay · Can you hear the gap?">
+<meta property="og:description" content="Two letters per signal. Listen for the long pause and send a puzzle back.">
+<meta property="og:image" content="https://www.blackravenai.com/apps/circuit-quest/morse/relay/radio.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A pixel radio between two question marks. Can you hear two letters?">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://www.blackravenai.com/apps/circuit-quest/morse/relay/radio.png">
+<link rel="stylesheet" href="../morse.css?v=card1">
+<link rel="stylesheet" href="relay.css">
+<script defer src="relay.js"></script>
+</head>
+<body>
+<header>
+  <a href="../../"><img src="../../resistor-challenge/circuit-quest-pixel-wordmark.png" width="583" height="163" alt="Circuit Quest"></a>
+  <a href="../">Play Spot CQ ↗</a>
+</header>
+<main>
+  <p class="label" id="date">Daily sound puzzle · Midnight UTC reset</p>
+  <h1>Morse <em>Relay</em></h1>
+  <p id="lead">Three signals. Two letters each. In the last round, the only clue is the pause.</p>
+  <noscript>Enable JavaScript to play Morse Relay. You can also try the <a href="../#club">paper puzzle</a>.</noscript>
+  <p id="invalid" role="status" hidden>This link is incomplete. You’re playing today’s puzzle instead.</p>
+  <section class="card" id="receiver" aria-label="Received Morse message" hidden>
+    <div class="roundbar"><span class="label" id="stage">Signal 1 of 3</span><span id="duration"></span></div>
+    <p id="tip"></p>
+    <audio id="listen" controls preload="metadata" aria-label="Listen to two letters in Morse code"></audio>
+    <p class="hint" id="audioHelp">Start at a low volume. Or read the signal below with sound off.</p>
+    <button id="see" aria-expanded="false" aria-controls="signal">Show dots and dashes</button>
+    <div id="signal" role="img" hidden></div>
+    <details id="cheat"><summary>Open the letter key</summary><div id="keyList"></div></details>
+    <h2 id="question">Which message?</h2>
+    <div id="choices" role="group" aria-labelledby="question"></div>
+    <div id="feedback" hidden>
+      <h2 id="verdict" tabindex="-1"></h2>
+      <p id="proof"></p>
+      <button id="next" hidden>Next signal →</button>
+    </div>
+    <div id="outcome" hidden>
+      <h2 id="total" tabindex="-1"></h2>
+      <p id="summary"></p>
+      <a id="sendReply" href="#reply">Send two letters back ↓</a>
+      <a id="today" href="./" hidden>Play the daily puzzle →</a>
+    </div>
+    <div class="bar">
+      <button id="copyRound">Copy daily game link</button>
+      <a id="wav" download="morse-note.wav" hidden>Save audio · WAV</a>
+    </div>
+    <p id="roundStatus" role="status" class="hint"></p>
+    <textarea id="roundText" rows="4" aria-label="Puzzle link to copy" readonly hidden></textarea>
+  </section>
+  <section id="bridge" class="app" hidden>
+    <p class="label">Try it in Circuit Quest</p>
+    <h2>Flash <em id="signalLetters"></em> on an LED.</h2>
+    <p>Use the same rhythm on a virtual breadboard. No parts needed.</p>
+    <div class="pair">
+      <a href="https://apps.apple.com/app/apple-store/id6819515995?pt=128392373&amp;ct=cq_morse_relay&amp;mt=8">App Store ↗</a>
+      <a href="https://play.google.com/store/apps/details?id=com.blackravenai.circuitquest&amp;referrer=utm_source%3Dcircuitquest%26utm_medium%3Dweb%26utm_campaign%3Dcq_morse_relay">Google Play ↗</a>
+    </div>
+    <p class="hint">Free download · Optional Plus. This listening game runs in your browser.</p>
+    <p><a id="build">Get my Signal Light build →</a></p>
+    <p class="hint">Choose Copy build on the next page. In Circuit Quest open Workbench → Import and paste.</p>
+  </section>
+  <details id="reply" hidden>
+    <summary>Make a two-letter message</summary>
+    <p>Pick a pair, listen, then send the puzzle. Try HI, GO or your initials.</p>
+    <div class="tiles">
+      <label>First letter<select id="one" autocomplete="off"></select></label>
+      <label>Second letter<select id="two" autocomplete="off"></select></label>
+    </div>
+    <p id="outMarks"></p>
+    <audio id="preview" controls preload="metadata" aria-label="Preview your Morse note"></audio>
+    <p class="hint">The puzzle link encodes the two letters. Anyone with it can decode them. No account needed.</p>
+    <div class="bar">
+      <button id="share" hidden>Share puzzle</button>
+      <button id="copy">Copy link</button>
+      <a id="save" download="morse-note.wav" hidden>Save WAV</a>
+    </div>
+    <p id="outStatus" role="status" class="hint"></p>
+    <textarea id="outText" rows="4" readonly aria-label="Reply link to copy" hidden></textarea>
+    <p><a id="test">Try my puzzle</a> · <a id="light">Make it blink</a></p>
+  </details>
+  <details>
+    <summary>Run a radio club warm-up</summary>
+    <p>Save a WAV for each round before you meet. For each one, play it once with screens turned away. Tap the short notes and hold the long ones. Where do the letters split?</p>
+    <p>Show the key before the second listen. Ask a partner to reverse the letters. Does the total time change? Each mark keeps its length, so the total stays the same.</p>
+    <p>Each dot lasts 0.24 seconds. A dash takes three beats. Gaps are one beat inside a letter and three between letters. The file includes a short quiet lead and tail. <a href="https://www.itu.int/rec/R-REC-M.1677-1-200910-I/en">International Morse code</a></p>
+  </details>
+</main>
+<footer>Made by <a href="../../">Circuit Quest</a> · BlackRaven AI LLC. Audio is made on this device. Guesses stay here. Store links use a campaign label.</footer>
+</body>
+</html>
