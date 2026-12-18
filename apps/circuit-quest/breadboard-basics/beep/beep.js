@@ -106,27 +106,43 @@
       'Tap a hole to move ' + 'AB'[probe] + '. Or use arrow keys and Enter.'
     el('tip').textContent = 'Moving ' + 'AB'[probe] + '. Select the other probe to switch.'
   }
-  // Follow the loose-leg puzzle with three predictions on the empty board.
+  // Both the starter pair and the loose-leg puzzle offer three predictions.
   // A manual change to either probe returns the meter to free exploration.
-  const stops = ['g11', 'e11', 'e10']
+  const readings = {
+    a11: {
+      stops: ['g11', 'e11', 'e10'],
+      hints: [
+        'Keep the number 11. What happens if B crosses the gap?',
+        'Move B just one hole sideways. Will the meter still beep?',
+        'Only e11 shared a strip with a11. The gap separated g11, and e10 was one strip over.'
+      ]
+    },
+    e9: {
+      stops: ['f9', 'a9', 'e10'],
+      hints: [
+        'Now try a9. Could a hole four spaces away be connected?',
+        'What if B sits right beside e9 but the number changes?',
+        'Only a9 shared the strip. Both neighbors were silent. The metal underneath matters more than distance.'
+      ]
+    }
+  }
   let trial = -1
   function refreshTrial() {
     el('trial').hidden = trial < 0
     el('compare').hidden = trial < 0 || guessing
+    el('see-blink').hidden = trial !== 2 || guessing
     if (trial < 0) return
-    el('trial').textContent = 'Reading ' + (trial + 1) + ' of 3 · A stays at a11'
-    el('compare-hint').textContent = [
-      'Keep the number 11. What happens if B crosses the gap?',
-      'Move B just one hole sideways. Will the meter still beep?',
-      'Only e11 shared a strip with a11. The gap separated g11, and e10 was one strip over.'
-    ][trial]
+    const { stops, hints } = readings[pair[0]]
+    el('trial').textContent = 'Reading ' + (trial + 1) + ' of 3 · A stays at ' + pair[0]
+    el('compare-hint').textContent = hints[trial]
     el('compare-next').textContent = trial < stops.length - 1
       ? 'Move B to ' + stops[trial + 1] + ' and predict →' : 'Try the three readings again'
   }
   el('compare-next').addEventListener('click', () => {
     if (trial < 0 || guessing) return
+    const { stops } = readings[pair[0]]
     const next = (trial + 1) % stops.length
-    ask(['a11', stops[next]], next)
+    ask([pair[0], stops[next]], next)
     el('yes').focus()
   })
   function ask(next, step = -1) {
@@ -256,7 +272,9 @@
     const valid = incoming.length === 2 && incoming[0] !== incoming[1] && incoming.every(v => pins.has(v))
     textMode.checked = valid && isText
     index = Math.max(0, examples.findIndex(x => x.join('-') === incoming.join('-')))
-    ask(valid ? incoming : examples[0], valid && incoming.join('-') === 'a11-g11' ? 0 : -1)
+    const first = valid ? incoming : examples[0]
+    const guided = (valid || !location.hash) && readings[first[0]]?.stops[0] === first[1]
+    ask(first, guided ? 0 : -1)
   }
   window.addEventListener('hashchange', readPuzzle)
   readPuzzle()

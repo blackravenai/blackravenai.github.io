@@ -19,8 +19,8 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://www.blackravenai.com/apps/circuit-quest/breadboard-basics/beep/beep.png">
 <link rel="icon" href="../../assets/icon.png">
-<link rel="stylesheet" href="beep.css?v=probe1">
-<script src="beep.js?v=probe1" defer></script>
+<link rel="stylesheet" href="beep.css?v=2c71757351">
+<script src="beep.js?v=b8996b1edf" defer></script>
 <style>.kit-seller{margin:1.5em 0 0;font-size:.94em}.kit-seller a{display:flex;align-items:center;width:fit-content;min-height:44px;padding-block:5px}@media print{.kit-seller{display:none}}</style>
 </head>
 <body>
@@ -30,7 +30,7 @@
 <a href="../">Breadboard basics ↗</a>
 </header>
 <section id="bench" aria-labelledby="title">
-<div class="intro">
+<div class="intro" id="text-e9-e12">
 <p class="eyebrow">Virtual continuity tester</p>
 <h1 id="title">Will it beep<span>?</span></h1>
 <p>Two probes. One empty breadboard. The meter beeps only if the holes share a metal strip.</p>
@@ -63,6 +63,7 @@
 <div id="compare" hidden>
 <p id="compare-hint"></p>
 <button type="button" id="compare-next"></button>
+<a id="see-blink" href="../#blink" hidden>Try it in a 15-second LED build →</a>
 </div>
 <div class="extras">
 <label><input type="checkbox" id="sound"> Sound</label>
@@ -76,10 +77,11 @@
 </div>
 </div>
 <noscript>
-<p>Try the three pairs on paper. Predict beep or silence before you open each answer.</p>
+<p>Try the pairs on paper. Predict beep or silence before you open each answer.</p>
 <details id="e9-f9"><summary>e9 + f9 · Across the gap</summary><p>Silence. A gap separates the strip at a9–e9 from the one at f9–j9.</p></details>
 <details id="a9-e9"><summary>a9 + e9 · Opposite ends</summary><p>Beep. A single metal strip links all five holes from a9 to e9.</p></details>
-<details id="e9-e12"><summary>e9 + e12 · Same letter</summary><p>Silence. The two numbers put the probes on different strips, a9–e9 and a12–e12.</p></details>
+<details id="e9-e10"><summary>e9 + e10 · Same letter</summary><p>Silence. The two numbers put the probes on different strips, a9–e9 and a10–e10.</p></details>
+<details id="e9-e12"><summary>Bonus · e9 + e12</summary><p>Silence. These holes belong to a9–e9 and a12–e12.</p></details>
 </noscript>
 <div id="challenge" hidden>
 <button id="copy" class="quiet">Copy this puzzle</button>
@@ -89,13 +91,14 @@
 </section>
 <section class="next" aria-labelledby="more">
 <div><p class="eyebrow">Inside Circuit Quest</p><h2 id="more">Find the path. Make it blink.</h2>
-<p>Build a light on a virtual breadboard. Try the multimeter, then hunt down a fault in Bug Hunt.</p>
+<p>Try the Blink project on a virtual breadboard. Can you tell where the LED goes before the next step?</p>
 </div>
 <div class="stores">
-<a href="https://apps.apple.com/app/apple-store/id6819515995?pt=128392373&amp;ct=cq_beep_test&amp;mt=8">App Store ↗</a>
-<a href="https://play.google.com/store/apps/details?id=com.blackravenai.circuitquest&amp;referrer=utm_source%3Dcircuitquest%26utm_medium%3Dweb%26utm_campaign%3Dcq_beep_test">Google Play ↗</a>
+<small class="scan">Scan with your phone to get Circuit Quest</small>
+<a href="https://apps.apple.com/app/apple-store/id6819515995?pt=128392373&amp;ct=cq_beep_test&amp;mt=8"><img class="scan" src="ios.png" width="180" height="180" alt="" loading="lazy">App Store ↗</a>
+<a href="https://play.google.com/store/apps/details?id=com.blackravenai.circuitquest&amp;referrer=utm_source%3Dcircuitquest%26utm_medium%3Dweb%26utm_campaign%3Dcq_beep_test"><img class="scan" src="play.png" width="183" height="183" alt="" loading="lazy">Google Play ↗</a>
 <small>Free to start · Optional Plus</small>
-<small>Store links use a source label. Your guesses stay here.</small>
+<small>Store links and codes use source labels. Your guesses stay here.</small>
 </div>
 </section>
 <section class="lesson" aria-labelledby="rule">

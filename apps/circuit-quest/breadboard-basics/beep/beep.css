@@ -98,3 +98,12 @@ body{font-size:16px}main{max-width:490px}header{font-size:.82rem;margin-bottom:1
 #compare{border-left:3px solid var(--mint);padding:3px 0 3px 12px;margin:14px 0 4px}
 #compare-hint{font-size:.95rem;line-height:1.4}
 #compare-next{padding:8px 13px;color:var(--mint);margin-top:8px;min-height:44px}
+
+#see-blink{display:flex;align-items:center;min-height:44px;font-size:.94rem;padding:7px 0}
+.scan{display:none}
+@media(min-width:930px){
+  .next{grid-template-columns:minmax(0,1fr) 410px}
+  .scan{display:block}
+  .stores a{gap:6px;padding:7px 2px 9px}
+  img.scan{image-rendering:pixelated;max-width:100%;height:auto}
+}
