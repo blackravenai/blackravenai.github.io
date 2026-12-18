@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0c1124">
+<title>Two bots. One resistor value? | Circuit Quest LED game</title>
+<meta name="description" content="Pick a resistor for two robot lights on 3.3 V and 5 V. Try the same pick when the parts vary. A free LED puzzle for beginners and robotics clubs.">
+<link rel="icon" href="../../assets/icon.png">
+<link rel="canonical" href="https://www.blackravenai.com/apps/circuit-quest/led-resistor-calculator/two-bots/">
+<meta property="og:url" content="https://www.blackravenai.com/apps/circuit-quest/led-resistor-calculator/two-bots/">
+<meta property="og:site_name" content="Circuit Quest">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Two bots. One resistor value?">
+<meta property="og:description" content="Pip runs on 3.3 V. Pop runs on 5 V. Can one resistor value keep both lights in range?">
+<meta property="og:image" content="https://www.blackravenai.com/apps/circuit-quest/led-resistor-calculator/two-bots/vote.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Two pixel robots and three resistor choices. Pick 220, 330 or 430 ohms.">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+@font-face{font-family:Pixelify;src:url(../../assets/pixelify.woff2) format('woff2');font-display:swap}
+:root{color-scheme:dark;--mint:#64efe0;--sun:#ffbe58;--pale:#f2f4ff;--soft:#c5cee8;--ink:#0c1124;--edge:#40537a;--mono:ui-monospace,Menlo,monospace}
+*{box-sizing:border-box} [hidden]{display:none!important}
+body{margin:0;background:var(--ink);color:var(--pale);font:1rem/1.45 system-ui,sans-serif}
+main{width:min(100%,655px);margin:auto;padding:16px clamp(12px,4vw,24px) 40px}
+header,.bar{display:flex;justify-content:space-between;align-items:center;gap:10px}
+header img{display:block;width:clamp(100px,33vw,140px);height:auto;image-rendering:pixelated}
+header a,footer,.small,.bar{font-size:.86rem}header a{text-align:right}a{color:var(--mint);text-underline-offset:3px}
+h1,h2{font:700 clamp(1.95rem,8.9vw,3.25rem)/1.04 Pixelify,var(--mono);letter-spacing:-.045em;margin:21px 0 9px;text-wrap:balance}
+h1 span,.tag{color:var(--mint)}h2{font-size:clamp(1.55rem,5.8vw,2.15rem);margin:6px 0 10px}
+p{margin:6px 0;color:var(--soft)}strong{color:var(--pale)}.tag{font:700 .79rem var(--mono);letter-spacing:.06em;text-transform:uppercase}
+button,.stores a,textarea{font:inherit;font-weight:700;min-height:46px;color:var(--pale);background:#1e2b4d;border:1px solid #506699;border-radius:10px;padding:9px;cursor:pointer;touch-action:manipulation}
+button:hover,.stores a:hover{border-color:var(--sun)}
+:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+.panel{margin:16px 0 14px;padding:12px clamp(10px,3.6vw,20px) 17px;background:#151d38;border:1px solid var(--edge);border-radius:18px;box-shadow:0 6px #070a16}
+.bar{margin-top:-7px}.bar button{text-decoration:underline;text-underline-offset:3px;color:var(--soft);font-weight:500;background:transparent;border:0}
+.pair,.picks,.stores{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.bot{background:radial-gradient(ellipse 90px 76px at center 36%,#213855,transparent),var(--ink);border-radius:12px;text-align:center;padding:9px 2px;min-width:0;overflow-wrap:anywhere;color:var(--mint)}
+.bot:last-child{color:var(--sun);background:radial-gradient(ellipse 90px 76px at center 36%,#422d3d,transparent),var(--ink)}
+.bot svg{display:block;margin:0 auto 5px;height:auto;width:clamp(54px,18vw,90px)}
+.bot b{font-size:.94rem}
+.reading{display:block;font:700 clamp(.75rem,3.2vw,.96rem)/1.5 var(--mono);color:var(--pale);margin-top:4px}
+.result{display:block;color:var(--mint);font-size:.85rem}.result[data-ok="false"]{color:#ffaf9e}
+#question{font-size:1.1rem;font-weight:700;margin:11px 0 8px;color:var(--pale)}
+.picks{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.picks:has(button[hidden]){grid-template-columns:repeat(2,minmax(0,1fr))}.picks button{padding:10px 1px;font:700 clamp(.9rem,4vw,1.08rem) var(--mono)}
+.picks button[aria-pressed=true]{color:var(--ink);background:var(--sun);border-color:var(--sun)}
+#answer{margin:10px 0 0;color:var(--pale)}
+#next,.stores a{display:block;color:var(--ink);background:var(--mint);text-align:center;text-decoration:none;border-color:var(--mint)}
+#next,#copy,#manual{margin:12px 0 0;width:100%}#manual{font-weight:400;cursor:text}
+summary{padding:13px 0;font-weight:700;cursor:pointer;color:var(--pale)}
+details{margin-top:10px;border-block:1px solid var(--edge);padding-bottom:2px}
+details p{margin:0 0 12px}
+#hunt{background:linear-gradient(115deg,#292450,#192345);padding:17px;border-radius:15px;margin:22px 0 16px}
+#hunt h2{margin-top:10px}.stores{margin:14px 0 10px}.stores a{padding:10px 2px;font-size:.94rem}
+video{display:block;width:min(100%,270px);height:auto;margin:5px auto 16px;border-radius:12px}
+#invite{display:flex;gap:16px;align-items:center;margin-top:18px}#invite div{flex:1;min-width:0}#invite img{display:none}
+footer{margin-top:20px;color:var(--soft)}.print{display:none}
+@media(min-width:690px){#invite img{display:block;image-rendering:pixelated;border-radius:4px}}
+@media(max-width:360px){.bot b{font-size:.83rem}.reading{font-size:.7rem}.stores a{font-size:.84rem}.tag{font-size:.72rem}.panel{padding-inline:8px}}
+@media(forced-colors:active){[aria-pressed=true]{outline:3px solid Highlight}}
+@media print{
+ :root{color-scheme:light}body{background:transparent}body,body *{color:#111!important;font-size:11pt;box-shadow:none!important}
+ header,.bar,.panel,details,#hunt,footer,#invite,noscript{display:none!important}
+ .print{display:block}.print img{float:right;width:30mm;height:30mm;margin-left:8mm}
+ main{width:100%;padding:0}h1,h1 span{font-size:24pt}h2{margin:8mm 0 3mm;font-size:16pt}
+ .print p{margin:4mm 0}.print .line{border-bottom:1px solid #999;height:9mm}
+}
+</style>
+</head>
+<body>
+<main>
+<header><a href="../../"><img src="../../resistor-challenge/circuit-quest-pixel-wordmark.png" width="583" height="163" alt="Circuit Quest"></a><a href="../">LED calculator ↗</a></header>
+<h1>Two bots. <span>One value?</span></h1>
+<p>Pip runs on <strong>3.3 V</strong>. Pop runs on <strong>5 V</strong>. Each needs a red LED and its own series resistor. Keep both lights between <strong>3.5 and 9 mA</strong>.</p>
+<section class="panel" id="game" aria-labelledby="question" hidden>
+<div class="bar"><span class="tag" id="round">01 / Exact parts</span><button id="reset">Start over</button></div>
+<div class="pair">
+<div class="bot"><svg aria-hidden="true" width="90" height="105" viewBox="0 0 18 21" shape-rendering="crispEdges"><rect x="8" y="3" width="2" height="3" fill="#278995"/><rect x="7" y="1" width="4" height="3" fill="#ff6980"/><rect x="8" y="1" width="2" height="1" fill="#ffcad5"/><rect x="1" y="7" width="16" height="4" fill="#278995"/><rect x="4" y="5" width="10" height="9" fill="#64efe0"/><rect x="3" y="6" width="12" height="7" fill="#64efe0"/><rect x="4" y="5" width="10" height="1" fill="#adfffb"/><rect x="4" y="7" width="10" height="5" fill="#0c1124"/><rect x="4" y="12" width="10" height="1" fill="#278995"/><rect x="7" y="8" width="1" height="2" fill="#adfffb"/><rect x="11" y="8" width="1" height="2" fill="#adfffb"/><rect x="8" y="10" width="3" height="1" fill="#64efe0"/><rect x="5" y="15" width="8" height="4" fill="#278995"/><rect x="5" y="14" width="8" height="4" fill="#64efe0"/><rect x="7" y="15" width="4" height="2" fill="#0c1124"/><rect x="8" y="15" width="2" height="1" fill="#ff7489"/><rect x="2" y="15" width="2" height="3" fill="#278995"/><rect x="1" y="17" width="3" height="2" fill="#64efe0"/><rect x="14" y="15" width="3" height="2" fill="#278995"/><rect x="16" y="13" width="2" height="3" fill="#64efe0"/><rect x="5" y="19" width="3" height="1" fill="#adfffb"/><rect x="10" y="19" width="3" height="1" fill="#adfffb"/></svg><b>Pip · 3.3 V</b><span class="reading" id="amps0"></span><span class="result" id="mark0"></span></div>
+<div class="bot"><svg aria-hidden="true" width="90" height="105" viewBox="0 0 18 21" shape-rendering="crispEdges"><rect x="8" y="3" width="2" height="3" fill="#ca6748"/><rect x="7" y="1" width="4" height="3" fill="#ff6980"/><rect x="8" y="1" width="2" height="1" fill="#ffcad5"/><rect x="1" y="7" width="16" height="4" fill="#ca6748"/><rect x="4" y="5" width="10" height="9" fill="#ffbe58"/><rect x="3" y="6" width="12" height="7" fill="#ffbe58"/><rect x="4" y="5" width="10" height="1" fill="#ffe792"/><rect x="4" y="7" width="10" height="5" fill="#0c1124"/><rect x="4" y="12" width="10" height="1" fill="#ca6748"/><rect x="10" y="8" width="1" height="1" fill="#ffe792"/><rect x="6" y="8" width="1" height="1" fill="#ffe792"/><rect x="10" y="9" width="2" height="1" fill="#ffe792"/><rect x="5" y="9" width="2" height="1" fill="#ffe792"/><rect x="5" y="15" width="8" height="4" fill="#ca6748"/><rect x="5" y="14" width="8" height="4" fill="#ffbe58"/><rect x="7" y="15" width="4" height="2" fill="#0c1124"/><rect x="8" y="15" width="2" height="1" fill="#ff7489"/><rect x="14" y="15" width="2" height="3" fill="#ca6748"/><rect x="14" y="17" width="3" height="2" fill="#ffbe58"/><rect x="1" y="15" width="3" height="2" fill="#ca6748"/><rect x="0" y="13" width="2" height="3" fill="#ffbe58"/><rect x="10" y="19" width="3" height="1" fill="#ffe792"/><rect x="5" y="19" width="3" height="1" fill="#ffe792"/></svg><b>Pop · 5 V</b><span class="reading" id="amps1"></span><span class="result" id="mark1"></span></div>
+</div>
+<p id="question" aria-describedby="spec" tabindex="-1">Pick one resistor value for both bots.</p>
+<p id="spec" class="small">Both LEDs drop exactly 2.1 V. The resistors match their labels.</p>
+<div class="picks" id="picks" role="group" aria-labelledby="question">
+<button>220 Ω</button><button>330 Ω</button><button>430 Ω</button>
+</div>
+<p role="status" aria-atomic="true" id="answer"></p>
+<button id="next" hidden></button>
+</section>
+<noscript><p>Choose 220, 330 or 430 Ω. Try a 2.1 V LED drop and exact resistors, then repeat with a 1.9–2.3 V drop and ±5% resistance. Open the answer below.</p></noscript>
+<details>
+<summary>Hint · How do I find the current?</summary>
+<p>Subtract the LED drop from the supply. Divide by the resistance in ohms, then multiply by 1,000. That gives you milliamps. A bigger resistor means less current.</p>
+<p>For the lowest current, use the highest LED drop and the highest resistance. Reverse both for the highest current. <a href="../">Try the numbers in the calculator</a>.</p>
+</details>
+<details>
+<summary>Reveal the fix · Club leader’s notes</summary>
+<p>Vote with one, two or three fingers for 220, 330 or 430 Ω. With exact parts, only <strong>330 Ω</strong> works for both. Pip gets 3.64 mA and Pop gets 8.79 mA.</p>
+<p>Now allow an LED drop of 1.9–2.3 V and ±5% resistance. That same choice can leave Pip below target at 2.89 mA and push Pop over at 9.89 mA.</p>
+<p>Could a fourth choice save the day? Pip needs a nominal value of at most about 272 Ω to guarantee 3.5 mA. Pop needs at least about 363 Ω to stay under 9 mA. <strong>Those ranges never meet.</strong></p>
+<p>Give Pip <strong>220 Ω</strong> for 4.33–6.70 mA and Pop <strong>430 Ω</strong> for 5.98–7.59 mA. Ask a partner why the bigger supply needs the bigger resistor.</p>
+<p><a href="vote.png" download>Save the voting card</a> or print this page for a player sheet without answers.</p>
+</details>
+<section id="invite" aria-label="Play together">
+<div><strong>Can your club solve it?</strong>
+<p class="small">Put the bots on a big screen. Vote before every test.</p>
+<button id="copy" hidden>Copy a challenge for a friend</button>
+<p id="status" role="status" class="small"></p><textarea aria-label="Challenge to copy" id="manual" rows="5" readonly hidden></textarea>
+</div><img src="play.png" width="135" height="135" alt="Scan to open the puzzle on another device">
+</section>
+<section id="hunt" aria-labelledby="hit">
+<span class="tag">Circuit Quest · Bug Hunt</span>
+<h2 id="hit">Turn a resistor into a hit.</h2>
+<p>In this recorded battle, the player picks 390 Ω, sets the LED direction and connects ground. The circuit lands 40 damage.</p>
+<details><summary>Watch the 8-second move</summary>
+<video controls playsinline preload="none" poster="../../resistor-challenge/recorded-move-poster.webp" width="360" height="640" aria-label="Recorded iOS Bug Hunt turn">
+<source src="../../resistor-challenge/recorded-move.mp4" type="video/mp4">
+<track kind="captions" src="../../resistor-challenge/recorded-move.en.vtt" srclang="en" label="English" default>
+<a href="../../resistor-challenge/recorded-move.mp4">Open the clip</a>
+</video></details>
+<p>Try Bug Hunt free in Circuit Quest. No parts needed.</p>
+<div class="stores">
+<a href="https://apps.apple.com/app/apple-store/id6819515995?pt=128392373&amp;ct=cq_two_bots&amp;mt=8">App Store ↗</a>
+<a href="https://play.google.com/store/apps/details?id=com.blackravenai.circuitquest&amp;referrer=utm_source%3Dcircuitquest%26utm_medium%3Dweb%26utm_campaign%3Dcq_two_bots">Google Play ↗</a>
+</div>
+<p class="small">Plus is optional. Two Bots is a separate web puzzle.</p>
+</section>
+<footer>Made by <a href="../../">Circuit Quest</a> · BlackRaven AI LLC<br>Fixed supplies and simplified LEDs for learning only. Answers stay here. Store links carry an aggregate campaign label.</footer>
+<section class="print">
+<h2>1. Choose one value for both lights.</h2>
+<p>The LEDs drop 2.1 V each. The resistors are exact. Circle one &nbsp; 220 Ω &nbsp; / &nbsp; 330 Ω &nbsp; / &nbsp; 430 Ω</p>
+<p>Current in mA = 1,000 × (supply voltage − LED drop) ÷ resistance in ohms.</p>
+<p>Pip __________ mA &nbsp;&nbsp; Pop __________ mA</p>
+<h2>2. Open the bag of parts.</h2>
+<p>The LED drop can be anywhere from 1.9 to 2.3 V. Each resistor may be 5% above or below its label. The supplies stay fixed. What is the lowest current Pip could get with your pick? The highest for Pop?</p>
+<p>Pip __________ mA &nbsp;&nbsp; Pop __________ mA</p>
+<h2>3. Repair both lights.</h2>
+<p>Now pick separately from the same three values. Which pair always works within those limits?</p>
+<p>Pip __________ Ω &nbsp;&nbsp; Pop __________ Ω</p>
+<p>Could a different single value work for both? Explain.</p><div class="line"></div><div class="line"></div>
+<img src="play.png" width="135" height="135" alt="Open Two Bots">
+<h2>Circuit Quest · Two Bots</h2>
+<p>Scan to test your picks and see the solution.<br>blackravenai.com/apps/circuit-quest/led-resistor-calculator/two-bots/</p>
+</section>
+</main>
+<script>
+"use strict";
+(() => {
+ const by = id => document.getElementById(id);
+ const buttons = Array.from(by("picks").querySelectorAll("button"));
+ const values = [220,330,430];
+ const varying = "Fixed supplies. LED drop 1.9–2.3 V. Each resistor can vary by ±5%.";
+ function test(i,r,exact) {
+   const v = [3.3,5][i];
+   const lo = exact ? 1000*(v-2.1)/r : 1000*(v-2.3)/(r*1.05);
+   const hi = exact ? lo : 1000*(v-1.9)/(r*.95);
+   const ok = lo >= 3.5 && hi <= 9;
+   const reading = (exact ? "" : lo.toFixed(2)+"–")+hi.toFixed(2)+" mA";
+   const result = ok ? "In range" : lo < 3.5 ? (exact ? "Too low" : "Can dip low") : (exact ? "Too high" : "Can go high");
+   by("amps"+i).textContent = reading;
+   by("mark"+i).textContent = r+" Ω · "+result;
+   by("mark"+i).dataset.ok = String(ok);
+   return {ok, reading};
+ }
+ let step = 0;
+ function show(n,focus=true) {
+   step=n;
+   by("round").textContent=["01 / Exact parts","02 / Delivery day","03 / Fix Pip","04 / Fix Pop","Both in range"][n];
+   by("question").textContent=["Pick one resistor value for both bots.","The parts arrive. Is 330 Ω still guaranteed to work for both?","Choose a resistor just for Pip.","Now pick one for Pop.","Two bots. Two different resistors."][n];
+   by("spec").textContent=n===0 ? "Both LEDs drop exactly 2.1 V. The resistors match their labels." : varying;
+   by("answer").textContent=n===4 ? "Pip’s upper limit is about 272 Ω. Pop’s lower limit is about 363 Ω. No single value can guarantee both." : "";
+   by("picks").hidden=n===4;
+   by("next").hidden=n!==4;
+   by("next").textContent=n===4 ? "Watch a real Bug Hunt turn ↓" : "";
+   buttons.forEach((b,j)=>{
+     b.hidden=n===1 && j===2;
+     b.textContent=n===1 ? ["Yes","No",""][j] : values[j]+" Ω";
+     b.removeAttribute("aria-pressed");
+   });
+   for(let i=0;i<2;i++) {
+     if(n===0){
+       by("amps"+i).textContent="";
+       by("mark"+i).textContent="";
+       delete by("mark"+i).dataset.ok;
+     } else test(i, n===4&&i===1 ? 430 : n>=3&&i===0 ? 220 : 330,n===1);
+   }
+   if(n===1)by("spec").textContent="Above are your exact results. Now the LED drop can be 1.9–2.3 V and resistance can vary by ±5%.";
+   if(focus) by("question").focus();
+ }
+ function pick(j) {
+   const r=values[j];
+   let message, next="";
+   buttons.forEach((b,i)=>b.setAttribute("aria-pressed",String(j===i)));
+   if(step===0){
+     const a=test(0,r,true), b=test(1,r,true);
+     message="Pip gets "+a.reading+". Pop gets "+b.reading+". ";
+     if(a.ok && b.ok){message+="Both pass on paper.";next="Open the bag of parts →"}
+     else message+=a.ok ? "Pop is over 9 mA. Try more resistance." : "Pip is below 3.5 mA. Try less resistance.";
+   } else if(step===1){
+     test(0,330,false);test(1,330,false);
+     by("spec").textContent=varying;
+     message=(j===1 ? "Right. " : "It looks close. ")+"The same 330 Ω choice can miss in opposite directions. Pip can dip to 2.89 mA. Pop can hit 9.89 mA.";
+     next="Give each bot its own value →";
+   } else {
+     const t=test(step-2,r,false);
+     message=(step===2 ? "Pip" : "Pop")+" gets "+t.reading+". ";
+     if(t.ok){message+="The whole range fits.";next=step===2 ? "Fix Pop →" : "See the pair →"}
+     else message+=step===2 ? "Try a smaller resistor to lift the minimum." : "Try a larger resistor to lower the maximum.";
+   }
+   by("answer").textContent=message;
+   by("next").textContent=next;
+   by("next").hidden=!next;
+ }
+ buttons.forEach((b,j)=>b.onclick=()=>pick(j));
+ by("next").onclick=()=>{
+   if(step<4)show(step+1);
+   else {
+     const clip=by("hunt").querySelector("details");
+     clip.open=true;
+     clip.querySelector("summary").focus();
+     by("hunt").scrollIntoView({block:"start"});
+   }
+ };
+ by("reset").onclick=()=>show(0);
+ by("copy").onclick=async()=>{
+   const msg="Two bots, one resistor value. Can you light both with 220, 330 or 430 Ω? Vote before opening the bag.\nhttps://www.blackravenai.com/apps/circuit-quest/led-resistor-calculator/two-bots/";
+   try{
+     await navigator.clipboard.writeText(msg);
+     by("status").textContent="Challenge copied. The answer stays here.";
+     by("manual").hidden=true;
+   }catch{
+     by("manual").value=msg;
+     by("manual").hidden=false;
+     by("manual").select();
+     by("status").textContent="Copy the challenge below.";
+   }
+ };
+ show(0,false);
+ by("game").hidden=false;
+ by("copy").hidden=false;
+})();
+</script>
+</body>
+</html>

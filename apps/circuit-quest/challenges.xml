@@ -6,9 +6,17 @@
     <description>Short electronics puzzles for maker clubs, classrooms and curious beginners. Predict a result, test it in your browser and compare notes. No hardware needed. Made by BlackRaven AI LLC.</description>
     <language>en-us</language>
     <copyright>BlackRaven AI LLC</copyright>
-    <lastBuildDate>Wed, 16 Dec 2026 20:31:35 GMT</lastBuildDate>
+    <lastBuildDate>Fri, 18 Dec 2026 02:15:58 GMT</lastBuildDate>
     <atom:link rel="self" type="application/rss+xml" href="https://www.blackravenai.com/apps/circuit-quest/challenges.xml"/>
     <atom:link rel="hub" href="https://pubsubhubbub.appspot.com/"/>
+    <item>
+      <title>Two bots. Can one resistor value light both?</title>
+      <link>https://www.blackravenai.com/apps/circuit-quest/led-resistor-calculator/two-bots/</link>
+      <guid isPermaLink="true">https://www.blackravenai.com/apps/circuit-quest/led-resistor-calculator/two-bots/</guid>
+      <pubDate>Fri, 18 Dec 2026 02:15:58 GMT</pubDate>
+      <category>Robotics</category>
+      <description><![CDATA[<p>Pip runs on 3.3 V. Pop runs on 5 V. Both need a red light. Can your club order just one resistor value for the two robots?</p><p>Show the <a href="https://www.blackravenai.com/apps/circuit-quest/led-resistor-calculator/two-bots/vote.png">voting card</a>. Each LED drops 2.1 V and needs 3.5 to 9 mA. Vote for 220, 330 or 430 Ω, then <a href="https://www.blackravenai.com/apps/circuit-quest/led-resistor-calculator/two-bots/">open the bag of parts</a>. Does the same pick still work when the parts vary?</p><p>Print the challenge for pairs or play on one screen. No login or hardware needed.</p>]]></description>
+    </item>
     <item>
       <title>Which button reads zero when pressed?</title>
       <link>https://www.blackravenai.com/apps/circuit-quest/haunted-button/</link>
