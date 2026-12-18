@@ -10,7 +10,7 @@
   <link rel="icon" href="assets/icon.png" type="image/png">
   <link rel="apple-touch-icon" href="assets/icon.png">
   <link rel="stylesheet" href="/css/site-chrome.css?v=3">
-  <link rel="stylesheet" href="style.css?v=8">
+  <link rel="stylesheet" href="style.css?v=9">
   <link rel="preload" href="/apps/circuit-quest/assets/pixelify.woff2" as="font" type="font/woff2" crossorigin>
   <script src="/js/navigation.js?v=1" defer></script>
   <!-- Search metadata is generated from seo/pages.json. -->
@@ -39,7 +39,7 @@
 <meta name="twitter:image:alt" content="Circuit Quest shows an LED build and a Bug Hunt battle. Free to start on Android, iPhone and iPad with optional Plus.">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://www.blackravenai.com/#organization","name":"BlackRaven","alternateName":"BlackRaven AI","legalName":"BlackRaven AI LLC","url":"https://www.blackravenai.com/","logo":"https://www.blackravenai.com/assets/brand/mono/tile-light.png","email":"support@blackravenai.com","slogan":"Make something matter.","description":"An independent software studio designing and developing web and mobile apps, games, and AI experiences.","contactPoint":{"@type":"ContactPoint","contactType":"customer support","email":"support@blackravenai.com","url":"https://www.blackravenai.com/contact.html"}},{"@type":"WebSite","@id":"https://www.blackravenai.com/#website","url":"https://www.blackravenai.com/","name":"BlackRaven","alternateName":"BlackRaven AI","inLanguage":"en","publisher":{"@id":"https://www.blackravenai.com/#organization"}},{"@type":"WebPage","@id":"https://www.blackravenai.com/apps/circuit-quest/#webpage","url":"https://www.blackravenai.com/apps/circuit-quest/","name":"Circuit Quest | Learn Electronics on Android, iPhone & iPad","description":"Make an LED blink, repair a circuit and learn Arduino electronics in Circuit Quest. Free core lessons and simulation for Android, iPhone and iPad. No hardware needed to start.","inLanguage":"en","isPartOf":{"@id":"https://www.blackravenai.com/#website"},"about":{"@id":"https://www.blackravenai.com/#organization"},"primaryImageOfPage":{"@type":"ImageObject","url":"https://www.blackravenai.com/assets/social/circuit-quest-play.png","width":1200,"height":630}}]}</script>
 <!-- /Search metadata -->
-<script defer src="coding-visit.js"></script>
+<script defer src="coding-visit.js?v=lab3"></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -52,6 +52,17 @@
         <p class="eyebrow">Learn electronics by playing</p>
         <h1 id="hero-heading">No parts?<br><span>Make it blink.</span></h1>
         <p class="lead">Wire a virtual LED. Watch it flash. Then use those same skills to beat a bug in a turn-based battle.</p>
+        <template id="blink-choice">
+          <div class="blink-pick" role="group" aria-labelledby="blink-goal">
+            <p id="blink-goal">Keep the LED on for two seconds. Which delay would you change to <strong>2000 ms</strong>?</p>
+            <div class="pick-lines">
+              <button type="button" aria-pressed="false">After HIGH<code>delay(500)</code></button>
+              <button type="button" aria-pressed="false">After LOW<code>delay(500)</code></button>
+            </div>
+            <div class="pick-strip" aria-hidden="true"></div>
+            <p role="status" aria-atomic="true">½ second on, ½ second off. Pick a line.</p>
+          </div>
+        </template>
         <p class="hero-detail">Start free with the 3D workbench, simulator and Bug Hunt. No kit or account needed.</p>
         <div class="actions">
           <div class="store-pair" role="group" aria-label="Download Circuit Quest">

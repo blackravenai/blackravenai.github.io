@@ -76,3 +76,28 @@
   .store-pair .button {font-size:.9rem}
   .store-pair small {font-size:.75rem}
 }
+
+/* One-move Arduino puzzle for readers coming from Syntax Arcade. */
+.blink-pick { max-width: 490px; margin-bottom: 14px; }
+.blink-pick p { margin: 0; font-size: 1.06rem; line-height: 1.45; }
+.blink-pick strong { color: var(--yellow); white-space: nowrap; }
+.blink-pick .pick-lines { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 12px 0; }
+.blink-pick button {
+  cursor: pointer;
+  color: var(--text);
+  background: var(--panel);
+  border: 1px solid #80639f;
+  padding: 9px 2px;
+  border-radius: 9px;
+  font: 600 .9rem/1.5 system-ui, sans-serif;
+  touch-action: manipulation;
+}
+.blink-pick code { display: block; color: var(--cyan); font-size: .93rem; overflow-wrap: anywhere; }
+.blink-pick button:is(:hover, [aria-pressed="true"]) { border-color: var(--yellow); background: #302344; }
+.blink-pick button:focus-visible { outline: 3px solid var(--cyan); outline-offset: 2px; }
+.blink-pick .pick-strip { height: 8px; background: var(--line); border-radius: 3px; overflow: hidden; }
+.blink-pick .pick-strip::before { content: ""; display: block; height: 100%; width: 50%; background: var(--yellow); }
+.blink-pick[data-hold="on"] .pick-strip::before { width: 80%; }
+.blink-pick[data-hold="off"] .pick-strip::before { width: 20%; }
+.blink-pick [role="status"] { font-size: .96rem; color: var(--muted); margin-top: 8px; }
+.blink-pick[data-hold="on"] [role="status"] { color: var(--yellow); }
