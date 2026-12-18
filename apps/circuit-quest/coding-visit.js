@@ -7,9 +7,10 @@
   const root = "/apps/circuit-quest/";
   const landing = location.pathname === root;
   const puzzle = location.pathname === root + "hold-the-light/";
+  const morse = location.pathname === root + "morse/";
   const fromLanding = puzzle && location.search === "?via=breakpoint" &&
     source.origin === location.origin && source.pathname === root;
-  if (!(landing || puzzle) || !(source.origin === "https://breakpoint.games" || fromLanding)) return;
+  if (!(landing || puzzle || morse) || !(source.origin === "https://breakpoint.games" || fromLanding)) return;
 
   if (landing) {
     const lead = document.querySelector(".hero-copy .lead");
@@ -23,7 +24,7 @@
     if (lesson) lesson.href = "hold-the-light/?via=breakpoint";
   }
 
-  const label = landing ? "cq_owned_landing" : "cq_tweak_light";
+  const label = landing ? "cq_owned_landing" : morse ? "cq_morse" : "cq_tweak_light";
   for (const link of document.links) {
     if (!link.href.includes(label)) continue;
     const url = new URL(link.href);
@@ -35,6 +36,9 @@
     if (!ios && !play) continue;
     link.href = link.href.replace(label, "cq_breakpoint");
     const code = link.querySelector("img.scan-code");
-    if (code) code.src = ios ? "assets/scan-breakpoint-ios.png" : "assets/scan-breakpoint-play.png";
+    if (code) {
+      const folder = landing ? "assets/" : "../assets/";
+      code.src = folder + (ios ? "scan-breakpoint-ios.png" : "scan-breakpoint-play.png");
+    }
   }
 })();
