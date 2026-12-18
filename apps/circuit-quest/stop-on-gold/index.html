@@ -268,11 +268,11 @@ details p{max-width:360px;margin:0 auto 5px}
 <span id="sharedPulse0"></span><span id="sharedPulse1"></span><span id="sharedPulse2"></span>
 </div>
 <p>Turn this score into three flashes in Circuit Quest. Green means a hit. Red means a miss.</p>
-<div class="run-stores">
-<a id="sharedIOS" class="secondary" rel="noopener noreferrer" aria-label="Get Circuit Quest on the App Store">App Store</a>
-<a id="sharedPlay" class="secondary" rel="noopener noreferrer" aria-label="Get Circuit Quest on Google Play">Google Play</a>
+<div class="run-stores" data-standalone hidden>
+<a id="sharedIOS" class="secondary" target="_blank" rel="noopener noreferrer" aria-label="Get Circuit Quest on the App Store">App Store</a>
+<a id="sharedPlay" class="secondary" target="_blank" rel="noopener noreferrer" aria-label="Get Circuit Quest on Google Play">Google Play</a>
 </div>
-<p>Free project · Optional in-app purchases</p>
+<p data-standalone hidden>Free project · Optional in-app purchases</p>
 <div class="actions">
 <a id="sharedFile" class="secondary">Save file</a>
 <button type="button" id="sharedCopy" class="secondary">Copy build</button>
@@ -295,7 +295,7 @@ details p{max-width:360px;margin:0 auto 5px}
 <button class="play" type="button" id="play" aria-keyshortcuts="Space" aria-describedby="how targetLabel status">Start round 1</button>
 <p id="keys">Tap the button or press Space.</p>
 <div id="results" hidden>
-<a id="nextGame" href="#cyclone"><strong id="streakHint">Can you hit seven in a row?</strong><span>Try Cyclone in Circuit Quest ↓</span></a>
+<a data-standalone hidden id="nextGame" href="#cyclone"><strong id="streakHint">Can you hit seven in a row?</strong><span>Try Cyclone in Circuit Quest ↓</span></a>
 <div id="compare" hidden>
 <span id="soundScore" role="status" aria-atomic="true"></span>
 <button type="button" id="swapSound" aria-describedby="soundScore"></button>
@@ -334,9 +334,9 @@ details p{max-width:360px;margin:0 auto 5px}
 <span id="pulse0"></span><span id="pulse1"></span><span id="pulse2"></span>
 </div>
 <p>Replay your three rounds on two virtual LEDs in Circuit Quest. Then change the code.</p>
-<div class="run-stores">
-<a id="runIOS" class="secondary" rel="noopener noreferrer" aria-label="Get Circuit Quest on the App Store">App Store</a>
-<a id="runPlay" class="secondary" rel="noopener noreferrer" aria-label="Get Circuit Quest on Google Play">Google Play</a>
+<div class="run-stores" data-standalone hidden>
+<a id="runIOS" class="secondary" target="_blank" rel="noopener noreferrer" aria-label="Get Circuit Quest on the App Store">App Store</a>
+<a id="runPlay" class="secondary" target="_blank" rel="noopener noreferrer" aria-label="Get Circuit Quest on Google Play">Google Play</a>
 </div>
 <details id="buildSteps">
 <summary>Get my free LED project</summary>
@@ -359,15 +359,15 @@ details p{max-width:360px;margin:0 auto 5px}
 </div>
 <button id="pace" type="button" hidden>Try steady pace · 1 second per light</button>
 </section>
-<section class="promo" id="cyclone" tabindex="-1" aria-labelledby="cta">
+<section class="promo" data-standalone hidden id="cyclone" tabindex="-1" aria-labelledby="cta">
 <div class="eyebrow">Free in Circuit Quest</div>
 <h2 id="cta">Seven LEDs. One button.<br>Hit the gold center in <em>Cyclone</em>.</h2>
 <p class="store-tip">Scan with your phone or choose your store.</p>
 <div class="stores">
-<a href="https://apps.apple.com/app/apple-store/id6819515995?pt=128392373&amp;ct=cq_stop_gold&amp;mt=8" aria-label="Get Circuit Quest on the App Store">
+<a target="_blank" rel="noopener noreferrer" href="https://apps.apple.com/app/apple-store/id6819515995?pt=128392373&amp;ct=cq_stop_gold&amp;mt=8" aria-label="Get Circuit Quest on the App Store">
 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.6 1c.1 1.7-.6 3-1.4 3.9-.9.9-2 1.5-3.3 1.4 0-1.3.4-2.5 1.3-3.5.8-1 2.1-1.7 3.4-1.8ZM20.9 8.8a5 5 0 0 0 .7 8.7c-.4 1.2-1.1 2.4-1.9 3.6-1 1.3-1.9 2.2-3.3 2.2-1.4 0-1.8-.8-3.7-.8-1.7 0-2.6.8-3.8.8-1.3 0-2.2-1-3.2-2.3C3.5 18 1.9 12.6 4.1 9.4 5.2 7.6 6.8 6.7 8.6 6.7c1.5 0 2.9.9 3.9.9s2.7-1.1 4.5-1.1c1.6.1 3 .7 3.9 2.3Z"/></svg>
 App Store</a>
-<a href="https://play.google.com/store/apps/details?id=com.blackravenai.circuitquest&amp;referrer=utm_source%3Dcircuitquest%26utm_medium%3Dweb%26utm_campaign%3Dcq_stop_gold" aria-label="Get Circuit Quest on Google Play">
+<a target="_blank" rel="noopener noreferrer" href="https://play.google.com/store/apps/details?id=com.blackravenai.circuitquest&amp;referrer=utm_source%3Dcircuitquest%26utm_medium%3Dweb%26utm_campaign%3Dcq_stop_gold" aria-label="Get Circuit Quest on Google Play">
 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2.6v18.8l9.4-9.4L4 2.6ZM5.6 2.1l9 9 2.6-2.6L5.6 2.1Zm12.8 7-2.9 2.9 2.9 2.9 3.6-2c.8-.5.8-1.3 0-1.8l-3.6-2Zm-1.2 6.4-2.6-2.6-9 9 11.6-6.4Z"/></svg>
 Google Play</a>
 </div>
@@ -389,11 +389,13 @@ Google Play</a>
 <p>For a slower game, <a href="?pace=steady">open steady pace</a>. Each light stays on for one second in all three rounds. There’s no time limit. Press Space once to start and again to stop. Release between presses.</p>
 <p>After three rounds, pass the phone or send a challenge. To play together on separate screens, show the QR code after your last round. The link carries the pace and three hits or misses. The next player can try to beat your total or match a perfect run. They can also turn the shared score into an LED project without playing first.</p>
 </details>
+<div data-standalone hidden>
 <p style="margin:18px auto"><a href="watch/">The 9.5-second puzzle · Count the hits in slow motion</a></p>
 <p style="margin:18px auto"><a href="room/">Host a sound vs. silence experiment</a></p>
 <p style="margin:18px auto"><a href="share/" target="_blank" rel="noopener noreferrer">Get a Story card, newsletter text or embed ↗</a></p>
 <p style="margin:18px auto"><a href="club-poster.png" download>Get the club poster with QR code</a></p>
 <p style="margin:18px auto"><a href="../">Explore Circuit Quest</a></p>
+</div>
 </main>
 <script>
 "use strict";
@@ -441,7 +443,14 @@ function setTarget(bits){
   }
   $("status").textContent=["One gold wins it.","Two golds win it.","You need all three to win.","Go for a perfect tie."][n];
 }
+// An embedded game keeps the player on the host page, even without a referrer.
+const embedded=window.self!==window.top;
 const stores=Array.from(document.querySelectorAll(".stores a"),a=>({a,base:a.href}));
+if(embedded){
+  for(const {a} of stores)a.removeAttribute("href");
+}else{
+  for(const node of document.querySelectorAll("[data-standalone]"))node.hidden=false;
+}
 // Use the exact public directory link when the browser omits the referrer.
 // Never forward the incoming URL, query or referring page.
 function arcadeLabel(){
@@ -465,7 +474,7 @@ function arcadeLabel(){
 const wide=window.matchMedia?.("(min-width:740px),(min-width:490px) and (pointer:fine)");
 let currentLabel, canCompare=false;
 function storeCodes(){
-  if(!wide?.matches)return;
+  if(embedded||!wide?.matches)return;
   document.querySelector(".promo").classList.add("with-codes");
   stores.forEach(({a},i)=>{
     const code=a.querySelector("img") || document.createElement("img");
@@ -489,17 +498,13 @@ function openChallenge(){
   const room=bits && new URL(location.href).searchParams.get("via")==="room";
   canCompare=!bits||!!room;
   const card=bits && (location.search==="?via=card" || location.search==="?via=card&pace=steady");
+  if(embedded)return;
   currentLabel=room?"cq_gold_room":card?"cq_gold_card":bits?"cq_gold_duel":arcadeLabel();
   for(const {a,base} of stores){
     a.href=base.replace("cq_stop_gold",currentLabel);
-    if(window.self!==window.top){
-      a.target="_blank";
-      a.rel="noopener noreferrer";
-    }
   }
   [$("runIOS"),$("runPlay")].forEach((link,i)=>{
     link.href=stores[i].a.href;
-    if(window.self!==window.top)link.target="_blank";
   });
   storeCodes();
 }
@@ -697,9 +702,8 @@ function prepareShared(bits){
   $("sharedLights").hidden=!sharedProject(bits);
   // Only the optional import panel uses this campaign. No score or incoming URL is sent.
   [$("sharedIOS"),$("sharedPlay")].forEach((link,i)=>{
-    if(bits)link.href=stores[i].base.replace("cq_stop_gold","cq_gold_replay");
+    if(!embedded&&bits)link.href=stores[i].base.replace("cq_stop_gold","cq_gold_replay");
     else link.removeAttribute("href");
-    if(window.self!==window.top)link.target="_blank";
   });
 }
 function showResults(){
