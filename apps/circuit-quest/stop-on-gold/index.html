@@ -234,6 +234,24 @@ details p{max-width:360px;margin:0 auto 5px}
 @media(max-height:700px){main{padding-top:max(7px,env(safe-area-inset-top))}header img{width:113px}h1{font-size:2.1rem;margin-top:3px}.board{margin-top:13px}.promo{margin-top:18px;padding-top:13px}.play{min-height:52px}.readout{gap:1px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}.lamp.lit{box-shadow:0 0 0 3px #092531}.play:active,.secondary:active,.stores a:active{transform:none}}
 @media(forced-colors:active){.lamp{border-color:GrayText}.lamp.lit{outline:5px solid Highlight;outline-offset:-10px}.lamp.target{border:3px double CanvasText;outline:3px solid CanvasText;outline-offset:2px}.lamp.target.lit{background:Highlight;forced-color-adjust:none}.play{border:2px solid ButtonText}}
+#watchRun{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px 10px;padding:9px 6px;width:100%;min-height:48px;color:var(--mint);background:#1c183b;border:1px solid #517a87;border-radius:9px;font-weight:700;font-size:.95rem;margin-bottom:6px}
+#watchRun:hover,#replayRun:hover,#switchPin:hover{border-color:var(--mint)}
+#watchMarks{font:700 .86rem/1.25 var(--mono);letter-spacing:.16em;color:var(--ink)}
+#scoreLights{scroll-margin-top:10px}
+#workshop{border:1px solid #483c70;background:#100d29;border-radius:11px;padding:10px 8px;margin-bottom:9px}
+#workshop .bench{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+#workshop .pin{display:flex;align-items:center;justify-content:center;gap:7px;min-height:39px;padding:4px 8px;color:var(--ink);font:700 .78rem/1.4 var(--mono)}
+#workshop .pin:before{content:"";border-radius:9px 9px 2px 2px;width:14px;height:17px;border:2px solid var(--tint);background:#282249;box-shadow:0 4px 0 -1px #8477aa}
+#workshop .pin.lit:before{background:var(--tint);box-shadow:0 0 15px var(--tint),inset 2px 2px 0 #ffffffa8}
+#d12{--tint:var(--mint)}
+#d13{--tint:#ff959c}
+#scoreLights .sequence .active{outline:1px solid currentColor;outline-offset:3px;border-radius:3px}
+#workshop code{display:block;font-size:.8rem;color:#e2dcff;overflow-wrap:anywhere;margin:5px auto 10px}
+#middlePin{color:var(--gold)}
+#workshop .secondary{flex-basis:7rem}
+#scoreLights #mixNote{font-size:.81rem;margin:7px 0 0;color:#e5dffb}
+#thirdLight{display:inline-block;padding:10px 3px;line-height:1.5;color:var(--mint);text-underline-offset:3px}
+@media(forced-colors:active){#workshop .pin.lit{outline:2px solid Highlight}}
 </style>
 <link rel="canonical" href="https://www.blackravenai.com/apps/circuit-quest/stop-on-gold/">
 <meta property="og:type" content="website">
@@ -295,6 +313,7 @@ details p{max-width:360px;margin:0 auto 5px}
 <button class="play" type="button" id="play" aria-keyshortcuts="Space" aria-describedby="how targetLabel status">Start round 1</button>
 <p id="keys">Tap the button or press Space.</p>
 <div id="results" hidden>
+<button data-standalone hidden type="button" id="watchRun" aria-controls="scoreLights"><span id="watchMarks" aria-hidden="true"></span><span id="watchText">Watch my score blink ↓</span></button>
 <a data-standalone hidden id="nextGame" href="#cyclone"><strong id="streakHint">Can you hit seven in a row?</strong><span>Try Cyclone in Circuit Quest ↓</span></a>
 <div id="compare" hidden>
 <span id="soundScore" role="status" aria-atomic="true"></span>
@@ -329,17 +348,29 @@ details p{max-width:360px;margin:0 auto 5px}
 <p id="note" role="status"></p>
 <textarea hidden id="manual" rows="4" readonly aria-label="Copy this score"></textarea>
 <section id="scoreLights" hidden aria-labelledby="lightsTitle">
-<h2 id="lightsTitle">Your run in <em>lights</em></h2>
+<h2 tabindex="-1" id="lightsTitle">Your run in <em>lights</em></h2>
 <div class="sequence" aria-label="Round results" role="group">
 <span id="pulse0"></span><span id="pulse1"></span><span id="pulse2"></span>
 </div>
-<p>Replay your three rounds on two virtual LEDs in Circuit Quest. Then change the code.</p>
+<div id="workshop" data-standalone hidden>
+<div class="bench" aria-hidden="true">
+<span id="d12" class="pin">12 · GREEN</span>
+<span id="d13" class="pin">13 · RED</span>
+</div>
+<code>const int ROUND_2 = <b id="middlePin"></b>;</code>
+<div class="actions">
+<button class="secondary" type="button" id="replayRun">Play lights</button>
+<button class="secondary" type="button" id="switchPin"></button>
+</div>
+<p id="mixNote" role="status" aria-atomic="true"></p>
+</div>
+<p id="keepBuild">Replay your three rounds on two virtual LEDs in Circuit Quest. Then change the code.</p>
 <div class="run-stores" data-standalone hidden>
 <a id="runIOS" class="secondary" target="_blank" rel="noopener noreferrer" aria-label="Get Circuit Quest on the App Store">App Store</a>
 <a id="runPlay" class="secondary" target="_blank" rel="noopener noreferrer" aria-label="Get Circuit Quest on Google Play">Google Play</a>
 </div>
 <details id="buildSteps">
-<summary>Get my free LED project</summary>
+<summary id="offerBuild">Get my free LED project</summary>
 <div class="actions">
 <a id="saveBuild" class="secondary">Save file</a>
 <button type="button" id="copyBuild" class="secondary">Copy build</button>
@@ -351,8 +382,9 @@ details p{max-width:360px;margin:0 auto 5px}
 <li>Choose the file or paste the build. Tap <strong>Add to your builds</strong>.</li>
 <li>Choose <strong>Open designer → Test → My code</strong> and tap <strong>Run simulation</strong>.</li>
 </ol>
-<p>Green means a hit. Red means a miss. After three flashes, the pattern repeats.</p>
+<p id="legend">Green means a hit. Red means a miss. After three flashes, the pattern repeats.</p>
 <p>Try changing ROUND_2 from 12 to 13 or vice versa. Which flash changes?</p>
+<a data-standalone hidden id="thirdLight" href="https://github.com/blackravenai/circuit-quest-breadboard-lab/tree/main/pass-the-blink/third-light" target="_blank" rel="noopener noreferrer">Two LEDs. Why does a third light blink on the Uno? ↗</a>
 </details>
 <a id="passBlink" href="pass-the-blink/" target="_blank" rel="noopener noreferrer">Try this pattern in Scratch, micro:bit or Arduino ↗</a>
 </section>
@@ -686,7 +718,83 @@ function projectPanel(file,copy,note,field,prefix){
 }
 const localProject=projectPanel("saveBuild","copyBuild","buildNote","buildText","pulse");
 const sharedProject=projectPanel("sharedFile","sharedCopy","sharedNote","sharedText","sharedPulse");
+// This is a local edit of the downloadable project. Never change the score,
+// the opponent, the shared URL or a store campaign when editing a flash.
+let previewBits="", pulseTimer=0;
+const still=window.matchMedia?.("(prefers-reduced-motion: reduce)");
+function dark(){
+  for(const lamp of [$("d12"),$("d13")])lamp.classList.remove("lit");
+  for(let i=0;i<3;i++)$("pulse"+i).classList.remove("active");
+}
+function stopPreview(){
+  clearTimeout(pulseTimer);
+  pulseTimer=0;
+  dark();
+  $("replayRun").textContent="Play lights";
+}
+function playPreview(){
+  stopPreview();
+  if(embedded||state!=="done"||!previewBits||still?.matches||document.hidden)return;
+  $("replayRun").textContent="Stop lights";
+  function beat(i){
+    if(i===3){stopPreview();return;}
+    $(previewBits[i]==="1"?"d12":"d13").classList.add("lit");
+    $("pulse"+i).classList.add("active");
+    pulseTimer=setTimeout(()=>{
+      dark();
+      pulseTimer=setTimeout(()=>beat(i+1),400);
+    },600);
+  }
+  beat(0);
+}
+function updateMix(bits){
+  stopPreview();
+  previewBits=bits;
+  const original=runBits(),changed=bits!==original;
+  const green=bits[1]==="1";
+  // Use the very same project generator for the preview, copy and download.
+  localProject(bits);
+  $("middlePin").textContent=green?"12":"13";
+  $("switchPin").textContent=changed?"Undo edit":"Try pin "+(green?"13":"12");
+  $("watchMarks").textContent=changed?"":Array.from(original,c=>c==="1"?"✓":"×").join("");
+  $("watchText").textContent=changed?"Review my light edit ↓":still?.matches?"See my LED pattern ↓":"Watch my score blink ↓";
+  $("replayRun").hidden=!!still?.matches;
+  $("lightsTitle").firstChild.nodeValue=changed?"Your edit in ":"Your run in ";
+  $("mixNote").textContent=changed?"Flash 2 is now "+(green?"green":"red")+". Your score is still "+count()+"/3.":
+    "Green is a hit. Red is a miss. Can you change just the middle flash?";
+  for(let i=0;i<3;i++){
+    $("pulse"+i).textContent=bits[i]==="1"?"GREEN":"RED";
+  }
+  $("offerBuild").textContent=changed?"Get my edited project":"Get my free LED project";
+  $("keepBuild").textContent="Save this pattern and run it in Circuit Quest. Free project · Optional in-app purchases.";
+  $("legend").textContent="Pin 12 lights green. Pin 13 lights red. After three flashes and a pause, the pattern repeats.";
+  $("passBlink").href="pass-the-blink/#run="+bits;
+}
+$("watchRun").addEventListener("click",()=>{
+  if(embedded||state!=="done"||!previewBits)return;
+  // No hash change. The current fragment contains the opponent’s target.
+  $("buildSteps").open=true;
+  $("lightsTitle").focus({preventScroll:true});
+  $("scoreLights").scrollIntoView({block:"start"});
+  playPreview();
+});
+$("replayRun").addEventListener("click",()=>pulseTimer?stopPreview():playPreview());
+$("switchPin").addEventListener("click",()=>{
+  if(embedded||state!=="done"||!previewBits)return;
+  const b=previewBits;
+  updateMix(b[0]+(b[1]==="1"?"0":"1")+b[2]);
+  playPreview();
+});
+document.addEventListener("visibilitychange",()=>{if(document.hidden)stopPreview();});
+window.addEventListener("pagehide",stopPreview);
+still?.addEventListener?.("change",()=>{
+  stopPreview();
+  $("replayRun").hidden=!!still.matches;
+  if(state==="done"&&previewBits===runBits())$("watchText").textContent=still.matches?"See my LED pattern ↓":"Watch my score blink ↓";
+});
 function clearBuild(){
+  stopPreview();
+  previewBits="";
   localProject(null);
   $("passBlink").href="pass-the-blink/";
   $("buildSteps").open=false;
@@ -694,8 +802,13 @@ function clearBuild(){
 }
 function prepareBuild(){
   $("buildSteps").open=false;
-  $("scoreLights").hidden=!localProject(runBits());
-  if(!$("scoreLights").hidden)$("passBlink").href="pass-the-blink/#run="+runBits();
+  if(!embedded){
+    updateMix(runBits());
+    $("scoreLights").hidden=false;
+  }else{
+    $("scoreLights").hidden=!localProject(runBits());
+    if(!$("scoreLights").hidden)$("passBlink").href="pass-the-blink/#run="+runBits();
+  }
 }
 function prepareShared(bits){
   $("sharedLights").open=false;
