@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#130c24">
+<meta name="apple-itunes-app" content="app-id=6819515995, affiliate-data=pt=128392373&amp;ct=cq_three_taps">
+<title>Three taps · Can you fix the button bounce? | Circuit Quest</title>
+<meta name="description" content="Three players scored three points. Only one tapped three times. Fix the scoreboard with a debounce filter and try the same rule in Python or on Arduino.">
+<link rel="canonical" href="https://www.blackravenai.com/apps/circuit-quest/haunted-button/three-taps/">
+<link rel="icon" href="../../assets/icon.png">
+<link rel="alternate" type="application/rss+xml" title="Electronics warm-ups" href="../../challenges.xml">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.blackravenai.com/apps/circuit-quest/haunted-button/three-taps/">
+<meta property="og:title" content="They all scored 3. Who earned it?">
+<meta property="og:description" content="One player tapped once. One tapped twice. Who really tapped three times? Catch a bouncing switch in the act.">
+<meta property="og:image" content="https://www.blackravenai.com/apps/circuit-quest/haunted-button/three-taps/three-taps.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Three button signals with three dips each. A has two short gaps. B has even dips. C starts with a short dip.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://www.blackravenai.com/apps/circuit-quest/haunted-button/three-taps/three-taps.png">
+<meta name="twitter:image:alt" content="Three button signals. Each scored 3. Which player tapped three times?">
+<style>
+@font-face{font-family:Pixel;src:url(../../assets/pixelify.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Inter;src:url(/assets/fonts/inter-regular-latin.woff2) format("woff2");font-display:swap}
+:root{color-scheme:dark;--ink:#130c24;--panel:#281c41;--muted:#d8cdea;--gold:#ffdb69;--mint:#7eeacf;--edge:#655185;--sky:#92d7ff;background:var(--ink);color:#fcf9ff;font:17px/1.48 Inter,system-ui,sans-serif}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{max-width:690px;padding:0 clamp(13px,4vw,25px);margin:auto}
+nav,.tools,.board,.controls,.entry{display:flex;gap:10px;align-items:center;justify-content:space-between}
+nav{font-size:.87rem;margin:15px 0 28px}
+nav img{max-width:40vw;height:auto;display:block}
+h1,h2,p,ol{margin:0 0 12px}
+h1,h2{letter-spacing:-.045em;line-height:1.09;text-wrap:balance}
+h1{font-size:clamp(1.8rem,7.6vw,2.85rem)}
+h2{font-size:clamp(1.32rem,5.3vw,1.85rem)}
+em{font-style:normal;color:var(--gold)}
+.tag{font:1rem/1.2 Pixel,monospace;color:var(--mint);text-transform:uppercase;letter-spacing:.05em}
+a{color:var(--sky);text-underline-offset:4px}
+a,button,summary{touch-action:manipulation;cursor:pointer}
+button,.button{display:grid;place-items:center;font:700 .96rem/1.3 system-ui,sans-serif;min-height:46px;background:#392957;border:1px solid #9074b6;border-radius:11px;color:inherit;text-decoration:none;padding:9px;text-align:center}
+button:focus-visible,a:focus-visible,summary:focus-visible,select:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.small,footer{font-size:.86rem;color:var(--muted)}
+.board{font-size:.73rem;font-weight:700;letter-spacing:.06em;color:var(--muted);margin:18px 2px 6px}
+.entry{background:var(--panel);border-radius:9px;margin:6px 0;padding:7px clamp(8px,2.6vw,16px);border-left:5px solid var(--light)}
+.entry b,.entry output{font:700 1.5rem/1 Pixel,monospace}
+.entry b{color:var(--light)}
+.entry output{color:var(--gold);min-width:1em;text-align:center}
+.entry svg{display:block;flex:1;min-width:0;height:52px;color:var(--light)}
+.controls{margin:11px 0 13px}
+.controls>*{flex:1;min-width:0}
+.controls button[aria-pressed=true],.yellow{background:var(--gold);color:var(--ink);border-color:transparent}
+.controls button[aria-pressed=true]{box-shadow:inset 0 -4px #cc892f}
+#guess button{font:700 1.25rem Pixel,monospace}
+#result,#count{font-weight:700}
+#result{color:var(--mint)}
+#filter{padding:12px 0 0}
+#count{margin-top:8px}
+#feedback,#copied,#linkNote{color:var(--mint)}
+p:empty{display:none}
+.card,details{padding:clamp(13px,3.5vw,22px);margin-top:18px;background:var(--panel);border:1px solid var(--edge);border-radius:16px;overflow-wrap:anywhere}
+summary{font-weight:700;line-height:1.3;padding:4px 0}
+summary::marker,code{color:var(--gold)}
+details[open] summary{margin-bottom:14px}
+ol{padding-left:1.2em;font-size:.92rem}
+li+li{margin-top:6px}
+.tools{flex-wrap:wrap;margin-top:14px}
+.tools>*{flex:1 1 120px}
+#challenge{scroll-margin-top:12px}
+#project{scroll-margin-top:18px}
+#project h2{color:var(--mint)}
+#stores a{background:var(--mint);color:#0a211e;border-color:transparent}
+#stores img,.scan{display:none}
+#stores+p{margin:12px 0 0}
+textarea{background:var(--ink);color:white;width:100%;border:1px solid var(--mint);padding:10px}
+select{font:inherit;border:1px solid var(--edge);background:var(--ink);border-radius:8px;color:white;min-height:44px;padding:5px 12px}
+footer{padding:25px 0 36px}
+@media(min-width:580px){#stores img{display:block;image-rendering:pixelated;margin:4px auto 10px}.scan{display:block;margin-top:12px}#stores{align-items:stretch}}
+@media(max-width:365px){.controls{gap:6px}.tools>*{flex-basis:100%}nav{font-size:.79rem}}
+@media(forced-colors:active){button[aria-pressed=true]{outline:3px solid Highlight}}
+</style>
+</head>
+<body>
+<nav><a href="../../"><img width="146" height="41" src="../../resistor-challenge/circuit-quest-pixel-wordmark.png" alt="Circuit Quest"></a><a href="../watch/">Watch the short ↗</a></nav>
+<main>
+<p class="tag">Three taps &nbsp; / &nbsp; Button bounce</p>
+<h1>They all scored 3.<br><em>Who earned it?</em></h1>
+<p>One player tapped once, one twice, one three times. Each dip scored a point. A bouncing switch can sneak in extra dips.</p>
+<section id="challenge" aria-label="Scoreboard">
+<div class="board"><span>PLAYER</span><span>10 ms PER SAMPLE</span><span>PTS</span></div>
+<div id="traces"><div class="entry" style="--light:#7eeacf"><b>A</b><svg viewBox="0 0 240 50" preserveAspectRatio="none" role="img" aria-label="Samples for A. 3 high then 2 low then 1 high then 2 low then 1 high then 6 low then 9 high."><path d="M0 7V7h10V7h10V7h10V42h10V42h10V7h10V42h10V42h10V7h10V42h10V42h10V42h10V42h10V42h10V42h10V7h10V7h10V7h10V7h10V7h10V7h10V7h10V7h10V7h10" stroke="currentColor" stroke-width="3" vector-effect="non-scaling-stroke" fill="none"/><g id="marksA"></g></svg><output id="scoreA" aria-label="Points for A">3</output></div>
+<div class="entry" style="--light:#ff9bcb"><b>B</b><svg viewBox="0 0 240 50" preserveAspectRatio="none" role="img" aria-label="Samples for B. 3 high then 3 low then 3 high then 3 low then 3 high then 3 low then 6 high."><path d="M0 7V7h10V7h10V7h10V42h10V42h10V42h10V7h10V7h10V7h10V42h10V42h10V42h10V7h10V7h10V7h10V42h10V42h10V42h10V7h10V7h10V7h10V7h10V7h10V7h10" stroke="currentColor" stroke-width="3" vector-effect="non-scaling-stroke" fill="none"/><g id="marksB"></g></svg><output id="scoreB" aria-label="Points for B">3</output></div>
+<div class="entry" style="--light:#88d3ff"><b>C</b><svg viewBox="0 0 240 50" preserveAspectRatio="none" role="img" aria-label="Samples for C. 3 high then 2 low then 2 high then 3 low then 4 high then 3 low then 7 high."><path d="M0 7V7h10V7h10V7h10V42h10V42h10V7h10V7h10V42h10V42h10V42h10V7h10V7h10V7h10V7h10V42h10V42h10V42h10V7h10V7h10V7h10V7h10V7h10V7h10V7h10" stroke="currentColor" stroke-width="3" vector-effect="non-scaling-stroke" fill="none"/><g id="marksC"></g></svg><output id="scoreC" aria-label="Points for C">3</output></div></div>
+<noscript><p>Read the rows from left to right. The dips are short, short, long for A. B has three equal dips. C has a short one, then two longer ones. <a href="three-taps.png">Open the puzzle image</a>.</p><details><summary>Answer</summary>B made three taps. Requiring three readings in a row for each change gives A one, B three and C two.</details></noscript>
+<div id="choose" hidden>
+<p id="count">Who really tapped three times?</p>
+<div class="controls" id="guess" role="group" aria-labelledby="count"><button>A</button><button>B</button><button>C</button></div>
+</div>
+<p id="result" role="status"></p>
+<div id="filter" hidden>
+<p id="rule">Fix the score. How many matching readings should a press <em>and</em> a release need?</p>
+<div class="controls" id="threshold" role="group" aria-labelledby="rule"><button>1</button><button>2</button><button>3</button><button>4</button></div>
+<p id="feedback" role="status"></p>
+<p class="small">The lines show the raw signals. A diamond marks each point that counts. Match the real scores of A = 1, B = 3 and C = 2.</p>
+<a href="#project" id="victory" hidden>Make a three-tap light in Circuit Quest ↓</a>
+</div>
+<div class="tools"><button id="share" hidden>Copy challenge</button><button id="reset" hidden>Start over</button><a href="three-taps.png" download>Save puzzle card ↓</a></div>
+<p class="small" role="status" id="linkNote"></p><textarea aria-label="Challenge link" id="manual" rows="3" readonly hidden></textarea>
+</section>
+<details>
+<summary>How does the counter work?</summary>
+<p>These are invented signals for a switch with a pull-up. The pin starts HIGH (1). Each dip is LOW (0). A mechanical switch can open and close briefly as its contacts settle.</p>
+<p>Require the new state to appear several times in a row before accepting it. Count only a transition to LOW. Wait for a stable HIGH before scoring again. This is called <strong>debouncing</strong>.</p>
+<p>At 10 ms per sample, three readings span two gaps, or 20 ms from the first to the third. Waiting longer can erase a fast tap. Real switches need testing. A signal alone can’t prove intent.</p>
+<p class="small">A pin that flickers when nobody touches it may be <a href="../">floating</a>. That’s a different problem. <a href="https://docs.arduino.cc/built-in-examples/digital/Debounce/" rel="noreferrer">Arduino debounce example ↗</a></p>
+</details>
+<section class="card" id="project" aria-labelledby="build">
+<p class="tag">Build a score light &nbsp; / &nbsp; Circuit Quest</p>
+<h2 id="build">Can you turn on the LED with one long press?</h2>
+<p>Try holding the simulated button. Restart the run, then press and release it three separate times. The fourth press starts another round.</p>
+<div class="tools"><button class="yellow" id="copy" hidden>Copy project</button><a class="button" download href="ThreeTaps.ohm.json">Save project ↓</a></div>
+<p id="copied" class="small" role="status"></p><textarea aria-label="Project text to copy" id="projectText" rows="4" readonly hidden></textarea>
+<ol><li>In Circuit Quest, open <b>Workbench → Import</b>. Paste the project or select the saved file.</li><li>Tap <b>Add to your builds → Open designer</b>.</li><li>Choose <b>Test → My code → Run simulation</b>. Stop and change <code>GOAL</code> to 2 for a shorter round.</li></ol>
+<p class="small">The project uses your taps. The three sample signals above stay in the web puzzle.</p>
+<p class="small scan">Scan to get Circuit Quest on your phone.</p>
+<div class="tools" id="stores">
+<a class="button" href="https://apps.apple.com/app/apple-store/id6819515995?pt=128392373&amp;ct=cq_three_taps&amp;mt=8" rel="noreferrer"><img width="180" height="180" src="scan-ios.png" alt="" loading="lazy">App Store ↗</a>
+<a class="button" href="https://play.google.com/store/apps/details?id=com.blackravenai.circuitquest&amp;referrer=utm_source%3Dcircuitquest%26utm_medium%3Dweb%26utm_campaign%3Dcq_three_taps" rel="noreferrer"><img width="183" height="183" src="scan-play.png" alt="" loading="lazy">Google Play ↗</a>
+</div>
+<p class="small">Free project · Optional in-app purchases</p>
+</section>
+<details id="coding">
+<summary>Replay each point in Python</summary>
+<p>Watch <code>streak</code> reset whenever the input returns to the old state. When does <code>points</code> grow?</p>
+<div id="picker" hidden>
+<label for="player">Player</label> <select id="player"><option>A</option><option>B</option><option selected>C</option></select>
+<label for="need">Samples</label> <select id="need"><option>1</option><option>2</option><option selected>3</option><option>4</option></select>
+<p class="tools"><a class="button yellow" id="step" target="_blank" rel="noopener noreferrer">Step through in Python Tutor ↗</a></p>
+<p class="small">Opening the link sends only the example code to Python Tutor. You can also run the test locally.</p>
+</div>
+<p><a href="scoreboard.py" download>Download the Python 3 test for all three players ↓</a></p>
+<p class="small">Run <code>python3 scoreboard.py</code>. Each row uses a different number of matching samples.</p>
+</details>
+<details>
+<summary>Try the counter on an Arduino Uno</summary>
+<p><a href="ThreeTaps.ino" download>Save the Uno sketch ↓</a> · The button goes between D2 and GND. The sketch uses the internal pull-up and the built-in LED on pin 13. The 10 ms delay is approximate. Compiled for Uno, tested in simulation only.</p>
+</details>
+</main>
+<footer>Made by <a href="../../">Circuit Quest</a> · BlackRaven AI LLC<br><a href="../">Try the floating button</a> · <a href="../../stop-on-gold/">Play Stop on Gold</a></footer>
+<script>
+(()=>{
+  'use strict';
+  if(new URLSearchParams(location.search).get('src')==='gist'){
+    for(const link of document.querySelectorAll('#stores a')){
+      link.href=link.href.replace('cq_three_taps','cq_taps_gist');
+      const img=link.querySelector('img');
+      img.setAttribute('src','gist-'+img.getAttribute('src'));
+    }
+  }
+  const scores={"A": "111001001000000111111111", "B": "111000111000111000111111", "C": "111001100011110001111111"};
+  const el=id=>document.getElementById(id);
+  const picks=Array.from(el('guess').children),rules=Array.from(el('threshold').children);
+  function update(need){
+    const counts=[];
+    for(const [name,log] of Object.entries(scores)){
+      const group=el('marks'+name);
+      group.replaceChildren();
+      let stable='1',streak=0,count=0;
+      for(let i=0;i<log.length;i++){
+        if(log[i]===stable){streak=0;continue}
+        if(++streak<need)continue;
+        stable=log[i];streak=0;
+        if(stable==='0'){
+          count++;
+          const point=document.createElementNS('http://www.w3.org/2000/svg','path');
+          point.setAttribute('d','M'+(i*10+5)+' 24l4 5-4 5-4-5Z');
+          point.setAttribute('fill','#ffdb69');group.append(point);
+        }
+      }
+      el('score'+name).textContent=count;
+      counts.push(count);
+    }
+    for(const b of rules)b.setAttribute('aria-pressed',String(Number(b.textContent)===need));
+    const reason=['Every dip counts. The scoreboard still shows a tie.','C still gets a bonus point. The first short dip lasts two samples.','Fixed! The short dips vanish and all three of B’s taps survive.','Too slow. You lost all of B’s quick taps.'][need-1];
+    el('feedback').textContent='A '+counts[0]+' · B '+counts[1]+' · C '+counts[2]+'. '+reason;
+    el('victory').hidden=need!==3;
+    el('need').value=String(need);
+    tutor();
+  }
+  function tutor(){
+    const code="# A switch with a pull-up. One sample every 10 ms.\nsamples = \"111001100011110001111111\"\nneed = 3\nstable = \"1\"\nstreak = 0\npoints = []\nfor i, sample in enumerate(samples):\n    if sample == stable:\n        streak = 0\n    else:\n        streak += 1\n        if streak >= need:\n            stable = sample\n            streak = 0\n            if stable == \"0\":\n                points.append(i)\nprint(\"Score\", len(points))\n".replace(scores.C,scores[el('player').value]).replace('need = 3','need = '+el('need').value);
+    el('step').href='https://pythontutor.com/visualize.html?via=ai#code='+encodeURIComponent(code)+'&mode=display&py=311';
+  }
+  for(const b of picks)b.onclick=()=>{
+    for(const t of picks)t.setAttribute('aria-pressed',String(t===b));
+    el('result').textContent=(b.textContent==='B'?'You got it! ':'Look at B’s evenly spaced dips. ')+'B tapped three times. A tapped once and C twice.';
+    el('filter').hidden=el('reset').hidden=false;
+    el('player').value=b.textContent;
+    update(1);
+  };
+  for(const b of rules)b.onclick=()=>update(Number(b.textContent));
+  el('player').onchange=el('need').onchange=tutor;
+  el('reset').onclick=()=>{
+    update(1);
+    el('filter').hidden=el('reset').hidden=true;
+    el('result').textContent='';
+    el('manual').hidden=true;el('linkNote').textContent='';
+    for(const b of picks)b.setAttribute('aria-pressed','false');
+    el('player').value='C';el('need').value='3';tutor();
+    picks[0].focus();
+  };
+  async function copy(text,id,status,msg){
+    const box=el(id);
+    box.hidden=true;
+    try{await navigator.clipboard.writeText(text);el(status).textContent=msg}
+    catch{box.value=text;box.hidden=false;box.focus();box.select();el(status).textContent='Select all and copy the text below.'}
+  }
+  el('share').onclick=()=>copy('They all scored 3. Who really tapped three times? Pick A, B or C.\nhttps://www.blackravenai.com/apps/circuit-quest/haunted-button/three-taps/','manual','linkNote','Challenge copied without the answer.');
+  el('copy').onclick=()=>copy("{\n  \"format\": \"ohm.build\",\n  \"version\": 1,\n  \"catalogVersion\": 1,\n  \"build\": {\n    \"name\": \"Three taps\",\n    \"summary\": \"In Test, choose My code. Press and release three times to turn the LED on. A fourth press starts the next round.\",\n    \"difficulty\": \"easy\",\n    \"icon\": \"button\",\n    \"accent\": \"signal\",\n    \"supplyVoltage\": 5,\n    \"simProgram\": \"button-led\",\n    \"placements\": [\n      {\n        \"ref\": \"UNO\",\n        \"partId\": \"arduino-uno\",\n        \"slot\": {\n          \"surface\": \"free\",\n          \"col\": 0\n        },\n        \"position\": [\n          0,\n          0,\n          0\n        ]\n      },\n      {\n        \"ref\": \"BB\",\n        \"partId\": \"breadboard-half\",\n        \"slot\": {\n          \"surface\": \"free\",\n          \"col\": 0\n        },\n        \"position\": [\n          0,\n          0,\n          0\n        ]\n      },\n      {\n        \"ref\": \"BTN1\",\n        \"partId\": \"pushbutton\",\n        \"slot\": {\n          \"surface\": \"breadboard\",\n          \"col\": 6,\n          \"row\": \"e\"\n        },\n        \"position\": [\n          -9.5,\n          0,\n          0\n        ]\n      },\n      {\n        \"ref\": \"R1\",\n        \"partId\": \"resistor\",\n        \"slot\": {\n          \"surface\": \"breadboard\",\n          \"col\": 12,\n          \"row\": \"e\"\n        },\n        \"position\": [\n          -3.5,\n          0,\n          0\n        ],\n        \"value\": 220\n      },\n      {\n        \"ref\": \"LED1\",\n        \"partId\": \"led-red\",\n        \"slot\": {\n          \"surface\": \"breadboard\",\n          \"col\": 14,\n          \"row\": \"e\"\n        },\n        \"position\": [\n          -1.5,\n          0,\n          0\n        ]\n      }\n    ],\n    \"connections\": [\n      {\n        \"from\": {\n          \"p\": 0,\n          \"pin\": \"D2\"\n        },\n        \"to\": {\n          \"p\": 2,\n          \"pin\": \"a\"\n        },\n        \"color\": \"#5ac8fa\",\n        \"kind\": \"wire\"\n      },\n      {\n        \"from\": {\n          \"p\": 2,\n          \"pin\": \"b\"\n        },\n        \"to\": {\n          \"p\": 0,\n          \"pin\": \"GND\"\n        },\n        \"color\": \"#2b3446\",\n        \"kind\": \"wire\"\n      },\n      {\n        \"from\": {\n          \"p\": 0,\n          \"pin\": \"D13\"\n        },\n        \"to\": {\n          \"p\": 3,\n          \"pin\": \"a\"\n        },\n        \"color\": \"#5ac8fa\",\n        \"kind\": \"wire\"\n      },\n      {\n        \"from\": {\n          \"p\": 3,\n          \"pin\": \"b\"\n        },\n        \"to\": {\n          \"p\": 4,\n          \"pin\": \"anode\"\n        },\n        \"color\": \"#ffc93c\",\n        \"kind\": \"wire\"\n      },\n      {\n        \"from\": {\n          \"p\": 4,\n          \"pin\": \"cathode\"\n        },\n        \"to\": {\n          \"p\": 0,\n          \"pin\": \"GND2\"\n        },\n        \"color\": \"#2b3446\",\n        \"kind\": \"wire\"\n      }\n    ],\n    \"code\": \"// Three taps | Circuit Quest\\n// Switch from D2 to GND. Use the Uno's built-in LED on D13.\\n// The third press lights it. A fourth press starts a fresh round.\\nconst int BUTTON = 2;\\nconst int LED = 13;\\nconst int NEED = 3;  // consecutive samples, including releases\\nconst int GOAL = 3;\\nint stable = HIGH;\\nint streak = 0;\\nint score = 0;\\n\\nvoid setup() {\\n  pinMode(BUTTON, INPUT_PULLUP);\\n  pinMode(LED, OUTPUT);\\n  digitalWrite(LED, LOW);\\n}\\n\\nvoid loop() {\\n  int sample = digitalRead(BUTTON);\\n  if (sample == stable) {\\n    streak = 0;\\n  } else {\\n    streak = streak + 1;\\n    if (streak >= NEED) {\\n      stable = sample;\\n      streak = 0;\\n      if (stable == LOW) {\\n        if (score == GOAL) {\\n          score = 0;\\n        }\\n        score = score + 1;\\n        if (score == GOAL) {\\n          digitalWrite(LED, HIGH);\\n        } else {\\n          digitalWrite(LED, LOW);\\n        }\\n      }\\n    }\\n  }\\n  delay(10);\\n}\\n\",\n    \"tags\": [\n      \"button\",\n      \"input\",\n      \"led\"\n    ],\n    \"estMinutes\": 10\n  }\n}",'projectText','copied','Copied. Open Workbench → Import in Circuit Quest.');
+  el('choose').hidden=el('share').hidden=el('copy').hidden=el('picker').hidden=false;
+  tutor();
+})();
+</script>
+</body>
+</html>
