@@ -11,21 +11,47 @@
 <meta property="og:url" content="https://www.blackravenai.com/apps/circuit-quest/led-resistor-calculator/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Circuit Quest">
-<meta property="og:title" content="390 Ω or 430 Ω? Try the LED resistor calculator">
-<meta property="og:description" content="Both work on paper. Which one stays between 5 and 8 mA when the parts vary?">
-<meta property="og:image" content="https://www.blackravenai.com/apps/circuit-quest/led-resistor-calculator/bench.png">
+<meta property="og:title" content="Which resistor stays in range? | Circuit Quest">
+<meta property="og:description" content="Choose a resistor, check the two extremes and challenge a friend with your own numbers.">
+<meta property="og:image" content="https://www.blackravenai.com/apps/circuit-quest/led-resistor-calculator/duel.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Circuit Quest LED puzzle. 390 ohms or 430 ohms? Which one stays in range?">
+<meta property="og:image:alt" content="Two resistor symbols beside the question “Which one stays in range?”">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="bench.css">
-<script defer src="calc.js?v=6ee8278f"></script>
+<link rel="stylesheet" href="bench.css?v=4e809d95">
+<script defer src="calc.js?v=4db64316"></script>
 </head>
 <body>
 <main id="vote">
-<header><a href="../"><img width="583" height="163" src="../resistor-challenge/circuit-quest-pixel-wordmark.png" alt="Circuit Quest"></a><a href="../resistor-challenge/room/">Play Voltage Switch ↗</a></header>
+<header id="swap"><a href="../"><img width="583" height="163" src="../resistor-challenge/circuit-quest-pixel-wordmark.png" alt="Circuit Quest"></a><a href="../resistor-challenge/room/">Play Voltage Switch ↗</a></header>
 <h1>LED resistor <span>calculator</span></h1>
 <p class="intro">390 Ω and 430 Ω both work on paper. Which one keeps the LED between <strong>5 and 8 mA</strong> when the parts vary?</p>
+<a id="startDuel" href="#swap" hidden>Play two rounds · Keep it or swap?</a>
+<p id="badInvite" role="status" hidden>This challenge link is incomplete or invalid. Try the two-round puzzle instead.</p>
+<section id="duel" hidden aria-label="LED resistor challenge">
+  <p id="brief" class="intro"></p>
+  <p class="fine" id="parts"></p>
+  <div id="ballot">
+    <div id="rounds"></div>
+    <button id="reveal" disabled>Check my picks</button>
+    <p class="fine">One value fits per row. This is a fixed-supply exercise. It leaves out heat, power ratings and other real-world limits.</p>
+  </div>
+  <div id="results" hidden>
+    <h2 id="score" tabindex="-1"></h2>
+    <p id="why"></p>
+    <div id="breakdown"></div>
+    <p class="fine">The check uses unrounded limits. These are estimates for one LED in series.</p>
+    <div class="actions">
+      <button id="send">Copy a challenge</button>
+      <button id="again">Play again</button>
+    </div>
+    <p id="sent" role="status"></p>
+    <textarea id="copyDuel" rows="4" aria-label="Copy this challenge" readonly hidden></textarea>
+    <a id="editDuel" href="#make">Change the numbers and challenge a friend</a>
+    <a id="rematch" href="#swap">Try the two-round version</a>
+  </div>
+  <a id="escape" href="#make">Back to the calculator</a>
+</section>
 <noscript><p>Turn on JavaScript for the calculator. You can also solve the example below on paper.</p></noscript>
 <section id="lab" aria-label="Series resistor experiment" hidden>
   <div class="board">
@@ -47,7 +73,7 @@
       </div>
     </div>
     <details id="controls">
-      <summary>Change the circuit values</summary>
+      <summary id="make">Change the circuit values</summary>
       <div class="inputs">
         <label>Supply (V)<input id="vs" type="number" inputmode="decimal" min="1" max="12" step="0.001" value="5"></label>
         <label>Resistor (Ω)<input id="r" type="number" inputmode="decimal" min="1" max="150000" step="0.001" value="390"></label>
@@ -60,6 +86,18 @@
       </div>
       <p class="fine">Exact parts uses the midpoint LED drop and zero tolerance. Allow variation uses the full limits above.</p>
     </details>
+  </div>
+  <div id="maker" class="custom">
+    <p class="tag">Your turn</p>
+    <h2>Set a trap for a friend.</h2>
+    <p id="customInfo"></p>
+    <div class="actions">
+      <button id="copyPick">Copy challenge</button>
+      <a id="preview">Play it</a>
+    </div>
+    <p class="fine">Uses the full variation, even in Exact parts mode. The link contains the numbers you choose. The answer stays hidden until your friend votes.</p>
+    <p id="pickNotice" role="status"></p>
+    <textarea id="manualPick" rows="5" aria-label="Your challenge to copy" readonly hidden></textarea>
   </div>
   <div class="task">
     <h2>Put it to a vote.</h2>
@@ -90,7 +128,7 @@
 <p><a href="led-vote.png" download>Download the two-vote answer chart (PNG)</a><br>Print it or project it after everyone votes. The QR code opens the original puzzle.</p>
 <p class="fine">This exercise models one LED with an assumed voltage drop and a fixed supply. It ignores temperature, supply variation, component ratings and power limits. Use it for learning. For background, see <a href="https://learn.sparkfun.com/tutorials/resistors/example-applications">SparkFun’s LED current limiting example</a>.</p>
 </section>
-<footer>Made by <a href="../">Circuit Quest</a> · BlackRaven AI<br>Calculations stay on this device. Store links use an aggregate campaign label.</footer>
+<footer>Made by <a href="../">Circuit Quest</a> · BlackRaven AI<br>Calculations run here. Shared challenges include the circuit values. Store links use an aggregate campaign label.</footer>
 </main>
 </body>
 </html>

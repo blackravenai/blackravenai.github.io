@@ -66,3 +66,25 @@ details .fine,.app .fine{margin:12px 0}
 footer{border-top:1px solid var(--line);padding:16px 0}
 @media(max-width:360px){#feedback{padding:11px}.presets{gap:4px}.presets button{font-size:.78rem}.stores a{padding:7px 4px;font-size:.85rem}#target{font-size:.74rem}.switches button{font-size:.8rem}}
 @media(forced-colors:active){button[aria-pressed=true]{outline:2px solid Highlight}.gauge{display:none}}
+#startDuel{display:block;margin-top:12px;font-weight:650}
+#duel,#maker{margin-bottom:20px}
+#parts,#customInfo,.custom h2{margin-top:10px}
+.round,.custom{margin-top:15px;padding:14px;border:1px solid #46517e;border-radius:14px;background:#181f3b}
+.round legend{font-weight:700;color:var(--amber);padding:0 5px}
+fieldset.round{margin-inline:0;min-inline-size:0}
+.actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:12px}
+.actions>*{display:grid;place-items:center;text-align:center;overflow-wrap:anywhere}
+fieldset .actions{margin:0}
+.round button{font:700 clamp(.94rem,4.1vw,1.1rem) var(--mono);padding:12px 3px}
+.round button[aria-pressed=true],#send,#copyPick,#reveal:enabled{background:var(--amber);color:#141a30;border-color:var(--amber)}
+#reveal{width:100%;margin-top:15px}
+button:disabled{opacity:.64;cursor:default}
+#sent,#pickNotice{color:var(--mint);font-size:.9rem}
+#duel a,#duel .fine,.custom .fine,#sent:not(:empty),#pickNotice:not(:empty){display:block;margin-top:12px}
+#duel a{width:fit-content;padding-block:4px}
+#duel #escape{color:var(--dim);font-size:.92rem}
+#score{margin-top:20px;color:var(--mint)}
+#breakdown .round p{margin-top:5px;font-size:.93rem;overflow-wrap:anywhere}
+#breakdown .fits{color:var(--mint)}
+#breakdown .miss{color:#ffcf9e}
+#maker{scroll-margin-top:16px}
