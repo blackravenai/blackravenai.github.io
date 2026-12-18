@@ -66,7 +66,7 @@
   </url>
   <url>
     <loc>https://www.blackravenai.com/apps/circuit-quest/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
   </url>
   <url>
     <loc>https://www.blackravenai.com/apps/circuit-quest/repair-shop/one-move.html</loc>
@@ -106,7 +106,19 @@
   </url>
   <url>
     <loc>https://www.blackravenai.com/apps/circuit-quest/haunted-button/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-18</lastmod>
+  </url>
+  <url>
+    <loc>https://www.blackravenai.com/apps/circuit-quest/haunted-button/watch/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <video:video>
+      <video:thumbnail_loc>https://www.blackravenai.com/apps/circuit-quest/haunted-button/watch/cover.jpg</video:thumbnail_loc>
+      <video:title>12 pulses. How many real presses? | Circuit Quest</video:title>
+      <video:description>Watch a floating input fool an Arduino button counter in this illustrated short. Freeze each pulse to see when the switch actually closes.</video:description>
+      <video:content_loc>https://www.blackravenai.com/apps/circuit-quest/haunted-button/watch/who-pressed-that.mp4</video:content_loc>
+      <video:duration>9</video:duration>
+      <video:publication_date>2026-12-17T17:00:10+00:00</video:publication_date>
+    </video:video>
   </url>
   <url>
     <loc>https://www.blackravenai.com/apps/circuit-quest/blink-test/</loc>

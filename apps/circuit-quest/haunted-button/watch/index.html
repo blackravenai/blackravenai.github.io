@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#100b21">
+<meta name="color-scheme" content="dark">
+<meta name="apple-itunes-app" content="app-id=6819515995, affiliate-data=pt=128392373&amp;ct=cq_pulse_replay">
+<title>12 pulses. How many real presses? | Circuit Quest</title>
+<meta name="description" content="Watch a floating input fool an Arduino button counter in this illustrated short. Freeze each pulse to see when the switch actually closes.">
+<link rel="canonical" href="https://www.blackravenai.com/apps/circuit-quest/haunted-button/watch/">
+<link rel="icon" href="../../assets/icon.png">
+<link rel="alternate" type="application/rss+xml" title="Circuit Quest electronics warm-ups" href="../../challenges.xml">
+<meta property="og:type" content="video.other">
+<meta property="og:site_name" content="Circuit Quest">
+<meta property="og:title" content="12 pulses. How many real presses? | Circuit Quest">
+<meta property="og:description" content="Watch a floating input fool an Arduino button counter in this illustrated short. Freeze each pulse to see when the switch actually closes.">
+<meta property="og:url" content="https://www.blackravenai.com/apps/circuit-quest/haunted-button/watch/">
+<meta property="og:image" content="https://www.blackravenai.com/apps/circuit-quest/haunted-button/watch/cover.jpg">
+<meta property="og:image:alt" content="Floatling hovers beside a red button and a spiking signal. The input floats.">
+<meta property="og:image:width" content="1080">
+<meta property="og:image:height" content="1920">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="12 pulses. How many real presses? | Circuit Quest">
+<meta name="twitter:description" content="Watch a floating input fool an Arduino button counter in this illustrated short. Freeze each pulse to see when the switch actually closes.">
+<meta name="twitter:image" content="https://www.blackravenai.com/apps/circuit-quest/haunted-button/watch/cover.jpg">
+<meta name="twitter:image:alt" content="Floatling, a red button and five spikes on a scrolling trace.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "VideoObject",
+  "name": "12 pulses. How many real presses? | Circuit Quest",
+  "description": "Watch a floating input fool an Arduino button counter in this illustrated short. Freeze each pulse to see when the switch actually closes.",
+  "url": "https://www.blackravenai.com/apps/circuit-quest/haunted-button/watch/",
+  "thumbnailUrl": "https://www.blackravenai.com/apps/circuit-quest/haunted-button/watch/cover.jpg",
+  "contentUrl": "https://www.blackravenai.com/apps/circuit-quest/haunted-button/watch/who-pressed-that.mp4",
+  "uploadDate": "2026-12-17T17:00:10+00:00",
+  "duration": "PT9.4S",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "creator": {
+    "@type": "Organization",
+    "name": "BlackRaven AI LLC",
+    "url": "https://www.blackravenai.com/"
+  },
+  "sameAs": "https://www.youtube.com/shorts/aes9vxf_2vg"
+}
+</script>
+<style>
+@font-face{font-family:Pixel;src:url(../../assets/pixelify.woff2) format('woff2');font-display:swap}
+:root{--ink:#fff6e4;--pink:#ff829e;--mint:#73ffcd;--sub:#c9bfdf;--line:#453761;--gold:#ffce67}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 28% 12%,#281a48,transparent 45rem),#100b21;color:var(--ink);font:17px/1.48 system-ui,sans-serif}
+[hidden]{display:none!important}
+header,main,footer{max-width:960px;margin:auto;padding:0 20px}
+header,footer,nav{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+header{padding-block:16px}header img{width:126px;height:auto;display:block}
+footer{border-top:1px solid var(--line);padding-block:22px 38px;margin-top:22px}
+footer,header,.small{font-size:.89rem;color:var(--sub)}
+a{color:var(--mint);font-weight:700;text-underline-offset:.22em}
+:focus-visible{outline:3px solid var(--gold);outline-offset:4px}a:hover{color:var(--gold)}
+.top{display:grid;grid-template-columns:minmax(235px,40%) minmax(0,1fr);gap:0 clamp(26px,5vw,58px);align-items:center}
+.hero{grid-column:2;grid-row:1;align-self:end}
+h1,h2,p{margin:0}
+.tag{color:var(--gold);font:bold .8rem ui-monospace,monospace;letter-spacing:.11em;text-transform:uppercase}
+h1{margin:10px 0;font:700 clamp(2.3rem,5vw,3.6rem)/1 Pixel,system-ui;letter-spacing:-.03em;text-wrap:balance}
+h1 span{color:var(--pink)}
+h2{font-size:1.35rem;line-height:1.2}
+.screen{grid-row:1/3;grid-column:1;text-align:center}
+video{margin:auto;display:block;width:min(100%,43vh);height:auto;aspect-ratio:9/16;background:#0c071b;border-radius:18px;box-shadow:0 0 0 2px #695496;object-fit:contain}
+video::cue{font:90% system-ui;background:#130d28;color:var(--ink)}
+#vote{grid-row:2;grid-column:2;align-self:start;margin-top:18px}
+button,textarea{color:var(--ink);font:inherit}
+button,.store{border:1px solid #67528a;border-radius:12px;background:#291e43;padding:10px;font-weight:750;cursor:pointer;min-height:46px}
+button:hover{border-color:var(--mint)}button:active{transform:translateY(1px)}
+.choices,.timeline,.stores{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.choices{margin-bottom:12px}
+.choices button{font:700 1.65rem Pixel,system-ui;min-height:54px}
+button[aria-pressed=true]{background:var(--mint);color:#12102c;border-color:var(--mint)}
+#answer{font-weight:720;color:var(--gold)}
+#evidence p{margin:6px 0 10px}
+.timeline{grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+.timeline button{padding:5px 0;min-width:0;font:700 1rem ui-monospace,monospace}
+.timeline button:last-of-type{border-color:var(--gold)}
+#reading{color:var(--mint);font-size:.92rem;min-height:1.4em;display:block;margin-top:8px}
+nav{margin-top:10px;justify-content:start}
+nav button{border:0;border-radius:0;color:var(--mint);padding:0 3px;background:transparent;text-decoration:underline;text-underline-offset:.26em;font-size:1rem}
+.next{border-block:1px solid var(--line);display:grid;grid-template-columns:1fr auto;gap:18px;align-items:center;padding-block:22px;margin:24px 0 10px}
+.next h2{margin:7px 0} .next .small{margin-top:8px}
+.stores{grid-template-columns:1fr 1fr;align-self:center}
+.store{display:flex;align-items:center;flex-direction:column;gap:9px;justify-content:center;color:var(--ink);text-align:center;text-decoration:none;font-size:1rem}
+.store img{width:168px;max-width:100%;height:auto;border-radius:7px}
+.store:hover{border-color:var(--gold)}
+summary{cursor:pointer;font-weight:700;padding:16px 0;color:var(--ink)}
+details+details{border-top:1px solid var(--line)}
+details p{max-width:68ch;margin:0 0 12px}
+textarea{display:block;border:1px solid var(--line);background:#1d1534;padding:10px;width:100%;font:14px/1.4 monospace;resize:vertical;border-radius:8px}
+small,output{overflow-wrap:anywhere}#announce{display:block}
+@media(max-width:820px){.store img{width:128px}.next{grid-template-columns:1fr}}
+@media(max-width:680px){
+ header,main,footer{padding-inline:16px}header{padding-block:12px}header img{width:110px}
+ .top{display:flex;flex-direction:column;gap:0}.top>*{width:100%}.hero{text-align:center}
+ h1{font-size:clamp(1.72rem,7.5vw,2.25rem);margin:6px auto 8px;max-width:20ch}
+ .tag{font-size:.73rem}.hero p.small{font-size:.87rem}
+ .screen{margin:14px 0 0}video{width:min(100%,max(178px,28vh),280px);width:min(100%,max(178px,28svh),280px)}
+ #vote{margin-top:14px}.choices{margin-bottom:4px}.choices button{min-height:46px;padding:5px}
+ nav{margin-top:6px;justify-content:space-between}nav button{font-size:.93rem}
+ .store img{display:none}.next{margin-top:12px;padding-block:18px;gap:14px}
+ .store{font-size:.93rem;padding:10px 4px}.next h2{font-size:1.25rem}
+}
+@media(max-width:355px){.timeline{grid-template-columns:repeat(4,minmax(0,1fr))}header{font-size:.8rem}}
+</style>
+</head>
+<body>
+<header><a href="../../"><img src="../../resistor-challenge/circuit-quest-pixel-wordmark.png" width="583" height="163" alt="Circuit Quest"></a><a href="../">Try both switches ↗</a></header>
+<main>
+<section class="top" aria-labelledby="hook">
+<div class="hero">
+<p class="tag">Bug files / 01 · 9.4 s animation</p>
+<h1 id="hook"><span>12 pulses.</span><br>How many real presses?</h1>
+<p class="small">Watch the red button. The counter can lie.</p>
+</div>
+<div class="screen">
+<video id="film" playsinline controls preload="metadata" width="1080" height="1920" poster="cover.jpg" aria-label="Who pressed that? An illustrated Circuit Quest puzzle about floating inputs.">
+<source src="who-pressed-that.mp4" type="video/mp4">
+<track kind="captions" src="who-pressed-that.en.vtt" srclang="en" label="English">
+<a href="who-pressed-that.mp4">Open video</a>
+</video>
+<p id="problem" hidden class="small" role="status">Playback unavailable. <a href="#text">Read the description</a> or <a href="who-pressed-that.mp4">open the video</a>.</p>
+</div>
+<div id="vote">
+<div id="tools" hidden>
+<div class="choices" role="group" aria-label="How many times does the button go down?">
+<button type="button" aria-pressed="false">0</button>
+<button type="button" aria-pressed="false">1</button>
+<button type="button" aria-pressed="false">5</button>
+<button type="button" aria-pressed="false">12</button>
+</div>
+<p id="answer" role="status"></p>
+<div id="evidence" hidden>
+<p>Eleven spikes arrive while the button is up. The input is floating, so electrical noise can look like a press. A pull-down resistor gives it a steady LOW at rest.</p>
+<p class="small" id="tip">Freeze any pulse. Which one catches the button down?</p>
+<div id="strip" class="timeline" role="group" aria-labelledby="tip"></div>
+<output id="reading" aria-live="polite"></output>
+</div>
+<nav aria-label="Playback and sharing">
+<button type="button" id="again">↻ Replay</button><button type="button" id="share">Copy challenge</button><button type="button" id="reset" hidden>Reset</button>
+</nav>
+<output id="announce" class="small"></output>
+<textarea hidden id="fallback" aria-label="Challenge to copy" rows="4" readonly></textarea>
+</div>
+<noscript><p>The button goes down once, just after seven seconds. The earlier pulses are electrical noise on a floating input.</p></noscript>
+<a href="https://www.youtube.com/shorts/aes9vxf_2vg" class="small" rel="noreferrer">Watch on YouTube ↗</a>
+</div>
+</section>
+<section class="next" aria-labelledby="next">
+<div>
+<p class="tag">Your turn · Circuit Quest</p>
+<h2 id="next">Face Floatling in Bug Hunt.</h2>
+<p>Think you can spot the next faulty circuit? Choose an attack and use what you know to land a hit.</p>
+<p class="small">Free download and Bug Hunt. Optional Plus subscription. <a href="../../gameplay/">See actual gameplay</a>.</p>
+</div>
+<div class="stores">
+<a class="store" href="https://apps.apple.com/app/apple-store/id6819515995?pt=128392373&amp;ct=cq_pulse_replay&amp;mt=8" rel="noreferrer"><img src="scan-ios.png" alt="" width="168" height="168" loading="lazy">App Store ↗</a>
+<a class="store" href="https://play.google.com/store/apps/details?id=com.blackravenai.circuitquest&amp;referrer=utm_source%3Dcircuitquest%26utm_medium%3Dweb%26utm_campaign%3Dcq_pulse_replay" rel="noreferrer"><img src="scan-play.png" alt="" width="168" height="168" loading="lazy">Google Play ↗</a>
+</div>
+</section>
+<details id="text">
+<summary>Video transcript and answer</summary>
+<p>This is an illustrated Circuit Quest short. Electronic beeps mark the signals. There is no narration.</p>
+<p><strong>0:00</strong> “Who pressed that?” The counter climbs. The red button stays up. Nobody touched it.</p>
+<p><strong>0:02.5</strong> Floatling appears with a warble. “The input floats.” The trace keeps spiking. Noise looks like a press.</p>
+<p><strong>0:05.43</strong> A thump. “Pull-down added.” The trace settles LOW. The first eleven pulses were false alarms.</p>
+<p><strong>0:07.02</strong> A chime. The button finally goes down. The input goes HIGH, then LOW again as the button rises. “One press. One pulse. Hunt the bug in Circuit Quest.”</p>
+<p>That clean pulse is an idealized example. Real switches can also bounce as the contacts meet. <a href="../#challenge">Compare a pull-up with a pull-down</a> or see the <a href="https://docs.arduino.cc/built-in-examples/digital/Button/" rel="noreferrer">Arduino button example</a>.</p>
+</details>
+<details id="teach">
+<summary>Play this with a class or embed it</summary>
+<p>Show the clip once. Ask everyone to hold up a finger for each physical press, or make a fist for zero. Collect guesses before tapping a number. Compare pulses 11 and 12. What changed while the switch was open?</p>
+<p>Paste this embed into a page that allows iframes. If your class site blocks them, <a href="https://www.blackravenai.com/apps/circuit-quest/haunted-button/watch/">share the video puzzle link</a>. The player runs on the Circuit Quest site. No sign-in needed.</p>
+<textarea readonly rows="5" id="snippet" aria-label="Video puzzle embed code">&lt;iframe src=&quot;https://www.blackravenai.com/apps/circuit-quest/haunted-button/watch/&quot; title=&quot;12 pulses. How many real presses? | Circuit Quest&quot; width=&quot;900&quot; height=&quot;820&quot; style=&quot;width:100%;max-width:900px;border:0&quot; loading=&quot;lazy&quot; referrerpolicy=&quot;no-referrer&quot; allowfullscreen&gt;&lt;/iframe&gt;</textarea>
+<nav aria-label="Embed code"><button type="button" id="embed" hidden>Copy embed code</button><output class="small" id="copied"></output></nav>
+</details>
+</main>
+<footer><span>BlackRaven AI LLC · Circuit Quest</span><a href="../#cards">12 free practice cards →</a></footer>
+<script>
+(()=>{
+'use strict'
+const $=id=>document.getElementById(id),film=$('film'),frames=[6, 19, 34, 43, 65, 78, 91, 107, 121, 138, 153, 221],buttons=Array.from(document.querySelectorAll('.choices button'))
+const challenge='12 pulses. How many times does the button actually go down? Watch once and pick a number.\nhttps://www.blackravenai.com/apps/circuit-quest/haunted-button/watch/'
+const off=()=>{still=null;for(const b of $('strip').children)b.setAttribute('aria-pressed','false');$('reading').textContent=''}
+let pending=null,still=null
+function frozen(t){
+  film.pause()
+  if(film.readyState>=1){pending=null;film.currentTime=t}
+  else {pending=t;if(film.networkState===0)film.load()}
+}
+film.addEventListener('loadedmetadata',()=>{if(pending!==null)frozen(pending)})
+film.addEventListener('play',()=>{pending=null;off()})
+film.addEventListener('seeked',()=>{if(still!==null && Math.abs(still-film.currentTime)>.04)off()})
+function error(){ $('problem').hidden=false }
+film.addEventListener('error',error)
+film.querySelector('source').addEventListener('error',error)
+if(film.error||film.networkState===3)error()
+for(const [i,n] of frames.entries()){
+ const b=document.createElement('button')
+ b.type='button';b.textContent=String(i+1).padStart(2,'0')
+ b.setAttribute('aria-label','Inspect pulse '+(i+1));b.setAttribute('aria-pressed','false')
+ b.onclick=()=>{
+   off()
+   const at=(n+.5)/30
+   still=at;frozen(at)
+   b.setAttribute('aria-pressed','true')
+   $('reading').textContent='Pulse '+(i+1)+' · '+at.toFixed(2)+' s · '+(i===11?'DOWN · Actual press':'UP · False alarm')
+   const r=film.getBoundingClientRect()
+   if(r.bottom<60||r.top<0)film.scrollIntoView({block:'nearest'})
+ }
+ $('strip').append(b)
+}
+buttons.forEach(b=>b.onclick=()=>{
+ for(const c of buttons)c.setAttribute('aria-pressed',String(b===c))
+ $('answer').textContent=({'0':'Just one. Watch the button after seven seconds.','1':'Exactly. One press and eleven false alarms.','5':'Five is the early count on screen. Only one press is real.','12':'Twelve pulses, but only one real press.'})[b.textContent]
+ $('evidence').hidden=false;$('reset').hidden=false
+})
+$('again').onclick=async()=>{
+ off();pending=null
+ try{film.currentTime=0;await film.play()}catch(e){$('announce').textContent='Use the video controls to play.'}
+}
+$('reset').onclick=()=>{
+ off();frozen(0)
+ for(const b of buttons)b.setAttribute('aria-pressed','false')
+ $('evidence').hidden=true;$('reset').hidden=true;$('text').open=false
+ $('answer').textContent='';$('fallback').hidden=true;$('announce').textContent=''
+ buttons[0].focus()
+}
+async function copy(area,status,success){
+ try{await navigator.clipboard.writeText(area.value);status.textContent=success}
+ catch(e){area.hidden=false;area.focus();area.select();status.textContent='Select and copy the text.'}
+}
+$('fallback').value=challenge
+$('share').onclick=()=>copy($('fallback'),$('announce'),'Challenge copied. The answer stays hidden.')
+$('embed').onclick=()=>copy($('snippet'),$('copied'),'Embed code copied.')
+if(window.self!==window.top){
+ $('teach').hidden=true
+ for(const a of document.links)if(!a.getAttribute('href').startsWith('#')){a.target='_blank';a.rel='noopener noreferrer'}
+}
+$('tools').hidden=false;$('embed').hidden=false
+})()
+</script>
+</body>
+</html>
