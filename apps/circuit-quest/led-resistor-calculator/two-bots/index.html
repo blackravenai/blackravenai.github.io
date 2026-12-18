@@ -60,6 +60,19 @@ footer{margin-top:20px;color:var(--soft)}.print{display:none}
 @media(min-width:690px){#invite img{display:block;image-rendering:pixelated;border-radius:4px}}
 @media(max-width:360px){.bot b{font-size:.83rem}.reading{font-size:.7rem}.stores a{font-size:.84rem}.tag{font-size:.72rem}.panel{padding-inline:8px}}
 @media(forced-colors:active){[aria-pressed=true]{outline:3px solid Highlight}}
+
+#python{border-top:0;margin:0}
+#supply-lab{background:var(--ink);padding:12px;box-shadow:inset 0 0 0 1px var(--edge);border-radius:14px;margin-bottom:16px}
+#supply-lab label{display:flex;justify-content:space-between;gap:10px;font-weight:700}
+#supply-value{color:var(--sun);font-family:var(--mono)}
+#supply-step{width:100%;height:44px;accent-color:var(--sun);display:block;margin:0}
+#supply-lab .bar button{font-size:.94rem;color:var(--mint);flex:1;padding:6px 2px}
+#supply-lab .bar{margin-top:0;gap:2px}
+#supply-lab .range{height:12px;border-radius:4px;background:#263554;margin:4px 0 11px}
+#supply-lab .range span{height:100%;display:block;border-radius:4px}
+#supply-lab .range-label{font:600 .86rem/1.5 var(--mono);color:var(--pale)}
+#joint{font-size:1.04rem;color:var(--mint);font-weight:700;margin:10px 0 0}
+#python .take{padding-block:5px;display:inline-block}
 @media print{
  :root{color-scheme:light}body{background:transparent}body,body *{color:#111!important;font-size:11pt;box-shadow:none!important}
  header,.bar,.panel,details,#hunt,footer,#invite,noscript{display:none!important}
@@ -101,6 +114,27 @@ footer{margin-top:20px;color:var(--soft)}.print{display:none}
 <p>Could a fourth choice save the day? Pip needs a nominal value of at most about 272 Ω to guarantee 3.5 mA. Pop needs at least about 363 Ω to stay under 9 mA. <strong>Those ranges never meet.</strong></p>
 <p>Give Pip <strong>220 Ω</strong> for 4.33–6.70 mA and Pop <strong>430 Ω</strong> for 5.98–7.59 mA. Ask a partner why the bigger supply needs the bigger resistor.</p>
 <p><a href="vote.png" download>Save the voting card</a> or print this page for a player sheet without answers.</p>
+</details>
+
+<details id="python">
+<summary>Bonus · Can one change save both lights?</summary>
+<p>Keep Pip at <strong>3.3 V</strong> and the ±5% resistors. Change Pop’s simulated supply. How high can you go and still order <strong>one resistor value</strong> for both?</p>
+<div id="supply-lab" hidden>
+<label for="supply-step">Pop’s supply <span id="supply-value">5.0 V</span></label>
+<input type="range" id="supply-step" min="33" max="50" step="1" value="50" aria-describedby="supply-note">
+<div class="bar"><button type="button" data-tenths="40">Try 4 V</button><button type="button" data-tenths="45">Try 4.5 V</button><button type="button" data-tenths="50">Try 5 V</button></div>
+<div id="supply-note" class="small">Both bars use the same scale. Look for overlap.</div>
+<div class="range-label" style="margin-top:12px">Pip · 164–272 Ω</div>
+<div class="range" aria-hidden="true"><span id="pip-span" style="background:var(--mint)"></span></div>
+<div class="range-label" id="pop-range"></div>
+<div class="range" aria-hidden="true"><span id="pop-span" style="background:var(--sun)"></span></div>
+<div id="joint" role="status" aria-atomic="true"></div>
+</div>
+<p><strong>Find the cutoff.</strong> Which two neighboring rows in the table tell you where the last shared value disappears?</p>
+<p><a class="take" href="https://github.com/blackravenai/circuit-quest-breadboard-lab/releases/download/v1.3.0/Two-Bots-Supply-Sweep.csv">Get the 18-row CSV ↓</a><br>
+<a class="take" href="https://colab.research.google.com/github/blackravenai/circuit-quest-breadboard-lab/blob/main/two-bots/Two-Bots.ipynb">Run the experiment in Colab ↗</a><br>
+<a class="take" href="https://github.com/blackravenai/circuit-quest-breadboard-lab/releases/download/v1.3.0/Two-Bots.ipynb">Download the Jupyter notebook ↓</a></p>
+<p class="small"><a href="https://github.com/blackravenai/circuit-quest-breadboard-lab/tree/v1.3.0/two-bots">Read the host guide and answer</a>. You can do this round with a spreadsheet. Colab may ask you to sign in to run Python.</p>
 </details>
 <section id="invite" aria-label="Play together">
 <div><strong>Can your club solve it?</strong>
@@ -239,6 +273,34 @@ footer{margin-top:20px;color:var(--soft)}.print{display:none}
  show(0,false);
  by("game").hidden=false;
  by("copy").hidden=false;
+
+ // Whole-ohm limits from the companion CSV. Each tick is a tenth of a volt.
+ const ranges = [[164,272],[176,299],[188,326],[199,353],[211,380],[223,408],[234,435],[246,462],[258,489],[270,517],[281,544],[293,571],[305,598],[316,625],[328,653],[340,680],[351,707],[363,734]];
+ const slider = by("supply-step");
+ function drawRange(id,lo,hi){
+   by(id).style.marginLeft = (lo-120)/660*100+"%";
+   by(id).style.width = (hi-lo)/660*100+"%";
+ }
+ function supply(){
+   const tick=Number(slider.value);
+   const [lo,hi]=ranges[tick-33];
+   const volts=(tick/10).toFixed(1)+" V";
+   slider.setAttribute("aria-valuetext",volts);
+   by("supply-value").textContent=volts;
+   by("pop-range").textContent="Pop · "+lo+"–"+hi+" Ω";
+   drawRange("pop-span",lo,hi);
+   const first=Math.max(164,lo),last=Math.min(272,hi);
+   by("joint").textContent=first>last ? "No overlap. Try less voltage." :
+       first+"–"+last+" Ω · "+(last-first+1)+" shared values";
+ }
+ drawRange("pip-span",164,272);
+ slider.oninput=supply;
+ for(const b of by("python").querySelectorAll("button[data-tenths]")){
+   b.onclick=()=>{slider.value=b.dataset.tenths;supply()};
+ }
+ supply();
+ by("supply-lab").hidden=false;
+
 })();
 </script>
 </body>
