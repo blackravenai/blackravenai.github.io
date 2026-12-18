@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#110e22">
-<title>Pass the Blink · A three-bit LED puzzle for micro:bit and Arduino | Circuit Quest</title>
-<meta name="description" content="Decode three flashes. Pass the pattern to a friend with a micro:bit Python simulation, an Arduino Uno sketch or a Circuit Quest build. Free files and a browser puzzle.">
+<title>Pass the Blink · A three-bit LED puzzle for Scratch, micro:bit and Arduino | Circuit Quest</title>
+<meta name="description" content="Decode three flashes. Pass the pattern to a friend with a Scratch project, a micro:bit Python simulation, an Arduino Uno sketch or a Circuit Quest build. Free files and a browser puzzle.">
 <link rel="canonical" href="https://www.blackravenai.com/apps/circuit-quest/stop-on-gold/pass-the-blink/">
 <link rel="alternate" type="application/rss+xml" title="Electronics warm-ups" href="../../challenges.xml">
 <meta property="og:type" content="website">
@@ -20,7 +20,7 @@
 <meta property="og:url" content="https://www.blackravenai.com/apps/circuit-quest/stop-on-gold/pass-the-blink/">
 <link rel="stylesheet" href="blink.css">
 <script src="patterns.js" defer></script>
-<script src="blink.js" defer></script>
+<script src="blink.js?v=2" defer></script>
 <style>
 #missing-line{margin-top:32px;scroll-margin-top:12px;overflow-wrap:anywhere}
 #mlAnswers{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin:14px 0}
@@ -35,6 +35,18 @@
 #mlFrames{font-size:.85rem;font-weight:700;color:var(--muted)}
 #mlRows{background:var(--bg);border-radius:12px;margin:12px auto;padding:12px}
 #mlRows p{margin:3px auto;font-size:clamp(.82rem,3.7vw,1.05rem)}
+#lamps{display:flex;justify-content:center;gap:clamp(20px,9vw,54px);margin:16px auto 21px}
+#lamps span{display:grid;place-items:center;width:clamp(66px,19vw,94px);aspect-ratio:1;font:700 1.45rem monospace;color:#dbd7f0;background:#241c43;border:3px solid #776a9c;border-radius:50%;box-shadow:inset 0 0 0 6px #17132c}
+#lamps[data-lit="1"] span:first-child,#lamps[data-lit="0"] span:last-child{background:#90ebff;color:#14132b;border-color:#b1fffb;box-shadow:0 0 18px #48b5fa94,inset 0 0 0 7px #3092ea;outline:2px solid #b1fffb;outline-offset:4px}
+#game.masked .matrix{display:none}
+#relayStatus{min-height:3em;margin:10px 0 0}
+#clue{min-height:44px;border:0;background:transparent;color:var(--mint);text-decoration:underline;text-underline-offset:4px;margin:auto}
+#manualRound{max-width:100%;width:100%;padding:9px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+#blocks .small{margin:12px 0}
+#blocks #roundStatus:empty{margin:0}
+#blocks p:last-of-type{overflow-wrap:anywhere}
+#phone,#blocks{scroll-margin-top:10px}
+#game:has(#relay:not([hidden])) .frames{margin-top:6px}
 </style>
 </head>
 <body>
@@ -48,7 +60,14 @@
 <section class="puzzle" id="game" aria-labelledby="question" hidden>
 <h2 id="question">What’s the three-digit code?</h2>
 <p class="key"><b>← Left = 1</b><span>Right = 0 →</span></p>
-<p class="help">Read the snapshots in order. Pick one digit below each flash.</p>
+<div id="relay" hidden>
+<p class="tag" id="cardName"></p>
+<div id="lamps" aria-hidden="true"><span>1</span><span>0</span></div>
+<div class="actions"><button class="strong" id="solid">Play once</button><button id="spaced">Add gaps</button></div>
+<p class="small" id="relayStatus" role="status">Watch the blue light. Then try the same message with gaps.</p>
+<button id="clue">Show snapshots</button>
+</div>
+<p class="help" id="snapHelp">Read the snapshots in order. Pick one digit below each flash.</p>
 <div class="frames" id="frames"></div>
 <p role="status" aria-live="polite" aria-atomic="true" id="reply">Choose three digits to check your answer.</p>
 <div class="actions"><button class="strong" id="again">New pattern</button><button id="share">Copy puzzle link</button></div>
@@ -69,6 +88,17 @@
 <div class="actions"><a class="button mint" href="https://apps.apple.com/app/apple-store/id6819515995?pt=128392373&amp;ct=cq_pass_blink&amp;mt=8" rel="noreferrer">App Store ↗</a><a class="button mint" href="https://play.google.com/store/apps/details?id=com.blackravenai.circuitquest&amp;referrer=utm_source%3Dcircuitquest%26utm_medium%3Dweb%26utm_campaign%3Dcq_pass_blink" rel="noreferrer">Google Play ↗</a></div>
 <p class="small">Free project · Optional in-app purchases</p>
 <div class="transfer"><img id="qr" width="180" height="180" alt="Open this pattern on a phone"><p>Scan to move this puzzle to your phone. Open <b>Color</b> and copy the project there.</p></div>
+</div>
+</details>
+<details id="blocks" hidden>
+<summary>Blocks <span>•</span> Scratch project</summary>
+<div class="inside">
+<p><b>Did two beats look like one?</b> Run this pattern with the green flag. Press Space to play it again with a short gap after each light.</p>
+<div class="actions"><a class="button strong" id="openBlocks" target="_blank" rel="noopener noreferrer">Try in TurboWarp ↗</a><a class="button" id="saveBlocks" download>Save .sb3</a></div>
+<p class="small">The external editor opens this public project. If it opens blank, save your work first and load the .sb3 in Scratch or TurboWarp. Select Lights. On a touchscreen, tap the script that starts with the Space key.</p>
+<p>Keep the code out of sight. Have your partner watch the stage and call out left or right. Change the middle costume in the green flag script. Which beats now run together?</p>
+<div class="actions"><button id="passRound">Copy a mystery round</button><button id="openLights" class="mint">Build it in Circuit Quest</button></div>
+<p id="roundStatus" class="small" role="status"></p><input id="manualRound" aria-label="Copy this mystery round link" readonly hidden>
 </div>
 </details>
 <details id="python">
@@ -127,11 +157,12 @@
 <p class="tag">For a club or classroom</p>
 <h2>One screen. Two teams.</h2>
 <p>One team calls out three directions. The other taps out the matching rhythm on the desk. Swap teams. There are eight possible messages because each of three positions has two choices.</p>
+<p>Can your partner read a message without seeing the code? <a href="?tool=blocks#game">Play the Luna mystery round</a>. Then <a href="blocks/Pass-the-Blink-Club.zip" download>save all eight Scratch projects and the host key</a>.</p>
 <p>Prefer blocks? <a href="https://github.com/blackravenai/circuit-quest-breadboard-lab/tree/main/pass-the-blink/blocks" rel="noreferrer">Try Three Blue Flashes in Scratch</a>. Change one block. Can your partner still count the flashes?</p>
 <a class="button" href="pass-the-blink.zip" download>Get all eight patterns · ZIP ↓</a>
 <p class="small">Includes a facilitator guide, eight Python files, eight Uno sketches and eight Circuit Quest projects. No student sign-in here.</p>
 </section>
-<footer>Made by <a href="../../">Circuit Quest</a> · BlackRaven AI LLC. Independent activity. Your choices stay on this device. Share links carry only the three digits. <a href="../../#warmups">More warm-ups</a></footer>
+<footer>Made by <a href="../../">Circuit Quest</a> · BlackRaven AI LLC. Independent activity. Your guesses stay on this device. Puzzle links carry a pattern or card name. The optional TurboWarp editor receives a public project link. <a href="../../#warmups">More warm-ups</a></footer>
 </main>
 <script id="missingScript">
 (() => {

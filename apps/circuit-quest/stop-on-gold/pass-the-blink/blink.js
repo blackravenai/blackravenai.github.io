@@ -7,6 +7,98 @@
   const incoming=()=>/^#run=([01]{3})$/.exec(location.hash)?.[1];
   let bits="",project=null;
   const versions={manual:0,manualBuild:0};
+  const cards={"000":"nova","001":"pixel","010":"copper","011":"star","100":"comet","101":"orbit","110":"luna","111":"spark"};
+  const hasCards=!!by("relay");
+  const mystery=hasCards && location.search==="?tool=blocks";
+  const startCode=()=>{
+    const code=incoming();
+    if(code)return code;
+    if(mystery)return Object.keys(cards).find(b=>location.hash==="#card="+cards[b])||"110";
+    return "101";
+  };
+  const roundURL=()=>base+"?tool=blocks#card="+cards[bits];
+  let running=0,clock=0;
+  function clearLights(){
+    running++;
+    clearTimeout(clock);
+    by("lamps").removeAttribute("data-lit");
+    by("solid").removeAttribute("aria-pressed");
+    by("spaced").removeAttribute("aria-pressed");
+  }
+  function playRound(gaps){
+    clearLights();
+    const ticket=running,events=[];
+    for(const b of bits){
+      events.push([b,gaps?600:1000]);
+      if(gaps)events.push(["",400]);
+    }
+    const status=by("relayStatus");
+    status.textContent=gaps?"With gaps · Watch for three separate flashes.":"No gaps · Watch for a light that stays on.";
+    by(gaps?"spaced":"solid").setAttribute("aria-pressed","true");
+    const next=()=>{
+      if(ticket!==running)return;
+      if(!events.length){
+        clearLights();
+        status.textContent=gaps?"Which three digits did you see?":"Try Add gaps. Did the number of flashes change?";
+        return;
+      }
+      const [lit,delay]=events.shift();
+      by("lamps").dataset.lit=lit;
+      clock=setTimeout(next,delay);
+    };
+    clock=setTimeout(next,400);
+  }
+  function unmask(){
+    clearLights();
+    by("game").classList.remove("masked");
+    by("clue").hidden=true;
+    Array.from(by("frames").children).forEach((box,i)=>box.setAttribute("aria-label","Flash "+(i+1)+", "+(bits[i]==="1"?"left":"right")+" light"));
+    by("make").hidden=false;
+    by("relayStatus").textContent="Each snapshot shows one beat. Compare it with your guess.";
+  }
+  function loadBlocks(){
+    clearLights();
+    const name=cards[bits],file=base+"blocks/"+name+".sb3";
+    const params=new URLSearchParams({project_url:file,project_title:"Pass the Blink - "+name});
+    by("openBlocks").href="https://turbowarp.org/editor?"+params;
+    by("saveBlocks").href=file;
+    by("saveBlocks").download="Pass-the-Blink-"+name+".sb3";
+    by("blocks").hidden=false;
+    by("roundStatus").textContent="";
+    if(!mystery)return;
+    by("cardName").textContent="Mystery round · "+name;
+    by("relayStatus").textContent="Watch the blue light. Then try the same message with gaps.";
+    by("game").classList.add("masked");
+    Array.from(by("frames").children).forEach((box,i)=>box.setAttribute("aria-label","Beat "+(i+1)));
+    by("make").hidden=by("snapHelp").hidden=true;
+    by("relay").hidden=by("clue").hidden=false;
+    by("phone").open=false;
+    by("blocks").open=true;
+    by("share").textContent="Copy mystery link";
+  }
+  if(hasCards){
+    versions.manualRound=0;
+    by("solid").onclick=()=>playRound(false);
+    by("spaced").onclick=()=>playRound(true);
+    by("clue").onclick=()=>{unmask();by("frames").querySelector("input").focus({preventScroll:true});};
+    by("passRound").onclick=()=>copy(roundURL(),"manualRound","roundStatus","Round copied. Your partner gets a name instead of the digits.");
+    by("openLights").onclick=()=>{
+      const phone=by("phone");
+      phone.open=true;
+      phone.querySelector("summary").focus({preventScroll:true});
+      phone.scrollIntoView({block:"start"});
+    };
+    if(mystery){
+      by("blocks").parentElement.prepend(by("blocks"));
+      document.querySelectorAll("#phone a[href]").forEach(a=>{a.href=a.href.replace("cq_pass_blink","cq_blink_blocks");});
+      document.addEventListener("visibilitychange",()=>{
+        if(document.hidden && by("relay").querySelector("[aria-pressed=true]")){
+          clearLights();by("relayStatus").textContent="Playback stopped. Tap Play once to restart.";
+        }
+      });
+      window.addEventListener("pagehide",clearLights);
+    }
+  }
   function picture(bit){
     const grid=document.createElement("div");
     grid.className="matrix";
@@ -65,6 +157,7 @@
     download("py",project.micro,"text/plain",".py");
     download("ino",project.uno,"text/plain",".ino");
     by("game").hidden=by("make").hidden=false;
+    if(hasCards)loadBlocks();
   }
   by("frames").addEventListener("change",()=>{
     const picks=Array.from(by("frames").querySelectorAll(":checked"),r=>r.value);
@@ -76,6 +169,7 @@
       reply.textContent="Look at flash "+(first+1)+" again. "+(bits[first]==="1"?"The dot is on the left.":"The dot is on the right.");
       return;
     }
+    if(mystery)unmask();
     reply.dataset.ok="yes";
     reply.textContent=bits+" is right! In color that’s "+Array.from(bits,b=>b==="1"?"green":"red").join(", ")+".";
   });
@@ -95,14 +189,14 @@
     }
   }
   by("copy").onclick=()=>copy(project.build,"manualBuild","clip","Copied. In Circuit Quest, open Workbench → Import.");
-  by("share").onclick=()=>copy(base+"#run="+bits,"manual","note","Link copied. Your partner gets the same three lights.");
+  by("share").onclick=()=>copy(mystery?roundURL():base+"#run="+bits,"manual","note","Link copied. Your partner gets the same three lights.");
   by("again").onclick=()=>{
     const options=Object.keys(patterns).filter(key=>key!==bits);
     const next=options[Math.floor(Math.random()*options.length)];
-    try{history.replaceState(null,"","#run="+next);}catch{}
+    try{history.replaceState(null,"",mystery?"#card="+cards[next]:"#run="+next);}catch{}
     load(next);
     by("reply").textContent="New pattern. Choose three digits.";
   };
-  window.addEventListener("hashchange",()=>load(incoming()||"101"));
-  load(incoming()||"101");
+  window.addEventListener("hashchange",()=>load(startCode()));
+  load(startCode());
 })();
