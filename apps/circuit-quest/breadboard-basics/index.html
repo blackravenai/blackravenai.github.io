@@ -49,6 +49,8 @@
 <meta name="twitter:image:alt" content="Move one leg. Same circuit? A Circuit Quest breadboard shows a resistor at e9 and e12. Would moving e9 to a9 change its connections?">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://www.blackravenai.com/#organization","name":"BlackRaven","alternateName":"BlackRaven AI","legalName":"BlackRaven AI LLC","url":"https://www.blackravenai.com/","logo":"https://www.blackravenai.com/assets/brand/mono/tile-light.png","email":"support@blackravenai.com","slogan":"Make something matter.","description":"An independent software studio designing and developing web and mobile apps, games, and AI experiences.","contactPoint":{"@type":"ContactPoint","contactType":"customer support","email":"support@blackravenai.com","url":"https://www.blackravenai.com/contact.html"}},{"@type":"WebSite","@id":"https://www.blackravenai.com/#website","url":"https://www.blackravenai.com/","name":"BlackRaven","alternateName":"BlackRaven AI","inLanguage":"en","publisher":{"@id":"https://www.blackravenai.com/#organization"}},{"@type":"WebPage","@id":"https://www.blackravenai.com/apps/circuit-quest/breadboard-basics/#webpage","url":"https://www.blackravenai.com/apps/circuit-quest/breadboard-basics/","name":"Two holes can be one connection | Breadboard basics | Circuit Quest","description":"Learn which breadboard holes are connected, why a resistor uses separate strips, and how to spot a bypass. A short walkthrough with actual Circuit Quest screenshots.","inLanguage":"en","isPartOf":{"@id":"https://www.blackravenai.com/#website"},"about":{"@id":"https://www.blackravenai.com/#organization"},"primaryImageOfPage":{"@type":"ImageObject","url":"https://www.blackravenai.com/assets/social/circuit-quest-breadboard.png","width":1200,"height":630}}]}</script>
 <!-- /Search metadata -->
+<link rel="stylesheet" href="blink/blink.css">
+<script defer src="blink/blink.js"></script>
 </head>
 <body>
 <a class="skip" href="#article">Skip to the lesson</a>
@@ -61,7 +63,7 @@
 <h1>Two holes can be<br>one connection.</h1>
 <p class="lead">A breadboard looks like a grid of separate holes. Under the plastic, groups of them are already joined. That hidden wiring explains a common mistake: a resistor can sit neatly on the board while a metal strip connects around it.</p>
 <p class="muted">The app in these iOS screenshots is <strong>Circuit Quest: Learn &amp; Build</strong>. You can follow the lesson here without a kit or a download.</p>
-<a class="build-link" href="#app-guide">Find this build in the app ↓</a>
+<a class="build-link" href="#app-guide">Find this build in the app ↓</a> · <a class="build-link" href="#blink">Play the 15-second challenge ↓</a>
 <p class="watch"><a class="button" href="beep/">Will it beep? Test two holes</a></p>
 <p class="watch"><a href="https://youtube.com/shorts/dRjgtmLMZXU">Watch the 23-second demonstration →</a></p>
 </header>
@@ -111,6 +113,61 @@
 <figcaption>The guide’s intended placement spans two highlighted strips.</figcaption>
 </figure>
 <p class="takeaway">Before adding another wire, ask: <strong>“Which metal strip does each leg actually touch?”</strong></p>
+</section>
+
+<section id="blink" aria-labelledby="blink-title">
+  <p class="eyebrow">Pocket workbench · Two guesses</p>
+  <h2 id="blink-title">Which hole lights the LED?</h2>
+  <p class="bl-intro">The resistor ends at <code>e12</code>. Can you place the LED before the guide gives it away?</p>
+  <div class="bl-game">
+    <div class="bl-film">
+      <video id="bl-clip" controls playsinline preload="none" width="1080" height="1920" poster="blink/cover.jpg" aria-label="Circuit Quest guided Blink build, 15 seconds, silent" aria-describedby="bl-description">
+        <source src="blink/workbench.mp4" type="video/mp4">
+        <track kind="captions" src="blink/blink.en.vtt" srclang="en" label="English">
+      </video>
+      <p class="bl-note">Actual iOS simulation · Steps condensed</p>
+    </div>
+    <div>
+      <p class="bl-note" id="bl-description">The clip pauses at the resistor on first play. You can also start with the diagram. No sound needed.</p>
+      <div id="bl-play" hidden>
+        <div class="bl-map" role="img" id="bl-map" aria-label="Breadboard detail. Rows a through e sit above the gap. Rows f through j sit below it. The resistor ends at e12."></div>
+        <p class="bl-status" id="bl-status" role="status"></p>
+        <h3 tabindex="-1" id="bl-q" aria-describedby="bl-status">Which hole connects the long leg to e12 without a jumper?</h3>
+        <div id="bl-pick" role="group" aria-labelledby="bl-q">
+          <button type="button" id="bl-left">d12</button>
+          <button type="button" id="bl-right">f12</button>
+        </div>
+        <div id="bl-explain" hidden>
+          <h3 id="bl-answer" tabindex="-1" aria-describedby="bl-why"></h3>
+          <p id="bl-why"></p>
+          <button id="bl-next" type="button">One more move →</button>
+        </div>
+      </div>
+      <noscript>Would the LED’s long leg connect to e12 from d12 or f12? Try the video or open the written answer below.</noscript>
+    </div>
+  </div>
+  <details id="bl-key">
+    <summary>Full clip in words and answer key</summary>
+    <p>The simulated red LED lights. Step 3 places a 220 Ω resistor at e9 and e12. Step 5 puts the LED’s long leg at d12 and its short leg at e13. The completed simulation blinks.</p>
+    <p>On this board, d12 and e12 share the strip above the gap. The hole f12 is below it. The short leg could use an empty c13 in place of e13 because both belong to the next strip. Moving it to c12 would put both LED legs on one strip.</p>
+  </details>
+  <div id="bl-finish" hidden>
+    <p class="eyebrow" id="bl-score"></p>
+    <h3>Make the same light blink in Circuit Quest.</h3>
+    <p>Choose <strong>Or build your first light</strong> during setup. In Blink, open <strong>Board → Ready to build</strong> and compare steps 3 and 5.</p>
+    <p class="bl-note">Free starter project · Optional Plus · The app may show ads.</p>
+    <p class="scan">Scan with your phone or choose a store.</p>
+    <div class="stores">
+      <a class="store" href="https://apps.apple.com/app/apple-store/id6819515995?pt=128392373&amp;ct=cq_blink_clip&amp;mt=8"><img loading="lazy" src="blink/ios.png" width="180" height="180" alt=""><strong>App Store ↗</strong><span>iPhone &amp; iPad</span></a>
+      <a class="store" href="https://play.google.com/store/apps/details?id=com.blackravenai.circuitquest&amp;referrer=utm_source%3Dcircuitquest%26utm_medium%3Dweb%26utm_campaign%3Dcq_blink_clip"><img loading="lazy" src="blink/play.png" width="183" height="183" alt=""><strong>Google Play ↗</strong><span>Android</span></a>
+    </div>
+  </div>
+  <div class="bl-options">
+    <button type="button" id="bl-copy" hidden>Copy the puzzle link</button>
+    <a href="https://github.com/blackravenai/circuit-quest-breadboard-lab/tree/main/blink-check">Get the H5P classroom question ↗</a>
+  </div>
+  <p id="bl-message" class="bl-note" role="status"></p>
+  <textarea readonly rows="3" id="bl-text" aria-label="Puzzle link for sharing" hidden></textarea>
 </section>
 
 <aside class="notes" aria-labelledby="scope">

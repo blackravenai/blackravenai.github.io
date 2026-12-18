@@ -1,0 +1,23 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:02.400
+A red LED glows on the simulated board.
+A tiny workbench.
+
+00:00:02.400 --> 00:00:05.200
+Step 3. The guide highlights
+a 220 Ω resistor on the breadboard.
+
+00:00:05.200 --> 00:00:08.200
+The resistor legs sit at e9 and e12.
+
+00:00:08.200 --> 00:00:11.000
+Step 5. Red LED.
+Long leg at d12. Short leg at e13.
+
+00:00:11.000 --> 00:00:14.200
+The circuit runs in the simulator.
+The LED switches on and off.
+
+00:00:14.200 --> 00:00:15.000
+Circuit Quest
