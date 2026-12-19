@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,follow">
+<meta name="description" content="Cut out eight cards and match four Circuit Quest bugs to their fixes. Play in pairs or on a phone, then check the teacher key on screen.">
+<title>Bug Swap · Circuit Quest printable circuit matching game</title>
+<link rel="canonical" href="https://www.blackravenai.com/apps/circuit-quest/bug-match/bug-swap.html">
+<style>
+:root{color-scheme:dark;--ink:#f6f7ff;--night:#0a1225;--card:#172846;--pale:#cadbf5;--gold:#ffdc71;--ice:#7ff1e2;--stroke:#8ca7cd}
+*{box-sizing:border-box}
+body{margin:0;background:var(--night);color:var(--ink);font:1rem/1.45 Arial,sans-serif}
+main{width:min(92%,900px);margin:auto;padding:22px 0 32px}
+header,.brand,.top,footer{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{flex-wrap:wrap}
+.brand img{width:132px;height:auto}
+img{image-rendering:pixelated}
+h1,h2,p,ol,dl,dd{margin:0}
+h1{font:bold clamp(2rem,7vw,3.15rem)/1.07 "Courier New",monospace;letter-spacing:-.065em}
+.eyebrow,.label{font-size:.8rem;font-weight:700;letter-spacing:.09em;text-transform:uppercase}
+.eyebrow{color:var(--gold);text-align:right}
+.eyebrow span{color:var(--pale);display:block;letter-spacing:.03em}
+.rules{margin:16px 0;padding:12px 18px;border-left:4px solid var(--gold);background:#11203a}
+ol{padding-left:20px}
+li::marker{color:var(--gold);font-weight:bold}
+li+li{margin-top:4px}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+article{--accent:var(--gold);display:flex;flex-direction:column;break-inside:avoid;page-break-inside:avoid;padding:16px;background:var(--card);border:2px dashed var(--stroke);border-radius:10px;min-width:0}
+.fix{--accent:var(--ice);background:#122e3d}
+.top{justify-content:flex-start}
+.top img{margin-left:auto;width:48px;height:auto;flex:none}
+.top img[data-px="18"]{width:54px}
+.badge{flex:0 0 auto;display:grid;place-items:center;width:42px;height:42px;background:var(--accent);color:#0a1225;font:bold 1.6rem/1 "Courier New",monospace;border-radius:6px}
+.label{color:var(--accent);font-size:.72rem;line-height:1}
+h2{margin-top:4px;font-size:1.24rem;line-height:1.13}
+article p{margin:10px 0 0;overflow-wrap:anywhere}
+.mystery p{margin-bottom:12px}
+.trace{margin-top:auto;font:bold .88rem/1.25 "Courier New",monospace;color:var(--gold);white-space:pre-wrap;background:var(--night);padding:7px 9px;border-radius:4px}
+footer{font-size:.9rem;flex-wrap:wrap;margin:18px 0;color:var(--pale)}
+a{color:var(--ice);text-underline-offset:3px}
+details{margin-top:30px;padding:15px;border:1px solid var(--stroke);border-radius:10px}
+summary{color:var(--gold);font-weight:bold;cursor:pointer;padding:4px}
+dt{font-weight:700;color:var(--ice);margin-top:12px}
+dd{margin-top:3px}
+[contenteditable]:focus,a:focus-visible,summary:focus-visible{outline:3px solid var(--ice);outline-offset:3px}
+small{display:block;margin-top:15px;color:var(--pale)}
+.print{display:none}
+@media screen and (max-width:700px){
+.cards{grid-template-columns:1fr}
+header{align-items:flex-start}
+.brand{gap:8px;display:grid}
+.brand img{width:102px}
+.eyebrow{font-size:.73rem}
+.rules{padding:12px;font-size:.95rem}
+article{padding:15px}
+footer{gap:8px}
+}
+@media screen and (max-width:360px){
+.top{gap:8px}
+.top img{width:32px}
+.top img[data-px="18"]{width:36px}
+h2{font-size:1.08rem}
+.badge{height:34px;width:34px}
+.trace{font-size:.8rem}
+}
+@page{size:letter portrait;margin:.36in}
+@media print{
+*{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+body{font:11pt/1.22 Arial,sans-serif}
+main{width:100%;padding:0}
+header{height:40pt}
+.brand img{width:106pt}
+h1{font-size:27pt}
+.eyebrow{font-size:9pt}
+.rules{margin:8pt 0;padding:7pt 10pt;font-size:10.5pt;border-left-width:3pt}
+ol{padding-left:15pt}
+li+li{margin-top:2pt}
+.cards{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:132pt;gap:7pt}
+article{padding:9pt;border:1pt dashed var(--stroke);border-radius:0}
+.top{height:32pt;gap:8pt;flex:none}
+.top img{width:30pt}
+.top img[data-px="18"]{width:32pt}
+.badge{width:27pt;height:27pt;font-size:18pt}
+.label{font-size:7.8pt}
+h2{font-size:13.5pt;margin-top:2pt}
+article p{margin:5pt 0 0;font-size:10.75pt;line-height:1.2}
+.mystery p{margin-bottom:4pt}
+.trace{padding:3pt 6pt;font-size:9.5pt;line-height:1.1}
+footer{margin:9pt 0 0;font-size:9pt;gap:3pt}
+footer span{display:block}
+.print{display:inline}
+a,details,small{display:none!important}
+[contenteditable]:focus{outline:0}
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+ <div class="brand"><img src="data:image/png;base64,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" alt="Circuit Quest" width="583" height="163"><h1>Bug Swap</h1></div>
+ <div class="eyebrow">2–4 players<span>5 minutes</span><span>Simulated circuits</span></div>
+</header>
+<div class="rules">
+ <ol>
+  <li>Cut along the dashed lines. Shuffle the fixes and lay all eight cards face up.</li>
+  <li>Take turns. Pick a mystery, find its fix and explain which clue gave it away.</li>
+  <li>Earn one point per correct pair. Can your team get all four?</li>
+ </ol>
+</div>
+<div class="cards">
+<article class="mystery">
+ <div class="top"><span class="badge">1</span><div><div class="label">Mystery</div><h2>Flipwick</h2></div><img alt="" data-px="16" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAtklEQVR42mNgQANcrKL/axun/2cgEjAxkACwGU6SARS7ABtgRHYeKRq//X7NyMDAwMCCLLhOx5QozUFXTmO6AOaKrxFxeDVzr1gEtx0eBhjOX9TDwL1iEW4+kh4mbGHAzSaGaisaH1ktxV5gwacQGeAymAWXZnQN2MSwG2CbxPAVi6FfI+IYdl65jj8lfvv9mpE724GBwTYJQ+HOK9cZgq6cRvE/1qQMN4QIzRixgCuqkJMuOgAAEzFPPac62s4AAAAASUVORK5CYII=" width="48" height="48"></div>
+ <p contenteditable="plaintext-only">A red LED stays dark. Its long leg points to ground. Its short leg faces the power supply through a resistor.</p>
+ <div class="trace">5 V → resistor → short leg</div>
+</article>
+<article class="mystery">
+ <div class="top"><span class="badge">2</span><div><div class="label">Mystery</div><h2>Rowlock</h2></div><img alt="" data-px="18" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABIAAAASCAYAAABWzo5XAAABHUlEQVR42mNkQANcrKL/GYgA336/ZkTmM6Ibcuf6K2LMYVDRFEMxjAmbopSiFLw0QcDFKvr/2Z3//6NO/PoPY8Mwuhh6EGB10QZbabxijz/dx5BnwWbQneuvGFQ0xRhUNMUYiAWMVI01YjXjM5SRi1X0/9eIOLgg94pFDISSgIqmGEPA4aco4cfEwMDAsPPKdTgmNglcXL4PjnHGGgMDA4OxsQnD5y2BDFv5BRgk39oy9Du9ZZi+dAbDnL45WNXjNOjs2TMMvD7rGbw/fmB4LnyYoXCfMENmdAbORIk1sIkJI3wxiJK6vfyScdLYYhlrOtp/8iReFzmam+PP/ZQkSKyBXVzTxFBc0wTXANOELI7Xa9hcAzMEnxwDAwMDANgUsfCuVTrjAAAAAElFTkSuQmCC" width="54" height="54"></div>
+ <p contenteditable="plaintext-only">A resistor sits in holes a9 and e9. One metal clip joins all five holes from a9 to e9. Current slips right past the resistor.</p>
+ <div class="trace">a9    b9    c9    d9    e9</div>
+</article>
+<article class="mystery">
+ <div class="top"><span class="badge">3</span><div><div class="label">Mystery</div><h2>Floatling</h2></div><img alt="" data-px="16" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAxElEQVR42mNkwAK4WEX/YxP/9vs1I7oYIzbNd66/wqafQUVTDMMQJmyaJZUZGCSVMQ24c/0VhusYsWl+fpcBL0B2CRO65PO7EAUqmmIoGpD5OL2ADAIOP8XLhwEWbILogYgrULG6QHLfNZxOR5ZDCURcUQfTjEvu2+/XjCz4QhuX0++uJiIQcQFkzVgNwBZdyGLKoTjS/rM7///DUhmMj03scDtCDG8G4mIV/R/9uPY/NnGsXsCW04jJkUz4FCrNkyJoMACxSWpIR/EargAAAABJRU5ErkJggg==" width="48" height="48"></div>
+ <p contenteditable="plaintext-only">The button connects pin 2 to ground when pressed. At rest, nothing sets the pin’s level. It changes while nobody touches it.</p>
+ <div class="trace">Hands off    1   0   0   1   0</div>
+</article>
+<article class="mystery">
+ <div class="top"><span class="badge">4</span><div><div class="label">Mystery</div><h2>Bounce Imp</h2></div><img alt="" data-px="16" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAtElEQVR42mNggAIuVtH/DEQCZLVMuCSI0czAwMDASKoBDAwMDN9+v4brY0GX/BoRh1cz94pFKHwmrKoW9RAbHNgN4GYTQzGEe8UinIYy4XQqmxhePs4wwBYO+MKFiZiAwiWG1wXoGnC5gpGclIicFlBc4ODpR1BjfUM1g6O5OfVcwMjAwMDw/6TNf0bzIyiGFdc0oWjobalDScIwPYz4Mg0hQxgYGBiY/p+0+U+u5v8nbf4DAI1FSbM3L+NpAAAAAElFTkSuQmCC" width="48" height="48"></div>
+ <p contenteditable="plaintext-only">The button is steady at rest. One tap makes the contacts flicker for a few milliseconds. The counter jumps by three.</p>
+ <div class="trace">One tap    1   0   1   0   1   0</div>
+</article>
+<article class="fix">
+ <div class="top"><span class="badge">A</span><div><div class="label">Fix</div><h2>Bridge two strips</h2></div></div>
+ <p contenteditable="plaintext-only">Keep one resistor leg in a9. Move the other to e12 and connect the next part there. The two strips now meet through the resistor.</p>
+</article>
+<article class="fix">
+ <div class="top"><span class="badge">B</span><div><div class="label">Fix</div><h2>Wait for a steady signal</h2></div></div>
+ <p contenteditable="plaintext-only">In code, accept a change only after 30 ms of steady readings. Count one press, then wait for a stable release before counting again.</p>
+</article>
+<article class="fix">
+ <div class="top"><span class="badge">C</span><div><div class="label">Fix</div><h2>Turn the LED around</h2></div></div>
+ <p contenteditable="plaintext-only">Keep the resistor in series. Point the long leg toward the positive supply and the short leg toward ground.</p>
+</article>
+<article class="fix">
+ <div class="top"><span class="badge">D</span><div><div class="label">Fix</div><h2>Give the pin a resting level</h2></div></div>
+ <p contenteditable="plaintext-only">Set pin 2 to INPUT_PULLUP. Keep the button wired to ground. The pin now reads HIGH at rest and LOW when pressed.</p>
+</article>
+</div>
+<footer><span>Made by BlackRaven AI LLC</span><a href="https://www.blackravenai.com/apps/circuit-quest/bug-match/">Try the browser quiz →</a><span class="print">Optional quiz · https://www.blackravenai.com/apps/circuit-quest/bug-match/</span></footer>
+<small>On a phone, call out a number and a letter for each match. To adapt the cards, tap a clue or fix and edit the text. Changes last until you reload. The key stays the same. Print on US Letter at 100% with background graphics on.</small>
+<details id="key">
+ <summary>Teacher key · screen only</summary>
+ <dl><dt>1 + C · Flipwick</dt><dd>The LED was backwards. Turning it around lets current flow.</dd>
+<dt>2 + A · Rowlock</dt><dd>Both legs shared a metal strip. Separate strips remove that shortcut.</dd>
+<dt>3 + D · Floatling</dt><dd>The open input was floating. The internal pull-up holds it HIGH.</dd>
+<dt>4 + B · Bounce Imp</dt><dd>The contacts bounced. Software debounce filters the brief changes.</dd></dl>
+</details>
+</main>
+</body>
+</html>

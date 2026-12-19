@@ -6,9 +6,17 @@
     <description>Short electronics puzzles for maker clubs, classrooms and curious beginners. Predict a result, test it in your browser and compare notes. No hardware needed. Made by BlackRaven AI LLC.</description>
     <language>en-us</language>
     <copyright>BlackRaven AI LLC</copyright>
-    <lastBuildDate>Sat, 19 Dec 2026 01:29:31 GMT</lastBuildDate>
+    <lastBuildDate>Sat, 19 Dec 2026 06:38:31 GMT</lastBuildDate>
     <atom:link rel="self" type="application/rss+xml" href="https://www.blackravenai.com/apps/circuit-quest/challenges.xml"/>
     <atom:link rel="hub" href="https://pubsubhubbub.appspot.com/"/>
+    <item>
+      <title>One tap, three points. Which bug did it?</title>
+      <link>https://www.blackravenai.com/apps/circuit-quest/bug-match/bug-swap.html</link>
+      <guid isPermaLink="true">https://www.blackravenai.com/apps/circuit-quest/bug-match/bug-swap.html</guid>
+      <pubDate>Sat, 19 Dec 2026 06:38:31 GMT</pubDate>
+      <category>Debugging</category>
+      <description><![CDATA[<p>The scoreboard adds three points for one press. Another board scores when nobody touches the button. Would the same fix work for both?</p><p>Pair up for <a href="https://www.blackravenai.com/apps/circuit-quest/bug-match/bug-swap.html">Bug Swap</a>. Shuffle the four mysteries and four repairs. For each match, name the clue that ruled out the next best answer. Try it on one screen or print the cards.</p><p>Bonus round: <a href="https://www.blackravenai.com/apps/circuit-quest/bug-match/">Which circuit bug are you?</a> Get a pixel card and give a friend your repair puzzle. Both activities are free and run without the app.</p>]]></description>
+    </item>
     <item>
       <title>40 damage. Does a ×2 combo make it 80?</title>
       <link>https://www.blackravenai.com/apps/circuit-quest/gameplay/two-hits/</link>

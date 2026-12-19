@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#120f22">
+<title>Which circuit bug are you? A Bug Hunt quiz | Circuit Quest</title>
+<meta name="description" content="Three questions about how you build. Get a pixel bug, send its mystery to a friend and see if they can fix your circuit. Four bugs from Circuit Quest, no kit required.">
+<link rel="canonical" href="https://www.blackravenai.com/apps/circuit-quest/bug-match/">
+<link rel="icon" href="../assets/icon.png">
+<link rel="stylesheet" href="match.css">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Circuit Quest">
+<meta property="og:url" content="https://www.blackravenai.com/apps/circuit-quest/bug-match/">
+<meta property="og:title" content="Which circuit bug are you?">
+<meta property="og:description" content="Get your bug. Make a friend fix it.">
+<meta property="og:image" content="https://www.blackravenai.com/apps/circuit-quest/bug-match/crew.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Four Circuit Quest pixel bugs. Which one are you?">
+<meta name="twitter:card" content="summary_large_image">
+<script defer src="match.js"></script>
+</head>
+<body>
+<main>
+<nav><a href="../"><img src="../resistor-challenge/circuit-quest-pixel-wordmark.png" width="126" height="35" alt="Circuit Quest"></a><a href="bug-swap.html">Play as a group ↗</a></nav>
+<header>
+<div class="lineup" aria-hidden="true"><img src="flipwick.png" alt=""><img src="rowlock.png" alt=""><img src="floatling.png" alt=""><img src="bounce-imp.png" alt=""></div>
+<h1>Which circuit bug <span>are you?</span></h1>
+<p id="intro">Get your bug. Make a friend fix it.</p>
+</header>
+<noscript>Turn on JavaScript to get your match or <a href="bug-swap.html">play Bug Swap on paper</a>.</noscript>
+<section class="panel" id="quiz" hidden>
+<div class="row"><b class="tag" id="step"></b><button type="button" id="back" hidden>← Back</button></div>
+<h2 id="prompt" tabindex="-1"></h2>
+<div id="options" role="group" aria-labelledby="prompt"></div>
+<p class="small">Pick what sounds like you. Your answers stay on this page.</p>
+</section>
+<section class="panel" id="result" hidden>
+<p class="tag">Your Bug Hunt match</p>
+<div class="hero"><img id="portrait" width="108" height="108" alt=""><div><h2 id="match" tabindex="-1"></h2><p id="motto"></p></div></div>
+<p id="why"></p>
+<div class="slip"><span>Send your friend a mystery</span><p id="tease"></p></div>
+<div class="pair"><button id="share" class="hot">Share puzzle</button><button id="copy">Copy link</button></div>
+<p id="notice" role="status"></p><textarea id="manual" rows="3" readonly aria-label="Puzzle link to copy" hidden></textarea>
+<div class="pair"><a id="download" class="btn" download>Save Story card ↓</a><button id="solve">Try the fix</button></div>
+<p class="small">The link opens your bug’s puzzle. The 9:16 card includes a scannable code. Neither shows your answers.</p>
+<button id="retry" class="text">Start over ↻</button>
+</section>
+<section class="panel" id="case" hidden>
+<p class="tag">Fix my bug · One move</p>
+<div class="hero"><img id="villain" width="88" height="88" alt=""><div><h2 id="suspect" tabindex="-1"></h2><p id="clue"></p></div></div>
+<p id="fault"></p>
+<div id="fixes" role="group" aria-labelledby="fault"></div>
+<p id="feedback" role="status"></p>
+<div class="pair"><button id="start" class="hot">Find my bug</button><button id="return" hidden>Back to my card</button></div>
+</section>
+<section class="panel" id="stores" hidden>
+<div class="tag">Inside Circuit Quest</div>
+<h2>Meet <span id="name"></span> in Bug Hunt.</h2>
+<p id="world"></p>
+<p>Open <strong>Bug Hunt</strong> and choose <strong>Hunt</strong>. Build a working circuit to land a hit. Beat a bug once to unlock its fix in the Bestiary.</p>
+<div class="pair"><a id="ios" class="btn" rel="noreferrer"><img id="iosQR" width="180" height="180" alt="">App Store ↗</a><a id="play" class="btn" rel="noreferrer"><img id="playQR" width="183" height="183" alt="">Google Play ↗</a></div>
+<p class="small">Free to download with optional purchases. The links use a campaign label. Your quiz answers and bug stay out of the store link.</p>
+<a href="../gameplay/two-hits/">Watch Flipwick take two hits · 12 seconds →</a>
+</section>
+<footer><p>Four creatures from Circuit Quest. This quiz and its repair puzzles are a separate browser game made by BlackRaven AI LLC. No kit, sign-in or installation required.</p>
+<p><a href="bug-swap.html">Bug Swap · Print four mysteries for your club →</a></p></footer>
+</main>
+</body>
+</html>
