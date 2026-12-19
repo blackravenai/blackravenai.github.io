@@ -6,9 +6,18 @@
     <description>Short electronics puzzles for maker clubs, classrooms and curious beginners. Predict a result, test it in your browser and compare notes. No hardware needed. Made by BlackRaven AI LLC.</description>
     <language>en-us</language>
     <copyright>BlackRaven AI LLC</copyright>
-    <lastBuildDate>Sat, 19 Dec 2026 10:41:25 GMT</lastBuildDate>
+    <lastBuildDate>Sat, 19 Dec 2026 15:55:42 GMT</lastBuildDate>
     <atom:link rel="self" type="application/rss+xml" href="https://www.blackravenai.com/apps/circuit-quest/challenges.xml"/>
     <atom:link rel="hub" href="https://pubsubhubbub.appspot.com/"/>
+    <item>
+      <title>Six little lights. One burns out. How many stay lit?</title>
+      <link>https://www.blackravenai.com/apps/circuit-quest/warm-ups/six-little-lights/</link>
+      <guid isPermaLink="true">https://www.blackravenai.com/apps/circuit-quest/warm-ups/six-little-lights/</guid>
+      <pubDate>Sat, 19 Dec 2026 15:55:42 GMT</pubDate>
+      <category>Circuit games</category>
+      <atom:link rel="related" href="https://apps.apple.com/app/apple-store/id6819515995?pt=128392373&amp;ct=cq_six_lights&amp;mt=8" title="Circuit Quest on the App Store"/>
+      <description><![CDATA[<p>Put six lamps on three separate paths, two lamps per path. One lamp opens its path. Do five, four or zero stay lit?</p><p><a href="https://www.blackravenai.com/apps/circuit-quest/warm-ups/six-little-lights/">Test your guess in Six Little Lights</a>, then send a friend a different puzzle. The free browser game works without a kit or account.</p><p>Four stay lit. One break takes both lamps on its path out of the circuit. The two other paths still connect the supply terminals.</p><p>Made by the Circuit Quest team at BlackRaven AI. For a separate LED build, try Blink on <a href="https://apps.apple.com/app/apple-store/id6819515995?pt=128392373&amp;ct=cq_six_lights&amp;mt=8">iOS</a> or <a href="https://play.google.com/store/apps/details?id=com.blackravenai.circuitquest&amp;referrer=utm_source%3Dcircuitquest%26utm_medium%3Dweb%26utm_campaign%3Dcq_six_lights">Android</a>. The app has optional purchases.</p>]]></description>
+    </item>
     <item>
       <title>Four motors. Does each get 5% or 20%?</title>
       <link>https://www.blackravenai.com/apps/circuit-quest/warm-ups/four-motors/</link>

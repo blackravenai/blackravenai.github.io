@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Six Little Lights | Which bulbs stay lit? | Circuit Quest</title>
+<meta name="description" content="One holiday light burns out. How many stay lit? Play three quick series and parallel circuit puzzles, then send a custom wiring challenge to a friend.">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#100e22">
+<link rel="canonical" href="https://www.blackravenai.com/apps/circuit-quest/warm-ups/six-little-lights/">
+<link rel="alternate" type="application/rss+xml" title="Circuit Quest electronics warm-ups" href="../../challenges.xml">
+<link rel="icon" href="../../assets/icon.png">
+<link rel="stylesheet" href="../journal.css">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.blackravenai.com/apps/circuit-quest/warm-ups/six-little-lights/">
+<meta property="og:title" content="Six Little Lights | Which bulbs stay lit? | Circuit Quest">
+<meta property="og:description" content="Six holiday lights. Three paths. Take out one bulb and predict the blackout.">
+<meta property="og:image" content="https://www.blackravenai.com/apps/circuit-quest/warm-ups/six-little-lights/cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Six glowing lamps on three separate branches. Lamp B is marked for removal.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://www.blackravenai.com/apps/circuit-quest/warm-ups/six-little-lights/cover.png">
+<style>
+body{max-width:650px;--pink:#ff9caf;--night:#12112c}
+header{padding:14px 0 10px}header a{min-height:44px;display:flex;align-items:center}
+main{padding-top:16px}h1{line-height:1.05;font-size:clamp(2.08rem,8vw,3.5rem);margin-bottom:8px}
+h1 em{font-style:normal;color:var(--gold)}
+#mode{display:flex;align-items:center;justify-content:space-between;margin:0 0 5px;color:var(--aqua);gap:6px;flex-wrap:wrap}
+#status{color:var(--gold);letter-spacing:.06em}
+#prompt{font-size:clamp(1.05rem,4vw,1.25rem);line-height:1.35;margin-bottom:10px}
+#bench{padding:10px 0;border-radius:16px;background:radial-gradient(ellipse at 50% 75%,#292153,#15132e);border:1px solid #514775}
+#board{display:grid;position:relative;width:86%;max-width:456px;margin:auto;--line-on:#90f6dc;--line-off:#69618c}
+#board:before,#board:after{content:"";position:absolute;top:calc(50% / var(--n));bottom:calc(50% / var(--n));width:4px;background:var(--line-on);transform:translateY(-1px)}
+#board:before{left:-2px}#board:after{right:-2px}
+.branch{position:relative;display:flex;justify-content:space-evenly;align-items:center;min-height:clamp(58px,9.4vh,80px)}
+.branch:before{position:absolute;content:"";height:4px;top:calc(50% - 2px);left:0;right:0;background:var(--line-on)}
+.branch.dark:before{background:var(--line-off)}
+.terminal{position:absolute;top:50%;height:1.35em;width:1.35em;font:bold clamp(14px,3.6vw,18px)/1.35 ui-monospace,monospace;color:#100e22;background:var(--aqua);border-radius:50%;text-align:center;transform:translateY(-50%);z-index:2}
+.terminal.plus{left:-.68em}.terminal.minus{right:-.68em}
+.lamp{position:relative;z-index:1;flex:0 1 60px;min-width:0;color:var(--gold);display:grid;place-items:center;padding:0;box-sizing:border-box}
+.lamp b{position:absolute;top:50%;transform:translateY(-50%);color:#2b1820;font:800 clamp(14px,3.8vw,20px)/1 Arial,sans-serif}
+.lamp svg{width:100%;height:auto;max-width:60px;display:block;overflow:visible}
+.lamp .shell{fill:currentColor;stroke:#fff3c4;stroke-width:2}
+.lamp .halo{fill:#ffbd3a;opacity:.16}
+.lamp .broken,.lamp .mark{display:none}
+.lamp.marked .mark{display:block}
+.dark .lamp .shell{fill:#312a51;stroke:#948baa}
+.dark .lamp b{color:#c1b9d2}.dark .halo{display:none}
+.dark .marked .shell{stroke:var(--pink);stroke-dasharray:5 3;fill:var(--night)}
+.dark .marked .broken{display:block}
+.dark .marked b,.dark .marked .mark{display:none}
+button.lamp{background:transparent;border:1px solid transparent;border-radius:9px;min-height:44px}
+button.lamp:hover{border-color:var(--aqua)}
+.branch.long .lamp{flex-basis:15%}
+#legend{font-size:.86rem;text-align:center;color:#dfd8f2;padding:4px 12px;margin:2px auto 0}
+#choices{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin:12px 0}
+#choices button{padding:4px;font-size:1.13rem;min-width:0;min-height:48px;touch-action:manipulation}
+#result{margin-bottom:5px;font-size:1.12rem}
+#reason{margin-bottom:9px}
+#next{width:100%}
+#tools{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center}
+#tools button,.plain{padding:6px 0;border:0;background:none;font-size:.92rem;text-decoration:underline;text-underline-offset:4px;color:var(--aqua)}
+#custom{margin:12px 0 0}
+#custom .row>*{flex:1 1 100px;padding:9px 7px}
+#custom button:disabled{opacity:.46;cursor:default}
+#hint,#notice{font-size:.9rem;margin:8px 0}
+#notice:empty{margin:0}
+#takeaway{margin-top:14px}
+#takeaway h2{margin:0 0 7px;font-size:1.35rem}
+#takeaway p{margin-bottom:.6rem}
+.stores{display:grid;gap:10px;grid-template-columns:repeat(2,1fr)}
+.stores a{flex-direction:column;gap:10px;padding:10px 4px}
+.stores img{display:none;image-rendering:pixelated}
+.stores+p{margin-top:10px}
+@media(min-width:640px){.stores img{display:block;width:164px;height:auto}}
+@media(max-height:700px){main{padding-top:10px}header{padding:5px 0}.branch{min-height:55px}.lamp svg{max-width:52px}}
+@media(max-width:352px){header img{width:102px}header a{font-size:.85rem}#choices{gap:4px}#prompt{font-size:1rem}}
+@media print{#game{display:none!important}#paper{display:block!important}#paper details>*{display:block}body,#paper{background:#100e22!important;color:#faf8ff!important;print-color-adjust:exact;-webkit-print-color-adjust:exact}#paper summary{color:var(--gold)}#takeaway,header,footer,.stores{display:none!important}}
+</style>
+<script src="lights.js" defer></script>
+</head>
+<body>
+<header><a href="../../"><img src="../../resistor-challenge/circuit-quest-pixel-wordmark.png" width="583" height="163" alt="Circuit Quest"></a><a href="../">More puzzles →</a></header>
+<main>
+<h1>Six Little <em>Lights</em></h1>
+<section id="game" aria-labelledby="prompt" hidden>
+<div id="mode" class="tag"><span id="round"></span><span id="status"></span></div>
+<h2 id="prompt" tabindex="-1"></h2>
+<div id="bench"><div id="board" role="group" aria-label="Model circuit"></div><p id="legend"></p></div>
+<div id="choices" role="group" aria-label="How many bulbs stay lit?"></div>
+<div id="reveal" hidden>
+<p id="result" tabindex="-1"></p><p id="reason"></p>
+<button type="button" id="next" class="hot">Next</button></div>
+<div id="custom" hidden>
+<p id="hint">Tap one or two lamps to break them. Tap again to undo.</p>
+<div class="row"><button id="shuffle" type="button">Rewire</button><button id="preview" type="button">Test it</button><button class="hot" type="button" id="send">Copy link</button></div>
+<p id="notice" role="status"></p>
+<textarea id="manual" rows="3" readonly aria-label="Copy this puzzle link" hidden></textarea>
+</div>
+<div id="tools"><button id="design" type="button">Make a puzzle for a friend</button><button id="again" type="button">Restart</button></div>
+</section>
+<section id="paper" class="card">
+<h2>One bulb burns out. How many stay lit?</h2>
+<p>Six lamps are lit. Three paths run from + to −. The top path holds A and B, the middle C and D, and the bottom E and F. B breaks the top path. Vote before you check.</p>
+<details><summary>Check your answer</summary><p>Four. A loses its path too. C, D, E and F still have complete paths.</p></details>
+<p>Change the paths to ABC, D and EF. If B and C both burn out, how many stay lit? What if B and E go out instead?</p>
+<details><summary>Check both twists</summary><p>Three, then one. In the first case only ABC is broken. In the second only D still has a complete path.</p></details>
+</section>
+<section class="card halo" id="takeaway">
+<h2>Make one light blink.</h2>
+<p>Try the free Blink build in Circuit Quest. Choose <strong>Or build your first light</strong> during setup, then follow the path through the LED and resistor.</p>
+<div class="stores">
+<a class="button" href="https://apps.apple.com/app/apple-store/id6819515995?pt=128392373&amp;ct=cq_six_lights&amp;mt=8"><img width="164" height="164" src="ios.png" loading="lazy" alt="">App Store ↗</a>
+<a class="button" href="https://play.google.com/store/apps/details?id=com.blackravenai.circuitquest&amp;referrer=utm_source%3Dcircuitquest%26utm_medium%3Dweb%26utm_campaign%3Dcq_six_lights"><img width="164" height="164" src="play.png" loading="lazy" alt="">Google Play ↗</a>
+</div>
+<p class="muted">Free to start · Optional Plus subscription</p>
+<a href="../../breadboard-basics/#blink">See the Blink build first →</a>
+</section>
+<details><summary>How do the paths work?</summary>
+<p>The vertical rails are the two supply terminals. Each horizontal path is a parallel branch. The lamps along one branch are in series, so one open lamp stops current through that whole branch.</p>
+<p>Count the lamps on unbroken paths. In this browser puzzle a failed lamp always opens the path. The model ignores brightness and bypasses. Real light strings can work differently.</p></details>
+</main>
+<footer>Free web puzzle by the Circuit Quest team at BlackRaven AI. <a href="../../">Explore the app</a></footer>
+</body></html>
