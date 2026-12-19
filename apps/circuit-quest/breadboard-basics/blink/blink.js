@@ -2,6 +2,18 @@
   "use strict";
   const el = name => document.getElementById("bl-"+name);
   const video=el("clip"), buttons=[el("left"), el("right")];
+  // Keep the two store buttons and their QR codes paired. No visitor data is forwarded.
+  if (location.hash === "#blink" && new URLSearchParams(location.search).get("from") === "case-c") {
+    const targets = [
+      ["https://apps.apple.com/app/apple-store/id6819515995?pt=128392373&ct=cq_case_blink&mt=8", "blink/case-ios.png"],
+      ["https://play.google.com/store/apps/details?id=com.blackravenai.circuitquest&referrer=utm_source%3Dcircuitquest%26utm_medium%3Dweb%26utm_campaign%3Dcq_case_blink", "blink/case-play.png"]
+    ];
+    el("finish").querySelectorAll("a.store").forEach((link, i) => {
+      link.href = targets[i][0];
+      link.querySelector("img").src = targets[i][1];
+    });
+    el("description").textContent = "You found two strips in Case C. Now use the diagram or watch the guide pause at e12. No sound needed.";
+  }
   const quiz=[
     {
       q:"Which hole connects the LED’s long leg to e12 without a jumper?",

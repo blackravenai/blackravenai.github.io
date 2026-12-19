@@ -25,9 +25,9 @@
   <meta name="twitter:image" content="https://www.blackravenai.com/apps/circuit-quest/resistor-challenge/assets/resistor-challenge-share.jpg">
   <meta name="twitter:image:alt" content="Circuit Quest free browser challenge: Which resistor lands the hit? 5 V supply, 2.1 V LED, target 5–8 mA; unselected choices 220 Ω, 390 Ω and 1 kΩ.">
   <link rel="stylesheet" href="challenge.css?v=2">
-  <link rel="stylesheet" href="blind.css">
+  <link rel="stylesheet" href="blind.css?v=2">
   <script src="challenge.js?v=2" defer></script>
-  <script src="blind.js" defer></script>
+  <script src="blind.js?v=2" defer></script>
   <style>
     #flipwick{display:inline-block;padding:10px 0 5px;font-weight:700;font-size:.94rem;line-height:1.5}
     .win-game{flex:1 0 100%;background:#112b27;border:1px solid #497f70;padding:12px 14px;border-radius:12px;margin-top:6px}
@@ -64,7 +64,7 @@
       <p class="eyebrow">One choice · real gameplay</p>
       <h1 id="page-title">Pick the resistor.<br><span>Watch the hit.</span></h1>
       <p class="lead">Play a Bug Hunt warm-up without a kit or account.<br><a id="flipwick" href="../gameplay/two-hits/">Another Flipwick fight · Does ×2 double the hit?</a></p>
-      <a id="blind-start" href="#blind" hidden>Blind Build · One test</a>
+      <a id="blind-start" href="#blind" hidden>Flipwick · 23 HP left</a>
       <a id="wire-start" href="live-wire/">Live Wire · 45 sec →</a>
       <noscript><p>For the three-round practice game, turn on JavaScript. You can still play the warm-up and check your answer here.</p></noscript>
     </section>
@@ -89,6 +89,30 @@
         <h3 id="b-verdict" tabindex="-1"></h3>
         <p id="b-why"></p>
         <p id="b-fix"></p>
+        <button type="button" id="b-watch" aria-expanded="false" aria-controls="b-replay" hidden>Watch the 23 HP finish · 7 sec ▶</button>
+        <section id="b-replay" aria-label="Flipwick rematch" hidden>
+          <video id="b-finish" controls playsinline muted preload="none" tabindex="0" width="804" height="1748" aria-label="Blind Build against Flipwick, seven seconds of recorded gameplay" aria-describedby="b-clip-info">
+            <source src="finish.mp4" type="video/mp4">
+            <track kind="captions" src="finish.en.vtt" srclang="en" label="English descriptions" default>
+            <a href="finish.mp4">Open the finishing move</a>
+          </video>
+          <div>
+            <p class="eyebrow">The recorded run · iOS</p>
+            <h3>Could you do it in two turns?</h3>
+            <p id="b-clip-info" class="b-muted">Silent gameplay highlights. The first hit left Flipwick at 23 HP.</p>
+            <p id="b-note" class="b-muted" role="status" hidden></p>
+            <details><summary>Read the finish</summary>
+              <p>A 390 Ω resistor, the long LED leg facing it and a return to GND give 7.4 mA. The Blind Build hit shows 50 damage. Flipwick falls. The victory screen shows three stars and a score of 1,400.</p>
+              <p><a href="../gameplay/two-hits/">Why did the second hit land harder?</a></p>
+            </details>
+            <p>In Circuit Quest, open <b>Bug Hunt</b>. In battle, try <b>Attack → Blind Build</b>.</p>
+            <nav aria-label="Play Bug Hunt in Circuit Quest">
+              <a href="https://apps.apple.com/app/apple-store/id6819515995?pt=128392373&amp;ct=cq_flip_finish&amp;mt=8"><img loading="lazy" width="164" height="164" src="finish-ios.png" alt="">App Store ↗</a>
+              <a href="https://play.google.com/store/apps/details?id=com.blackravenai.circuitquest&amp;referrer=utm_source%3Dcircuitquest%26utm_medium%3Dweb%26utm_campaign%3Dcq_flip_finish"><img loading="lazy" width="164" height="164" src="finish-play.png" alt="">Google Play ↗</a>
+            </nav>
+            <p class="b-small">Bug Hunt is free. Plus is optional. The app may show ads.</p>
+          </div>
+        </section>
         <button type="button" id="b-next"></button>
       </div>
       <div id="b-end" hidden>
@@ -109,7 +133,7 @@
         <textarea id="b-manual" hidden readonly rows="4" aria-label="Select and copy this rematch"></textarea>
       </div>
       <div class="b-links">
-        <button type="button" id="b-watch" hidden>Watch the recorded hit · 8 sec ▶</button>
+        <a href="../gameplay/two-hits/">Watch both hits against Flipwick →</a>
         <a href="#get-game">Find Blind Build in the app ↓</a>
         <a href="#challenge">Back to the warm-up</a>
       </div>
@@ -171,7 +195,7 @@
 
     <section class="recorded-section" aria-label="Real Bug Hunt gameplay">
       <details class="recording" id="recorded-move">
-        <summary><span>Watch the recorded move</span><span class="duration">8 seconds</span></summary>
+        <summary><span>Watch the Live Wire move</span><span class="duration">8 seconds</span></summary>
         <div class="recording-body">
           <p>In the app, choose the resistor, LED direction and GND return, then test. Watch those choices become a hit.</p>
           <div class="video-wrap">

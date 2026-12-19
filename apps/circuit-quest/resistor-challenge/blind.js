@@ -43,12 +43,36 @@
     field.append(legend, group);
     el('tray').append(field);
   }
+  const finish = el('finish'), replay = el('replay'), watch = el('watch');
+  const replayLabel = watch.textContent;
+  let playId = 0;
+  function closeReplay() {
+    playId++;
+    finish.pause();
+    replay.hidden = true;
+    watch.setAttribute('aria-expanded','false');
+    watch.textContent = replayLabel;
+    el('note').hidden = true;
+    replay.querySelector('details').open = false;
+  }
+  function replayProblem() {
+    if (replay.hidden) return;
+    el('note').textContent = 'Press Play or open “Read the finish” for the full move.';
+    el('note').hidden = false;
+  }
+  finish.addEventListener('error', replayProblem);
+  finish.addEventListener('playing', () => { el('note').hidden = true; });
+  by('recorded-move').addEventListener('toggle', () => {
+    if (by('recorded-move').open) closeReplay();
+  });
+  window.addEventListener('pagehide', closeReplay);
   function round(scroll) {
+    closeReplay();
     const t = tasks[hits.length];
     tested = false;
     el('level').textContent = 'Build ' + (hits.length + 1) + ' of 3';
     el('total').textContent = points() + ' / 3 hits';
-    by('blind-title').textContent = 'Hit the ' + t.color + ' LED target.';
+    by('blind-title').textContent = hits.length ? 'Hit the ' + t.color + ' LED target.' : 'Flipwick has 23 HP. Light the yellow LED.';
     el('supply').textContent = t.supply + ' V';
     el('drop').textContent = t.drop + ' V';
     el('target').textContent = t.min + '–' + t.max + ' mA';
@@ -62,7 +86,7 @@
     el('test').textContent = 'Choose all three';
     el('test').hidden = false;
     el('answer').hidden = el('end').hidden = true;
-    el('watch').hidden = !hits.length;
+    watch.hidden = true;
     if (scroll) {
       focus(by('blind-title'));
       card.scrollIntoView({block:'start'});
@@ -84,6 +108,7 @@
     if (!match && hash && hash !== '#challenge') return;
     const next = match && match[1] !== undefined ? Number(match[1]) : null;
     if (active === !!match && rival === next) return;
+    closeReplay();
     active = !!match;
     rival = next;
     card.hidden = !active;
@@ -155,7 +180,7 @@
     const solution = t.tray.find(n => n > 0 && (t.supply-t.drop)*1000/n >= t.min && (t.supply-t.drop)*1000/n <= t.max);
     el('fix').textContent = (hit ? 'Your build' : 'A working build') + ' · ' + label(solution) +
       ' → long leg (+) → short leg (−) → GND.';
-    el('watch').hidden = false;
+    watch.hidden = hits.length !== 1;
     const done = hits.length === tasks.length;
     el('next').hidden = done;
     el('next').textContent = 'Next build →';
@@ -172,7 +197,21 @@
   });
   el('next').onclick = () => { if (active && tested && hits.length < 3) round(true); };
   el('reset').onclick = () => reset(true);
-  el('watch').onclick = () => by('play-move').click();
+  watch.onclick = () => {
+    if (!active || !tested || hits.length !== 1) return;
+    if (!replay.hidden) { closeReplay(); return; }
+    by('recorded-move').open = false;
+    replay.hidden = false;
+    watch.setAttribute('aria-expanded', 'true');
+    watch.textContent = 'Close replay ↑';
+    const attempt = ++playId;
+    try {
+      if (finish.currentTime) finish.currentTime = 0;
+      const request = finish.play();
+      if (request) request.catch(() => { if (attempt === playId) replayProblem(); });
+    } catch { replayProblem(); }
+    focus(finish);
+  };
   el('copy').onclick = async () => {
     if (!active || hits.length !== 3) return;
     const turn = ++token, n = points();
