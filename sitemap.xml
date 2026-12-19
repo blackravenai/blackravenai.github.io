@@ -157,11 +157,11 @@
   </url>
   <url>
     <loc>https://www.blackravenai.com/apps/circuit-quest/blink-test/</loc>
-    <lastmod>2026-12-15</lastmod>
+    <lastmod>2026-12-19</lastmod>
   </url>
   <url>
     <loc>https://www.blackravenai.com/apps/circuit-quest/hold-the-light/</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <image:image>
       <image:loc>https://www.blackravenai.com/apps/circuit-quest/hold-the-light/off-time.jpg</image:loc>
     </image:image>
@@ -177,6 +177,10 @@
   </url>
   <url>
     <loc>https://www.blackravenai.com/apps/circuit-quest/morse/relay/</loc>
+    <lastmod>2026-12-19</lastmod>
+  </url>
+  <url>
+    <loc>https://www.blackravenai.com/apps/circuit-quest/tap-light/</loc>
     <lastmod>2026-12-19</lastmod>
   </url>
   <url>

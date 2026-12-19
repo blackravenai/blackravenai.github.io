@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#100e20">
+<title>Arduino on your phone · Make an LED copy your taps | Circuit Quest</title>
+<meta name="description" content="Tap a rhythm and turn it into a free Arduino Uno sketch. Simulate it on iPhone, iPad or Android with Circuit Quest, or use a computer to upload it to an Uno R3.">
+<link rel="canonical" href="https://www.blackravenai.com/apps/circuit-quest/tap-light/">
+<link rel="stylesheet" href="tap.css">
+<link rel="icon" href="../assets/icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Circuit Quest">
+<meta property="og:title" content="Can you copy my secret knock?">
+<meta property="og:description" content="Four taps. Three gaps. Play it back, then turn the beat into a blinking LED.">
+<meta property="og:url" content="https://www.blackravenai.com/apps/circuit-quest/tap-light/">
+<meta property="og:image" content="https://www.blackravenai.com/apps/circuit-quest/tap-light/cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Tap Light. A four-pulse signal lights up a red pixel LED.">
+<meta name="twitter:card" content="summary_large_image">
+<script defer src="tap-engine.js"></script>
+<script defer src="tap.js"></script>
+</head>
+<body>
+<main>
+<header><a href="../"><img src="../resistor-challenge/circuit-quest-pixel-wordmark.png" width="128" height="36" alt="Circuit Quest"></a><a href="#phone">Get the app ↓</a></header>
+<section id="knock">
+<p class="tag">TAP LIGHT &nbsp; / &nbsp; 01</p>
+<h1 id="heading">Can you copy<br>my <em>secret knock?</em></h1>
+<p class="lede">Watch four flashes. Tap the same beat. Match each gap within a tenth of a second.</p>
+<noscript>Turn on JavaScript to play. The phone and Uno guides below work without it.</noscript>
+<div id="game" hidden>
+<div class="console">
+<div class="line"><span id="label">THE CHALLENGE</span><label><input id="sound" type="checkbox"> Sound</label></div>
+<div class="lamps" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+<p id="status" role="status">Press Play to learn the knock, or tap your own.</p>
+<button class="pad" id="pad">Tap here</button>
+<div class="actions"><button id="play">Play knock</button><button id="reset">Start over</button></div>
+</div>
+<p class="fine">Leave 0.4 to 1.6 seconds between taps. Scoring uses your taps. Saved beats round to 50 ms. No microphone or account.</p>
+<div id="result" hidden>
+<h2 id="score"></h2>
+<div class="rows"><span>Target</span><span id="target"></span><span>Your taps</span><span id="attempt"></span></div>
+<p id="tip"></p>
+<div class="actions"><button id="again">Play my taps</button><button id="send">Send my knock</button></div>
+<a class="next" href="#phone">Make my LED blink this beat ↓</a>
+</div>
+</div>
+</section>
+<section id="phone">
+<p class="tag">PHONE &amp; TABLET &nbsp; / &nbsp; 02</p>
+<h2>Make a real sketch<br>from <em>four taps.</em></h2>
+<p>Can you simulate Arduino on an iPhone, iPad or Android device? Yes. Circuit Quest runs this Uno sketch on a virtual breadboard. The red LED on pin 13 plays your rhythm on repeat.</p>
+<div class="recipe" hidden>
+<p class="label" id="using">Sample beat</p>
+<div id="numbers"></div>
+<p id="math"></p>
+</div>
+<p><strong>Tap Light is a free build.</strong> No kit, subscription or sign-in needed. Before you leave, save the file or copy the beat link. After installing, return here to copy the build.</p>
+<div class="project" hidden>
+<div class="actions"><button id="copyProject">Copy build</button><a download="TapLight.ohm.json" id="downloadProject">Save build file</a></div>
+<button class="subtle" id="link">Copy beat link</button>
+</div>
+<div class="stores">
+<a href="https://apps.apple.com/app/apple-store/id6819515995?pt=128392373&amp;ct=cq_tap_light&amp;mt=8" target="_blank" rel="noopener noreferrer"><img src="ios.png" width="180" height="180" alt="" loading="lazy"><span>App Store ↗<small>iPhone &amp; iPad</small></span></a>
+<a href="https://play.google.com/store/apps/details?id=com.blackravenai.circuitquest&amp;referrer=utm_source%3Dcircuitquest%26utm_medium%3Dweb%26utm_campaign%3Dcq_tap_light" target="_blank" rel="noopener noreferrer"><img src="play.png" width="183" height="183" alt="" loading="lazy"><span>Google Play ↗<small>Android</small></span></a>
+</div>
+<p class="fine desk">QR codes open the stores. To move your beat to a phone, send the beat link and open it there.</p>
+<ol><li>In Circuit Quest, open <b>Workbench → Import</b>. Paste the copied build or choose the saved <b>TapLight.ohm.json</b> file.</li>
+<li>Tap <b>Add to your builds → Open designer</b>. In <b>Test</b>, select <b>My code</b> and tap <b>Run simulation</b>.</li>
+<li>Watch LED1. Can you change just the last gap? Edit the third numbered <code>tap()</code> in the loop. Run it again.</li></ol>
+<details><summary>Can I write my own Arduino code?</summary><p>Yes. Workbench supports a subset of Arduino sketches. If a sketch is unsupported, check for a fallback notice before trusting the simulation. The web game above previews timing. It doesn’t compile code.</p>
+<a href="../hold-the-light/#work-title">See an example in the app →</a></details>
+<details><summary>What costs extra?</summary><p>The simulator, core lessons, Bug Hunt and 46 templates are free. A rotating advanced mission is free to try. Plus unlocks advanced missions and removes occasional completion ads on iPhone and Android. iPad play is ad-free.</p>
+<a href="../#plus">See the featured mission and Plus details →</a></details>
+</section>
+<section id="board">
+<p class="tag">OPTIONAL &nbsp; / &nbsp; 03</p>
+<h2>Got an <em>Uno R3?</em></h2>
+<p>This sketch uses the Uno R3’s built-in <b>L</b> light on pin 13. No external parts needed. The Circuit Quest mobile app simulates the build. To program a physical board, use a computer.</p>
+<div class="sketch" hidden>
+<details><summary>Read the Arduino sketch</summary><pre tabindex="0"><code id="source"></code></pre></details>
+<div class="actions"><button id="copyCode">Copy code</button><a id="ino" download="TapLight.ino">Save .ino file</a></div>
+</div>
+<p>Use a bare Uno R3 with a data USB cable. Save any project you need before replacing the sketch on the board. Paste the code into a new sketch in Arduino IDE, select the board and port, then verify and upload.</p>
+<p><a href="https://support.arduino.cc/hc/en-us/articles/4733418441116-Upload-a-sketch-in-Arduino-IDE">Arduino’s upload guide ↗</a> · <a href="https://docs.arduino.cc/built-in-examples/basics/Blink/">Blink example ↗</a></p>
+</section>
+<footer><a href="../pocket-jingle/">Try a six-note puzzle →</a><p>Made by BlackRaven AI LLC for Circuit Quest. Independent of Arduino. A shared link contains just three rounded intervals. Anyone with the link can see the pattern.</p></footer>
+</main>
+<dialog id="manual"><form method="dialog"><label for="text" id="reason">Copy the selected text</label><textarea readonly id="text" rows="6"></textarea><button>Close</button></form></dialog>
+<div id="notice" role="status"></div>
+</body>
+</html>
