@@ -29,6 +29,13 @@
   <script src="challenge.js?v=2" defer></script>
   <script src="blind.js" defer></script>
   <style>
+    #flipwick{display:inline-block;padding:10px 0 5px;font-weight:700;font-size:.94rem;line-height:1.5}
+    .win-game{flex:1 0 100%;background:#112b27;border:1px solid #497f70;padding:12px 14px;border-radius:12px;margin-top:6px}
+    .win-game p{margin:0 0 8px;font-size:.9rem}
+    .win-game strong{color:var(--mint)}
+    .win-stores{display:flex;gap:8px;flex-wrap:wrap}
+    #next-step .win-stores a{flex:1 0 7.2rem;text-align:center;justify-content:center;padding:9px 5px;font-size:.88rem}
+    .win-game small{display:block;font-size:.8rem;margin-top:8px;color:var(--muted)}
     #wire-start{display:inline-flex;align-items:center;min-height:46px;padding:9px 14px;margin:0 0 18px;font-size:.94rem;font-weight:700;border:1px solid #538572;border-radius:10px;background:#132e2c;text-decoration:none;color:#7bf2d9}
     #wire-start:hover{background:#194842}
     #blind-start[hidden]+#wire-start{display:none}
@@ -47,7 +54,7 @@
     <section class="intro" aria-labelledby="page-title">
       <p class="eyebrow">One choice · real gameplay</p>
       <h1 id="page-title">Pick the resistor.<br><span>Watch the hit.</span></h1>
-      <p class="lead">A quick challenge based on Bug Hunt.<br>No app, account or parts needed.</p>
+      <p class="lead">Play a Bug Hunt warm-up without a kit or account.<br><a id="flipwick" href="../gameplay/two-hits/">Another Flipwick fight · Does ×2 double the hit?</a></p>
       <a id="blind-start" href="#blind" hidden>Blind Build · One test</a>
       <a id="wire-start" href="live-wire/">Live Wire · 45 sec →</a>
       <noscript><p>For the three-round practice game, turn on JavaScript. You can still play the warm-up and check your answer here.</p></noscript>
@@ -122,7 +129,14 @@
       <div id="next-step" hidden>
         <button id="play-move" type="button" aria-controls="recorded-move">Watch the hit · 8 sec <span aria-hidden="true">▶</span></button>
         <a id="blind-after" href="#blind" hidden>Try all three choices →</a>
-        <a href="#get-game">Play Bug Hunt in the app ↓</a>
+        <div class="win-game">
+          <p><strong>Can you land the next hit?</strong><br>Open Circuit Quest and choose <b>Quest → Bug Hunt</b>. In battle, pick <b>Attack → Live Wire</b>.</p>
+          <div class="win-stores">
+            <a class="store-link" href="https://apps.apple.com/app/apple-store/id6819515995?pt=128392373&amp;ct=cq_resistor_challenge&amp;mt=8">App Store ↗</a>
+            <a class="store-link secondary" href="https://play.google.com/store/apps/details?id=com.blackravenai.circuitquest&amp;referrer=utm_source%3Dcircuitquest%26utm_medium%3Dweb%26utm_campaign%3Dcq_resistor_challenge">Google Play ↗</a>
+          </div>
+          <small>Bug Hunt is free. Plus is optional. The app may show ads.</small>
+        </div>
       </div>
       <details class="clue">
         <summary>Need a clue?</summary>
@@ -174,7 +188,7 @@
     <section class="download-card" id="get-game" tabindex="-1" aria-labelledby="download-title">
       <p class="eyebrow">Your next move</p>
       <h2 id="download-title">Build your attack<br>in Circuit Quest.</h2>
-      <p>Pick a resistor, turn the LED and close the loop. Bug Hunt is free to play. Plus is optional.</p>
+      <p>In <strong>Quest → Bug Hunt</strong>, pick a resistor, turn the LED and close the loop. Bug Hunt is free to play. Plus is optional.</p>
       <p id="b-route" hidden>After the welcome, open <strong>Quest → Bug Hunt</strong>. Pick a hunt and enter battle. Choose <strong>Attack → Blind Build</strong>. The first circuit move includes a practice build with its own target.</p>
       <p class="scan-instruction">Scan with your phone or choose a store.</p>
       <div class="store-links">

@@ -70,7 +70,16 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var
 details,footer{border-top:1px solid var(--line);padding-top:14px}
 summary{cursor:pointer;font-weight:650;color:var(--mint);min-height:40px}
 footer{margin-top:15px;font-size:.81rem;color:var(--quiet)}
+[hidden]{display:none!important}
 #printkey,.paper{display:none}
+.turns{display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center}
+.turns .util,.turns a{color:var(--mint);font-size:.93rem;display:inline-flex;align-items:center;min-height:44px;font-weight:700;text-underline-offset:4px}
+#round-name{font-size:.84rem;letter-spacing:.04em;color:var(--gold);font-weight:750}
+#share-status{font-size:.9rem;color:var(--quiet);overflow-wrap:anywhere}
+#share-status:empty{display:none}
+#share-manual{width:100%;font:inherit;border:1px solid var(--line);padding:8px;background:var(--panel);color:var(--ink)}
+#send-class{border-top:1px solid var(--line);margin-top:8px;padding:10px 0}
+#send-class p{font-size:.94rem;margin:0;color:var(--quiet)}
 @media(max-width:730px){
  main{max-width:490px;padding:12px 0}header{padding-bottom:10px}
  .split{display:flex;flex-direction:column;gap:10px;margin:15px 0}
@@ -88,7 +97,7 @@ footer{margin-top:15px;font-size:.81rem;color:var(--quiet)}
  .split{display:block;margin:7pt 0}
  h1{font-size:22pt;margin:5pt 0}.route{width:220pt;margin:6pt 0}
  figure{width:280pt;max-width:100%;margin:10pt auto}
- .pick,.bar,#feedback,#compare,details,noscript,.spot,.mark img{display:none}
+ .pick,.bar,#feedback,#compare,details,noscript,.spot,.mark img,.turns,#share-status,#share-manual,#send-class{display:none}
  .mark::before{content:"Circuit Quest"}
  .trace .track,#lead{opacity:0}.connected .target{opacity:1}
  .paper,#printkey{display:block}.paper{margin:8pt 0}
@@ -103,9 +112,9 @@ footer{margin-top:15px;font-size:.81rem;color:var(--quiet)}
   <span class="mark"><img width="108" height="30" alt="Circuit Quest" src="data:image/png;base64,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"></span>
   <span class="label">Breadboard puzzle · 2 min</span>
 </header>
-<div class="split">
- <div class="intro">
-  <div class="micro">No parts needed</div>
+<div class="split" id="first">
+ <div class="intro" id="swap">
+  <div class="micro" id="round-name" role="status">No parts needed · Y at a11</div>
   <h1>One loose leg</h1>
   <p>Where should the loose end of <strong>R2</strong> go so that the path from X to Y passes through both resistors?</p>
   <div class="route" aria-label="Target path from X through R1 and R2 to Y"><i>X</i><span></span><b>R1</b><span></span><b>R2</b><span></span><i>Y</i></div>
@@ -126,11 +135,11 @@ footer{margin-top:15px;font-size:.81rem;color:var(--quiet)}
    <text class="tiny" x="240" y="234">CENTRE GAP</text>
    <text y="27"><tspan x="72">7</tspan><tspan x="156">8</tspan><tspan x="240">9</tspan><tspan x="324">10</tspan><tspan x="408">11</tspan></text>
    <text x="24"><tspan x="24" y="63">a</tspan><tspan x="24" y="98">b</tspan><tspan x="24" y="133">c</tspan><tspan x="24" y="168">d</tspan><tspan x="24" y="203">e</tspan><tspan x="24" y="267">f</tspan><tspan x="24" y="302">g</tspan><tspan x="24" y="337">h</tspan><tspan x="24" y="372">i</tspan><tspan x="24" y="407">j</tspan></text>
-   <path class="track" d="M72 57V92M240 92V162M408 57V197"/>
+   <path id="trail" class="track" d="M72 57V92M240 92V162M408 57V197"/>
    <use href="#row" y="57"/><use href="#row" y="92"/><use href="#row" y="127"/><use href="#row" y="162"/><use href="#row" y="197"/>
    <use href="#row" y="261"/><use href="#row" y="296"/><use href="#row" y="331"/><use href="#row" y="366"/><use href="#row" y="401"/>
-   <g fill="var(--mint)"><circle cx="72" cy="57" r="15"/><circle cx="408" cy="57" r="15"/></g>
-   <text class="tag" x="72" y="63">X</text><text class="tag" x="408" y="63">Y</text>
+   <g fill="var(--mint)"><circle cx="72" cy="57" r="15"/><circle id="endpoint" cx="408" cy="57" r="15"/></g>
+   <text class="tag" x="72" y="63">X</text><text id="endpoint-label" class="tag" x="408" y="63">Y</text>
    <path class="component" d="M72 92H240M240 162H372"/>
    <g fill="var(--ink)"><circle cx="72" cy="92" r="5"/><circle cx="240" cy="92" r="5"/><circle cx="240" cy="162" r="5"/></g>
    <g fill="var(--panel)" stroke-width="3">
@@ -156,6 +165,12 @@ footer{margin-top:15px;font-size:.81rem;color:var(--quiet)}
    <button type="button" aria-pressed="false" data-pick="g11"><b>3</b>g11</button>
   </div>
   <div id="feedback" role="status" aria-atomic="true"><strong>Trace it with your finger.</strong><p>Start at X. Follow R1 to b9. Which strip connects that hole to the first leg of R2?</p></div>
+  <div class="turns" id="replay" hidden>
+   <button class="util" id="swap-button" type="button">Move Y across the gap →</button>
+   <button class="util" id="share" type="button">Copy the other board</button>
+  </div>
+  <p id="share-status" role="status"></p>
+  <textarea id="share-manual" hidden rows="4" readonly aria-label="Copy the other board link"></textarea>
   <p id="compare" hidden>Take the resistors out. Leave one probe at Y (a11). Which holes still connect? <br><a href="https://www.blackravenai.com/apps/circuit-quest/breadboard-basics/beep/#a11-g11" rel="noreferrer">Try three virtual meter readings online →</a></p>
   <div class="bar"><button class="util" id="again" type="button">Reset for the next player</button><button class="util" id="print" type="button">Print puzzle</button></div>
   <p class="paper"><strong>Circle one</strong>　 1. e9　　 2. e11　　 3. g11</p>
@@ -163,11 +178,20 @@ footer{margin-top:15px;font-size:.81rem;color:var(--quiet)}
   <noscript><style>.bar,.pick,#feedback{display:none}.paper{display:block}</style><p>See the host notes for the answer.</p></noscript>
  </div>
 </div>
+<details id="send-class">
+ <summary>Run a two-person challenge</summary>
+ <p>Give one partner the first board. Give the other the second board. Keep your answers secret. Each person picks a hole and names the metal strip that reaches Y. Compare your picks. What moved?</p>
+ <div class="turns" id="board-links" hidden><a id="first-board" href="#first">Board A · Y at a11</a><a id="second-board" href="#swap">Board B · Y at j11</a></div>
+ <p>Print each board once. Fold away the key. On paper, put Y at a11 on A and j11 on B.</p>
+ <div class="turns"><a id="classroom" href="https://classroom.google.com/share?url=https%3A%2F%2Fwww.blackravenai.com%2Fapps%2Fcircuit-quest%2Fbreadboard-basics%2Fone-loose-leg%2F" target="_blank" rel="noopener noreferrer">Share to Google Classroom ↗</a></div>
+ <p>Optional teacher sign-in. Review the link before posting. The puzzle itself needs no account.</p>
+</details>
 <details id="notes">
  <summary>Hosting a group? Reveal the answer</summary>
  <p>Ask everyone to hold up one, two or three fingers. Before checking the vote, have someone trace the path backwards from Y.</p>
- <p><strong>2 · e11.</strong> X at a7 shares a strip with b7. R1 takes the path to b9. A second strip joins b9 and d9. R2 reaches e11, which shares a strip with Y at a11.</p>
- <p>Ask for a fourth choice that also works. Any of b11, c11 or d11 shares the strip with Y.</p>
+ <p id="explain"><strong>2 · e11.</strong> X at a7 shares a strip with b7. R1 takes the path to b9. A second strip joins b9 and d9. R2 reaches e11, which shares a strip with Y at a11.</p>
+ <noscript><p>On the second board, Y at j11 shares its strip with g11, so pick 3.</p></noscript>
+ <p id="bonus">Ask for a fourth choice that also works. Any of b11, c11 or d11 shares the strip with Y.</p>
 </details>
 <div id="printkey"><strong>Fold here to hide the key · 2 / e11.</strong> Trace a7 to b7, across R1 to b9, along the strip to d9, across R2 to e11 and up to a11. Hole e9 bypasses R2. Hole g11 is across the gap from Y.</div>
 <footer>Made by Circuit Quest · BlackRaven AI<br>Free to print and share with credit. Ages 13+. Connection puzzle only. No power source is used.</footer>
@@ -179,20 +203,35 @@ const wire = document.getElementById('lead');
 const feedback = document.getElementById('feedback');
 const promptText = feedback.querySelector('strong').textContent;
 const promptHint = feedback.querySelector('p').textContent;
-const answers = {
+const firstAnswers = {
  e9: ['That bypasses R2.', 'Both legs would touch strip 9 above the gap. Y is still on strip 11. Try another hole.', 'Q333 197 240 197'],
  e11: ['Yes! Both resistors are in the path.', 'The upper strip at 9 joins b9 to d9. The upper strip at 11 joins e11 to Y. Try the other holes to see what changes.', 'L408 197'],
  g11: ['Right number, wrong side.', 'The centre gap separates g11 from a11. Can you reach the same number above the gap?', 'L380 265 408 296']
 };
+const secondAnswers = {
+ e9: ['That bypasses R2.', 'Both legs touch strip 9 above the gap. Y is on strip 11 below the gap. Try another hole.', 'Q333 197 240 197'],
+ e11: ['Right number, wrong side.', 'Y is now below the centre gap. The strip at e11 stops above it. Which choice joins Y?', 'L408 197'],
+ g11: ['Yes! The same two resistors still work.', 'R2 crosses the gap. Its leg at g11 now shares the lower strip with Y at j11.', 'L380 265 408 296']
+};
+const find = id => document.getElementById(id);
+const original = {};
+for(const id of ['printkey','bonus','explain','compare','board-description']) original[id]=find(id).innerHTML;
+const home = document.querySelector('link[rel="canonical"]').href;
+let second=false, answers=firstAnswers, version=0;
 function show(pick){
+ const correct=pick===(second?'g11':'e11');
+ version++;
+ find('share-status').textContent='';
+ find('share-manual').hidden=true;
+ find('replay').hidden=!correct;
  const [message,hint,path] = answers[pick] || [promptText,promptHint,''];
  for (const button of choices) button.setAttribute('aria-pressed', String(button.dataset.pick === pick));
- board.classList.toggle('trace',pick==='e11');
+ board.classList.toggle('trace',correct);
  board.classList.toggle('connected',Boolean(pick));
  wire.setAttribute('d','M372 162'+path);
  feedback.querySelector('strong').textContent=message;
  feedback.querySelector('p').textContent=hint;
- document.getElementById('compare').hidden=pick!=='e11';
+ find('compare').hidden=!correct;
 }
 for(const dot of board.querySelectorAll('[data-hole]')){
  dot.addEventListener('click',()=>show(dot.dataset.hole));
@@ -204,6 +243,52 @@ document.getElementById('again').addEventListener('click',()=>{
  choices[0].focus({preventScroll:true});
 });
 document.getElementById('print').addEventListener('click',()=>window.print());
+function setBoard(focus){
+ second=location.hash==='#swap';
+ answers=second?secondAnswers:firstAnswers;
+ find('round-name').textContent=second?'Board B · Y moved to j11':'Board A · Y at a11';
+ find('endpoint').setAttribute('cy',second?401:57);
+ find('endpoint-label').setAttribute('y',second?407:63);
+ find('trail').setAttribute('d','M72 57V92M240 92V162M408 '+(second?'401V296':'57V197'));
+ find('swap-button').textContent=second?'Return Y to a11 →':'Move Y across the gap →';
+ find('share').textContent=second?'Copy Board A for a friend':'Copy Board B for a friend';
+ find('board-description').textContent=original['board-description'].replace('Y is at a11',second?'Y is at j11':'Y is at a11');
+ find('explain').innerHTML=second?'<strong>3 · g11.</strong> The path to d9 stays the same. The free end of R2 crosses the centre gap to g11. It now shares a strip with Y at j11.':original.explain;
+ find('bonus').textContent=second?'A fourth choice? Try f11, h11 or i11. Each reaches the same lower strip.':original.bonus;
+ find('printkey').innerHTML=second?'<strong>Fold here to hide the key · 3 / g11.</strong> Trace a7 to b7, across R1 to b9, along the strip to d9, across R2 to g11 and down to j11. Hole e9 bypasses R2. Hole e11 is across the gap from Y.':original.printkey;
+ find('compare').innerHTML=second?'Now take out both resistors. Would j11 and e11 connect? <br><a href="../beep/#j11-e11" rel="noreferrer">Try three virtual meter readings online →</a>':original.compare;
+ find('notes').open=false;
+ show(null);
+ if(focus){
+  find('send-class').open=false;
+  choices[0].focus({preventScroll:true});
+  board.scrollIntoView({block:'start'});
+ }
+}
+find('board-links').hidden=false;
+find('share').addEventListener('click',async()=>{
+ const token=version;
+ const link=(second?'Board A · Y is at a11.':'Board B · I moved Y to j11.')+' Which hole works now? '+home+(second?'':'#swap');
+ try {
+  await navigator.clipboard.writeText(link);
+  if(token===version) find('share-status').textContent='Copied. Your partner gets a fresh board with Y on the other side.';
+ }catch{
+  if(token!==version) return;
+  const box=find('share-manual');
+  box.hidden=false;box.value=link;box.focus();box.select();
+  find('share-status').textContent='Copy this link for your partner.';
+ }
+});
+function goTo(other){
+ const hash=other?'#swap':'#first';
+ if(location.hash===hash) setBoard(true);
+ else location.hash=hash;
+}
+find('first-board').addEventListener('click',e=>{e.preventDefault();goTo(false)});
+find('second-board').addEventListener('click',e=>{e.preventDefault();goTo(true)});
+find('swap-button').addEventListener('click',()=>goTo(!second));
+window.addEventListener('hashchange',()=>setBoard(true));
+setBoard(false);
 </script>
 </body>
 </html>

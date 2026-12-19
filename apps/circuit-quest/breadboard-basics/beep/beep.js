@@ -109,6 +109,14 @@
   // Both the starter pair and the loose-leg puzzle offer three predictions.
   // A manual change to either probe returns the meter to free exploration.
   const readings = {
+    j11: {
+      stops: ['e11', 'g11', 'g10'],
+      hints: [
+        'Leave A at j11. Move B across the gap, still on 11.',
+        'What changes if B moves just one hole left?',
+        'Only g11 shared the strip with j11. The gap blocks e11, while g10 has a different number.'
+      ]
+    },
     a11: {
       stops: ['g11', 'e11', 'e10'],
       hints: [
