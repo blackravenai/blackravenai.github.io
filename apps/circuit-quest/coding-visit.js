@@ -17,11 +17,18 @@
     (fromLanding && location.search === "?via=syntax");
   const breakpoint = source.origin === "https://breakpoint.games" ||
     (fromLanding && location.search === "?via=breakpoint");
-  if (!breakpoint && !(syntax && (landing || puzzle))) return;
-  const campaign = syntax ? "cq_syntax_arcade" : "cq_breakpoint";
-  const via = syntax ? "syntax" : "breakpoint";
+  const listicle = landing && source.origin === "https://listicle.fulinlabs.com";
+  if (!listicle && !breakpoint && !(syntax && (landing || puzzle))) return;
+  const campaign = listicle ? "cq_listicle" : syntax ? "cq_syntax_arcade" : "cq_breakpoint";
+  const via = listicle ? "listicle" : syntax ? "syntax" : "breakpoint";
 
-  if (landing) {
+  if (listicle) {
+    const warmup = document.querySelector('.hero-copy a[href="#first-puzzle"]');
+    if (warmup) {
+      warmup.href = "stop-on-gold/pass-the-blink/?duel=spark";
+      warmup.textContent = "Can you read three flashes that look like one? →";
+    }
+  } else if (landing) {
     const lead = document.querySelector(".hero-copy .lead");
     const link = document.querySelector('.hero-copy a[href="#first-puzzle"]');
     const target = "hold-the-light/?via=" + via;

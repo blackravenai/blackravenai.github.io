@@ -9,15 +9,18 @@
   const versions={manual:0,manualBuild:0};
   const cards={"000":"nova","001":"pixel","010":"copper","011":"star","100":"comet","101":"orbit","110":"luna","111":"spark"};
   const hasCards=!!by("relay");
-  const mystery=hasCards && location.search==="?tool=blocks";
+  const paperCode=Object.keys(cards).find(key=>location.search==="?paper="+cards[key]);
+  const duelCode=Object.keys(cards).find(key=>location.search==="?duel="+cards[key]);
+  const fromDeck=!!paperCode || !!duelCode;
+  const mystery=hasCards && (location.search==="?tool=blocks" || fromDeck);
   const startCode=()=>{
     const code=incoming();
     if(code)return code;
     if(location.search==="?tool=one-block")return "111";
-    if(mystery)return Object.keys(cards).find(b=>location.hash==="#card="+cards[b])||"110";
+    if(mystery)return Object.keys(cards).find(b=>location.hash==="#card="+cards[b])||paperCode||duelCode||"110";
     return "101";
   };
-  const roundURL=()=>base+"?tool=blocks#card="+cards[bits];
+  const roundURL=()=>base+(fromDeck?"?duel=":"?tool=blocks#card=")+cards[bits];
   let running=0,clock=0;
   function clearLights(){
     running++;
@@ -73,9 +76,13 @@
     Array.from(by("frames").children).forEach((box,i)=>box.setAttribute("aria-label","Beat "+(i+1)));
     by("make").hidden=by("snapHelp").hidden=true;
     by("relay").hidden=by("clue").hidden=false;
-    by("phone").open=false;
-    by("blocks").open=true;
-    by("share").textContent="Copy mystery link";
+    by("phone").open=fromDeck;
+    by("blocks").open=!fromDeck;
+    if(fromDeck){
+      by("cardName").textContent="Secret message · "+name[0].toUpperCase()+name.slice(1);
+      by("relayStatus").textContent="Play once, then add gaps. Can you see all three beats?";
+    }
+    by("share").textContent=fromDeck?"Copy for a partner":"Copy mystery link";
   }
   if(hasCards){
     versions.manualRound=0;
@@ -96,8 +103,17 @@
       });
     }
     if(mystery){
-      by("blocks").parentElement.prepend(by("blocks"));
-      document.querySelectorAll("#phone a[href]").forEach(a=>{a.href=a.href.replace("cq_pass_blink","cq_blink_blocks");});
+      if(fromDeck){
+        document.querySelector(".intro").textContent=paperCode
+          ? "Cover the card. Can your partner read the same password in lights?"
+          : "Three beats. Can you read them before you add the pauses?";
+        by("make").querySelector("h2").textContent="Send the password back in color.";
+        by("make").querySelector("p").textContent="Turn these three beats into a two-LED project. Can your partner tap it back?";
+      }else{
+        by("blocks").parentElement.prepend(by("blocks"));
+      }
+      const label=paperCode?"cq_blink_paper":duelCode?"cq_blink_duel":"cq_blink_blocks";
+      document.querySelectorAll("#phone a[href]").forEach(a=>{a.href=a.href.replace("cq_pass_blink",label);});
       document.addEventListener("visibilitychange",()=>{
         if(document.hidden && by("relay").querySelector("[aria-pressed=true]")){
           clearLights();by("relayStatus").textContent="Playback stopped. Tap Play once to restart.";
@@ -200,7 +216,7 @@
   by("again").onclick=()=>{
     const options=Object.keys(patterns).filter(key=>key!==bits);
     const next=options[Math.floor(Math.random()*options.length)];
-    try{history.replaceState(null,"",mystery?"#card="+cards[next]:"#run="+next);}catch{}
+    try{history.replaceState(null,"",paperCode?"?paper="+cards[next]:duelCode?"?duel="+cards[next]:mystery?"#card="+cards[next]:"#run="+next);}catch{}
     load(next);
     by("reply").textContent="New pattern. Choose three digits.";
   };
