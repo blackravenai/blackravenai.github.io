@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://www.blackravenai.com/</loc>
   </url>
@@ -67,6 +67,18 @@
   <url>
     <loc>https://www.blackravenai.com/apps/circuit-quest/</loc>
     <lastmod>2026-12-19</lastmod>
+    <image:image>
+      <image:loc>https://www.blackravenai.com/apps/circuit-quest/assets/simulation.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.blackravenai.com/apps/circuit-quest/assets/puzzle-bench.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.blackravenai.com/apps/circuit-quest/assets/snack-closed.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.blackravenai.com/apps/circuit-quest/assets/snack-open.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://www.blackravenai.com/apps/circuit-quest/repair-shop/one-move.html</loc>
@@ -83,10 +95,22 @@
       <video:duration>30</video:duration>
       <video:publication_date>2026-11-28</video:publication_date>
     </video:video>
+    <image:image>
+      <image:loc>https://www.blackravenai.com/apps/circuit-quest/gameplay/watch-and-vote.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://www.blackravenai.com/apps/circuit-quest/breadboard-basics/</loc>
     <lastmod>2026-12-16</lastmod>
+    <image:image>
+      <image:loc>https://www.blackravenai.com/apps/circuit-quest/breadboard-basics/assets/01-empty-breadboard.png</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.blackravenai.com/apps/circuit-quest/breadboard-basics/assets/02-resistor-build-step.png</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.blackravenai.com/apps/circuit-quest/breadboard-basics/assets/03-resistor-strips-closeup.png</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://www.blackravenai.com/apps/circuit-quest/breadboard-basics/beep/</loc>
@@ -106,7 +130,10 @@
   </url>
   <url>
     <loc>https://www.blackravenai.com/apps/circuit-quest/haunted-button/three-taps/</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-19</lastmod>
+    <image:image>
+      <image:loc>https://www.blackravenai.com/apps/circuit-quest/haunted-button/three-taps/three-taps.png</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://www.blackravenai.com/apps/circuit-quest/haunted-button/</loc>
@@ -135,9 +162,25 @@
   <url>
     <loc>https://www.blackravenai.com/apps/circuit-quest/hold-the-light/</loc>
     <lastmod>2026-12-18</lastmod>
+    <image:image>
+      <image:loc>https://www.blackravenai.com/apps/circuit-quest/hold-the-light/off-time.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.blackravenai.com/apps/circuit-quest/hold-the-light/two-seconds.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.blackravenai.com/apps/circuit-quest/hold-the-light/from-scratch.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.blackravenai.com/apps/circuit-quest/hold-the-light/sketch-on.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://www.blackravenai.com/apps/circuit-quest/morse/relay/</loc>
+    <lastmod>2026-12-19</lastmod>
+  </url>
+  <url>
+    <loc>https://www.blackravenai.com/apps/circuit-quest/one-block-arcade/</loc>
     <lastmod>2026-12-19</lastmod>
   </url>
   <url>
@@ -147,6 +190,9 @@
   <url>
     <loc>https://www.blackravenai.com/apps/circuit-quest/morse/</loc>
     <lastmod>2026-12-19</lastmod>
+    <image:image>
+      <image:loc>https://www.blackravenai.com/apps/circuit-quest/morse/cq-or-qc.png</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://www.blackravenai.com/apps/circuit-quest/resistor-challenge/</loc>
@@ -162,7 +208,10 @@
   </url>
   <url>
     <loc>https://www.blackravenai.com/apps/circuit-quest/led-resistor-calculator/two-bots/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-19</lastmod>
+    <image:image>
+      <image:loc>https://www.blackravenai.com/apps/circuit-quest/led-resistor-calculator/two-bots/vote.png</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://www.blackravenai.com/apps/circuit-quest/led-resistor-calculator/bands/</loc>
@@ -192,7 +241,7 @@
   </url>
   <url>
     <loc>https://www.blackravenai.com/apps/circuit-quest/stop-on-gold/pass-the-blink/</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-19</lastmod>
   </url>
   <url>
     <loc>https://www.blackravenai.com/apps/circuit-quest/stop-on-gold/room/</loc>

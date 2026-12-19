@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#141024">
+<title>One Block Arcade · Two free Scratch coding games | Circuit Quest</title>
+<meta name="description" content="Can you win by doing nothing? Change the rules of a two-player race, then fix a secret light signal. Try two free block coding puzzles and save your Scratch projects.">
+<link rel="canonical" href="https://www.blackravenai.com/apps/circuit-quest/one-block-arcade/">
+<link rel="icon" href="../assets/icon.png">
+<link rel="stylesheet" href="play.css">
+<meta property="og:type" content="website">
+<meta property="og:title" content="One Block Arcade">
+<meta property="og:description" content="One keyboard. Two players. Can you win without pressing a key? Change one block and try again.">
+<meta property="og:site_name" content="Circuit Quest">
+<meta property="og:url" content="https://www.blackravenai.com/apps/circuit-quest/one-block-arcade/">
+<meta property="og:image" content="https://www.blackravenai.com/apps/circuit-quest/one-block-arcade/cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="One Block Arcade. A plays L in a race to tap when the gold star says GO.">
+<meta name="twitter:card" content="summary_large_image">
+<script src="play.js" defer></script>
+</head>
+<body>
+<main>
+<header><img src="../resistor-challenge/circuit-quest-pixel-wordmark.png" alt="Circuit Quest" width="122" height="34"><a href="#lights-game">Play the lights ↓</a></header>
+<h1>One Block <span>Arcade</span></h1>
+<p class="lead">Change one block. Predict what happens. Play to find out.</p>
+<noscript>Turn on JavaScript for the previews or save the two starter projects below and play in Scratch.</noscript>
+<section id="duel">
+<div class="tag">01 · Split Second</div>
+<h2>Can you win without pressing a key?</h2>
+<p>Take A. Give a friend L. Tap your pad or press your key when you see <strong>GO!</strong> Tap early and your friend gets the point. First to three wins.</p>
+<div class="cabinet">
+<div class="arena">
+<button type="button" id="left" class="pad" aria-label="Player A" aria-keyshortcuts="a" disabled>A</button>
+<div class="screen"><div class="star" aria-hidden="true"></div><strong id="signal" role="status">READY</strong></div>
+<button type="button" id="right" class="pad" aria-label="Player L" aria-keyshortcuts="l" disabled>L</button>
+</div>
+<div class="score"><span>A <b id="scoreA">0</b></span><span>First to 3</span><span><b id="scoreL">0</b> L</span></div>
+<div id="round" role="status">Wait until the star turns gold.</div>
+<div class="actions"><button class="primary" id="runDuel">Start round</button><button id="reset">Reset match</button></div>
+</div>
+<h3>Make GO predictable.</h3>
+<p>Try a round with 4. Then set the longest wait to 1. Can you beat a friend by counting?</p>
+<div class="code"><label>set <b>Max wait</b> to <select id="wait" aria-label="Maximum wait in seconds"><option>1</option><option>2</option><option>3</option><option selected>4</option></select></label>
+<div>wait <span>pick random 1 to <b id="limit">4</b></span> seconds</div></div>
+<p class="note" id="hint">After the countdown the wait is 1, 2, 3 or 4 seconds. Changing the block resets the match.</p>
+<details><summary>Why does 1 change the game?</summary>
+<p>There’s only one whole number from 1 to 1. The wait is always one second, so you can learn the rhythm. With four possible waits, guessing too soon might give your friend the point.</p>
+<p>If two taps arrive in the same check, nobody scores. Switch sides after a match. Does the same player win?</p></details>
+<div class="save"><a download id="duelFile" href="duel-4.sb3">Save the race · .sb3 ↓</a><span id="duelLabel">Max wait 4</span></div>
+<p class="note">In Scratch, select <b>Referee → Code</b>. Find the orange <b>set Max wait</b> block. Can you make the wait exactly two seconds? Try setting both ends of the random range to 2.</p>
+</section>
+<section id="lights-game">
+<div class="tag">02 · Three Blue Flashes</div>
+<h2>Can three flashes look like one?</h2>
+<p>Left means <b>1</b>. Right means <b>0</b>. Ask a partner to watch only the lights. Can they read three digits?</p>
+<div class="cabinet">
+<div id="lights" data-light="off" aria-hidden="true">
+<div><i></i><b>1</b> Left</div><div><i></i><b>0</b> Right</div>
+</div>
+<div class="actions"><button class="primary" id="send">Send message</button><button id="gap">Try 111 with gaps</button></div>
+<div id="report" role="status">Each digit takes one second.</div>
+</div>
+<h3>Swap the middle light.</h3>
+<p>Send the message once. Switch RIGHT to LEFT and send it again. Then try 111 with gaps. What difference does a little darkness make?</p>
+<div class="code blue"><div>switch costume to <b>LEFT</b></div>
+<label>switch costume to <select id="middle" aria-label="Middle light"><option value="0">RIGHT</option><option value="1">LEFT</option></select></label>
+<div>switch costume to <b>LEFT</b></div></div>
+<p class="note">The preview waits one second after each switch. It finishes with both lights off.</p>
+<details><summary>See the timing without the lights</summary>
+<p><b>101</b> goes left, right, left. <b>111</b> keeps the left light on for all three seconds. A light that’s already on can’t turn on any more.</p>
+<p>Try a pause. Start in the dark for 0.4 seconds. Now repeat three times. Light up for 0.6 seconds, then go dark for 0.4 seconds. Each beat still lasts one second.</p></details>
+<div class="save"><a download id="blinkFile" href="blink-101.sb3">Save the lights · .sb3 ↓</a><span id="blinkLabel">Message 101</span></div>
+<p class="note">In Scratch, select <b>Lights → Code</b>. The green flag plays your message. Space always sends 111 with gaps. Try making Space send 000 instead.</p>
+</section>
+<section class="guide" id="guide">
+<div class="tag">Club guide</div>
+<h2>Open your remix in Scratch</h2>
+<ol>
+<li>Save your race or lights above. The file remembers your block choice. Scores stay on this page.</li>
+<li>Save any work you already have open. In Scratch 3, choose <b>File → Load from your computer</b> and pick the .sb3 file. This replaces the open project.</li>
+<li>Click the green flag. For the race, lift both fingers before each countdown. Use A and L. In Scratch the next round starts automatically. On this page you press Start for each round.</li>
+</ol>
+<p>For a group, have one player change the code while the other looks away. Play twice. What evidence would you need to guess which block changed?</p>
+<p><a href="One-Block-Arcade.zip" download>Get the offline club pack ↓</a> · Both previews and all six Scratch files. Unzip, then open <b>Start.html</b> in a browser.</p>
+</section>
+<footer>Made by BlackRaven AI LLC for Circuit Quest. This free activity has no ads or accounts. Your score stays here. It’s independent of Scratch.
+<p><a href="../stop-on-gold/pass-the-blink/?tool=one-block#game">For teachers · Try the three-digit message with a simulated board →</a></p>
+</footer>
+</main>
+</body>
+</html>

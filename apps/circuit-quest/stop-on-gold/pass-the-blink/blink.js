@@ -13,6 +13,7 @@
   const startCode=()=>{
     const code=incoming();
     if(code)return code;
+    if(location.search==="?tool=one-block")return "111";
     if(mystery)return Object.keys(cards).find(b=>location.hash==="#card="+cards[b])||"110";
     return "101";
   };
@@ -88,6 +89,12 @@
       phone.querySelector("summary").focus({preventScroll:true});
       phone.scrollIntoView({block:"start"});
     };
+    // An optional teacher extension. Only label store links on this exact route.
+    if(location.search==="?tool=one-block"){
+      document.querySelectorAll("#phone a[href]").forEach(a=>{
+        a.href=a.href.replace("cq_pass_blink","cq_one_block");
+      });
+    }
     if(mystery){
       by("blocks").parentElement.prepend(by("blocks"));
       document.querySelectorAll("#phone a[href]").forEach(a=>{a.href=a.href.replace("cq_pass_blink","cq_blink_blocks");});
