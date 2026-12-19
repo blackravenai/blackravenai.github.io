@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#100d20">
+<title>Live Wire • A 45-second LED puzzle from Circuit Quest</title>
+<meta name="description" content="Can you light the yellow LED in 45 seconds? Pick a resistor, turn the LED and close the loop. Play for free, then challenge a friend to beat your time.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://www.blackravenai.com/apps/circuit-quest/resistor-challenge/live-wire/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Live Wire • A 45-second LED puzzle from Circuit Quest">
+<meta property="og:description" content="The bug can wait. Can you? One yellow LED, three decisions and a single test. Play in your browser.">
+<meta property="og:url" content="https://www.blackravenai.com/apps/circuit-quest/resistor-challenge/live-wire/">
+<meta property="og:image" content="https://www.blackravenai.com/apps/circuit-quest/resistor-challenge/live-wire/race.png">
+<meta property="og:image:alt" content="Flipwick challenges you to light a yellow LED in 45 seconds. Circuit Quest Live Wire.">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://www.blackravenai.com/apps/circuit-quest/resistor-challenge/live-wire/race.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Live Wire • A 45-second LED puzzle from Circuit Quest","url":"https://www.blackravenai.com/apps/circuit-quest/resistor-challenge/live-wire/","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"BlackRaven AI","url":"https://www.blackravenai.com/"}}</script>
+<style>
+@font-face{font-family:Pixel;src:url(../../assets/pixelify.woff2) format("woff2");font-display:swap}
+*{box-sizing:border-box} [hidden]{display:none!important}
+:root{color-scheme:dark;--gold:#ffd15e;--ink:#f6f3ff;--cool:#74f2cf;--fog:#c5bdd8;--line:#494164}
+body{margin:0;font:16px/1.44 system-ui,sans-serif;background:radial-gradient(ellipse at 75% 0,#292042,transparent 38rem),#100d20;color:var(--ink)}
+main{max-width:570px;margin:auto;padding:14px 15px 40px}
+header,.row,.nav{display:flex;justify-content:space-between;align-items:center;gap:10px}
+header{margin-bottom:13px} header img{width:132px;height:auto;display:block}
+a{color:var(--cool);text-underline-offset:4px} a:hover{color:var(--gold)}
+header a,.nav a,summary{font-weight:650;font-size:.92rem;min-height:44px;line-height:1.3;padding:12px 0}
+header a:first-child{padding:3px 0}
+.hero{background:linear-gradient(140deg,#292343,#18152b);border:1px solid #524871;border-radius:20px;box-shadow:0 10px 40px #09061366;padding:clamp(13px,4.4vw,24px)}
+h1,h2,p{margin:0}h1,h2{font:700 clamp(1.76rem,7vw,2.45rem)/1.04 Pixel,ui-monospace,monospace;letter-spacing:-.02em}
+h1{margin:10px 0 14px}h1 span,.gold{color:var(--gold)}
+h2{font-size:1.67rem;margin-bottom:8px}
+.tag{font:700 .8rem/1.35 ui-monospace,monospace;letter-spacing:.09em;text-transform:uppercase;color:var(--cool)}
+.bug{flex:none;width:clamp(60px,17vw,100px);height:auto;filter:drop-shadow(0 7px 0 #100b20)}
+p{color:var(--fog);margin:7px 0 12px}strong{color:var(--ink)}
+.small{font-size:.87rem}.info{font-size:.94rem;color:var(--fog)}
+button,.btn,label span,input[type=text]{font:inherit;font-weight:700;background:#231f3b;color:var(--ink);border:1px solid #655a82;border-radius:11px;cursor:pointer;min-height:47px;display:flex;align-items:center;justify-content:center;text-align:center;width:100%;padding:9px;text-decoration:none}
+button:hover,.btn:hover,label:hover span{border-color:var(--gold);background:#382f53}
+button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible+span,input[type=text]:focus-visible{outline:3px solid #fafafa;outline-offset:3px}
+.primary,.primary:hover{background:var(--gold);border-color:var(--gold);color:#1a1129;box-shadow:0 4px 0 #9d6317;margin-bottom:5px}
+.primary:hover{background:#ffdf91}button:active,.btn:active{transform:translateY(2px)}
+button:disabled{opacity:.65;cursor:default;box-shadow:none}
+.actions{display:grid;gap:9px;margin-top:16px}.actions p{margin:0}
+fieldset{padding:0;min-width:0;border:0;margin:12px 0}legend{padding:0 0 5px;font-weight:650;font-size:.94rem}
+.grid,.stores{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+label{position:relative}label input{position:absolute;width:1px;height:1px;opacity:0}
+label span{font-size:.96rem;padding:6px 4px;height:100%;overflow-wrap:anywhere}
+label input:checked+span{background:#194340;box-shadow:inset 0 0 0 1px var(--cool);border-color:var(--cool);color:var(--cool)}
+label input:checked+span::before{content:"✓";margin-right:4px}
+#meter{height:6px;border-radius:4px;background:#494164;overflow:hidden;margin-top:10px}#bar{height:100%;background:var(--gold);transform-origin:left}
+#clock{font:bold 1.3rem ui-monospace,monospace;color:var(--gold)}
+summary{cursor:pointer;color:var(--cool)}
+details{border-top:1px solid var(--line);margin-top:12px}
+video{display:block;margin:auto;width:100%;max-width:310px;height:auto;max-height:70svh;aspect-ratio:9/16;background:#0d0915}
+#next{padding:19px 4px 0}.stores{margin-top:12px}.btn{font-size:.95rem;gap:11px;flex-direction:column}.btn img,.scan{display:none}
+.nav{flex-wrap:wrap;margin:10px 0}.copy{padding-top:11px}input[type=text]{font-weight:400;cursor:text;text-align:left}
+#mark{margin:15px 0 6px;color:var(--gold)}.edge{padding:0;border:0;color:var(--cool);background:none;text-decoration:underline;text-underline-offset:4px;font-size:.9rem;min-height:44px}
+@media(min-width:560px){.btn img,.scan{display:block}.btn{padding:16px}}
+@media(max-width:359px){main{padding:10px}.stores{grid-template-columns:1fr}header img{width:113px}.nav{gap:2px}legend{font-size:.91rem}}
+</style>
+</head>
+<body>
+<main>
+<header><a href="../../"><img src="../circuit-quest-pixel-wordmark.png" alt="Circuit Quest" width="583" height="163"></a><a href="../">← Bug Hunt practice</a></header>
+<section class="hero" aria-label="Play Live Wire">
+<div id="intro">
+<div class="row"><div><div class="tag">Bug Hunt / Live Wire</div>
+<h1>The bug can wait.<br><span>Can you?</span></h1></div>
+<svg class="bug" viewBox="0 0 16 16" aria-hidden="true" shape-rendering="crispEdges"><rect x="4" y="0" width="1" height="1" fill="#0a0515"/><rect x="5" y="0" width="1" height="1" fill="#7d8197"/><rect x="4" y="1" width="1" height="1" fill="#0a0515"/><rect x="5" y="1" width="1" height="1" fill="#7d8197"/><rect x="11" y="1" width="1" height="1" fill="#0a0515"/><rect x="12" y="1" width="1" height="1" fill="#7d8197"/><rect x="4" y="2" width="1" height="1" fill="#0a0515"/><rect x="5" y="2" width="1" height="1" fill="#7d8197"/><rect x="11" y="2" width="1" height="1" fill="#0a0515"/><rect x="12" y="2" width="1" height="1" fill="#7d8197"/><rect x="4" y="3" width="1" height="1" fill="#0a0515"/><rect x="5" y="3" width="1" height="1" fill="#7d8197"/><rect x="11" y="3" width="1" height="1" fill="#0a0515"/><rect x="12" y="3" width="1" height="1" fill="#7d8197"/><rect x="2" y="4" width="1" height="1" fill="#0a0515"/><rect x="3" y="4" width="1" height="1" fill="#0a0515"/><rect x="4" y="4" width="1" height="1" fill="#0a0515"/><rect x="5" y="4" width="1" height="1" fill="#0a0515"/><rect x="6" y="4" width="1" height="1" fill="#0a0515"/><rect x="7" y="4" width="1" height="1" fill="#0a0515"/><rect x="8" y="4" width="1" height="1" fill="#0a0515"/><rect x="9" y="4" width="1" height="1" fill="#0a0515"/><rect x="10" y="4" width="1" height="1" fill="#0a0515"/><rect x="11" y="4" width="1" height="1" fill="#0a0515"/><rect x="12" y="4" width="1" height="1" fill="#0a0515"/><rect x="13" y="4" width="1" height="1" fill="#0a0515"/><rect x="2" y="5" width="1" height="1" fill="#0a0515"/><rect x="3" y="5" width="1" height="1" fill="#b8314a"/><rect x="4" y="5" width="1" height="1" fill="#b8314a"/><rect x="5" y="5" width="1" height="1" fill="#b8314a"/><rect x="6" y="5" width="1" height="1" fill="#b8314a"/><rect x="7" y="5" width="1" height="1" fill="#b8314a"/><rect x="8" y="5" width="1" height="1" fill="#b8314a"/><rect x="9" y="5" width="1" height="1" fill="#b8314a"/><rect x="10" y="5" width="1" height="1" fill="#b8314a"/><rect x="11" y="5" width="1" height="1" fill="#b8314a"/><rect x="12" y="5" width="1" height="1" fill="#b8314a"/><rect x="13" y="5" width="1" height="1" fill="#0a0515"/><rect x="3" y="6" width="1" height="1" fill="#0a0515"/><rect x="4" y="6" width="1" height="1" fill="#ff5d73"/><rect x="5" y="6" width="1" height="1" fill="#ff5d73"/><rect x="6" y="6" width="1" height="1" fill="#ff5d73"/><rect x="7" y="6" width="1" height="1" fill="#ff5d73"/><rect x="8" y="6" width="1" height="1" fill="#ff5d73"/><rect x="9" y="6" width="1" height="1" fill="#ff5d73"/><rect x="10" y="6" width="1" height="1" fill="#ff5d73"/><rect x="11" y="6" width="1" height="1" fill="#ff5d73"/><rect x="12" y="6" width="1" height="1" fill="#0a0515"/><rect x="1" y="7" width="1" height="1" fill="#0a0515"/><rect x="3" y="7" width="1" height="1" fill="#0a0515"/><rect x="4" y="7" width="1" height="1" fill="#ff5d73"/><rect x="5" y="7" width="1" height="1" fill="#ffffff"/><rect x="6" y="7" width="1" height="1" fill="#0a0515"/><rect x="7" y="7" width="1" height="1" fill="#ff5d73"/><rect x="8" y="7" width="1" height="1" fill="#ff5d73"/><rect x="9" y="7" width="1" height="1" fill="#ffffff"/><rect x="10" y="7" width="1" height="1" fill="#0a0515"/><rect x="11" y="7" width="1" height="1" fill="#ff5d73"/><rect x="12" y="7" width="1" height="1" fill="#0a0515"/><rect x="14" y="7" width="1" height="1" fill="#0a0515"/><rect x="1" y="8" width="1" height="1" fill="#0a0515"/><rect x="2" y="8" width="1" height="1" fill="#0a0515"/><rect x="3" y="8" width="1" height="1" fill="#0a0515"/><rect x="4" y="8" width="1" height="1" fill="#ff5d73"/><rect x="5" y="8" width="1" height="1" fill="#0a0515"/><rect x="6" y="8" width="1" height="1" fill="#0a0515"/><rect x="7" y="8" width="1" height="1" fill="#ff5d73"/><rect x="8" y="8" width="1" height="1" fill="#ff5d73"/><rect x="9" y="8" width="1" height="1" fill="#0a0515"/><rect x="10" y="8" width="1" height="1" fill="#0a0515"/><rect x="11" y="8" width="1" height="1" fill="#ff5d73"/><rect x="12" y="8" width="1" height="1" fill="#0a0515"/><rect x="13" y="8" width="1" height="1" fill="#0a0515"/><rect x="14" y="8" width="1" height="1" fill="#0a0515"/><rect x="3" y="9" width="1" height="1" fill="#0a0515"/><rect x="4" y="9" width="1" height="1" fill="#ff5d73"/><rect x="5" y="9" width="1" height="1" fill="#ff5d73"/><rect x="6" y="9" width="1" height="1" fill="#ff5d73"/><rect x="7" y="9" width="1" height="1" fill="#ff5d73"/><rect x="8" y="9" width="1" height="1" fill="#ff5d73"/><rect x="9" y="9" width="1" height="1" fill="#ff5d73"/><rect x="10" y="9" width="1" height="1" fill="#ff5d73"/><rect x="11" y="9" width="1" height="1" fill="#ff5d73"/><rect x="12" y="9" width="1" height="1" fill="#0a0515"/><rect x="3" y="10" width="1" height="1" fill="#0a0515"/><rect x="4" y="10" width="1" height="1" fill="#ff5d73"/><rect x="5" y="10" width="1" height="1" fill="#ff5d73"/><rect x="6" y="10" width="1" height="1" fill="#0a0515"/><rect x="7" y="10" width="1" height="1" fill="#0a0515"/><rect x="8" y="10" width="1" height="1" fill="#0a0515"/><rect x="9" y="10" width="1" height="1" fill="#0a0515"/><rect x="10" y="10" width="1" height="1" fill="#ff5d73"/><rect x="11" y="10" width="1" height="1" fill="#ff5d73"/><rect x="12" y="10" width="1" height="1" fill="#0a0515"/><rect x="3" y="11" width="1" height="1" fill="#0a0515"/><rect x="4" y="11" width="1" height="1" fill="#ff5d73"/><rect x="5" y="11" width="1" height="1" fill="#0a0515"/><rect x="6" y="11" width="1" height="1" fill="#ff5d73"/><rect x="7" y="11" width="1" height="1" fill="#ff5d73"/><rect x="8" y="11" width="1" height="1" fill="#ff5d73"/><rect x="9" y="11" width="1" height="1" fill="#ff5d73"/><rect x="10" y="11" width="1" height="1" fill="#0a0515"/><rect x="11" y="11" width="1" height="1" fill="#ff5d73"/><rect x="12" y="11" width="1" height="1" fill="#0a0515"/><rect x="3" y="12" width="1" height="1" fill="#0a0515"/><rect x="4" y="12" width="1" height="1" fill="#ff9ad5"/><rect x="5" y="12" width="1" height="1" fill="#ff5d73"/><rect x="6" y="12" width="1" height="1" fill="#ff5d73"/><rect x="7" y="12" width="1" height="1" fill="#ff5d73"/><rect x="8" y="12" width="1" height="1" fill="#ff5d73"/><rect x="9" y="12" width="1" height="1" fill="#ff5d73"/><rect x="10" y="12" width="1" height="1" fill="#ff5d73"/><rect x="11" y="12" width="1" height="1" fill="#b8314a"/><rect x="12" y="12" width="1" height="1" fill="#0a0515"/><rect x="4" y="13" width="1" height="1" fill="#0a0515"/><rect x="5" y="13" width="1" height="1" fill="#ff9ad5"/><rect x="6" y="13" width="1" height="1" fill="#ff5d73"/><rect x="7" y="13" width="1" height="1" fill="#ff5d73"/><rect x="8" y="13" width="1" height="1" fill="#ff5d73"/><rect x="9" y="13" width="1" height="1" fill="#ff5d73"/><rect x="10" y="13" width="1" height="1" fill="#b8314a"/><rect x="11" y="13" width="1" height="1" fill="#0a0515"/><rect x="5" y="14" width="1" height="1" fill="#0a0515"/><rect x="6" y="14" width="1" height="1" fill="#ff5d73"/><rect x="7" y="14" width="1" height="1" fill="#ff5d73"/><rect x="8" y="14" width="1" height="1" fill="#ff5d73"/><rect x="9" y="14" width="1" height="1" fill="#b8314a"/><rect x="10" y="14" width="1" height="1" fill="#0a0515"/><rect x="6" y="15" width="1" height="1" fill="#0a0515"/><rect x="7" y="15" width="1" height="1" fill="#0a0515"/><rect x="8" y="15" width="1" height="1" fill="#0a0515"/><rect x="9" y="15" width="1" height="1" fill="#0a0515"/></svg></div>
+<p id="target" class="gold" hidden></p>
+<p>Light a yellow LED before the clock runs out. Pick a resistor, turn the LED and close the loop. <strong>You get one test.</strong></p>
+<p class="small">Free browser practice • No parts or account needed</p>
+<div id="start" class="actions" hidden><button id="race" class="primary">Start the clock · 45 sec</button><button id="calm">Play without a timer</button></div>
+<noscript><p>Turn on JavaScript to race or <a href="../#challenge">play the warm-up</a> without it.</p></noscript>
+</div>
+<form id="round" hidden>
+<div class="row"><div class="tag" tabindex="-1" id="goal">Yellow LED · 5–8 mA</div><span id="clock" role="timer"></span></div>
+<div id="meter"><div id="bar"></div></div>
+<p class="small">5 V supply &nbsp;·&nbsp; 2.1 V LED &nbsp;·&nbsp; One test</p>
+<fieldset><legend>1 &nbsp; Pick a resistor</legend><div class="grid">
+<label><input type="radio" name="ohms" value="82" required><span>82 Ω</span></label>
+<label><input type="radio" name="ohms" value="3300"><span>3.3 kΩ</span></label>
+<label><input type="radio" name="ohms" value="0"><span>Wire only</span></label>
+<label><input type="radio" name="ohms" value="390"><span>390 Ω</span></label>
+</div></fieldset>
+<fieldset><legend>2 &nbsp; Which leg faces the resistor?</legend><div class="grid">
+<label><input type="radio" name="leg" value="forward" required><span>Long (+)</span></label>
+<label><input type="radio" name="leg" value="reverse"><span>Short (−)</span></label>
+</div></fieldset>
+<fieldset><legend>3 &nbsp; Where does the other leg go?</legend><div class="grid">
+<label><input type="radio" name="pin" value="GND" required><span>GND</span></label>
+<label><input type="radio" name="pin" value="5V"><span>5 V</span></label>
+</div></fieldset>
+<button class="primary" id="test" disabled>Choose all three</button>
+<details id="hint"><summary>Get a hint</summary><p class="small">The resistor sees 2.9 V. Divide 2,900 by the resistance in ohms to get mA. Point the long leg toward the resistor and return the short leg to GND.</p></details>
+<button class="edge" id="pause" type="button">Turn off timer</button>
+</form>
+<div id="out" hidden>
+<div class="tag" id="result"></div>
+<h2 id="mark" tabindex="-1"></h2>
+<p id="reason"></p>
+<div id="invite" hidden>
+<button id="copy" class="primary">Copy a challenge link</button>
+<p class="small" id="notice" role="status"></p>
+<div class="copy" id="manual" hidden><label for="link">Select and copy your link</label><input type="text" id="link" readonly></div>
+</div>
+<div class="actions"><button id="again">Play again</button><button id="slow">Retry without the clock</button></div>
+</div>
+</section>
+<details id="film">
+<summary>Watch the real hit · 8 seconds</summary>
+<video controls preload="none" playsinline poster="../recorded-move-poster.webp" width="1080" height="1920" aria-label="Recorded Circuit Quest turn against Flipwick">
+<source src="../recorded-move.mp4" type="video/mp4">
+<track kind="captions" src="../recorded-move.en.vtt" srclang="en" label="English" default>
+<a href="../recorded-move.mp4">Open the recording</a>
+</video>
+<p class="small">Silent iOS gameplay with the timer off. The player picks 390 Ω, long leg toward the resistor, then GND. The circuit charges at 7.4 mA and hits Flipwick for 40 damage. Damage varies by encounter.</p>
+</details>
+<section id="next" aria-label="Play the full game">
+<h2>Make your next hit count.</h2>
+<p class="info">In Circuit Quest, the parts and targets change. Open <strong>Quest → Bug Hunt</strong>, enter a battle and pick <strong>Attack → Live Wire</strong>.</p>
+<p class="small scan">Scan with your phone or choose a store.</p>
+<div class="stores"><a class="btn" href="https://apps.apple.com/app/apple-store/id6819515995?pt=128392373&amp;ct=cq_live_wire&amp;mt=8"><img src="ios.png" width="180" height="180" alt="" loading="lazy">iPhone &amp; iPad ↗</a><a class="btn" href="https://play.google.com/store/apps/details?id=com.blackravenai.circuitquest&amp;referrer=utm_source%3Dcircuitquest%26utm_medium%3Dweb%26utm_campaign%3Dcq_live_wire"><img src="play.png" width="183" height="183" alt="" loading="lazy">Google Play ↗</a></div>
+<p class="small">Bug Hunt is free. Plus is optional. Ads may appear on iPhone and Android. This practice round stays in your browser.</p>
+</section>
+<nav class="nav"><a href="../#challenge">Try one choice</a><a href="../#blind">Play Blind Build →</a></nav>
+</main>
+<script>
+(()=>{
+'use strict';
+const $=id=>document.getElementById(id);
+const form=$('round'), limit=45000;
+let racing=false,origin=0,interval,playing=false,run=0;
+const target=Number((/^#beat=([1-9][0-9]{0,2})$/.exec(location.hash)||[])[1]);
+const goal=target<=450?target:0;
+const show=n=>(n/10).toFixed(1)+' s';
+const text=(id,v)=>{$(id).textContent=v};
+function view(id){
+  for(const key of ['intro','round','out']) $(key).hidden=id!==key;
+  const panel=id==='round'?'goal':id==='out'?'mark':'race';
+  $(panel).focus({preventScroll:true});
+  if($(id).getBoundingClientRect().top<0) $(id).scrollIntoView({block:'start'});
+}
+if(goal){
+  $('target').hidden=false;
+  text('target','Time to beat · '+show(goal));
+  text('race','Beat '+show(goal)+' · Start');
+}
+function disableClock(){
+  racing=false;clearInterval(interval);
+  $('meter').hidden=$('pause').hidden=true;
+  text('clock','∞');
+}
+function begin(timed){
+  run++;
+  clearInterval(interval);form.reset();$('hint').open=false;
+  $('film').open=false;
+  const video=document.querySelector('video');if(!video.paused) video.pause();
+  $('test').disabled=true;text('test','Choose all three');
+  $('invite').hidden=$('manual').hidden=true;
+  playing=true;racing=timed;
+  $('meter').hidden=$('pause').hidden=!timed;
+  origin=performance.now();view('round');
+  if(timed){tick();interval=setInterval(tick,100)}else disableClock();
+}
+function tick(){
+  const left=limit-(performance.now()-origin);
+  if(!playing||!racing)return;
+  if(left<=0){finish(true);return}
+  text('clock',Math.ceil(left/1000)+' s');
+  $('bar').style.transform='scaleX('+(left/limit)+')';
+}
+function finish(expired){
+  if(!playing)return;
+  const elapsed=performance.now()-origin;
+  if(!expired&&(!form.checkValidity()||$('test').disabled))return;
+  playing=false;clearInterval(interval);
+  const timeout=expired||(racing&&elapsed>=limit);
+  const data=new FormData(form),r=Number(data.get('ohms'));
+  const time=Math.max(1,Math.ceil(elapsed/100));
+  let title,reason,win=false;
+  if(timeout){title="Time’s up";reason='Keep the same target and try it at your own pace. You can open the hint at any time.'}
+  else if(data.get('pin')!=='GND'){title='No return path';reason='Both ends are at 5 V. Return the second leg to GND so current can flow.'}
+  else if(data.get('leg')!=='forward'){title='LED reversed';reason='The long leg belongs on the resistor side. The short leg returns to GND.'}
+  else if(!r){title='Missing resistor';reason='A wire alone cannot limit the current. Choose a series resistor to protect the LED.'}
+  else{
+    const ma=2900/r;
+    win=ma>=5&&ma<=8;
+    title=win?'Circuit charged!':ma>8?'Too much current':'Too little current';
+    reason='(5 V − 2.1 V) ÷ '+(r===3300?'3.3 kΩ':r+' Ω')+' = '+ma.toFixed(1)+' mA. '+(win?'Right inside 5–8 mA.':ma>8?'Try a higher resistance.':'Try a lower resistance.');
+  }
+  const score=win&&racing;
+  text('result',score?(goal?(time<goal?'You beat it':time===goal?'A tie':'Target '+show(goal))+' · ':'Clear · ')+show(time):timeout?'45 seconds':win?'Practice clear':'Try another build');
+  text('mark',title);text('reason',reason);
+  $('invite').hidden=!score;$('slow').hidden=!racing||win;
+  text('again',racing?'Race again':'Play again');
+  if(score){
+    $('link').value='https://www.blackravenai.com/apps/circuit-quest/resistor-challenge/live-wire/#beat='+time;
+    text('notice','Share your time with a friend. The link includes only the challenge and your time.');
+  }
+  view('out');
+}
+form.onchange=()=>{
+  const ok=form.checkValidity();
+  $('test').disabled=!ok;text('test',ok?'Test circuit':'Choose all three');
+};
+form.onsubmit=e=>{e.preventDefault();finish(false)};
+$('race').onclick=()=>begin(true);$('calm').onclick=()=>begin(false);
+$('pause').onclick=()=>{tick();if(playing){disableClock();$('goal').focus()}};
+$('again').onclick=()=>{view('intro')};$('slow').onclick=()=>begin(false);
+$('copy').onclick=async()=>{
+  const n=run;
+  try{await navigator.clipboard.writeText($('link').value);if(n===run)text('notice','Link copied. Send it to a friend to race your time.')}
+  catch{if(n!==run)return;$('manual').hidden=false;$('link').select();text('notice','Copy the selected link below.')}
+};
+$('start').hidden=false;
+})();
+</script>
+</body>
+</html>

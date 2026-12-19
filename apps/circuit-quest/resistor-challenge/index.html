@@ -28,6 +28,13 @@
   <link rel="stylesheet" href="blind.css">
   <script src="challenge.js?v=2" defer></script>
   <script src="blind.js" defer></script>
+  <style>
+    #wire-start{display:inline-flex;align-items:center;min-height:46px;padding:9px 14px;margin:0 0 18px;font-size:.94rem;font-weight:700;border:1px solid #538572;border-radius:10px;background:#132e2c;text-decoration:none;color:#7bf2d9}
+    #wire-start:hover{background:#194842}
+    #blind-start[hidden]+#wire-start{display:none}
+    @media(max-width:440px){#blind-start,#wire-start{font-size:.84rem;padding:8px;margin-bottom:10px}}
+    @media(max-width:359px){#blind-start,#wire-start{display:flex;justify-content:center}}
+  </style>
 </head>
 <body>
   <a class="skip-link" href="#challenge">Skip to the challenge</a>
@@ -41,7 +48,8 @@
       <p class="eyebrow">One choice · real gameplay</p>
       <h1 id="page-title">Pick the resistor.<br><span>Watch the hit.</span></h1>
       <p class="lead">A quick challenge based on Bug Hunt.<br>No app, account or parts needed.</p>
-      <a id="blind-start" href="#blind" hidden>Skip the warm-up · Play Blind Build →</a>
+      <a id="blind-start" href="#blind" hidden>Blind Build · One test</a>
+      <a id="wire-start" href="live-wire/">Live Wire · 45 sec →</a>
       <noscript><p>For the three-round practice game, turn on JavaScript. You can still play the warm-up and check your answer here.</p></noscript>
     </section>
 
