@@ -24,8 +24,15 @@
 <link rel="stylesheet" href="../morse.css?v=card1">
 <link rel="stylesheet" href="relay.css?v=2a6116bf2">
 <script defer src="story.js?v=a65e56f35"></script>
-<script defer src="relay.js?v=ab8033e65"></script>
-</head>
+<script defer src="relay.js?v=23f0272f2"></script>
+<style>
+#timing{height:20px;position:relative;background:#100e22;margin:1rem auto .35rem;border-radius:5px}
+#timing i{position:absolute;top:2px;bottom:2px;border-radius:4px;background:var(--ice)}
+#timing i.second{background:var(--gold)}
+#timingText{font:700 .87rem/1.5 ui-monospace,monospace;overflow-wrap:anywhere}
+#toLED{width:100%;min-height:45px;text-align:center;margin:.45rem auto;background:var(--ice);color:var(--bg)}
+#bridge{scroll-margin-top:1rem}
+</style></head>
 <body>
 <header>
   <a href="../../"><img src="../../resistor-challenge/circuit-quest-pixel-wordmark.png" width="583" height="163" alt="Circuit Quest"></a>
@@ -61,6 +68,7 @@
     <div id="outcome" hidden>
       <h2 id="total" tabindex="-1"></h2>
       <p id="summary"></p>
+      <button id="toLED" type="button">Make this signal blink →</button>
       <div class="bar" id="dailyCard" hidden>
         <button id="shareCard" type="button" hidden>Share score card</button>
         <a id="saveCard" hidden>Save score card · PNG</a>
@@ -76,10 +84,12 @@
     <p id="roundStatus" role="status" class="hint"></p>
     <textarea id="roundText" rows="4" aria-label="Puzzle link to copy" readonly hidden></textarea>
   </section>
-  <section id="bridge" class="app" hidden>
+  <section id="bridge" tabindex="-1" class="app" hidden>
     <p class="label">Try it in Circuit Quest</p>
     <h2>Flash <em id="signalLetters"></em> on an LED.</h2>
     <p id="intro">Make this two-letter pattern blink on a virtual breadboard. No parts needed.</p>
+    <div id="timing" role="img" aria-label="LED timing"></div>
+    <p id="timingText"></p>
     <div class="pair">
       <a href="https://apps.apple.com/app/apple-store/id6819515995?pt=128392373&amp;ct=cq_morse_relay&amp;mt=8">App Store ↗</a>
       <a href="https://play.google.com/store/apps/details?id=com.blackravenai.circuitquest&amp;referrer=utm_source%3Dcircuitquest%26utm_medium%3Dweb%26utm_campaign%3Dcq_morse_relay">Google Play ↗</a>

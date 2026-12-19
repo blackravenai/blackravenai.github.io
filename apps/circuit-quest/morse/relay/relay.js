@@ -150,6 +150,7 @@
     try { origin=new URL(document.referrer).origin; } catch {}
     if (origin==="https://bestdaily.games" || (!document.referrer &&
       location.search==="?utm_source=bestdaily.games&utm_medium=referral")) return "cq_relay_bdg";
+    if (origin==="https://www.alldle.net" || origin==="https://alldle.net") return "cq_relay_alldle";
     if (origin==="https://guilyx.github.io") return "cq_relay_gdm";
     return "cq_morse_relay";
   }
@@ -182,7 +183,29 @@
     get("qr").removeAttribute("src");
     write("qrStatus","");
   }
+  // Use the same unit lengths as the exported sketch. This diagram never flashes.
+  function drawSignal(text){
+    const strip=get("timing");
+    const {units,notes}=rhythm(text);
+    strip.replaceChildren();
+    strip.setAttribute("aria-label",say(text)+". The LED is dark for 720 milliseconds between letters.");
+    const split=marks(text)[0].length;
+    notes.forEach(([start,length],i)=>{
+      const bar=document.createElement("i");
+      bar.style.width=(100*length/units)+"%";
+      bar.style.left=(100*start/units)+"%";
+      bar.className=i<split?"first":"second";
+      strip.append(bar);
+    });
+    write("timingText",text[0]+" · "+symbols(marks(text)[0])+"    /    720 ms dark    /    "+text[1]+" · "+symbols(marks(text)[1]));
+    write("toLED","Make "+text+" blink on an LED →");
+  }
+  get("toLED").onclick=()=>{
+    get("bridge").focus({preventScroll:true});
+    get("bridge").scrollIntoView({block:"start"});
+  };
   function showProject(text,receiving) {
+    drawSignal(text);
     clearProject();
     get("bridge").hidden=false;
     write("signalLetters",text);

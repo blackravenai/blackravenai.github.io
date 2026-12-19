@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Which motor is lying? A five-round robotics game | Circuit Quest</title>
+<meta name="description" content="Read a virtual motor panel, spot one fake command and challenge a friend. Five free rounds for a phone, projector or robot club.">
+<meta name="theme-color" content="#101020">
+<link rel="canonical" href="https://www.blackravenai.com/apps/circuit-quest/warm-ups/four-motors/spot-the-fault.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Which motor is lying?">
+<meta property="og:description" content="One fake reading on each panel. Can you catch all five?">
+<meta property="og:url" content="https://www.blackravenai.com/apps/circuit-quest/warm-ups/four-motors/spot-the-fault.html">
+<meta property="og:image" content="https://www.blackravenai.com/apps/circuit-quest/warm-ups/four-motors/panel.png">
+<meta property="og:image:alt" content="The first two motors should get 20% each. A, B and D show 20%. C shows zero. Which reading is wrong?">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+:root{color-scheme:dark;--mint:#8cf3e9;--sun:#ffda72;--dim:#c6c0df;--line:#514373;--panel:#1c1933}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{max-width:740px;width:92%;margin:0 auto;background:#101020;color:#fbf9ff;font:1rem/1.46 system-ui,sans-serif;overflow-wrap:anywhere}
+nav,.row,.dash{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+nav{padding:14px 0;border-bottom:1px solid var(--line);font-size:.89rem}nav img{width:min(40vw,154px);display:block;height:auto;image-rendering:pixelated}
+h1,h2,p{margin:.65em 0}h1{font-size:clamp(1.74rem,6.1vw,3rem);line-height:1.04;letter-spacing:-.04em;margin:.48em 0}em{color:var(--sun);font-style:normal}
+h2{font-size:1.3rem;line-height:1.19}a,summary{color:var(--mint);text-underline-offset:.18em}summary,button{cursor:pointer;font-weight:700}
+.panel{border:1px solid var(--line);border-radius:18px;background:linear-gradient(145deg,#2b224b,#181632);padding:clamp(13px,3vw,23px);margin:1rem 0}
+.dash,.dial{font:bold clamp(.84rem,3.6vw,1.06rem)/1.3 ui-monospace,monospace;letter-spacing:.02em}
+.dash{color:var(--dim)}.dial{color:var(--mint);margin:.9rem 0}
+#dial{color:var(--sun)}button,.pill{color:#fbf9ff;background:#332b55;border:1px solid #766395;padding:11px 14px;border-radius:10px;min-height:45px;font:700 .96rem/1.3 system-ui,sans-serif}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+#choices{display:grid;gap:10px;grid-template-columns:1fr 1fr}
+#choices button{display:grid;grid-template-columns:1fr 1fr;align-items:center;text-align:left;min-width:0;padding:clamp(10px,3vw,19px);gap:7px;background:#14132a}
+#choices b{color:var(--sun);font-size:1.25rem}
+#choices strong{font:700 clamp(1.18rem,5vw,1.6rem)/1.25 ui-monospace,monospace;text-align:right}
+#choices small{grid-column:1/-1;display:block;font-size:.9rem;color:var(--dim)}
+#choices button:disabled{cursor:default;opacity:1}
+#choices button[data-result=miss]{border:2px solid #ffa4a8}
+#choices button[data-result=found]{border:2px solid var(--mint);background:#133339}
+#choices button:hover:enabled{border-color:var(--sun)}
+#answer{color:var(--sun);font-weight:700}#answer:empty{display:none}
+#advance,.pill{color:#111428;background:var(--mint);text-decoration:none;font-weight:800;display:inline-flex;align-items:center;justify-content:center}
+.note,footer{font-size:.9rem;color:var(--dim)}.key{background:#16142b;padding:10px 13px;border-radius:12px}
+summary{padding:.7rem 0}details,.row{margin:.7rem 0}textarea{font-size:.95rem;background:#101020;border:1px solid var(--line);border-radius:8px;color:var(--mint);width:100%;padding:9px}
+.pill img{display:none}.stores{display:flex;flex-wrap:wrap;gap:10px}.stores a{flex:1 1 130px;min-width:0}
+footer{padding:1rem 0 2rem;border-top:1px solid var(--line)}li{margin-bottom:.5rem}
+@media(min-width:620px){.pill{flex-direction:column;gap:8px}.pill img{display:block;image-rendering:pixelated}}
+@media print{body{color:#111;background:transparent;width:100%}nav,#play,#finish,footer,.screen,summary,textarea,#host button{display:none!important}#paper{display:block!important}h1,em,h2{color:#111}#paper p{break-inside:avoid}}
+</style></head>
+<body>
+<nav><a href="https://www.blackravenai.com/apps/circuit-quest/"><img width="583" height="163" src="data:image/png;base64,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" alt="Circuit Quest"></a><a href="#host">Host a round ↓</a></nav>
+<main>
+<h1>Which motor is <em>lying?</em></h1>
+<p class="screen">One command on this panel is wrong. Tap the reading you’d change.</p>
+<section class="panel" id="play" hidden aria-label="Motor panel">
+<div class="dash"><span id="round" tabindex="-1"></span><span id="score"></span></div>
+<div class="dial"><span id="dial"></span> &nbsp; <span id="switch"></span></div>
+<p id="clue"></p>
+<div id="choices" role="group" aria-label="Find the one incorrect command"></div>
+<p id="answer" role="status"></p>
+<button id="advance" hidden>Next panel →</button>
+</section>
+<section id="finish" class="panel" hidden>
+<h2 id="result" tabindex="-1"></h2>
+<p id="debrief"></p>
+<div class="row"><button id="copy">Copy a challenge</button><button id="again">Play again</button></div>
+<p id="copied" role="status"></p><textarea id="share" aria-label="Share your challenge" readonly hidden rows="3"></textarea>
+<h2>Make the third motor wake up.</h2>
+<p>Open Circuit Quest → Hub → Missions → Robotics &amp; Drones → Four-Motor Test Bench. Choose <strong>Try free preview</strong>, then <strong>Run simulation</strong>. With TEST on, move POT1 past halfway. Which output stays at zero?</p>
+<div class="stores"><a class="pill" rel="noreferrer" href="https://apps.apple.com/app/apple-store/id6819515995?pt=128392373&amp;ct=cq_motor_vote&amp;mt=8"><img width="132" height="132" src="data:image/png;base64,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" alt="">App Store ↗</a><a class="pill" rel="noreferrer" href="https://play.google.com/store/apps/details?id=com.blackravenai.circuitquest&amp;referrer=utm_source%3Dcircuitquest%26utm_medium%3Dweb%26utm_campaign%3Dcq_motor_vote"><img width="132" height="132" src="data:image/png;base64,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" alt="">Google Play ↗</a></div>
+<p class="note">Optional app. The free preview includes simulation and build steps. It gives no XP or saved progress. Outside its free week the full mission requires Plus.</p>
+</section>
+<p class="key screen"><strong>TEST on</strong> gives each active motor a 20% command, starting at motor 1. The rest get 0%. <strong>TEST off</strong> gives all four 0%. These are commands in a simulation.</p>
+<p class="screen"><a href="https://www.blackravenai.com/apps/circuit-quest/warm-ups/four-motors/">Watch the actual Circuit Quest readouts →</a></p>
+<noscript><p>JavaScript is off. Use the five questions below with paper and check the key at the end.</p></noscript>
+<section id="host">
+<h2>One screen. Four corners.</h2>
+<p class="screen">Give each corner a letter. Everyone points to A, B, C or D before you tap. On panels two and three, ask how a single step on the dial changed the answer.</p>
+<details class="screen" id="tools">
+<summary>Copy all five questions for Plickers</summary>
+<p>In your Plickers account, create a set. Open <strong>Import Questions</strong>, choose four choices, then paste the text on line one. Each question takes five lines. Check the preview and mark <strong>D, B, C, A, B</strong> in order before importing.</p>
+<button id="copySet" hidden>Copy 5 questions</button>
+<p id="setStatus" role="status"></p>
+<textarea id="set" rows="8" readonly aria-label="Five questions with four options each">POT1 340. TEST on. First 2 motors should read 20%, others 0%. Which reading is wrong?
+Motor 1 reads 20%
+Motor 2 reads 20%
+Motor 3 reads 0%
+Motor 4 reads 20%
+POT1 511. TEST on. First 2 motors should read 20%, others 0%. Which reading is wrong?
+Motor 1 reads 20%
+Motor 2 reads 0%
+Motor 3 reads 0%
+Motor 4 reads 0%
+POT1 512. TEST on. First 3 motors should read 20%, others 0%. Which reading is wrong?
+Motor 1 reads 20%
+Motor 2 reads 20%
+Motor 3 reads 0%
+Motor 4 reads 0%
+POT1 1023. TEST off. All commands should be zero. Which reading is wrong?
+Motor 1 reads 20%
+Motor 2 reads 0%
+Motor 3 reads 0%
+Motor 4 reads 0%
+POT1 768. TEST on. All four motors should read 20%. Which reading is wrong?
+Motor 1 reads 20%
+Motor 2 reads 5%
+Motor 3 reads 20%
+Motor 4 reads 20%</textarea>
+<p class="note"><a href="https://help.plickers.com/hc/en-us/articles/4403937034779-How-to-import-questions-into-a-Set" rel="noreferrer">Plickers import guide</a> · No account needed to play here.</p>
+</details>
+<details id="questions"><summary>Read the questions and check the host key</summary><div id="paper"><p><b>1. POT1 340. TEST on. First 2 motors should read 20%, others 0%. Which reading is wrong?</b><br>A · Motor 1 reads 20% &nbsp; B · Motor 2 reads 20% &nbsp; C · Motor 3 reads 0% &nbsp; D · Motor 4 reads 20%</p><p><b>2. POT1 511. TEST on. First 2 motors should read 20%, others 0%. Which reading is wrong?</b><br>A · Motor 1 reads 20% &nbsp; B · Motor 2 reads 0% &nbsp; C · Motor 3 reads 0% &nbsp; D · Motor 4 reads 0%</p><p><b>3. POT1 512. TEST on. First 3 motors should read 20%, others 0%. Which reading is wrong?</b><br>A · Motor 1 reads 20% &nbsp; B · Motor 2 reads 20% &nbsp; C · Motor 3 reads 0% &nbsp; D · Motor 4 reads 0%</p><p><b>4. POT1 1023. TEST off. All commands should be zero. Which reading is wrong?</b><br>A · Motor 1 reads 20% &nbsp; B · Motor 2 reads 0% &nbsp; C · Motor 3 reads 0% &nbsp; D · Motor 4 reads 0%</p><p><b>5. POT1 768. TEST on. All four motors should read 20%. Which reading is wrong?</b><br>A · Motor 1 reads 20% &nbsp; B · Motor 2 reads 5% &nbsp; C · Motor 3 reads 20% &nbsp; D · Motor 4 reads 20%</p><p><strong>Host key · D, B, C, A, B</strong></p></div></details>
+</section>
+</main>
+<footer>Free browser game from the Circuit Quest team at BlackRaven AI. The panels are practice examples based on the mission logic. No score is sent to us. The copy buttons use your clipboard only when you tap.</footer>
+<script>
+(()=>{
+const cases=[{"n": 340, "on": true, "bad": 3, "shown": [20, 20, 0, 20], "clue": "Only motors 1 and 2 should get 20%. The rest should read zero.", "reason": "Motor 4 should read 0%. At 340 only the first two motors are active."}, {"n": 511, "on": true, "bad": 1, "shown": [20, 0, 0, 0], "clue": "Two motors are active through 511. The third joins at 512.", "reason": "Motor 2 should still read 20%. At 511 only the first two are active."}, {"n": 512, "on": true, "bad": 2, "shown": [20, 20, 0, 0], "clue": "Move up one step. Motor 3 starts at 512. Motor 4 waits until 768.", "reason": "Motor 3 should now read 20%. An extra step gave it a command."}, {"n": 1023, "on": false, "bad": 0, "shown": [20, 0, 0, 0], "clue": "The dial is all the way up. Check the TEST switch first.", "reason": "Motor 1 should read 0%. TEST is off, so all commands are zero."}, {"n": 768, "on": true, "bad": 1, "shown": [20, 5, 20, 20], "clue": "All four are active. One reading treats the command like a pie.", "reason": "Motor 2 should read 20%. Each active motor gets the full command."}],el=id=>document.getElementById(id),letters="ABCD",url="https://www.blackravenai.com/apps/circuit-quest/warm-ups/four-motors/spot-the-fault.html";
+let pos=0,score=0,locked=false,epoch=0;
+function load(focus){
+ locked=false;
+ const r=cases[pos];
+ el("play").hidden=false;el("finish").hidden=true;
+ el("round").textContent="PANEL "+(pos+1)+" / 5";
+ el("score").textContent=score+" FOUND";
+ el("dial").textContent="POT1  "+r.n;el("switch").textContent=r.on?"TEST ON":"TEST OFF";
+ el("clue").textContent=r.clue;
+ el("choices").replaceChildren();
+ el("answer").textContent="";el("advance").hidden=true;
+ r.shown.forEach((value,i)=>{
+  const btn=document.createElement("button");
+  btn.innerHTML="<b>"+letters[i]+"</b><strong>"+value+"%</strong><small>Motor "+(i+1)+"</small>";
+  btn.onclick=()=>{
+   if(locked)return;
+   locked=true;
+   const right=i===r.bad;
+   if(right)score++;
+   el("score").textContent=score+" FOUND";
+   [...el("choices").children].forEach((b,k)=>{
+    b.disabled=true;
+    if(k===r.bad){b.dataset.result="found";b.querySelector("small").textContent+=" · Fault";}
+    else if(k===i){b.dataset.result="miss";b.querySelector("small").textContent+=" · Your pick";}
+   });
+   el("answer").textContent=(right?"Found it. ":"Look at "+letters[r.bad]+". ")+r.reason;
+   el("advance").textContent=pos===4?"See your score →":"Next panel →";
+   el("advance").hidden=false;
+   el("advance").focus({preventScroll:true});
+  };
+  el("choices").append(btn);
+ });
+ if(focus)el("round").focus();
+}
+el("advance").onclick=()=>{
+ if(!locked)return;
+ if(pos<4){pos++;load(true);return}
+ el("play").hidden=true;el("finish").hidden=false;
+ el("result").textContent=score+" / 5 faults found";
+ el("debrief").textContent="At 511, motors 1 and 2 get the command. At 512, motor 3 joins them. Motor 4 waits until 768.";
+ el("result").focus();
+};
+el("again").onclick=()=>{epoch++;pos=score=0;el("share").hidden=true;el("copied").textContent="";load(true)};
+async function copy(text,status,field){
+ const ticket=epoch;
+ try{await navigator.clipboard.writeText(text);if(ticket===epoch){el(status).textContent="Copied.";el(field).hidden=field==="share";}}
+ catch{if(ticket!==epoch)return;const f=el(field);f.hidden=false;f.value=text;f.focus();f.select();el(status).textContent="Select and copy the text below."}
+}
+el("copy").onclick=()=>copy("I caught "+score+" of 5 fake motor readings. Can you find all five? "+url,"copied","share");
+el("copySet").hidden=false;
+el("copySet").onclick=()=>copy(el("set").value,"setStatus","set");
+let printed=false;
+window.addEventListener("beforeprint",()=>{printed=el("questions").open;el("questions").open=true;});
+window.addEventListener("afterprint",()=>{el("questions").open=printed;});
+load(false);
+})();
+</script>
+</body></html>
