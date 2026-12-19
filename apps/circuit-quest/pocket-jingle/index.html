@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#120e24">
+<title>Pocket Jingle · Ear training game and Arduino melody maker | Circuit Quest</title>
+<meta name="description" content="Can you spot the one note that changed? Make a six-note melody, challenge a friend and save a WAV, MIDI or Arduino tone() sketch. Free, with a silent mode.">
+<link rel="canonical" href="https://www.blackravenai.com/apps/circuit-quest/pocket-jingle/">
+<link rel="icon" href="../assets/icon.png">
+<link rel="stylesheet" href="jingle.css">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Circuit Quest">
+<meta property="og:title" content="Six notes. One imposter.">
+<meta property="og:description" content="Play A. Play B. Which note changed? Make your own six-note puzzle and send it back.">
+<meta property="og:url" content="https://www.blackravenai.com/apps/circuit-quest/pocket-jingle/">
+<meta property="og:image" content="https://www.blackravenai.com/apps/circuit-quest/pocket-jingle/cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Pocket Jingle. Two pixel music players and six numbered pads. Which note changed?">
+<meta name="twitter:card" content="summary_large_image">
+<script defer src="build.js"></script>
+<script defer src="jingle.js"></script>
+</head>
+<body>
+<main>
+<header><a href="../"><img alt="Circuit Quest" src="../resistor-challenge/circuit-quest-pixel-wordmark.png" width="131" height="37"></a><a href="#studio">Make a tune ↓</a></header>
+<div class="intro">
+ <div class="kicker">Pocket Jingle</div>
+ <h1>Six notes. <em>One imposter.</em></h1>
+ <p>Play both tunes. Which note changed in B?</p>
+</div>
+<noscript>Turn on JavaScript to play and compose. <a href="teacher.zip" download>Download the offline listening activity</a> to play the recordings with your class.</noscript>
+<p id="notice" role="status" hidden></p>
+<section id="player" class="box" aria-label="Listening puzzle">
+ <div class="tracks">
+  <button id="playA" class="play" type="button"><span class="playicon" aria-hidden="true"></span> Play A</button>
+  <button id="playB" class="play" type="button"><span class="playicon" aria-hidden="true"></span> Play B</button>
+ </div>
+ <div class="tape" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+ <div class="tinybar"><button id="visual" aria-pressed="false" aria-controls="patterns">Show notes</button><button id="stop">■ Stop</button></div>
+ <div id="patterns" hidden></div>
+ <div id="soundNote" role="status"></div>
+ <h2 id="ask">Pick a position</h2>
+ <div id="votes" class="six" role="group" aria-labelledby="ask">
+  <button>1</button><button>2</button><button>3</button><button>4</button><button>5</button><button>6</button>
+ </div>
+ <div id="verdict" role="status"></div>
+ <div id="reward" hidden>
+  <p>Turn those six notes into six flashes. <a href="#take">Get your LED project ↓</a></p>
+ </div>
+ <div class="tinybar"><button id="another">New puzzle ↻</button><a href="#send">Challenge a friend ↓</a></div>
+</section>
+<details id="teach" class="box">
+ <summary>For teachers · A five-minute listening game</summary>
+ <p>Play both clips while students look away. Ask for the changed position, then ask whether the note moved up or down. Reveal the notes and sing the first tune together.</p>
+ <p>Pair up. One person keeps the rhythm and changes a single pitch. Their partner finds the change. Swap roles and try two neighboring pitches. Does a smaller change make it harder?</p>
+ <p><a href="teacher.zip" download="Pocket-Jingle-Class-Pack.zip">Save three offline rounds and the answer key ↓</a> · Six WAV files and a printable guide. No account needed.</p>
+</details>
+<section class="box" id="studio">
+ <div class="kicker">Melody maker</div>
+ <h2>Make a tiny victory song.</h2>
+ <p>Choose a slot in A, then give it a pitch. Try a high note at the end. These pitches come from the C major pentatonic scale.</p>
+ <div class="presets" aria-label="Start from a tune"><button data-preset="135642">Power up</button><button data-preset="654321">Last life</button><button data-preset="464313">Doorbell</button></div>
+ <div class="line"><strong>Tune A</strong><span>Slot <b id="slot">1</b> of 6</span></div>
+ <div class="six" id="steps" role="group" aria-label="Choose a slot"></div>
+ <div class="line"><strong>Pitch</strong><span>Low → high</span></div>
+ <div class="six" id="keys" role="group" aria-label="Set the pitch"></div>
+ <button id="listen" class="long">▶ Play my tune</button>
+ <div id="send">
+  <h3>Plant one wrong note in B.</h3>
+  <div class="choices">
+   <label>Change slot<select id="change"></select></label>
+   <label>New pitch<select id="pitch"></select></label>
+  </div>
+  <div class="tracks">
+   <button id="check">▶ Play B</button><a class="btn" href="#player">Try the puzzle ↑</a>
+  </div>
+  <div class="tracks">
+   <button id="share" class="gold">Share puzzle</button><button id="copy">Copy link</button>
+  </div>
+  <small>The link contains both tunes. It leaves out guesses.</small>
+ </div>
+</section>
+<section class="box" id="take">
+ <div class="kicker">From sound to light</div>
+ <h2>Watch your tune blink.</h2>
+ <p>Hear your tune here. In Circuit Quest, watch a red LED flash and the buzzer status change with each note. The Workbench preview is silent.</p>
+ <ol>
+  <li>Copy the project or save the build file for tune A.</li>
+  <li>In Circuit Quest, choose <strong>Workbench → Import</strong>. Paste or select the file. Tap <strong>Add to your builds</strong>.</li>
+  <li>Choose <strong>Open designer → Test → My code</strong>. Tap <strong>Run simulation</strong> and check <strong>Live output</strong>.</li>
+ </ol>
+ <div class="tracks"><button id="projectCopy">Copy project</button><a id="file" class="btn" hidden>Save build file</a></div>
+ <p class="hint">Change <code>GAP_MS</code> from 80 to 160. Will the light stay on longer or stay dark longer?</p>
+ <details><summary>Check your prediction</summary><p>It stays dark longer. The light still lasts 240 ms. Each of the six gaps grows by 80 ms, so the loop takes 480 ms more.</p></details>
+ <div id="stores">
+  <a href="https://apps.apple.com/app/apple-store/id6819515995?pt=128392373&amp;ct=cq_pocket_riff&amp;mt=8"><img src="ios.png" width="180" height="180" loading="lazy" alt="">App Store</a>
+  <a href="https://play.google.com/store/apps/details?id=com.blackravenai.circuitquest&amp;referrer=utm_source%3Dcircuitquest%26utm_medium%3Dweb%26utm_campaign%3Dcq_pocket_riff"><img src="play.png" width="183" height="183" loading="lazy" alt="">Google Play</a>
+ </div>
+ <small>Free download with optional in-app purchases. These store links use a campaign label.</small>
+</section>
+<section class="box" id="export">
+ <div class="kicker">Keep tune A · <span id="riffText">135642</span></div>
+ <h2>Take the sound with you.</h2>
+ <p>Choose WAV to keep the sound, MIDI to change instruments, or the Arduino sketch to study the timing.</p>
+ <div id="downloads"><a class="btn" id="wav" hidden>WAV</a><a class="btn" id="midi" hidden>MIDI</a><a class="btn" id="ino" hidden>Arduino .ino</a></div>
+ <p id="fileStatus" role="status"></p>
+ <details>
+  <summary>Read the Arduino melody code</summary>
+  <p>The sketch plays <code>tone()</code> on D8 and lights D12 for each note. It rests for 80 ms after each pitch and an extra second before repeating. The WAV and MIDI files play the phrase once.</p>
+  <pre><code id="program"></code></pre>
+  <a href="https://docs.arduino.cc/built-in-examples/digital/toneMelody/" rel="noopener noreferrer" target="_blank">Arduino’s melody example ↗</a>
+ </details>
+</section>
+<div id="feedback" hidden><button id="dismiss" aria-label="Close message">×</button><p id="status" role="status"></p><textarea id="manual" rows="4" aria-label="Copy manually" readonly hidden></textarea></div>
+<footer><a href="../morse/relay/">Listen for the gap in Morse Relay →</a><p>Made by BlackRaven AI LLC for Circuit Quest. This independent activity runs locally. No microphone, account or parts required. No affiliation with Arduino.</p></footer>
+</main>
+</body>
+</html>
