@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#120e23">
+<meta name="color-scheme" content="dark">
+<title>Split Second · Two-player reaction game on one phone | Circuit Quest</title>
+<meta name="description" content="Put one phone between two people. Wait for gold. The first tap wins a point, but an early tap gives it away. A free reaction game for two players.">
+<link rel="canonical" href="https://www.blackravenai.com/apps/circuit-quest/stop-on-gold/split-second/">
+<link rel="icon" href="../../assets/icon.png">
+<link rel="stylesheet" href="game.css">
+<meta property="og:type" content="website">
+<meta property="og:title" content="I bet you’ll tap too soon.">
+<meta property="og:site_name" content="Circuit Quest">
+<meta property="og:description" content="Two players. One phone. Tap before gold and the other person gets the point. First to three wins.">
+<meta property="og:url" content="https://www.blackravenai.com/apps/circuit-quest/stop-on-gold/split-second/">
+<meta property="og:image" content="https://www.blackravenai.com/apps/circuit-quest/stop-on-gold/split-second/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Split Second. Two players face a gold light. One phone, first to three.">
+<meta name="twitter:card" content="summary_large_image">
+<script defer src="game.js"></script>
+</head>
+<body>
+<main>
+<header>
+ <img alt="Circuit Quest" width="132" height="37" src="../../resistor-challenge/circuit-quest-pixel-wordmark.png">
+ <h1>Split Second</h1>
+</header>
+<section id="arena" aria-label="Two-player reaction game" data-state="idle" data-winner="">
+ <button class="pad" id="a" aria-keyshortcuts="A" aria-label="Player A, press on GO">
+  <span class="line"><b>A</b><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="score" id="scoreA">0</span></span>
+  <span class="call">Your side</span>
+ </button>
+ <div id="control">
+  <div class="lamp" aria-hidden="true"><i></i><i></i><svg viewBox="0 0 11 11"><path d="M5 0h1v2h1v2h4v1h-1v1H9v1H8v2h1v2H7v-1H6V9H5v1H4v1H2V9h1V7H2V6H1V5H0V4h4V2h1z"/></svg><i></i><i></i></div>
+  <div id="messages" role="status" aria-atomic="true">
+   <strong id="status">Who’ll jump first?</strong>
+   <span id="hint">Wait for gold. Early tap loses. First to 3.</span>
+  </div>
+  <div id="actions">
+   <button id="start">Start round</button>
+   <button id="again" hidden>Reset</button>
+   <button id="rematch" hidden>Rematch</button>
+   <a href="#result" id="more" hidden>Share ↓</a>
+  </div>
+ </div>
+ <button class="pad" id="l" aria-keyshortcuts="L" aria-label="Player L, press on GO">
+  <span class="line"><b>L</b><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="score" id="scoreL">0</span></span>
+  <span class="call">Your side</span>
+ </button>
+</section>
+<noscript>Enable JavaScript to play.</noscript>
+<div id="result" class="panel" hidden>
+ <p class="tag">Match complete</p>
+ <h2 id="summary"></h2>
+ <p id="record"></p>
+ <div class="bar"><button id="share">Challenge a friend</button><button id="copy">Copy challenge</button></div>
+ <p id="sent" role="status"></p>
+ <textarea id="manual" readonly hidden rows="5" aria-label="Challenge text to copy"></textarea>
+ <div id="next">
+  <h2>What if the first to five wins?</h2>
+  <p>Open <strong>Hub → Playground → Arcade → Quick Draw Duel</strong> in Circuit Quest. Play a round and tap <strong>the Quick Draw Duel build</strong>. Find <code>WIN_SCORE</code> in the sketch.</p>
+  <details><summary>Why would five need a new scoreboard?</summary>
+   <p>Each side has three score LEDs. Three points light them all. How could you show four and five using only those lights?</p>
+   <p>Give the lights values of 4, 2 and 1. The first light alone gives you 4. Turn on the first and last to make 5. That would take new display logic as well as a new winning score.</p>
+  </details>
+  <div id="stores">
+   <a href="https://apps.apple.com/app/apple-store/id6819515995?pt=128392373&amp;ct=cq_split_second&amp;mt=8" rel="noopener noreferrer" target="_blank"><img src="ios.png" width="180" height="180" loading="lazy" alt="">App Store</a>
+   <a href="https://play.google.com/store/apps/details?id=com.blackravenai.circuitquest&amp;referrer=utm_source%3Dcircuitquest%26utm_medium%3Dweb%26utm_campaign%3Dcq_split_second" rel="noopener noreferrer" target="_blank"><img src="play.png" width="183" height="183" loading="lazy" alt="">Google Play</a>
+  </div>
+  <p class="small">Circuit Quest is free to download with optional in-app purchases. Store links include a campaign label. Your score stays here unless you share it.</p>
+ </div>
+</div>
+<section class="rules">
+ <h2>One phone. Two thumbs.</h2>
+ <p>Put the phone flat between you. Pick an end each. On a computer, sit side by side and use <kbd>A</kbd> and <kbd>L</kbd>. Start each round with the center button or <kbd>Enter</kbd>.</p>
+ <p>Press your side when the star turns gold and says <strong>GO</strong>. A fast tap wins. A false start gives your opponent the point. First to three takes the match.</p>
+ <details><summary>What counts as a draw?</summary>
+  <p>If both presses arrive before the game checks the next frame, nobody scores. Even if both players jumped early. The screen and keyboard affect close calls. This game doesn’t measure reaction times in milliseconds.</p>
+ </details>
+ <div id="extras">
+  <p>Playing solo? <a href="../">Try Stop on Gold →</a></p>
+  <p><a id="club" href="https://github.com/blackravenai/circuit-quest-breadboard-lab/tree/main/split-second" target="_blank" rel="noopener noreferrer">Remix the two keys in Scratch →</a></p>
+ </div>
+</section>
+<footer>Made by Circuit Quest · BlackRaven AI LLC<br>This browser game is inspired by Quick Draw Duel. The app runs its own circuit simulation.</footer>
+</main>
+</body>
+</html>
