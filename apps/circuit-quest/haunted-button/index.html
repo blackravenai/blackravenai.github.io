@@ -118,7 +118,21 @@ footer{padding:23px 0 34px;flex-wrap:wrap}
 #patch button{font-family:ui-monospace,monospace}
 #patch button[aria-pressed=true]{border-color:var(--gold);color:var(--gold);box-shadow:inset 0 0 0 1px var(--gold)}
 #patchReply[data-win=yes]{color:var(--mint)}
-#nextBuild{display:inline-flex;align-items:center;min-height:46px;line-height:1.35;font-size:.96rem;font-weight:600;margin-top:5px}
+#nextBuild:empty{display:none}
+#nextBuild .launch{margin:10px 0 14px;border-color:var(--mint)}
+.launch .route{line-height:1.45;font-size:.95rem}
+.launch h2{font-size:clamp(1.25rem,5vw,1.56rem)}
+.launch .stores a{min-width:0;overflow-wrap:anywhere}
+#traces{scroll-margin-top:10px;margin-top:30px;padding:20px 0 6px;border-top:1px solid var(--line)}
+#traces img{display:block;width:100%;height:auto;margin:15px 0 7px}
+#traces .pair button{background:#25193c}
+#traces button[aria-pressed=true]{border-color:var(--gold);box-shadow:inset 0 0 0 1px var(--gold);color:var(--gold)}
+#traceReply[data-win=yes]{color:var(--mint)}
+#traceLink{color:var(--blue);margin-top:15px}
+#traceNote,#traceLinks{overflow-wrap:anywhere}
+#traces .pair{margin-bottom:8px}
+#traceReply{margin-top:6px}
+@media print{#traces{break-inside:avoid}#traceLink,#traceNote,#contactVote{display:none}}
 #build{scroll-margin-top:48px}
 .stores img,.scan-note{display:none}
 @media screen and (min-width:740px),screen and (min-width:540px) and (pointer:fine){
@@ -182,8 +196,8 @@ footer{padding:23px 0 34px;flex-wrap:wrap}
 <button type="button" id="chooseLow" aria-pressed="false">LOW</button>
 </div>
 <p class="small" role="status" id="patchReply"></p>
-<a href="#build" id="nextBuild" hidden>Test it in Circuit Quest →</a>
 </section>
+<div id="nextBuild"></div>
 <div class="actions"><button type="button" id="reset">Reset</button><button type="button" id="share">Challenge a friend ↗</button></div>
 <p class="small" id="sharemsg" role="status" hidden></p>
 <noscript><p>Answer B. The pull-up makes the resting input HIGH. Closing the switch ties the input to ground. Enable JavaScript to try the switches.</p></noscript>
@@ -202,13 +216,39 @@ footer{padding:23px 0 34px;flex-wrap:wrap}
 <p>Look at the timing. A pin with no defined idle level can drift while untouched. Several quick changes right as a switch closes or opens can be <strong>contact bounce</strong>. A pull resistor sets the idle level. Debouncing filters out brief extra changes.</p>
 </details>
 </section>
-<section class="launch" aria-labelledby="build">
-<p class="tag">Next build · Circuit Quest</p>
-<h2 id="build">Make LOW light the LED.</h2>
-<p>Open <strong>Button-Controlled Light</strong> in Circuit Quest. Find the line that checks for LOW. Run the simulation, press the button and see what happens when you let go.</p>
+<div id="buildHome">
+<section id="buttonLaunch" class="launch" aria-labelledby="build">
+<p class="tag">Free build · Circuit Quest</p>
+<h2 id="build">Try the switch in 3D.</h2>
+<p class="small">No kit or account needed. Open the app and find <strong>Button-Controlled Light</strong>.</p>
 <p class="scan-note small">Scan with your phone to open the store.</p>
 <div class="stores"><a href="https://apps.apple.com/app/apple-store/id6819515995?pt=128392373&amp;ct=cq_haunted_button&amp;mt=8"><img src="scan-ios.png" width="196" height="196" alt="" loading="lazy">App Store<span>iPhone &amp; iPad</span></a><a href="https://play.google.com/store/apps/details?id=com.blackravenai.circuitquest&amp;referrer=utm_source%3Dcircuitquest%26utm_medium%3Dweb%26utm_campaign%3Dcq_haunted_button"><img src="scan-play.png" width="183" height="183" alt="" loading="lazy">Google Play<span>Android</span></a></div>
-<p class="small">Start free with the simulator and Bug Hunt. No kit or account required. Optional Plus subscription. <a href="../#plus">Compare features by device</a>.</p>
+<p class="route"><strong>Hub → Open bench → Missions.</strong> In Search builds, enter <strong>Button-Controlled Light</strong>. Open it and choose <strong>Try it</strong> or <strong>Try it again</strong>.</p>
+<p class="route">Under Inputs, hold BTN1. What happens to LED1 when you let go?</p>
+<p class="small">Optional Plus subscription. <a href="../#plus">Compare features by device</a>.</p>
+</section>
+</div>
+<section id="traces" aria-labelledby="traceTitle">
+<p class="tag">Trace lab · One word changed</p>
+<h2 id="traceTitle">Both lights switch four times.<br>One works backwards.</h2>
+<p>A button pulls D2 to zero when you press it. Two versions of the code control the same LED in separate runs. A 1 on a light’s line means it’s on.</p>
+<img src="lights.svg" width="960" height="530" alt="D2 and light X go low from 200 to 500 ms and from 700 to 800 ms. Light Y is high only in those two intervals." loading="lazy">
+<p class="small">Simulated in Circuit Quest 1.2.0 with scripted presses. Each column shows the settled reading for 100 ms.</p>
+<div id="contactVote" hidden>
+<div class="pair" role="group" aria-label="Which light comes on only during a press?">
+<button type="button" id="voteX" aria-pressed="false">Light X</button>
+<button type="button" id="voteY" aria-pressed="false">Light Y</button>
+</div>
+<p id="traceReply" role="status">Pick the light that comes on only while you press.</p>
+</div>
+<details id="traceAnswer">
+<summary>See the fix and try it yourself</summary>
+<p>Y is on when D2 reads zero. X follows the voltage, so it lights up when nobody is pressing. In X, swap <code>== HIGH</code> for <code>== LOW</code>.</p>
+<p>To reverse Y in Circuit Quest, open <a href="#build">Button-Controlled Light</a> and choose <strong>Make it yours</strong>. In the copy, use <strong>Test → My code</strong>. Change the comparison from LOW to HIGH, wait for <strong>saved</strong>, run the simulation and press BTN1. Stay in My code to test your edit. Auto uses the built-in behavior.</p>
+</details>
+<p id="traceLinks" class="small">What if you check just once every 300 ms? <a href="https://github.com/blackravenai/circuit-quest-breadboard-lab/tree/main/haunted-button/trace" rel="noreferrer">Try the WaveDrom and VCD lab →</a></p>
+<button type="button" id="traceLink" hidden>Send the puzzle to a friend ↗</button>
+<p class="small" role="status" id="traceNote" hidden></p>
 </section>
 <section id="cards" aria-labelledby="cardTitle">
 <p class="tag">Study solo or lead a class</p>
@@ -264,7 +304,9 @@ function answer(level){
   el('patchReply').textContent=!level?'':win?
     'Correct. Pressing B connects pin 2 to ground. LOW turns the LED on.':
     'HIGH means B is released. That would light the LED at rest. Try again.';
-  el('nextBuild').hidden=!win;
+  const dock=el(win?'nextBuild':'buildHome');
+  const launch=el('buttonLaunch');
+  if(launch.parentElement!==dock)dock.append(launch);
 }
 el('chooseLow').onclick=()=>answer('LOW');
 el('chooseHigh').onclick=()=>answer('HIGH');
@@ -283,6 +325,31 @@ el('reset').onclick=()=>{
   controls.forEach(b=>render(b,false));seen.clear();trace(false);
   el('patch').hidden=true;answer('');
   el('result').textContent=hint;el('sharemsg').hidden=true;
+};
+el('contactVote').hidden=false;
+el('traceLink').hidden=false;
+function chooseLight(name){
+  const right=name==='Y';
+  el('voteX').setAttribute('aria-pressed',String(!right));
+  el('voteY').setAttribute('aria-pressed',String(right));
+  el('traceReply').dataset.win=right?'yes':'no';
+  el('traceReply').textContent=right?
+    'Right. Y lights up for a 300 ms hold and a 100 ms tap. Both times D2 is LOW.':
+    'At 200 ms the finger goes down and X turns off. Try the other light.';
+}
+el('voteX').onclick=()=>chooseLight('X');
+el('voteY').onclick=()=>chooseLight('Y');
+el('traceLink').onclick=async()=>{
+  const url=document.querySelector('link[rel=canonical]').href+'#traces';
+  const text='Two taps. Both lights switch four times. Which one follows your finger?';
+  const msg=el('traceNote');msg.hidden=true;
+  if(navigator.share){
+    try{await navigator.share({title:'Trace lab · Circuit Quest',text,url});return}
+    catch(e){if(e.name==='AbortError')return}
+  }
+  try{await navigator.clipboard.writeText(text+' '+url);msg.textContent='Puzzle copied. The link leaves the answer hidden.'}
+  catch(e){msg.textContent=text+' '+url}
+  msg.hidden=false;
 };
 el('share').onclick=async()=>{
   const url=document.querySelector('link[rel=canonical]').href;

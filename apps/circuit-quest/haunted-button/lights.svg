@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 530" width="960" height="530" role="img" aria-labelledby="t d">
+<title id="t">Which light follows the finger?</title>
+<desc id="d">On a pull-up circuit, D2 and lamp X are high except from 200 to 500 ms and 700 to 800 ms. Lamp Y is high only in those two intervals. The lamp signals come from separate simulated runs.</desc>
+<rect width="960" height="530" fill="#140c24" rx="24"/>
+<g font-family="system-ui,sans-serif" font-weight="700" fill="#faf4ff">
+<text x="38" y="53" font-size="26" fill="#8ceada" letter-spacing="3">CIRCUIT QUEST  /  TRACE LAB</text>
+<text x="38" y="112" font-size="44">Which light follows the finger?</text>
+<rect x="17" y="143" width="926" height="315" rx="14" fill="#231838"/>
+<path d="M182 158V444" stroke="#574871" stroke-width="2"/>
+<text x="182" y="500" font-size="28" text-anchor="middle" fill="#dfd6ed">0</text>
+<path d="M242 158V444" stroke="#574871" stroke-width="2"/>
+<path d="M302 158V444" stroke="#574871" stroke-width="2"/>
+<text x="302" y="500" font-size="28" text-anchor="middle" fill="#dfd6ed">200</text>
+<path d="M362 158V444" stroke="#574871" stroke-width="2"/>
+<path d="M422 158V444" stroke="#574871" stroke-width="2"/>
+<text x="422" y="500" font-size="28" text-anchor="middle" fill="#dfd6ed">400</text>
+<path d="M482 158V444" stroke="#574871" stroke-width="2"/>
+<path d="M542 158V444" stroke="#574871" stroke-width="2"/>
+<text x="542" y="500" font-size="28" text-anchor="middle" fill="#dfd6ed">600</text>
+<path d="M602 158V444" stroke="#574871" stroke-width="2"/>
+<path d="M662 158V444" stroke="#574871" stroke-width="2"/>
+<text x="662" y="500" font-size="28" text-anchor="middle" fill="#dfd6ed">800</text>
+<path d="M722 158V444" stroke="#574871" stroke-width="2"/>
+<path d="M782 158V444" stroke="#574871" stroke-width="2"/>
+<text x="782" y="500" font-size="28" text-anchor="middle" fill="#dfd6ed">1000</text>
+<path d="M842 158V444" stroke="#574871" stroke-width="2"/>
+<path d="M902 158V444" stroke="#574871" stroke-width="2"/>
+<text x="902" y="500" font-size="28" text-anchor="middle" fill="#dfd6ed">1200</text>
+<text x="43" y="500" font-size="26" fill="#dfd6ed">ms</text>
+<text x="38" y="212" font-size="36" fill="#8beeff">D2</text>
+<text x="143" y="187" font-size="26" fill="#dfd6ed">1</text>
+<text x="143" y="234" font-size="26" fill="#dfd6ed">0</text>
+<polyline id="D2" points="182,178 242,178 242,178 302,178 302,225 362,225 362,225 422,225 422,225 482,225 482,178 542,178 542,178 602,178 602,225 662,225 662,178 722,178 722,178 782,178 782,178 842,178 842,178 902,178" stroke="#8beeff" stroke-width="7" stroke-linejoin="round" fill="none"/>
+<text x="38" y="316" font-size="36" fill="#ffda60">X</text>
+<text x="143" y="291" font-size="26" fill="#dfd6ed">1</text>
+<text x="143" y="338" font-size="26" fill="#dfd6ed">0</text>
+<polyline id="LED_X" points="182,282 242,282 242,282 302,282 302,329 362,329 362,329 422,329 422,329 482,329 482,282 542,282 542,282 602,282 602,329 662,329 662,282 722,282 722,282 782,282 782,282 842,282 842,282 902,282" stroke="#ffda60" stroke-width="7" stroke-linejoin="round" fill="none"/>
+<text x="38" y="420" font-size="36" fill="#ff9fc6">Y</text>
+<text x="143" y="395" font-size="26" fill="#dfd6ed">1</text>
+<text x="143" y="442" font-size="26" fill="#dfd6ed">0</text>
+<polyline id="LED_Y" points="182,433 242,433 242,433 302,433 302,386 362,386 362,386 422,386 422,386 482,386 482,433 542,433 542,433 602,433 602,386 662,386 662,433 722,433 722,433 782,433 782,433 842,433 842,433 902,433" stroke="#ff9fc6" stroke-width="7" stroke-linejoin="round" fill="none"/>
+</g>
+</svg>
