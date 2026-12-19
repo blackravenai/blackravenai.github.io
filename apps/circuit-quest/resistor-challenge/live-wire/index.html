@@ -103,6 +103,7 @@ video{display:block;margin:auto;width:100%;max-width:310px;height:auto;max-heigh
 <div class="tag" id="result"></div>
 <h2 id="mark" tabindex="-1"></h2>
 <p id="reason"></p>
+<p id="rematch" hidden><a href="../../gameplay/two-hits/">This circuit hit for 40 in Bug Hunt. Can it hit for 80? →</a></p>
 <div id="invite" hidden>
 <button id="copy" class="primary">Copy a challenge link</button>
 <p class="small" id="notice" role="status"></p>
@@ -194,6 +195,7 @@ function finish(expired){
     reason='(5 V − 2.1 V) ÷ '+(r===3300?'3.3 kΩ':r+' Ω')+' = '+ma.toFixed(1)+' mA. '+(win?'Right inside 5–8 mA.':ma>8?'Try a higher resistance.':'Try a lower resistance.');
   }
   const score=win&&racing;
+  $('rematch').hidden=!win;
   text('result',score?(goal?(time<goal?'You beat it':time===goal?'A tie':'Target '+show(goal))+' · ':'Clear · ')+show(time):timeout?'45 seconds':win?'Practice clear':'Try another build');
   text('mark',title);text('reason',reason);
   $('invite').hidden=!score;$('slow').hidden=!racing||win;

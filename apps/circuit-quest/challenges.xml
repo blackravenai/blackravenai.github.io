@@ -6,9 +6,17 @@
     <description>Short electronics puzzles for maker clubs, classrooms and curious beginners. Predict a result, test it in your browser and compare notes. No hardware needed. Made by BlackRaven AI LLC.</description>
     <language>en-us</language>
     <copyright>BlackRaven AI LLC</copyright>
-    <lastBuildDate>Fri, 18 Dec 2026 16:27:31 GMT</lastBuildDate>
+    <lastBuildDate>Sat, 19 Dec 2026 01:29:31 GMT</lastBuildDate>
     <atom:link rel="self" type="application/rss+xml" href="https://www.blackravenai.com/apps/circuit-quest/challenges.xml"/>
     <atom:link rel="hub" href="https://pubsubhubbub.appspot.com/"/>
+    <item>
+      <title>40 damage. Does a ×2 combo make it 80?</title>
+      <link>https://www.blackravenai.com/apps/circuit-quest/gameplay/two-hits/</link>
+      <guid isPermaLink="true">https://www.blackravenai.com/apps/circuit-quest/gameplay/two-hits/</guid>
+      <pubDate>Sat, 19 Dec 2026 01:29:31 GMT</pubDate>
+      <category>Game maths</category>
+      <description><![CDATA[<p>Same LED, same 390 Ω resistor. What number will appear on the second hit in Circuit Quest? Ask everyone to vote for 40, 50 or 80 before playing the <a href="https://www.blackravenai.com/apps/circuit-quest/gameplay/two-hits/">12-second replay</a>.</p><p>One partner watches the current in mA. The other watches the damage number. Which one changed? Show the <a href="https://www.blackravenai.com/apps/circuit-quest/gameplay/two-hits/vote.png">voting card</a> first or download the <a href="https://www.blackravenai.com/apps/circuit-quest/gameplay/two-hits/Two-Hits.html">offline activity</a> for a room without Wi-Fi. No app, hardware or account needed.</p>]]></description>
+    </item>
     <item>
       <title>Half a volt down. Keep the resistor or swap it?</title>
       <link>https://www.blackravenai.com/apps/circuit-quest/led-resistor-calculator/#swap</link>

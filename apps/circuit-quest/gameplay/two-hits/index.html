@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#110d20">
+<title>Does a ×2 combo double the hit? | Circuit Quest Bug Hunt</title>
+<meta name="description" content="The first hit deals 40 damage. Does the second deal 80? Make a guess and watch 12 seconds of real Circuit Quest gameplay against Flipwick.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://www.blackravenai.com/apps/circuit-quest/gameplay/two-hits/">
+<link rel="icon" href="../../assets/icon.png">
+<link rel="alternate" type="application/rss+xml" title="Electronics warm-ups" href="../../challenges.xml">
+<meta property="og:title" content="Does a ×2 combo double the hit? | Circuit Quest Bug Hunt">
+<meta property="og:type" content="video.other">
+<meta property="og:description" content="Same LED. Same 390 Ω. Pick the second hit before you watch the rematch.">
+<meta property="og:url" content="https://www.blackravenai.com/apps/circuit-quest/gameplay/two-hits/">
+<meta property="og:image" content="https://www.blackravenai.com/apps/circuit-quest/gameplay/two-hits/vote.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Flipwick in Circuit Quest. 40 damage and a ×2 combo. Pick the next hit from 40, 50 and 80.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://www.blackravenai.com/apps/circuit-quest/gameplay/two-hits/vote.png">
+<script type="application/ld+json">
+{
+ "@context":"https://schema.org","@type":"VideoObject",
+ "name":"Does a ×2 combo double the hit? | Circuit Quest Bug Hunt",
+ "description":"Watch two hits on Flipwick with the same 390 Ω resistor. Does a ×2 combo double the damage? Recorded on iOS with timers off.",
+ "url":"https://www.blackravenai.com/apps/circuit-quest/gameplay/two-hits/","thumbnailUrl":"https://www.blackravenai.com/apps/circuit-quest/gameplay/two-hits/poster.jpg","contentUrl":"https://www.blackravenai.com/apps/circuit-quest/gameplay/two-hits/two-turns.mp4",
+ "uploadDate":"2026-12-19T01:29:31+00:00","duration":"PT12S","inLanguage":"en","isAccessibleForFree":true,
+ "creator":{"@type":"Organization","name":"BlackRaven AI LLC","url":"https://www.blackravenai.com/"}
+}
+</script>
+<style>
+@font-face{font-family:Pixel;src:url(../../assets/pixelify.woff2) format('woff2');font-display:swap}
+:root{color-scheme:dark;--gold:#ffd35e;--teal:#78efd3;--muted:#c3bcd6;--line:#463857;--card:#211934}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:radial-gradient(ellipse at 22% 2%,#281d44 0,transparent 34rem),#110d20;color:#faf7ff;font:16px/1.45 system-ui,sans-serif}
+main{max-width:920px;padding:14px 24px 25px;margin:auto}
+header,.split,.controls,footer{display:flex;gap:12px;align-items:center;justify-content:space-between}
+header{margin:0 auto 16px}header img{display:block;width:142px;height:auto}
+a{color:var(--teal);text-underline-offset:4px}a:hover{color:var(--gold)}
+h1,h2,p{margin:0}h1,h2,.stat{font:700 clamp(2rem,5.4vw,3.7rem)/1.04 Pixel,ui-monospace,monospace;letter-spacing:-.035em}
+h2{font-size:1.65rem}.gold{color:var(--gold)}
+.kicker{font:700 .78rem/1.5 ui-monospace,monospace;color:var(--teal);text-transform:uppercase;letter-spacing:.12em;margin-bottom:10px}
+p{margin:9px 0 13px;color:var(--muted)}strong{color:white}
+.match{display:grid;gap:16px 32px;grid-template-columns:minmax(0,1fr) minmax(230px,300px);align-items:start}
+.screen{grid-column:2;grid-row:1/4;text-align:center;align-self:start;min-width:0}
+.video{border-radius:15px;overflow:hidden;position:relative;margin:auto;max-width:100%;width:min(100%,36svh);box-shadow:0 0 0 1px #574968,0 12px 25px #09061380}
+video{display:block;width:100%;height:auto;aspect-ratio:804/1748;background:#0a0613}
+.small,header a,footer{font-size:.86rem}.small,.fine{color:var(--muted)}.fine{font-size:.79rem}
+#prompt{margin-top:16px;font-size:1.04rem}
+.choices,.stores{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+button,.store,.play{border:1px solid #665b83;background:#2a2341;border-radius:11px;min-height:46px;padding:10px 12px;display:flex;align-items:center;justify-content:center;color:#faf7ff;font:700 .98rem/1.2 system-ui,sans-serif;text-align:center;cursor:pointer;text-decoration:none}
+button:hover,.store:hover,.play:hover{background:#372957;border-color:var(--gold)}
+.choices button{font:700 1.9rem/1 Pixel,monospace;box-shadow:0 4px 0 #080610;min-height:56px}
+.choices button[aria-pressed=true],.hot,.hot:hover{background:var(--gold);color:#180f27;border-color:var(--gold)}
+.choices button:active{transform:translateY(2px)}
+button:focus-visible,a:focus-visible,summary:focus-visible,textarea:focus-visible{outline:3px solid #fff;outline-offset:4px}
+#hint{min-height:1.45em;margin-bottom:0}.controls{justify-content:center;gap:8px;margin:12px 0}.controls button{font-size:.86rem;flex:1;padding:9px}
+.panel{background:linear-gradient(130deg,#281e3e,var(--card));border:1px solid var(--line);border-radius:16px;padding:18px;overflow-wrap:anywhere}
+.panel p:last-child{margin-bottom:0}#answer{border-color:#4c887c}#answer h2{color:var(--teal)}
+#answer .split{gap:6px;font-variant-numeric:tabular-nums;border-bottom:1px solid #48395d;padding:6px 0 9px;font-size:.9rem}
+.stat{font-size:1.68rem;color:var(--gold)}
+summary{color:var(--teal);font-weight:650;cursor:pointer;padding:11px 0;min-height:44px}details{margin:2px 0}details p{margin-top:0}
+.stores{grid-template-columns:1fr 1fr}.store{flex-direction:column;gap:9px;padding:9px 6px}
+.store img{display:none}.notes{border-top:1px solid var(--line);margin:18px 0 0;padding-top:8px}
+.notes img{max-width:100%;height:auto}.split.links{flex-wrap:wrap;justify-content:flex-start}
+#share-note{margin-bottom:0}textarea{font:inherit;width:100%;background:#140f23;color:white;border:1px solid var(--teal);border-radius:8px;padding:10px}
+footer{margin-top:15px;flex-wrap:wrap}.offline{text-align:center;font-size:.85rem;margin:0 0 14px}
+@media(min-width:820px){.store img{display:block}.store{padding:14px 6px}}
+@media(max-width:759px){
+ main{padding:11px 15px 22px;max-width:530px}header{margin-bottom:9px}header img{width:119px}
+ .match{display:flex;flex-direction:column;gap:13px}.match>*{width:100%}
+ h1{font-size:clamp(1.8rem,7.7vw,2.6rem)}.kicker{margin-bottom:6px;font-size:.75rem}
+ #prompt{margin:9px 0;font-size:.98rem}.choices button{min-height:48px;font-size:1.62rem}
+ .screen{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(103px,.85fr);align-items:center;gap:13px}
+ .video{width:100%;max-width:206px}.controls{display:grid;gap:10px;margin:0}.controls button{padding:12px 5px}
+ .panel{padding:14px}#hint{font-size:.82rem}#answer .split{font-size:.84rem}
+ .store{font-size:.9rem}.fine{line-height:1.45}
+}
+@media(max-width:355px){.choices{gap:7px}.stat{font-size:1.35rem}.screen{gap:8px}main{padding:10px}}
+</style>
+</head>
+<body>
+<main>
+<header><a href="../../"><img width="583" height="163" src="../../resistor-challenge/circuit-quest-pixel-wordmark.png" alt="Circuit Quest"></a><a href="../../resistor-challenge/live-wire/">Play Live Wire →</a></header>
+
+<div class="match">
+<section id="vote" aria-labelledby="question">
+<div class="kicker">Bug Hunt / Flipwick · 12 sec</div>
+<h1 id="question">40 damage. <span class="gold">×2 combo.</span><br>Does the next hit do 80?</h1>
+<p id="prompt">Same LED. Same 390 Ω resistor. <strong>Pick the number you’ll see on hit two.</strong></p>
+<div class="choices" id="choices" role="group" aria-label="Predict the damage on the second hit" hidden>
+<button type="button" aria-pressed="false">40</button><button type="button" aria-pressed="false">50</button><button type="button" aria-pressed="false">80</button>
+</div>
+<p class="small" id="hint" role="status">Pick to play both hits, or watch first.</p>
+<noscript><style>#hint{display:none}</style><p>Choose 40, 50 or 80. Play the clip, then open the transcript for the answer.</p></noscript>
+</section>
+<section class="screen" aria-label="Recorded gameplay">
+<div class="video">
+<video id="movie" playsinline controls preload="metadata" width="804" height="1748" poster="poster.jpg" aria-label="Two attacks against Flipwick, 12 seconds of silent recorded iOS gameplay">
+<source src="two-turns.mp4" type="video/mp4">
+<track src="two-turns.en.vtt" kind="captions" srclang="en" label="English descriptions">
+<a href="two-turns.mp4">Open the recording</a>
+</video>
+</div>
+<div>
+<div class="controls" id="control" hidden><button type="button" id="all" class="hot">Both hits</button><button type="button" id="second">Hit two</button><button type="button" id="reveal">See answer</button></div>
+<span class="fine">Recorded on iOS<br>Silent · Timers off<br>Edited highlights</span>
+</div>
+</section>
+<section class="panel" id="answer" aria-labelledby="result" hidden>
+<h2 id="result" tabindex="-1"></h2>
+<div class="split"><strong>Live Wire</strong><span>7.4 mA</span><span class="stat">40</span></div>
+<div class="split"><strong>Blind Build</strong><span>7.4 mA</span><span class="stat">50</span></div>
+<p>×2 means two correct moves in a row. That streak adds 10% to the second hit. Blind Build also starts stronger than Live Wire.</p>
+<details><summary>Where did 50 come from?</summary>
+<p>In this fight, Live Wire hit for 25 × 1.6 = 40. Blind Build gave 25 × 1.8 = 45. Add the 10% streak bonus and 49.5 rounds to <strong>50</strong>.</p>
+<p>Flipwick only had 23 health left. The game still shows the full hit. Gear and other battle effects can change the numbers.</p></details>
+<button id="reset" type="button">Let a friend guess</button>
+</section>
+<section id="try" class="panel" aria-label="Try Bug Hunt in Circuit Quest">
+<h2>Two turns. Can you match it?</h2>
+<p>Open <strong>Quest → Bug Hunt</strong> in Circuit Quest. Try to beat Flipwick in two turns or fewer. After a win, tap <strong>Share victory and challenge a friend</strong> to share your score.</p>
+<div class="stores">
+<a class="store hot" href="https://apps.apple.com/app/apple-store/id6819515995?pt=128392373&amp;ct=cq_hit_pair&amp;mt=8"><img src="ios.png" alt="" width="180" height="180" loading="lazy">App Store ↗</a>
+<a class="store" href="https://play.google.com/store/apps/details?id=com.blackravenai.circuitquest&amp;referrer=utm_source%3Dcircuitquest%26utm_medium%3Dweb%26utm_campaign%3Dcq_hit_pair"><img src="play.png" alt="" width="183" height="183" loading="lazy">Google Play ↗</a>
+</div>
+<p class="fine">Bug Hunt is free. Plus is optional. The app may show ads on iPhone and Android.</p>
+</section>
+</div>
+<div class="notes">
+<div id="sharing" hidden>
+<div class="split links"><button id="send" type="button">Share the question</button><button id="copy" type="button">Copy link</button></div>
+<p role="status" class="small" id="share-note"></p>
+<label id="manual" hidden>Copy this link<textarea id="link" rows="3" readonly>https://www.blackravenai.com/apps/circuit-quest/gameplay/two-hits/</textarea></label>
+</div>
+<details id="story"><summary>Read the replay and answer</summary>
+<p>Turn one. Live Wire sends 7.4 mA through a yellow LED. A 390 Ω resistor, long leg facing the resistor and a return to GND make it work. The first hit deals 40 damage. Flipwick has 23 health left.</p>
+<p>Turn two. Blind Build uses the same circuit. The hit shows <strong>50</strong>. The ×2 tracks two correct moves in a row. The victory card shows three stars, two turns and a score of 1,400. Both clips come from the same fight.</p></details>
+<details id="host"><summary>Run a vote with a class or club</summary>
+<p>Before playing, ask for a show of fingers. One means 40, two means 50 and three means 80. Then play both hits. Which stayed the same, the LED current or the damage?</p>
+<p>Try it with a partner. One person watches the current after each test. The other reads the floating damage number. Swap jobs on replay.</p>
+<p><a href="vote.png" download="Flipwick-vote.png">Save the voting card</a> · <a href="Two-Hits.html" download>Download the offline replay (2.4 MB)</a></p><p class="small">Open the downloaded HTML file in a desktop browser. Playback, captions, the vote and the answer work offline. External links need a connection.</p>
+</details>
+</div>
+<footer><a href="../../resistor-challenge/#blind">Try Blind Build</a><a href="../">Spot the resistor swap</a><a href="../../">About Circuit Quest</a></footer>
+</main>
+<script>
+(()=>{
+'use strict';
+const by=id=>document.getElementById(id),movie=by('movie'),answers=Array.from(by('choices').querySelectorAll('button'));
+const url='https://www.blackravenai.com/apps/circuit-quest/gameplay/two-hits/';
+let choice=null,shown=false,seq=0;
+const note=t=>by('hint').textContent=t;
+function show(focus){
+ if(shown&&!focus)return;
+ shown=true;
+ by('result').textContent=choice===50?'You called it! 50 damage.':choice===null?'Hit two dealt 50.':'You picked '+choice+'. It hit for 50.';
+ by('answer').hidden=false;
+ note(by('result').textContent+' See how it worked below.');
+ if(focus)by('result').focus();
+}
+function problem(){note('Can’t play? See the answer or read the replay below.')}
+function watch(t){
+ const key=++seq;
+ try{movie.currentTime=t;const p=movie.play();if(p)p.catch(()=>{if(key===seq)problem()})}catch{problem()}
+}
+answers.forEach(button=>button.onclick=()=>{
+ choice=Number(button.textContent);answers.forEach(a=>a.setAttribute('aria-pressed',String(a===button)));
+ by('answer').hidden=true;shown=false;
+ note('Your pick · '+choice+'   /   Watch the number above Flipwick.');
+ watch(0);
+});
+movie.addEventListener('ended',()=>show(false));
+movie.addEventListener('error',problem);
+by('reveal').onclick=()=>{movie.pause();show(true)};
+by('all').onclick=()=>watch(0);
+by('second').onclick=()=>watch(4.8);
+by('reset').onclick=()=>{
+ seq++;movie.pause();try{movie.currentTime=0}catch{}
+ choice=null;shown=false;by('answer').hidden=true;by('story').open=false;by('host').open=false;
+ answers.forEach(a=>a.setAttribute('aria-pressed','false'));
+ note('Pick to play both hits, or watch first.');answers[0].focus();
+};
+by('copy').onclick=async()=>{
+ by('manual').hidden=true;
+ try{await navigator.clipboard.writeText(url);by('share-note').textContent='Question link copied. No answer included.'}
+ catch{by('manual').hidden=false;by('link').select();by('share-note').textContent='Copy the selected link.'}
+};
+by('send').hidden=typeof navigator.share!=='function';
+by('send').onclick=async()=>{
+ try{await navigator.share({title:'Circuit Quest · Flipwick',text:'First hit 40. Combo ×2. Does the next hit do 80?',url})}
+ catch(e){if(e.name!=='AbortError')by('share-note').textContent='Use Copy link to send the question.'}
+};
+by('sharing').hidden=by('control').hidden=by('choices').hidden=false;
+})();
+</script>
+</body>
+</html>

@@ -200,4 +200,16 @@
   </url>
   <url><loc>https://www.blackravenai.com/launch-check/</loc></url>
   <url><loc>https://www.blackravenai.com/migration-check/</loc></url>
+  <url>
+    <loc>https://www.blackravenai.com/apps/circuit-quest/gameplay/two-hits/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <video:video>
+      <video:thumbnail_loc>https://www.blackravenai.com/apps/circuit-quest/gameplay/two-hits/poster.jpg</video:thumbnail_loc>
+      <video:title>Does a ×2 combo double the hit? | Circuit Quest Bug Hunt</video:title>
+      <video:description>Watch two hits on Flipwick with the same 390 Ω resistor. Does a ×2 combo double the damage? Recorded on iOS with timers off.</video:description>
+      <video:content_loc>https://www.blackravenai.com/apps/circuit-quest/gameplay/two-hits/two-turns.mp4</video:content_loc>
+      <video:duration>12</video:duration>
+      <video:publication_date>2026-12-19T01:29:31+00:00</video:publication_date>
+    </video:video>
+  </url>
 </urlset>
