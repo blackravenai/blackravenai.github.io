@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One Frame Apart | Can you hear a 33 ms gap? | Circuit Quest</title>
+<meta name="description" content="Which two notes start closest together? Play four pairs by ear or solve it with frame numbers. Free timing puzzle with WAV files and Audacity labels.">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#100e22">
+<link rel="canonical" href="https://www.blackravenai.com/apps/circuit-quest/warm-ups/one-frame/">
+<link rel="alternate" type="application/rss+xml" title="Circuit Quest electronics warm-ups" href="../../challenges.xml">
+<link rel="icon" href="../../assets/icon.png">
+<link rel="stylesheet" href="../journal.css">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.blackravenai.com/apps/circuit-quest/warm-ups/one-frame/">
+<meta property="og:title" content="One Frame Apart | Can you hear the gap?">
+<meta property="og:description" content="Two electronic sounds, four pairs. One pair starts a single video frame apart. Find it by ear or by eye.">
+<meta property="og:image" content="https://www.blackravenai.com/apps/circuit-quest/warm-ups/one-frame/cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Gold and Button waveforms. Can you hear the gap?">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://www.blackravenai.com/apps/circuit-quest/warm-ups/one-frame/cover.png">
+<style>
+body{max-width:650px}header{padding:12px 0}header a{display:flex;align-items:center;min-height:44px}header img{width:130px}
+main{padding-top:16px}h1{font-size:clamp(2rem,8vw,3.5rem);margin-bottom:9px}
+.tag{margin-bottom:4px}.lead{font-size:1.04rem}.high{color:var(--gold)}.low{color:var(--aqua)}
+#board{padding:clamp(12px,3vw,20px)}.pair{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:9px}
+button{padding:9px 11px}button.listen{background:#262a4b;border-color:#8cf3e980;color:var(--aqua);position:relative}
+button.listen.active{background:#8cf3e9;color:#16142d}button.winner{color:#0e172d;background:var(--gold)}
+.options{display:flex;gap:0 16px;flex-wrap:wrap}.options label{display:flex;align-items:center;gap:6px;min-height:44px;cursor:pointer;font-size:.92rem}
+input{width:18px;height:18px;margin:0;accent-color:var(--aqua)}.numbers{grid-column:1/-1;text-align:center;font:1rem/1.45 ui-monospace,monospace}
+#readout{margin:.25rem 0 0;min-height:1.55em}#answer h2{margin-top:1rem}#result{margin-bottom:8px}
+#share{margin-top:14px}.row{gap:.6rem}textarea{width:100%;font:inherit;border:1px solid var(--line);color:var(--ink);background:var(--panel)}
+.stores{display:flex;flex-wrap:wrap;gap:10px}.stores a{flex:1;min-width:124px}.stores img{display:none}
+@media(min-width:650px){.stores a{flex-direction:column;gap:12px}.stores img{display:block;width:164px;height:164px}}
+@media(max-width:370px){.pair button{font-size:.9rem;padding:8px 4px}header img{width:110px}header{font-size:.86rem}}
+</style>
+<script defer src="listen.js"></script>
+</head>
+<body>
+<header><a href="../../"><img src="../../resistor-challenge/circuit-quest-pixel-wordmark.png" width="583" height="163" alt="Circuit Quest"></a><a href="../">More puzzles →</a></header>
+<main><article>
+<span class="tag">One Frame Apart · 30 fps</span>
+<h1>Can you hear the gap?</h1>
+<p class="lead">Listen for a <b class="high">high ping</b> and a <b class="low">low pop</b>. In one pair they start just one video frame apart. Which pair is closest?</p>
+<section class="card halo" id="board" aria-label="Compare the four pairs">
+<div id="pairs"></div>
+<noscript><p>Compare the start frames. A · 225 and 221. B · 42 and 43. C · 189 and 221. D · 126 and 121.</p><details><summary>Check my answer</summary>B. 43 − 42 = 1 frame, about 33 milliseconds.</details></noscript>
+<div id="controls" hidden>
+<div class="options">
+<label><input type="checkbox" id="stretch">Stretch gaps 4×</label>
+<label><input type="checkbox" id="silent">Show frames</label>
+</div>
+<p class="muted" role="status" id="readout">Start with the volume low. Or play silently with frames.</p>
+</div>
+<div id="answer" hidden>
+<h2 tabindex="-1" id="result"></h2>
+<p>The high ping starts at frame <b class="high">42</b>. The low pop follows at <b class="low">43</b>. At 30 frames per second that’s about <strong>33 milliseconds</strong>.</p>
+<p class="muted">From tightest to widest, B is 1 frame, A is 4, D is 5 and C is 32. Try A and D again with the gaps stretched.</p>
+<div class="row"><button id="reset">Pass to a friend</button><a href="../../pocket-jingle/#studio">Make a melody →</a></div>
+</div>
+</section>
+<div id="share" hidden><button id="copy">Copy a challenge</button> <span id="copied" role="status" class="muted"></span>
+<textarea id="message" rows="4" readonly hidden aria-label="Challenge to copy">Can you hear a gap of one video frame? Pick A, B, C or D before you look at the numbers.
+https://www.blackravenai.com/apps/circuit-quest/warm-ups/one-frame/</textarea></div>
+<details><summary>Where did the rhythm come from?</summary>
+<p>We lined up two illustrated electronics puzzles at frame zero. Every time the target turns gold in <a href="../../stop-on-gold/watch/">Stop on Gold</a>, we play a high note. Each review marker in <a href="../../haunted-button/watch/">Who pressed that?</a> gets a low one.</p>
+<p>We paired each gold start with its nearest button marker, then shuffled the four pairs. Two starts can share a marker. These are new sounds for the puzzle. The gaps describe video frames, not a device’s response time.</p>
+</details>
+<details id="club"><summary>Teach this with a waveform</summary>
+<p>Play A through D to the room and take a vote. Stretch the gaps, then vote again. Can the class agree before anyone sees the numbers?</p>
+<p><a href="https://github.com/blackravenai/circuit-quest-breadboard-lab/releases/download/v1.7.0/One-Frame-Apart.zip">Download the listening kit ↓</a> · ZIP, 200 KB. Includes all four clips, an eight-second stereo mix, two label tracks for Audacity, a spreadsheet table and a host key.</p>
+<p>Open <b>marker-mix.wav</b> in Audacity. Import Gold.txt and Button.txt as labels. Zoom in at 1.4 seconds. One frame at 48,000 samples per second spans exactly 1,600 samples.</p>
+</details>
+<section class="card" aria-label="Get Circuit Quest">
+<h2>Now put a blink on the beat.</h2>
+<p>Build a blinking LED in Circuit Quest. Change the timing and watch what happens. No parts needed.</p>
+<div class="stores"><a class="button hot" href="https://apps.apple.com/app/apple-store/id6819515995?pt=128392373&amp;ct=cq_one_frame&amp;mt=8"><img src="ios.png" width="164" height="164" loading="lazy" alt="">App Store ↗</a><a class="button" href="https://play.google.com/store/apps/details?id=com.blackravenai.circuitquest&amp;referrer=utm_source%3Dcircuitquest%26utm_medium%3Dweb%26utm_campaign%3Dcq_one_frame"><img src="play.png" width="164" height="164" loading="lazy" alt="">Google Play ↗</a></div>
+<p class="muted" style="margin:12px 0 0">The listening game is free on this page. The separate mobile app has optional purchases.</p>
+</section>
+</article></main>
+<footer>Made by the Circuit Quest team at BlackRaven AI LLC. No microphone or login needed. <a href="../../">See the app</a></footer>
+</body></html>
