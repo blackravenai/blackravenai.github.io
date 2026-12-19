@@ -42,6 +42,15 @@
 <!-- /Search metadata -->
 <script defer src="coding-visit.js?v=lab3"></script>
 <script defer src="weekly.js?v=1"></script>
+  <style>
+    .clip-picker{margin-top:.75rem;max-width:34rem}
+    .clip-picker summary{cursor:pointer;color:var(--yellow);font-weight:650;min-height:44px;padding:.55rem 0}
+    .clip-picker nav{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));gap:.6rem}
+    .clip-picker nav a{display:grid;align-content:start;gap:.15rem;text-decoration:none;padding:.72rem .85rem;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+    .clip-picker nav a:hover{border-color:var(--yellow)}
+    .clip-picker strong{color:var(--text);font-size:1rem}
+    .clip-picker span{font-size:.9rem;line-height:1.4}
+  </style>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -76,6 +85,22 @@
         </div>
         <p class="availability">Android · iPhone &amp; iPad (iOS 15+) · <a href="#plus">Mission preview &amp; Plus</a> · <a style="white-space:nowrap" href="#kit-guide">For kit makers</a></p>
         <a class="text-link" href="#first-puzzle">Solve a wiring puzzle here →</a>
+        <details class="clip-picker" id="clips">
+          <summary>Saw a clip? Play a challenge</summary>
+          <nav aria-label="Challenges from the videos">
+            <a href="gameplay/two-hits/"><strong>Flipwick</strong><span>Predict the second hit in another fight →</span></a>
+            <a href="circuit-detective/"><strong>Two holes</strong><span>Spot the hidden connection →</span></a>
+            <a href="stop-on-gold/"><strong>Stop on Gold</strong><span>Can you land three in a row? →</span></a>
+            <a href="haunted-button/"><strong>Haunted Button</strong><span>Catch the phantom press →</span></a>
+          </nav>
+        </details>
+        <script>
+          (() => {
+            const showClips = () => { if (location.hash === '#clips') document.getElementById('clips').open = true }
+            showClips()
+            window.addEventListener('hashchange', showClips)
+          })()
+        </script>
       </div>
       <figure class="hero-shot">
         <div class="screen-label"><span class="pixel-dot" aria-hidden="true"></span>YOUR POCKET WORKBENCH</div>

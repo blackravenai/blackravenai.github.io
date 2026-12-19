@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#151025">
+<title>Breadboard flashcards · Which holes connect? | Circuit Quest</title>
+<meta name="description" content="Trace hidden breadboard strips, crossed jumpers and a bypassed resistor. Eight free flashcards with diagrams, worked answers and a downloadable study note.">
+<link rel="canonical" href="https://www.blackravenai.com/apps/circuit-quest/breadboard-basics/flashcards/">
+<link rel="icon" href="../../assets/icon.png">
+<link rel="alternate" type="application/rss+xml" title="Electronics warm-ups" href="../../challenges.xml">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.blackravenai.com/apps/circuit-quest/breadboard-basics/flashcards/">
+<meta property="og:title" content="Two wires cross. Did they connect?">
+<meta property="og:description" content="Start at the ring and follow each wire. Flip a card to see the metal hidden under the board.">
+<meta property="og:image" content="https://www.blackravenai.com/apps/circuit-quest/breadboard-basics/assets/01-empty-breadboard.png">
+<meta property="og:image:alt" content="The labeled terminal strips in the Circuit Quest workbench.">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Quiz",
+  "name": "Breadboard flashcards · Which holes connect?",
+  "inLanguage": "en",
+  "about": {
+    "@type": "Thing",
+    "name": "Solderless breadboard connections"
+  },
+  "hasPart": [
+    {
+      "@type": "Question",
+      "eduQuestionType": "Flashcard",
+      "text": "On a standard split breadboard, which four other holes share the metal strip under e9?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "a9, b9, c9 and d9. One metal clip joins all five holes on the a–e side of number 9."
+      }
+    },
+    {
+      "@type": "Question",
+      "eduQuestionType": "Flashcard",
+      "text": "On an empty split breadboard, how many jumper wires does it take to connect e9 directly to f9?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "One. The groove separates the two strips at number 9. A jumper from e9 to f9 bridges that gap."
+      }
+    },
+    {
+      "@type": "Question",
+      "eduQuestionType": "Flashcard",
+      "text": "A resistor has its legs in e9 and e12. Which four free holes share the strip under its e12 leg?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "a12, b12, c12 and d12. They connect directly to the e12 leg. Reaching e9 requires going through the resistor."
+      }
+    },
+    {
+      "@type": "Question",
+      "eduQuestionType": "Flashcard",
+      "text": "A single jumper connects c9 to h12. Which five holes below the center gap now connect directly to a9?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "f12, g12, h12, i12 and j12. The strip from a9 reaches c9, the jumper leads to h12, and the lower strip joins all five holes at 12."
+      }
+    },
+    {
+      "@type": "Question",
+      "eduQuestionType": "Flashcard",
+      "text": "Two jumpers connect c9 to h10 and f10 to e12. How many five-hole strips now share the electrical node at a9?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Three. Start on the upper strip at 9, cross to the lower strip at 10, then follow the second wire to the upper strip at 12. A node is one set of directly connected points."
+      }
+    },
+    {
+      "@type": "Question",
+      "eduQuestionType": "Flashcard",
+      "text": "Two insulated jumpers cross. One connects c9 to h12 and one connects c12 to h9. Which hole in row a now shares a direct connection with j9?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "a12. Follow j9 to h9, then take the jumper to c12. The wire crossing is insulated, so there is no turn onto the wire leading to c9."
+      }
+    },
+    {
+      "@type": "Question",
+      "eduQuestionType": "Flashcard",
+      "text": "A 220 Ω resistor spans e9 and e12. What is the equivalent resistance between its legs after an ideal jumper connects b9 to b12?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Zero ohms. The jumper puts both resistor legs on the same node. Remove the jumper to make the resistor the only path between these strips."
+      }
+    },
+    {
+      "@type": "Question",
+      "eduQuestionType": "Flashcard",
+      "text": "What is the fewest number of jumpers needed to join a9, e9, f9 and j12 into one node on an empty split breadboard?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Two. The board already joins a9 and e9. Connect e9 to f9 and h9 to j12. One jumper alone can join only two of the three separate strips."
+      }
+    }
+  ]
+}
+</script>
+<style>
+@font-face{font-family:Pixelify;src:url('../../assets/pixelify.woff2') format('woff2');font-display:swap}
+:root{font:17px/1.5 system-ui,sans-serif;background:#151025;color:#f8f6ff;--sun:#ffda72;--mint:#8bf8d6;--dim:#cdc3e3;--line:#4e416e}
+*{box-sizing:border-box}body{margin:0}main,header,footer{width:min(100% - 32px,66rem);margin:auto}
+header,nav,.row{display:flex;gap:.65rem;flex-wrap:wrap;align-items:center}header{justify-content:space-between;padding:1.05rem 0;border-bottom:1px solid var(--line)}
+header img{width:8rem;height:auto;image-rendering:pixelated;display:block}
+h1,h2,p{margin:0}h1{font:600 clamp(2.3rem,5.8vw,4.4rem)/1 Pixelify,monospace;letter-spacing:-.04em;text-wrap:balance}
+h1 span,.num,strong{color:var(--sun)}h2{font-size:1.22rem;line-height:1.27;letter-spacing:-.015em;text-wrap:pretty}
+p{max-width:46rem}.dim,small,footer{color:var(--dim)}.dim,footer{font-size:.91rem}.tag,.num{font:700 .86rem/1.4 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.075em}
+.tag{color:var(--mint)}a{color:var(--mint);text-underline-offset:.2em}a:hover{color:var(--sun)}
+button,summary,.btn{font:inherit;font-weight:650;color:inherit;cursor:pointer;border-radius:.55rem;border:1px solid #776199;background:#342950;padding:.58rem .8rem;min-height:44px;text-decoration:none}
+button:hover,summary:hover,.btn:hover,button[aria-pressed=true]{color:var(--sun);border-color:var(--sun)}a:focus-visible,summary:focus-visible,button:focus-visible,textarea:focus-visible{outline:3px solid var(--sun);outline-offset:4px}
+[hidden]{display:none!important}.intro,.stack,article,.deck{display:grid;gap:1rem;align-content:start}.intro{padding:clamp(1.4rem,4vw,2.8rem) 0 1.3rem}
+.deck{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:1.1rem}.deck article,.finish{min-width:0;background:#211a39;border:1px solid var(--line);border-radius:1rem;padding:clamp(.9rem,2.1vw,1.4rem);scroll-margin:1rem}
+article:target{outline:2px solid var(--sun);outline-offset:3px}
+.row{justify-content:space-between}.row a,.row button{font-size:.88rem}
+figure{margin:0;display:grid;justify-items:center;background:#16112b;padding:.45rem;border-radius:.8rem}
+figure svg{width:min(100%,20rem);height:auto;display:block}
+.reveal{visibility:hidden}article:has(details[open]) .reveal,article.lit .reveal{visibility:visible}
+details p{margin-top:1rem}details[open] summary{color:var(--mint)}
+.answer{color:#e8e4f7}.tools{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem;margin-top:.85rem}
+.mark{font-size:.91rem}.finish{margin-top:1.4rem;display:grid;grid-template-columns:1fr minmax(11rem,35%);gap:1.1rem;align-items:center}
+.finish>img{width:100%;height:auto;border-radius:.7rem}.btn{display:inline-flex;align-items:center;gap:.6rem}.btn img{width:6.1rem;height:auto;image-rendering:pixelated;border-radius:.18rem}
+footer{padding:1.6rem 0 2.5rem}textarea{width:100%;background:#17102a;color:inherit;font:inherit}
+@media(max-width:920px){.finish{grid-template-columns:1fr}.finish>img{max-width:26rem}.btn img{display:none}}
+@media(max-width:740px){.deck{grid-template-columns:minmax(0,1fr)}main,header,footer{max-width:32rem}:root{font-size:16px}figure svg{max-width:18rem}header img{width:7rem}}
+@media print{header,footer,.finish,.intro nav,.study,.tools,summary,.row button,.row a,.dim{display:none!important}:root,body,.deck article,figure{background:transparent!important;color:#171126!important}main{width:100%}.tag,.num,h1 span,strong{color:#171126}.intro{padding:0 0 10pt;gap:.35rem}h1{font-size:19pt}.intro p{font-size:10pt}.deck{display:block}.deck article{display:grid!important;grid-template-columns:1fr 128pt;gap:4pt;margin-bottom:8pt;min-height:131pt;padding:6pt;break-inside:avoid}h2{grid-column:1;font-size:12pt}figure{grid-column:2;grid-row:1/5;padding:0}figure svg{width:125pt}details,.reveal{display:none!important}.deck article:target{outline:0}.deck article:after{content:"Answer  ___________________________________";grid-column:1;font-size:9pt;padding:12pt 0}}
+</style></head>
+<body>
+<header><a href="../../"><img src="../../resistor-challenge/circuit-quest-pixel-wordmark.png" alt="Circuit Quest" width="583" height="163"></a><a href="../">Breadboard basics ↗</a></header>
+<main>
+<section class="intro" aria-labelledby="title">
+<p class="tag">Breadboard flashcards · 8 puzzles</p>
+<h1 id="title">Two wires cross.<br><span>Did they connect?</span></h1>
+<p>Start with the hidden strips or <a href="#card-6">jump to the crossed wires</a>. Predict the answer, then flip the card to see the path.</p>
+<p class="dim">On these unpowered boards, each number has two separate metal strips, a–e and f–j. Jumpers join strips. Gold rings mark holes to trace. Colored wires plug in at their ends. The diagrams leave out power rails.</p>
+<nav aria-label="Study options"><a class="btn" href="Circuit-Quest-Breadboard.md" download>Save study note ↓</a><button id="print" hidden>Print questions</button><a href="#blink">Try it in the app ↓</a></nav>
+<div class="study" hidden><nav><button type="button" id="review" aria-pressed="false">Review marked cards</button><span id="status" role="status"></span></nav></div>
+</section>
+<div class="deck">
+<article id="card-1" aria-labelledby="q1">
+<div class="row"><span class="num">01 · Hidden strip</span><button class="copy" type="button" aria-label="Copy link to card 1" hidden>Copy link</button></div>
+<textarea hidden aria-label="Link to question 1" readonly rows="3"></textarea>
+<h2 id="q1">On a standard split breadboard, which four other holes share the metal strip under e9?</h2>
+<figure><svg role="img" viewBox="0 0 308 260" xmlns="http://www.w3.org/2000/svg" aria-label="On a standard split breadboard, which four other holes share the metal strip under e9?"><rect x="1" y="1" width="306" height="258" rx="15" fill="#19142c"/><path d="M19 135H288" stroke="#0c081c" stroke-width="13" stroke-linecap="round"/><g fill="#e6ddff" font-family="ui-monospace,monospace" font-size="14" text-anchor="middle"><text x="62" y="18">8</text><text x="108" y="18">9</text><text x="154" y="18">10</text><text x="200" y="18">11</text><text x="246" y="18">12</text><text x="24" y="39">a</text><text x="284" y="39">a</text><text x="24" y="59">b</text><text x="284" y="59">b</text><text x="24" y="79">c</text><text x="284" y="79">c</text><text x="24" y="99">d</text><text x="284" y="99">d</text><text x="24" y="119">e</text><text x="284" y="119">e</text><text x="24" y="161">f</text><text x="284" y="161">f</text><text x="24" y="181">g</text><text x="284" y="181">g</text><text x="24" y="201">h</text><text x="284" y="201">h</text><text x="24" y="221">i</text><text x="284" y="221">i</text><text x="24" y="241">j</text><text x="284" y="241">j</text></g><g class="reveal" stroke="#78f2ce" stroke-width="14" stroke-linecap="round"><path d="M108 34v80"/></g><g fill="#08051b" stroke="#8271a8" stroke-width="1.5"><circle cx="62" cy="34" r="4"/><circle cx="108" cy="34" r="4"/><circle cx="154" cy="34" r="4"/><circle cx="200" cy="34" r="4"/><circle cx="246" cy="34" r="4"/><circle cx="62" cy="54" r="4"/><circle cx="108" cy="54" r="4"/><circle cx="154" cy="54" r="4"/><circle cx="200" cy="54" r="4"/><circle cx="246" cy="54" r="4"/><circle cx="62" cy="74" r="4"/><circle cx="108" cy="74" r="4"/><circle cx="154" cy="74" r="4"/><circle cx="200" cy="74" r="4"/><circle cx="246" cy="74" r="4"/><circle cx="62" cy="94" r="4"/><circle cx="108" cy="94" r="4"/><circle cx="154" cy="94" r="4"/><circle cx="200" cy="94" r="4"/><circle cx="246" cy="94" r="4"/><circle cx="62" cy="114" r="4"/><circle cx="108" cy="114" r="4"/><circle cx="154" cy="114" r="4"/><circle cx="200" cy="114" r="4"/><circle cx="246" cy="114" r="4"/><circle cx="62" cy="156" r="4"/><circle cx="108" cy="156" r="4"/><circle cx="154" cy="156" r="4"/><circle cx="200" cy="156" r="4"/><circle cx="246" cy="156" r="4"/><circle cx="62" cy="176" r="4"/><circle cx="108" cy="176" r="4"/><circle cx="154" cy="176" r="4"/><circle cx="200" cy="176" r="4"/><circle cx="246" cy="176" r="4"/><circle cx="62" cy="196" r="4"/><circle cx="108" cy="196" r="4"/><circle cx="154" cy="196" r="4"/><circle cx="200" cy="196" r="4"/><circle cx="246" cy="196" r="4"/><circle cx="62" cy="216" r="4"/><circle cx="108" cy="216" r="4"/><circle cx="154" cy="216" r="4"/><circle cx="200" cy="216" r="4"/><circle cx="246" cy="216" r="4"/><circle cx="62" cy="236" r="4"/><circle cx="108" cy="236" r="4"/><circle cx="154" cy="236" r="4"/><circle cx="200" cy="236" r="4"/><circle cx="246" cy="236" r="4"/></g><g class="reveal"></g><g fill="none" stroke="#ffda72" stroke-width="2.7"><circle cx="108" cy="114" r="8.6"/></g></svg></figure>
+<details><summary>Flip for the answer</summary>
+<p class="answer">a9, b9, c9 and d9. One metal clip joins all five holes on the a–e side of number 9.</p>
+<div class="tools"><button class="mark" type="button" hidden aria-pressed="false">Mark for review</button><a href="#card-2">Next card ↓</a></div>
+</details>
+</article>
+<article id="card-2" aria-labelledby="q2">
+<div class="row"><span class="num">02 · The gap</span><button class="copy" type="button" aria-label="Copy link to card 2" hidden>Copy link</button></div>
+<textarea hidden aria-label="Link to question 2" readonly rows="3"></textarea>
+<h2 id="q2">On an empty split breadboard, how many jumper wires does it take to connect e9 directly to f9?</h2>
+<figure><svg role="img" viewBox="0 0 308 260" xmlns="http://www.w3.org/2000/svg" aria-label="On an empty split breadboard, how many jumper wires does it take to connect e9 directly to f9?"><rect x="1" y="1" width="306" height="258" rx="15" fill="#19142c"/><path d="M19 135H288" stroke="#0c081c" stroke-width="13" stroke-linecap="round"/><g fill="#e6ddff" font-family="ui-monospace,monospace" font-size="14" text-anchor="middle"><text x="62" y="18">8</text><text x="108" y="18">9</text><text x="154" y="18">10</text><text x="200" y="18">11</text><text x="246" y="18">12</text><text x="24" y="39">a</text><text x="284" y="39">a</text><text x="24" y="59">b</text><text x="284" y="59">b</text><text x="24" y="79">c</text><text x="284" y="79">c</text><text x="24" y="99">d</text><text x="284" y="99">d</text><text x="24" y="119">e</text><text x="284" y="119">e</text><text x="24" y="161">f</text><text x="284" y="161">f</text><text x="24" y="181">g</text><text x="284" y="181">g</text><text x="24" y="201">h</text><text x="284" y="201">h</text><text x="24" y="221">i</text><text x="284" y="221">i</text><text x="24" y="241">j</text><text x="284" y="241">j</text></g><g class="reveal" stroke="#78f2ce" stroke-width="14" stroke-linecap="round"><path d="M108 34v80"/><path d="M108 156v80"/></g><g fill="#08051b" stroke="#8271a8" stroke-width="1.5"><circle cx="62" cy="34" r="4"/><circle cx="108" cy="34" r="4"/><circle cx="154" cy="34" r="4"/><circle cx="200" cy="34" r="4"/><circle cx="246" cy="34" r="4"/><circle cx="62" cy="54" r="4"/><circle cx="108" cy="54" r="4"/><circle cx="154" cy="54" r="4"/><circle cx="200" cy="54" r="4"/><circle cx="246" cy="54" r="4"/><circle cx="62" cy="74" r="4"/><circle cx="108" cy="74" r="4"/><circle cx="154" cy="74" r="4"/><circle cx="200" cy="74" r="4"/><circle cx="246" cy="74" r="4"/><circle cx="62" cy="94" r="4"/><circle cx="108" cy="94" r="4"/><circle cx="154" cy="94" r="4"/><circle cx="200" cy="94" r="4"/><circle cx="246" cy="94" r="4"/><circle cx="62" cy="114" r="4"/><circle cx="108" cy="114" r="4"/><circle cx="154" cy="114" r="4"/><circle cx="200" cy="114" r="4"/><circle cx="246" cy="114" r="4"/><circle cx="62" cy="156" r="4"/><circle cx="108" cy="156" r="4"/><circle cx="154" cy="156" r="4"/><circle cx="200" cy="156" r="4"/><circle cx="246" cy="156" r="4"/><circle cx="62" cy="176" r="4"/><circle cx="108" cy="176" r="4"/><circle cx="154" cy="176" r="4"/><circle cx="200" cy="176" r="4"/><circle cx="246" cy="176" r="4"/><circle cx="62" cy="196" r="4"/><circle cx="108" cy="196" r="4"/><circle cx="154" cy="196" r="4"/><circle cx="200" cy="196" r="4"/><circle cx="246" cy="196" r="4"/><circle cx="62" cy="216" r="4"/><circle cx="108" cy="216" r="4"/><circle cx="154" cy="216" r="4"/><circle cx="200" cy="216" r="4"/><circle cx="246" cy="216" r="4"/><circle cx="62" cy="236" r="4"/><circle cx="108" cy="236" r="4"/><circle cx="154" cy="236" r="4"/><circle cx="200" cy="236" r="4"/><circle cx="246" cy="236" r="4"/></g><g class="reveal"><g fill="none" stroke-linejoin="round" stroke-linecap="round"><path stroke="#120f26" stroke-width="11" d="M108 114L108 156"/><path stroke="#ff96af" stroke-width="5" d="M108 114L108 156"/><circle cx="108" cy="114" r="4" stroke="#ff96af" stroke-width="2"/><circle cx="108" cy="156" r="4" stroke="#ff96af" stroke-width="2"/></g></g><g fill="none" stroke="#ffda72" stroke-width="2.7"><circle cx="108" cy="114" r="8.6"/><circle cx="108" cy="156" r="8.6"/></g></svg></figure>
+<details><summary>Flip for the answer</summary>
+<p class="answer">One. The groove separates the two strips at number 9. A jumper from e9 to f9 bridges that gap.</p>
+<div class="tools"><button class="mark" type="button" hidden aria-pressed="false">Mark for review</button><a href="#card-3">Next card ↓</a></div>
+</details>
+</article>
+<article id="card-3" aria-labelledby="q3">
+<div class="row"><span class="num">03 · Two legs</span><button class="copy" type="button" aria-label="Copy link to card 3" hidden>Copy link</button></div>
+<textarea hidden aria-label="Link to question 3" readonly rows="3"></textarea>
+<h2 id="q3">A resistor has its legs in e9 and e12. Which four free holes share the strip under its e12 leg?</h2>
+<figure><svg role="img" viewBox="0 0 308 260" xmlns="http://www.w3.org/2000/svg" aria-label="A resistor has its legs in e9 and e12. Which four free holes share the strip under its e12 leg?"><rect x="1" y="1" width="306" height="258" rx="15" fill="#19142c"/><path d="M19 135H288" stroke="#0c081c" stroke-width="13" stroke-linecap="round"/><g fill="#e6ddff" font-family="ui-monospace,monospace" font-size="14" text-anchor="middle"><text x="62" y="18">8</text><text x="108" y="18">9</text><text x="154" y="18">10</text><text x="200" y="18">11</text><text x="246" y="18">12</text><text x="24" y="39">a</text><text x="284" y="39">a</text><text x="24" y="59">b</text><text x="284" y="59">b</text><text x="24" y="79">c</text><text x="284" y="79">c</text><text x="24" y="99">d</text><text x="284" y="99">d</text><text x="24" y="119">e</text><text x="284" y="119">e</text><text x="24" y="161">f</text><text x="284" y="161">f</text><text x="24" y="181">g</text><text x="284" y="181">g</text><text x="24" y="201">h</text><text x="284" y="201">h</text><text x="24" y="221">i</text><text x="284" y="221">i</text><text x="24" y="241">j</text><text x="284" y="241">j</text></g><g class="reveal" stroke="#78f2ce" stroke-width="14" stroke-linecap="round"><path d="M246 34v80"/></g><g fill="#08051b" stroke="#8271a8" stroke-width="1.5"><circle cx="62" cy="34" r="4"/><circle cx="108" cy="34" r="4"/><circle cx="154" cy="34" r="4"/><circle cx="200" cy="34" r="4"/><circle cx="246" cy="34" r="4"/><circle cx="62" cy="54" r="4"/><circle cx="108" cy="54" r="4"/><circle cx="154" cy="54" r="4"/><circle cx="200" cy="54" r="4"/><circle cx="246" cy="54" r="4"/><circle cx="62" cy="74" r="4"/><circle cx="108" cy="74" r="4"/><circle cx="154" cy="74" r="4"/><circle cx="200" cy="74" r="4"/><circle cx="246" cy="74" r="4"/><circle cx="62" cy="94" r="4"/><circle cx="108" cy="94" r="4"/><circle cx="154" cy="94" r="4"/><circle cx="200" cy="94" r="4"/><circle cx="246" cy="94" r="4"/><circle cx="62" cy="114" r="4"/><circle cx="108" cy="114" r="4"/><circle cx="154" cy="114" r="4"/><circle cx="200" cy="114" r="4"/><circle cx="246" cy="114" r="4"/><circle cx="62" cy="156" r="4"/><circle cx="108" cy="156" r="4"/><circle cx="154" cy="156" r="4"/><circle cx="200" cy="156" r="4"/><circle cx="246" cy="156" r="4"/><circle cx="62" cy="176" r="4"/><circle cx="108" cy="176" r="4"/><circle cx="154" cy="176" r="4"/><circle cx="200" cy="176" r="4"/><circle cx="246" cy="176" r="4"/><circle cx="62" cy="196" r="4"/><circle cx="108" cy="196" r="4"/><circle cx="154" cy="196" r="4"/><circle cx="200" cy="196" r="4"/><circle cx="246" cy="196" r="4"/><circle cx="62" cy="216" r="4"/><circle cx="108" cy="216" r="4"/><circle cx="154" cy="216" r="4"/><circle cx="200" cy="216" r="4"/><circle cx="246" cy="216" r="4"/><circle cx="62" cy="236" r="4"/><circle cx="108" cy="236" r="4"/><circle cx="154" cy="236" r="4"/><circle cx="200" cy="236" r="4"/><circle cx="246" cy="236" r="4"/></g><path d="M108 114v-10h138v10" fill="none" stroke="#d6d1e9" stroke-width="3"/><rect x="147" y="96" width="60" height="16" rx="5" fill="#ffcc91" stroke="#281833" stroke-width="2"/><text x="177" y="109" text-anchor="middle" fill="#1a1131" font-size="13" font-weight="bold">R</text><g class="reveal"></g><g fill="none" stroke="#ffda72" stroke-width="2.7"><circle cx="246" cy="114" r="8.6"/></g></svg></figure>
+<details><summary>Flip for the answer</summary>
+<p class="answer">a12, b12, c12 and d12. They connect directly to the e12 leg. Reaching e9 requires going through the resistor.</p>
+<div class="tools"><button class="mark" type="button" hidden aria-pressed="false">Mark for review</button><a href="#card-4">Next card ↓</a></div>
+</details>
+</article>
+<article id="card-4" aria-labelledby="q4">
+<div class="row"><span class="num">04 · Across the gap</span><button class="copy" type="button" aria-label="Copy link to card 4" hidden>Copy link</button></div>
+<textarea hidden aria-label="Link to question 4" readonly rows="3"></textarea>
+<h2 id="q4">A single jumper connects c9 to h12. Which five holes below the center gap now connect directly to a9?</h2>
+<figure><svg role="img" viewBox="0 0 308 260" xmlns="http://www.w3.org/2000/svg" aria-label="A single jumper connects c9 to h12. Which five holes below the center gap now connect directly to a9?"><rect x="1" y="1" width="306" height="258" rx="15" fill="#19142c"/><path d="M19 135H288" stroke="#0c081c" stroke-width="13" stroke-linecap="round"/><g fill="#e6ddff" font-family="ui-monospace,monospace" font-size="14" text-anchor="middle"><text x="62" y="18">8</text><text x="108" y="18">9</text><text x="154" y="18">10</text><text x="200" y="18">11</text><text x="246" y="18">12</text><text x="24" y="39">a</text><text x="284" y="39">a</text><text x="24" y="59">b</text><text x="284" y="59">b</text><text x="24" y="79">c</text><text x="284" y="79">c</text><text x="24" y="99">d</text><text x="284" y="99">d</text><text x="24" y="119">e</text><text x="284" y="119">e</text><text x="24" y="161">f</text><text x="284" y="161">f</text><text x="24" y="181">g</text><text x="284" y="181">g</text><text x="24" y="201">h</text><text x="284" y="201">h</text><text x="24" y="221">i</text><text x="284" y="221">i</text><text x="24" y="241">j</text><text x="284" y="241">j</text></g><g class="reveal" stroke="#78f2ce" stroke-width="14" stroke-linecap="round"><path d="M108 34v80"/><path d="M246 156v80"/></g><g fill="#08051b" stroke="#8271a8" stroke-width="1.5"><circle cx="62" cy="34" r="4"/><circle cx="108" cy="34" r="4"/><circle cx="154" cy="34" r="4"/><circle cx="200" cy="34" r="4"/><circle cx="246" cy="34" r="4"/><circle cx="62" cy="54" r="4"/><circle cx="108" cy="54" r="4"/><circle cx="154" cy="54" r="4"/><circle cx="200" cy="54" r="4"/><circle cx="246" cy="54" r="4"/><circle cx="62" cy="74" r="4"/><circle cx="108" cy="74" r="4"/><circle cx="154" cy="74" r="4"/><circle cx="200" cy="74" r="4"/><circle cx="246" cy="74" r="4"/><circle cx="62" cy="94" r="4"/><circle cx="108" cy="94" r="4"/><circle cx="154" cy="94" r="4"/><circle cx="200" cy="94" r="4"/><circle cx="246" cy="94" r="4"/><circle cx="62" cy="114" r="4"/><circle cx="108" cy="114" r="4"/><circle cx="154" cy="114" r="4"/><circle cx="200" cy="114" r="4"/><circle cx="246" cy="114" r="4"/><circle cx="62" cy="156" r="4"/><circle cx="108" cy="156" r="4"/><circle cx="154" cy="156" r="4"/><circle cx="200" cy="156" r="4"/><circle cx="246" cy="156" r="4"/><circle cx="62" cy="176" r="4"/><circle cx="108" cy="176" r="4"/><circle cx="154" cy="176" r="4"/><circle cx="200" cy="176" r="4"/><circle cx="246" cy="176" r="4"/><circle cx="62" cy="196" r="4"/><circle cx="108" cy="196" r="4"/><circle cx="154" cy="196" r="4"/><circle cx="200" cy="196" r="4"/><circle cx="246" cy="196" r="4"/><circle cx="62" cy="216" r="4"/><circle cx="108" cy="216" r="4"/><circle cx="154" cy="216" r="4"/><circle cx="200" cy="216" r="4"/><circle cx="246" cy="216" r="4"/><circle cx="62" cy="236" r="4"/><circle cx="108" cy="236" r="4"/><circle cx="154" cy="236" r="4"/><circle cx="200" cy="236" r="4"/><circle cx="246" cy="236" r="4"/></g><g fill="none" stroke-linejoin="round" stroke-linecap="round"><path stroke="#120f26" stroke-width="11" d="M108 74L246 196"/><path stroke="#b193ff" stroke-width="5" d="M108 74L246 196"/><circle cx="108" cy="74" r="4" stroke="#b193ff" stroke-width="2"/><circle cx="246" cy="196" r="4" stroke="#b193ff" stroke-width="2"/></g><g class="reveal"></g><g fill="none" stroke="#ffda72" stroke-width="2.7"><circle cx="108" cy="34" r="8.6"/></g></svg></figure>
+<details><summary>Flip for the answer</summary>
+<p class="answer">f12, g12, h12, i12 and j12. The strip from a9 reaches c9, the jumper leads to h12, and the lower strip joins all five holes at 12.</p>
+<div class="tools"><button class="mark" type="button" hidden aria-pressed="false">Mark for review</button><a href="#card-5">Next card ↓</a></div>
+</details>
+</article>
+<article id="card-5" aria-labelledby="q5">
+<div class="row"><span class="num">05 · Three strips</span><button class="copy" type="button" aria-label="Copy link to card 5" hidden>Copy link</button></div>
+<textarea hidden aria-label="Link to question 5" readonly rows="3"></textarea>
+<h2 id="q5">Two jumpers connect c9 to h10 and f10 to e12. How many five-hole strips now share the electrical node at a9?</h2>
+<figure><svg role="img" viewBox="0 0 308 260" xmlns="http://www.w3.org/2000/svg" aria-label="Two jumpers connect c9 to h10 and f10 to e12. How many five-hole strips now share the electrical node at a9?"><rect x="1" y="1" width="306" height="258" rx="15" fill="#19142c"/><path d="M19 135H288" stroke="#0c081c" stroke-width="13" stroke-linecap="round"/><g fill="#e6ddff" font-family="ui-monospace,monospace" font-size="14" text-anchor="middle"><text x="62" y="18">8</text><text x="108" y="18">9</text><text x="154" y="18">10</text><text x="200" y="18">11</text><text x="246" y="18">12</text><text x="24" y="39">a</text><text x="284" y="39">a</text><text x="24" y="59">b</text><text x="284" y="59">b</text><text x="24" y="79">c</text><text x="284" y="79">c</text><text x="24" y="99">d</text><text x="284" y="99">d</text><text x="24" y="119">e</text><text x="284" y="119">e</text><text x="24" y="161">f</text><text x="284" y="161">f</text><text x="24" y="181">g</text><text x="284" y="181">g</text><text x="24" y="201">h</text><text x="284" y="201">h</text><text x="24" y="221">i</text><text x="284" y="221">i</text><text x="24" y="241">j</text><text x="284" y="241">j</text></g><g class="reveal" stroke="#78f2ce" stroke-width="14" stroke-linecap="round"><path d="M246 34v80"/><path d="M108 34v80"/><path d="M154 156v80"/></g><g fill="#08051b" stroke="#8271a8" stroke-width="1.5"><circle cx="62" cy="34" r="4"/><circle cx="108" cy="34" r="4"/><circle cx="154" cy="34" r="4"/><circle cx="200" cy="34" r="4"/><circle cx="246" cy="34" r="4"/><circle cx="62" cy="54" r="4"/><circle cx="108" cy="54" r="4"/><circle cx="154" cy="54" r="4"/><circle cx="200" cy="54" r="4"/><circle cx="246" cy="54" r="4"/><circle cx="62" cy="74" r="4"/><circle cx="108" cy="74" r="4"/><circle cx="154" cy="74" r="4"/><circle cx="200" cy="74" r="4"/><circle cx="246" cy="74" r="4"/><circle cx="62" cy="94" r="4"/><circle cx="108" cy="94" r="4"/><circle cx="154" cy="94" r="4"/><circle cx="200" cy="94" r="4"/><circle cx="246" cy="94" r="4"/><circle cx="62" cy="114" r="4"/><circle cx="108" cy="114" r="4"/><circle cx="154" cy="114" r="4"/><circle cx="200" cy="114" r="4"/><circle cx="246" cy="114" r="4"/><circle cx="62" cy="156" r="4"/><circle cx="108" cy="156" r="4"/><circle cx="154" cy="156" r="4"/><circle cx="200" cy="156" r="4"/><circle cx="246" cy="156" r="4"/><circle cx="62" cy="176" r="4"/><circle cx="108" cy="176" r="4"/><circle cx="154" cy="176" r="4"/><circle cx="200" cy="176" r="4"/><circle cx="246" cy="176" r="4"/><circle cx="62" cy="196" r="4"/><circle cx="108" cy="196" r="4"/><circle cx="154" cy="196" r="4"/><circle cx="200" cy="196" r="4"/><circle cx="246" cy="196" r="4"/><circle cx="62" cy="216" r="4"/><circle cx="108" cy="216" r="4"/><circle cx="154" cy="216" r="4"/><circle cx="200" cy="216" r="4"/><circle cx="246" cy="216" r="4"/><circle cx="62" cy="236" r="4"/><circle cx="108" cy="236" r="4"/><circle cx="154" cy="236" r="4"/><circle cx="200" cy="236" r="4"/><circle cx="246" cy="236" r="4"/></g><g fill="none" stroke-linejoin="round" stroke-linecap="round"><path stroke="#120f26" stroke-width="11" d="M108 74L154 196"/><path stroke="#b193ff" stroke-width="5" d="M108 74L154 196"/><circle cx="108" cy="74" r="4" stroke="#b193ff" stroke-width="2"/><circle cx="154" cy="196" r="4" stroke="#b193ff" stroke-width="2"/></g><g fill="none" stroke-linejoin="round" stroke-linecap="round"><path stroke="#120f26" stroke-width="11" d="M154 156L246 114"/><path stroke="#ff819e" stroke-width="5" d="M154 156L246 114"/><circle cx="154" cy="156" r="4" stroke="#ff819e" stroke-width="2"/><circle cx="246" cy="114" r="4" stroke="#ff819e" stroke-width="2"/></g><g class="reveal"></g><g fill="none" stroke="#ffda72" stroke-width="2.7"><circle cx="108" cy="34" r="8.6"/></g></svg></figure>
+<details><summary>Flip for the answer</summary>
+<p class="answer">Three. Start on the upper strip at 9, cross to the lower strip at 10, then follow the second wire to the upper strip at 12. A node is one set of directly connected points.</p>
+<div class="tools"><button class="mark" type="button" hidden aria-pressed="false">Mark for review</button><a href="#card-6">Next card ↓</a></div>
+</details>
+</article>
+<article id="card-6" aria-labelledby="q6">
+<div class="row"><span class="num">06 · Crossed wires</span><button class="copy" type="button" aria-label="Copy link to card 6" hidden>Copy link</button></div>
+<textarea hidden aria-label="Link to question 6" readonly rows="3"></textarea>
+<h2 id="q6">Two insulated jumpers cross. One connects c9 to h12 and one connects c12 to h9. Which hole in row a now shares a direct connection with j9?</h2>
+<figure><svg role="img" viewBox="0 0 308 260" xmlns="http://www.w3.org/2000/svg" aria-label="Two insulated jumpers cross. One connects c9 to h12 and one connects c12 to h9. Which hole in row a now shares a direct connection with j9?"><rect x="1" y="1" width="306" height="258" rx="15" fill="#19142c"/><path d="M19 135H288" stroke="#0c081c" stroke-width="13" stroke-linecap="round"/><g fill="#e6ddff" font-family="ui-monospace,monospace" font-size="14" text-anchor="middle"><text x="62" y="18">8</text><text x="108" y="18">9</text><text x="154" y="18">10</text><text x="200" y="18">11</text><text x="246" y="18">12</text><text x="24" y="39">a</text><text x="284" y="39">a</text><text x="24" y="59">b</text><text x="284" y="59">b</text><text x="24" y="79">c</text><text x="284" y="79">c</text><text x="24" y="99">d</text><text x="284" y="99">d</text><text x="24" y="119">e</text><text x="284" y="119">e</text><text x="24" y="161">f</text><text x="284" y="161">f</text><text x="24" y="181">g</text><text x="284" y="181">g</text><text x="24" y="201">h</text><text x="284" y="201">h</text><text x="24" y="221">i</text><text x="284" y="221">i</text><text x="24" y="241">j</text><text x="284" y="241">j</text></g><g class="reveal" stroke="#78f2ce" stroke-width="14" stroke-linecap="round"><path d="M246 34v80"/><path d="M108 156v80"/></g><g fill="#08051b" stroke="#8271a8" stroke-width="1.5"><circle cx="62" cy="34" r="4"/><circle cx="108" cy="34" r="4"/><circle cx="154" cy="34" r="4"/><circle cx="200" cy="34" r="4"/><circle cx="246" cy="34" r="4"/><circle cx="62" cy="54" r="4"/><circle cx="108" cy="54" r="4"/><circle cx="154" cy="54" r="4"/><circle cx="200" cy="54" r="4"/><circle cx="246" cy="54" r="4"/><circle cx="62" cy="74" r="4"/><circle cx="108" cy="74" r="4"/><circle cx="154" cy="74" r="4"/><circle cx="200" cy="74" r="4"/><circle cx="246" cy="74" r="4"/><circle cx="62" cy="94" r="4"/><circle cx="108" cy="94" r="4"/><circle cx="154" cy="94" r="4"/><circle cx="200" cy="94" r="4"/><circle cx="246" cy="94" r="4"/><circle cx="62" cy="114" r="4"/><circle cx="108" cy="114" r="4"/><circle cx="154" cy="114" r="4"/><circle cx="200" cy="114" r="4"/><circle cx="246" cy="114" r="4"/><circle cx="62" cy="156" r="4"/><circle cx="108" cy="156" r="4"/><circle cx="154" cy="156" r="4"/><circle cx="200" cy="156" r="4"/><circle cx="246" cy="156" r="4"/><circle cx="62" cy="176" r="4"/><circle cx="108" cy="176" r="4"/><circle cx="154" cy="176" r="4"/><circle cx="200" cy="176" r="4"/><circle cx="246" cy="176" r="4"/><circle cx="62" cy="196" r="4"/><circle cx="108" cy="196" r="4"/><circle cx="154" cy="196" r="4"/><circle cx="200" cy="196" r="4"/><circle cx="246" cy="196" r="4"/><circle cx="62" cy="216" r="4"/><circle cx="108" cy="216" r="4"/><circle cx="154" cy="216" r="4"/><circle cx="200" cy="216" r="4"/><circle cx="246" cy="216" r="4"/><circle cx="62" cy="236" r="4"/><circle cx="108" cy="236" r="4"/><circle cx="154" cy="236" r="4"/><circle cx="200" cy="236" r="4"/><circle cx="246" cy="236" r="4"/></g><g fill="none" stroke-linejoin="round" stroke-linecap="round"><path stroke="#120f26" stroke-width="11" d="M108 74L246 196"/><path stroke="#b193ff" stroke-width="5" d="M108 74L246 196"/><circle cx="108" cy="74" r="4" stroke="#b193ff" stroke-width="2"/><circle cx="246" cy="196" r="4" stroke="#b193ff" stroke-width="2"/></g><g fill="none" stroke-linejoin="round" stroke-linecap="round"><path stroke="#120f26" stroke-width="11" d="M246 74L108 196"/><path stroke="#ff819e" stroke-width="5" d="M246 74L108 196"/><circle cx="246" cy="74" r="4" stroke="#ff819e" stroke-width="2"/><circle cx="108" cy="196" r="4" stroke="#ff819e" stroke-width="2"/></g><g class="reveal"></g><g fill="none" stroke="#ffda72" stroke-width="2.7"><circle cx="108" cy="236" r="8.6"/></g></svg></figure>
+<details><summary>Flip for the answer</summary>
+<p class="answer">a12. Follow j9 to h9, then take the jumper to c12. The wire crossing is insulated, so there is no turn onto the wire leading to c9.</p>
+<div class="tools"><button class="mark" type="button" hidden aria-pressed="false">Mark for review</button><a href="#card-7">Next card ↓</a></div>
+</details>
+</article>
+<article id="card-7" aria-labelledby="q7">
+<div class="row"><span class="num">07 · The shortcut</span><button class="copy" type="button" aria-label="Copy link to card 7" hidden>Copy link</button></div>
+<textarea hidden aria-label="Link to question 7" readonly rows="3"></textarea>
+<h2 id="q7">A 220 Ω resistor spans e9 and e12. What is the equivalent resistance between its legs after an ideal jumper connects b9 to b12?</h2>
+<figure><svg role="img" viewBox="0 0 308 260" xmlns="http://www.w3.org/2000/svg" aria-label="A 220 Ω resistor spans e9 and e12. What is the equivalent resistance between its legs after an ideal jumper connects b9 to b12?"><rect x="1" y="1" width="306" height="258" rx="15" fill="#19142c"/><path d="M19 135H288" stroke="#0c081c" stroke-width="13" stroke-linecap="round"/><g fill="#e6ddff" font-family="ui-monospace,monospace" font-size="14" text-anchor="middle"><text x="62" y="18">8</text><text x="108" y="18">9</text><text x="154" y="18">10</text><text x="200" y="18">11</text><text x="246" y="18">12</text><text x="24" y="39">a</text><text x="284" y="39">a</text><text x="24" y="59">b</text><text x="284" y="59">b</text><text x="24" y="79">c</text><text x="284" y="79">c</text><text x="24" y="99">d</text><text x="284" y="99">d</text><text x="24" y="119">e</text><text x="284" y="119">e</text><text x="24" y="161">f</text><text x="284" y="161">f</text><text x="24" y="181">g</text><text x="284" y="181">g</text><text x="24" y="201">h</text><text x="284" y="201">h</text><text x="24" y="221">i</text><text x="284" y="221">i</text><text x="24" y="241">j</text><text x="284" y="241">j</text></g><g class="reveal" stroke="#78f2ce" stroke-width="14" stroke-linecap="round"><path d="M246 34v80"/><path d="M108 34v80"/></g><g fill="#08051b" stroke="#8271a8" stroke-width="1.5"><circle cx="62" cy="34" r="4"/><circle cx="108" cy="34" r="4"/><circle cx="154" cy="34" r="4"/><circle cx="200" cy="34" r="4"/><circle cx="246" cy="34" r="4"/><circle cx="62" cy="54" r="4"/><circle cx="108" cy="54" r="4"/><circle cx="154" cy="54" r="4"/><circle cx="200" cy="54" r="4"/><circle cx="246" cy="54" r="4"/><circle cx="62" cy="74" r="4"/><circle cx="108" cy="74" r="4"/><circle cx="154" cy="74" r="4"/><circle cx="200" cy="74" r="4"/><circle cx="246" cy="74" r="4"/><circle cx="62" cy="94" r="4"/><circle cx="108" cy="94" r="4"/><circle cx="154" cy="94" r="4"/><circle cx="200" cy="94" r="4"/><circle cx="246" cy="94" r="4"/><circle cx="62" cy="114" r="4"/><circle cx="108" cy="114" r="4"/><circle cx="154" cy="114" r="4"/><circle cx="200" cy="114" r="4"/><circle cx="246" cy="114" r="4"/><circle cx="62" cy="156" r="4"/><circle cx="108" cy="156" r="4"/><circle cx="154" cy="156" r="4"/><circle cx="200" cy="156" r="4"/><circle cx="246" cy="156" r="4"/><circle cx="62" cy="176" r="4"/><circle cx="108" cy="176" r="4"/><circle cx="154" cy="176" r="4"/><circle cx="200" cy="176" r="4"/><circle cx="246" cy="176" r="4"/><circle cx="62" cy="196" r="4"/><circle cx="108" cy="196" r="4"/><circle cx="154" cy="196" r="4"/><circle cx="200" cy="196" r="4"/><circle cx="246" cy="196" r="4"/><circle cx="62" cy="216" r="4"/><circle cx="108" cy="216" r="4"/><circle cx="154" cy="216" r="4"/><circle cx="200" cy="216" r="4"/><circle cx="246" cy="216" r="4"/><circle cx="62" cy="236" r="4"/><circle cx="108" cy="236" r="4"/><circle cx="154" cy="236" r="4"/><circle cx="200" cy="236" r="4"/><circle cx="246" cy="236" r="4"/></g><path d="M108 114v-10h138v10" fill="none" stroke="#d6d1e9" stroke-width="3"/><rect x="147" y="96" width="60" height="16" rx="5" fill="#ffcc91" stroke="#281833" stroke-width="2"/><text x="177" y="109" text-anchor="middle" fill="#1a1131" font-size="13" font-weight="bold">R</text><g fill="none" stroke-linejoin="round" stroke-linecap="round"><path stroke="#120f26" stroke-width="11" d="M108 54v-10H246v10"/><path stroke="#b193ff" stroke-width="5" d="M108 54v-10H246v10"/><circle cx="108" cy="54" r="4" stroke="#b193ff" stroke-width="2"/><circle cx="246" cy="54" r="4" stroke="#b193ff" stroke-width="2"/></g><g class="reveal"></g><g fill="none" stroke="#ffda72" stroke-width="2.7"><circle cx="108" cy="114" r="8.6"/><circle cx="246" cy="114" r="8.6"/></g></svg></figure>
+<details><summary>Flip for the answer</summary>
+<p class="answer">Zero ohms. The jumper puts both resistor legs on the same node. Remove the jumper to make the resistor the only path between these strips.</p>
+<div class="tools"><button class="mark" type="button" hidden aria-pressed="false">Mark for review</button><a href="#card-8">Next card ↓</a></div>
+</details>
+</article>
+<article id="card-8" aria-labelledby="q8">
+<div class="row"><span class="num">08 · Fewest wires</span><button class="copy" type="button" aria-label="Copy link to card 8" hidden>Copy link</button></div>
+<textarea hidden aria-label="Link to question 8" readonly rows="3"></textarea>
+<h2 id="q8">What is the fewest number of jumpers needed to join a9, e9, f9 and j12 into one node on an empty split breadboard?</h2>
+<figure><svg role="img" viewBox="0 0 308 260" xmlns="http://www.w3.org/2000/svg" aria-label="What is the fewest number of jumpers needed to join a9, e9, f9 and j12 into one node on an empty split breadboard?"><rect x="1" y="1" width="306" height="258" rx="15" fill="#19142c"/><path d="M19 135H288" stroke="#0c081c" stroke-width="13" stroke-linecap="round"/><g fill="#e6ddff" font-family="ui-monospace,monospace" font-size="14" text-anchor="middle"><text x="62" y="18">8</text><text x="108" y="18">9</text><text x="154" y="18">10</text><text x="200" y="18">11</text><text x="246" y="18">12</text><text x="24" y="39">a</text><text x="284" y="39">a</text><text x="24" y="59">b</text><text x="284" y="59">b</text><text x="24" y="79">c</text><text x="284" y="79">c</text><text x="24" y="99">d</text><text x="284" y="99">d</text><text x="24" y="119">e</text><text x="284" y="119">e</text><text x="24" y="161">f</text><text x="284" y="161">f</text><text x="24" y="181">g</text><text x="284" y="181">g</text><text x="24" y="201">h</text><text x="284" y="201">h</text><text x="24" y="221">i</text><text x="284" y="221">i</text><text x="24" y="241">j</text><text x="284" y="241">j</text></g><g class="reveal" stroke="#78f2ce" stroke-width="14" stroke-linecap="round"><path d="M108 34v80"/><path d="M246 156v80"/><path d="M108 156v80"/></g><g fill="#08051b" stroke="#8271a8" stroke-width="1.5"><circle cx="62" cy="34" r="4"/><circle cx="108" cy="34" r="4"/><circle cx="154" cy="34" r="4"/><circle cx="200" cy="34" r="4"/><circle cx="246" cy="34" r="4"/><circle cx="62" cy="54" r="4"/><circle cx="108" cy="54" r="4"/><circle cx="154" cy="54" r="4"/><circle cx="200" cy="54" r="4"/><circle cx="246" cy="54" r="4"/><circle cx="62" cy="74" r="4"/><circle cx="108" cy="74" r="4"/><circle cx="154" cy="74" r="4"/><circle cx="200" cy="74" r="4"/><circle cx="246" cy="74" r="4"/><circle cx="62" cy="94" r="4"/><circle cx="108" cy="94" r="4"/><circle cx="154" cy="94" r="4"/><circle cx="200" cy="94" r="4"/><circle cx="246" cy="94" r="4"/><circle cx="62" cy="114" r="4"/><circle cx="108" cy="114" r="4"/><circle cx="154" cy="114" r="4"/><circle cx="200" cy="114" r="4"/><circle cx="246" cy="114" r="4"/><circle cx="62" cy="156" r="4"/><circle cx="108" cy="156" r="4"/><circle cx="154" cy="156" r="4"/><circle cx="200" cy="156" r="4"/><circle cx="246" cy="156" r="4"/><circle cx="62" cy="176" r="4"/><circle cx="108" cy="176" r="4"/><circle cx="154" cy="176" r="4"/><circle cx="200" cy="176" r="4"/><circle cx="246" cy="176" r="4"/><circle cx="62" cy="196" r="4"/><circle cx="108" cy="196" r="4"/><circle cx="154" cy="196" r="4"/><circle cx="200" cy="196" r="4"/><circle cx="246" cy="196" r="4"/><circle cx="62" cy="216" r="4"/><circle cx="108" cy="216" r="4"/><circle cx="154" cy="216" r="4"/><circle cx="200" cy="216" r="4"/><circle cx="246" cy="216" r="4"/><circle cx="62" cy="236" r="4"/><circle cx="108" cy="236" r="4"/><circle cx="154" cy="236" r="4"/><circle cx="200" cy="236" r="4"/><circle cx="246" cy="236" r="4"/></g><g class="reveal"><g fill="none" stroke-linejoin="round" stroke-linecap="round"><path stroke="#120f26" stroke-width="11" d="M108 114L108 156"/><path stroke="#ff96af" stroke-width="5" d="M108 114L108 156"/><circle cx="108" cy="114" r="4" stroke="#ff96af" stroke-width="2"/><circle cx="108" cy="156" r="4" stroke="#ff96af" stroke-width="2"/></g><g fill="none" stroke-linejoin="round" stroke-linecap="round"><path stroke="#120f26" stroke-width="11" d="M108 196L246 236"/><path stroke="#ff96af" stroke-width="5" d="M108 196L246 236"/><circle cx="108" cy="196" r="4" stroke="#ff96af" stroke-width="2"/><circle cx="246" cy="236" r="4" stroke="#ff96af" stroke-width="2"/></g></g><g fill="none" stroke="#ffda72" stroke-width="2.7"><circle cx="108" cy="34" r="8.6"/><circle cx="108" cy="114" r="8.6"/><circle cx="108" cy="156" r="8.6"/><circle cx="246" cy="236" r="8.6"/></g></svg></figure>
+<details><summary>Flip for the answer</summary>
+<p class="answer">Two. The board already joins a9 and e9. Connect e9 to f9 and h9 to j12. One jumper alone can join only two of the three separate strips.</p>
+<div class="tools"><button class="mark" type="button" hidden aria-pressed="false">Mark for review</button><a href="#blink">See the build ↓</a></div>
+</details>
+</article>
+</div>
+<section class="finish" id="blink">
+<div class="stack">
+<p class="tag">From the cards to the workbench</p>
+<h2>Find e9 and e12 in a working light.</h2>
+<p>Open Circuit Quest. At the end of setup, choose <strong>Or build your first light</strong>. In Blink, tap <strong>Board → Ready to build</strong>. Find the 220 Ω resistor in step 3 and trace its two strips.</p>
+<nav aria-label="Download Circuit Quest"><a href="https://apps.apple.com/app/apple-store/id6819515995?pt=128392373&amp;ct=cq_breadboard_lesson&amp;mt=8" class="btn"><img src="../assets/blink-ios.png" alt="" width="196" height="196" loading="lazy">App Store ↗</a><a href="https://play.google.com/store/apps/details?id=com.blackravenai.circuitquest&amp;referrer=utm_source%3Dcircuitquest%26utm_medium%3Dweb%26utm_campaign%3Dcq_breadboard_lesson" class="btn"><img src="../assets/blink-play.png" alt="" width="196" height="196" loading="lazy">Google Play ↗</a></nav>
+<p class="dim">Blink is free. The app offers optional Plus missions. Prefer the browser? <a href="../#blink">Watch the build and predict the next hole.</a></p>
+</div>
+<img loading="lazy" src="../assets/03-resistor-strips-closeup.png" width="650" height="470" alt="Two separate strips connect to the resistor in Circuit Quest’s Blink guide.">
+</section>
+</main>
+<footer class="stack">
+<p>Made by BlackRaven AI, creators of Circuit Quest. The boards are teaching diagrams. The Blink image is an app screenshot. See <a href="https://learn.adafruit.com/breadboards-for-beginners/breadboards">Adafruit’s guide to breadboard strips</a> for a look inside.</p>
+<p>The study note is a Markdown file. If you use <a href="https://github.com/st3v3nmw/obsidian-spaced-repetition">Spaced Repetition in Obsidian</a> with the default tag and separator, save the file in your vault and check the CircuitQuest deck. Marks on this page clear when you reload.</p>
+</footer>
+<script>
+(() => {
+ const cards=Array.from(document.querySelectorAll('.deck article')),by=id=>document.getElementById(id)
+ const review=by('review'),marked=new Set()
+ let reviewing=false
+ function update(){
+  if(!marked.size) reviewing=false
+  for(const [idx,c] of cards.entries()){
+   c.hidden=reviewing&&!marked.has(c)
+   const next=cards.slice(idx+1).find(card=>!reviewing||marked.has(card))
+   const a=c.querySelector('.tools a')
+   a.href=next?'#'+next.id:'#blink'
+   a.textContent=next?'Next card ↓':'See the build ↓'
+  }
+  review.disabled=!marked.size;review.setAttribute('aria-pressed',String(reviewing))
+  review.textContent=reviewing?'Show all eight':'Review marked cards'
+  by('status').textContent=marked.size?marked.size+' marked for review':'Flip a card to mark it for review.'
+ }
+ review.onclick=()=>{
+  reviewing=!reviewing
+  if(reviewing)for(const c of marked)c.querySelector('details').open=false
+  update()
+ }
+ by('print').hidden=false;by('print').onclick=()=>window.print()
+ document.querySelector('.study').hidden=false
+ for(const c of cards){
+  const fold=c.querySelector('details'),mark=c.querySelector('.mark'),copy=c.querySelector('.copy'),field=c.querySelector('textarea')
+  fold.addEventListener('toggle',()=>{c.classList.toggle('lit',fold.open);fold.querySelector('summary').textContent=fold.open?'Hide answer':'Flip for the answer'})
+  mark.hidden=copy.hidden=false
+  mark.onclick=()=>{
+   if(marked.has(c))marked.delete(c);else marked.add(c)
+   mark.setAttribute('aria-pressed',String(marked.has(c)))
+   mark.textContent=marked.has(c)?'Marked ✓':'Mark for review'
+   const hidden=reviewing&&!marked.has(c);update()
+   if(hidden&&reviewing)review.focus()
+  }
+  copy.onclick=async()=>{
+   const link=document.querySelector('link[rel=canonical]').href+'#'+c.id
+   try{await navigator.clipboard.writeText(link);copy.textContent='Link copied';field.hidden=true}
+   catch{field.value=link;field.hidden=false;field.select();copy.textContent='Select link'}
+  }
+ }
+ function restore(){
+  const id=location.hash.slice(1), target=cards.find(c=>c.id===id)
+  if(target&&target.hidden){reviewing=false;update();target.scrollIntoView()}
+ }
+ window.addEventListener('hashchange',restore)
+ document.querySelector('a[href="#card-6"]').onclick=()=>{reviewing=false;update()}
+ update()
+})()
+</script></body></html>
