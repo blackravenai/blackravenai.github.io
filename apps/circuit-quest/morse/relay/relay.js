@@ -254,6 +254,7 @@
     }
   };
   function start(focus) {
+    get("outcome").dispatchEvent(new Event("relayreset"));
     clearProject();
     get("listen").pause();
     const match=/^#led=([0-9]{3})$/.exec(location.hash);
@@ -348,6 +349,9 @@
       write("copyRound",personal?"Copy puzzle link":"Copy score without answers");
       write("intro","Make this two-letter pattern blink on a virtual breadboard. No parts needed.");
       showProject(text,false);
+      if (!personal) get("outcome").dispatchEvent(new CustomEvent("relayscore", {
+        detail:{day:stamp, marks:answers.slice()}
+      }));
     }
     get("verdict").focus();
   }

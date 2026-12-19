@@ -1,0 +1,17 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//BlackRaven AI LLC//Circuit Quest//EN
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:cq-mission-20270111@blackravenai.com
+DTSTAMP:20261219T023310Z
+DTSTART;VALUE=DATE:20270111
+DTEND;VALUE=DATE:20270112
+TRANSP:TRANSPARENT
+SUMMARY:Circuit Quest - Secret Knock Club
+DESCRIPTION:Three knocks. Two gaps. Which rhythm opens the door?\nIn Circui
+ t Quest 1.2.0 open Hub > Missions. Check Free this week in your app to con
+ firm the featured build.
+URL:https://www.blackravenai.com/apps/circuit-quest/#plus
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,17 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//BlackRaven AI LLC//Circuit Quest//EN
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:cq-mission-20261221@blackravenai.com
+DTSTAMP:20261219T023310Z
+DTSTART;VALUE=DATE:20261221
+DTEND;VALUE=DATE:20261222
+TRANSP:TRANSPARENT
+SUMMARY:Circuit Quest - Line-Following Robot
+DESCRIPTION:Only the left sensor sees the line. Which motor runs?\nIn Circu
+ it Quest 1.2.0 open Hub > Missions. Check Free this week in your app to co
+ nfirm the featured build.
+URL:https://www.blackravenai.com/apps/circuit-quest/#plus
+END:VEVENT
+END:VCALENDAR

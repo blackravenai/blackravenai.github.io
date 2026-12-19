@@ -22,7 +22,8 @@
 <meta name="twitter:image" content="https://www.blackravenai.com/apps/circuit-quest/morse/relay/radio.png">
 <link rel="stylesheet" href="../morse.css?v=card1">
 <link rel="stylesheet" href="relay.css?v=2a6116bf2">
-<script defer src="relay.js?v=c41deb1d1"></script>
+<script defer src="story.js?v=a65e56f35"></script>
+<script defer src="relay.js?v=ab8033e65"></script>
 </head>
 <body>
 <header>
@@ -59,6 +60,11 @@
     <div id="outcome" hidden>
       <h2 id="total" tabindex="-1"></h2>
       <p id="summary"></p>
+      <div class="bar" id="dailyCard" hidden>
+        <button id="shareCard" type="button" hidden>Share score card</button>
+        <a id="saveCard" hidden>Save score card · PNG</a>
+      </div>
+      <p class="hint" id="cardStatus" role="status"></p>
       <a id="sendReply" href="#reply">Send two letters back ↓</a>
       <a id="today" href="./" hidden>Play the daily puzzle →</a>
     </div>

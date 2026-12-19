@@ -488,6 +488,7 @@ if(embedded){
 function arcadeLabel(){
   // Only the two URLs supplied by the host kit use this pooled label.
   if(location.search==="?via=host" || location.search==="?via=host&pace=steady")return "cq_gold_host";
+  if(!document.referrer && location.search==="?utm_source=just1more.games&utm_medium=referral")return "cq_gold_j1m";
   if(!document.referrer && location.search==="?utm_source=yokily.com")return "cq_gold_yokily";
   if(!document.referrer && (
     location.search==="?utm_source=arcadeindex&utm_medium=referral&utm_campaign=game_na58ko&utm_content=play_external" ||
@@ -496,6 +497,7 @@ function arcadeLabel(){
   try {
     const origin=new URL(document.referrer).origin;
     // SlowDen links to the game in a new tab as well as embedding it.
+    if(origin==="https://just1more.games")return "cq_gold_j1m";
     if(origin==="https://slowden.com")return "cq_gold_slowden";
     if(origin==="https://arcadeindex.io")return "cq_gold_arcade";
     if(origin==="https://yokily.com")return "cq_gold_yokily";
