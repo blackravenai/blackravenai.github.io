@@ -2,13 +2,21 @@
 <rss xmlns:atom="http://www.w3.org/2005/Atom" version="2.0">
   <channel>
     <title>Circuit Quest | Electronics warm-ups</title>
-    <link>https://www.blackravenai.com/apps/circuit-quest/#warmups</link>
+    <link>https://www.blackravenai.com/apps/circuit-quest/warm-ups/</link>
     <description>Short electronics puzzles for maker clubs, classrooms and curious beginners. Predict a result, test it in your browser and compare notes. No hardware needed. Made by BlackRaven AI LLC.</description>
     <language>en-us</language>
     <copyright>BlackRaven AI LLC</copyright>
-    <lastBuildDate>Sat, 19 Dec 2026 06:38:31 GMT</lastBuildDate>
+    <lastBuildDate>Sat, 19 Dec 2026 10:41:25 GMT</lastBuildDate>
     <atom:link rel="self" type="application/rss+xml" href="https://www.blackravenai.com/apps/circuit-quest/challenges.xml"/>
     <atom:link rel="hub" href="https://pubsubhubbub.appspot.com/"/>
+    <item>
+      <title>Four motors. Does each get 5% or 20%?</title>
+      <link>https://www.blackravenai.com/apps/circuit-quest/warm-ups/four-motors/</link>
+      <guid isPermaLink="true">https://www.blackravenai.com/apps/circuit-quest/warm-ups/four-motors/</guid>
+      <pubDate>Sat, 19 Dec 2026 10:41:25 GMT</pubDate>
+      <category>Robotics</category>
+      <description><![CDATA[<p>One motor controller receives a 20% command. Slide the selector to the right and turn TEST back on. With all four active, will each read 5%, 20% or 80%?</p><p>Vote before you play the <a href="https://www.blackravenai.com/apps/circuit-quest/warm-ups/four-motors/">three short recordings</a> from a virtual, prop-free bench. Then nudge the reading from 511 to 512. Can you explain why a whole new channel switches on?</p><p>The exercise runs in a browser without an app, account or hardware. Made by Circuit Quest at BlackRaven AI.</p>]]></description>
+    </item>
     <item>
       <title>One tap, three points. Which bug did it?</title>
       <link>https://www.blackravenai.com/apps/circuit-quest/bug-match/bug-swap.html</link>
