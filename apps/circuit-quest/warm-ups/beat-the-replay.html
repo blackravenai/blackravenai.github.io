@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Beat the Replay | A motor and LED quiz from Circuit Quest</title>
+<meta name="description" content="Predict four motor commands and wire an LED attack. Lock in eight answers before two short Circuit Quest clips reveal what happened. Play solo or in a room.">
+<meta name="theme-color" content="#100e21">
+<link rel="canonical" href="https://www.blackravenai.com/apps/circuit-quest/warm-ups/beat-the-replay.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Circuit Quest">
+<meta property="og:url" content="https://www.blackravenai.com/apps/circuit-quest/warm-ups/beat-the-replay.html">
+<meta property="og:title" content="Beat the Replay | Circuit Quest">
+<meta property="og:description" content="Predict the motor readouts and charge the attack. Two video rounds for your phone or projector.">
+<meta property="og:image" content="https://www.blackravenai.com/assets/social/circuit-quest.png">
+<meta property="og:image:alt" content="Circuit Quest electronics workbench">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" type="application/rss+xml" title="Circuit Quest electronics warm-ups" href="../challenges.xml">
+<style>
+:root{color-scheme:dark;--bg:#100e21;--panel:#1c1832;--line:#474066;--ink:#f4f2ff;--dim:#c6c0dc;--hot:#ffdb77;--mint:#8af2cd;--pink:#ffadab;font:500 17px/1.46 system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top right,#251942,transparent 66%);min-height:100vh}header,main,footer{width:min(100% - 34px,880px);margin:auto}
+header,nav,.row,footer{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+header{padding:20px 0;border-bottom:1px solid var(--line)}header img{width:135px;height:auto}button,a{font:inherit;color:var(--mint);touch-action:manipulation}button{cursor:pointer;font-weight:740;background:#292144;min-height:48px;border:1px solid #65588e;border-radius:12px;padding:12px 17px}
+button:hover{background:#40345d}a:focus-visible,summary:focus-visible,button:focus-visible{outline:3px solid #8ed7fc;outline-offset:4px}button:disabled{cursor:default;opacity:.45}.tiny{font-size:.9rem;border-color:transparent;background:none;padding:5px 10px}
+h1,h2,p{margin:0 0 16px}h1,h2{line-height:1.1;letter-spacing:-.034em;text-wrap:balance}h1{font-size:clamp(2.9rem,9.6vw,5.8rem);margin:14px 0 20px}h2{font-size:clamp(1.5rem,4.4vw,2.55rem)}:focus:not(:focus-visible),h1:focus,h2:focus{outline:none}
+strong,.gold{color:var(--hot)}.kicker,.letter,small,.dots,.number{font:bold .84rem/1.3 ui-monospace,monospace;color:var(--mint);letter-spacing:.06em}.kicker{margin-bottom:16px;text-transform:uppercase}
+main{padding:clamp(22px,4.4vw,52px) 0 30px}.lead{font-size:clamp(1.05rem,2.7vw,1.34rem);color:var(--dim);max-width:42em}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin:20px 0}.mode{padding:20px;border-radius:16px;background:var(--panel);border:1px solid var(--line);text-align:left;color:var(--ink)}.mode span{font-weight:750;display:block;font-size:1.24rem;line-height:1.18;margin:10px 0}.mode small{font-size:.8rem}.mode p{font-size:.95rem;font-weight:500;color:var(--dim);margin:0}
+.start{background:var(--hot);color:#211728;border-color:#ffeeac;box-shadow:0 4px 0 #ae7436}.start:not(:disabled):hover{background:#ffedac}.note,footer,summary{font-size:.94rem;color:var(--dim)}summary{cursor:pointer;font-weight:700;color:var(--mint);padding:8px 0}details{margin-top:20px}details p{max-width:46em}
+.pick{display:flex;align-items:center;gap:12px;text-align:left;min-height:82px;color:var(--ink);font-size:1.1rem}
+.letter{font-size:1.03rem;border:1px solid var(--line);border-radius:8px;background:#151127;color:var(--hot);padding:7px 11px}
+.pick[aria-pressed=true]{background:#243d42;border:2px solid var(--mint);padding:11px 16px}.pick[aria-pressed=true] .letter{background:var(--mint);color:#152124}
+.dots{display:flex;gap:7px;margin:0 0 22px}.dots i{height:7px;border-radius:2px;flex:1;background:#44395e}.dots .past{background:var(--mint)}.dots .here{background:var(--hot)}
+.check{display:grid;grid-template-columns:minmax(180px,32%) 1fr;gap:24px;align-items:start}video{background:#080811;display:block;width:100%;height:auto;max-height:65vh;border-radius:10px}article{padding:16px;background:var(--panel);border:1px solid var(--line);border-radius:11px;margin-bottom:13px}article p{margin:7px 0;font-size:.98rem}article p:last-child{margin-bottom:0;color:var(--dim)}.miss{color:var(--pink)}.pass{color:var(--mint)}.guide{margin-bottom:22px}
+footer{border-top:1px solid var(--line);padding:20px 0 32px;font-size:.85rem}footer a{padding:10px 0}[hidden]{display:none!important}
+@media(max-width:650px){.grid,.check{grid-template-columns:1fr;gap:10px}.pick{min-height:52px;padding:10px 13px;font-size:1rem}.pick[aria-pressed=true]{padding:9px 12px}.letter{padding:4px 8px}.mode{padding:15px}.mode span{margin:5px 0}video{width:min(100%,245px);margin:auto}header{padding:12px 0}header img{width:112px}.check{gap:16px}nav .start{width:100%}h1{font-size:clamp(2.55rem,12vw,4.2rem)}}
+</style>
+</head>
+<body>
+<header><img src="../resistor-challenge/circuit-quest-pixel-wordmark.png" width="583" height="163" alt="Circuit Quest"><button class="tiny" id="again" hidden>Restart quiz</button></header>
+<main id="app"><h1>Beat the <span class="gold">Replay</span></h1>
+<p>Predict what happens on a four-motor test bench and in an LED battle. Eight questions, two clips and no timer.</p>
+<noscript><p>This quiz needs JavaScript. Here are the two rounds with their answers folded away.</p><details><summary>The dial is far left and TEST is on. Which motor controller gets the 20% command?</summary><p>Only ESC1 · At the far left, the dial selects only the first channel, so ESC2 through ESC4 stay at zero.</p></details><details><summary>Turn the dial all the way right. With TEST on, what command does each of the four controllers get?</summary><p>20% each · The dial selects how many controllers get the same 20% command, so there is nothing to divide by four.</p></details><details><summary>The dial still selects all four motors. You switch TEST off. What happens to the four commands?</summary><p>All drop to 0% · The dial keeps the selection, but switching TEST off sends zero to every controller.</p></details><details><summary>All four controller rows read 20%. What does that prove?</summary><p>The commands match · The display shows the signals sent to the controllers, so you still need measurements to compare speed, power or current.</p></details><details><summary>A 5 V supply drives a yellow LED and a resistor in series. The LED drops 2.1 V. What is left across the resistor?</summary><p>2.9 V · Subtract the LED’s 2.1 V drop from the 5 V supply to get 2.9 V across the resistor.</p></details><details><summary>Bug Hunt needs 5–8 mA. With 2.9 V across the resistor, which value lands the hit?</summary><p>390 Ω · Divide 2.9 V by 390 Ω and multiply by 1,000 to get about 7.4 mA, inside the target range.</p></details><details><summary>The resistor connects to the positive supply. Which leg of the virtual LED should face the resistor?</summary><p>Long leg (+) · The long leg is the anode and belongs on the positive side of this circuit.</p></details><details><summary>The LED’s long leg connects through a resistor to 5 V. Where does the short leg go to complete the loop?</summary><p>GND (0 V) · GND provides the return path to the supply, letting current flow through the resistor and LED.</p></details></noscript></main>
+<footer><span>Made by Circuit Quest · BlackRaven AI LLC</span><a href="./">More puzzles</a><a href="https://github.com/blackravenai/circuit-quest-breadboard-lab/releases/tag/v1.12.0">Offline quiz &amp; spreadsheet ↗</a></footer>
+<script>
+'use strict';
+const bank=[
+  {
+    "q": "The dial is far left and TEST is on. Which motor controller gets the 20% command?",
+    "answers": [
+      "All four",
+      "Only ESC1",
+      "Only ESC4",
+      "None"
+    ],
+    "correct": 2,
+    "seconds": 20,
+    "why": "At the far left, the dial selects only the first channel, so ESC2 through ESC4 stay at zero."
+  },
+  {
+    "q": "Turn the dial all the way right. With TEST on, what command does each of the four controllers get?",
+    "answers": [
+      "5% each",
+      "10% each",
+      "80% each",
+      "20% each"
+    ],
+    "correct": 4,
+    "seconds": 20,
+    "why": "The dial selects how many controllers get the same 20% command, so there is nothing to divide by four."
+  },
+  {
+    "q": "The dial still selects all four motors. You switch TEST off. What happens to the four commands?",
+    "answers": [
+      "All drop to 0%",
+      "All stay at 20%",
+      "Only ESC1 stays at 20%",
+      "All drop to 5%"
+    ],
+    "correct": 1,
+    "seconds": 20,
+    "why": "The dial keeps the selection, but switching TEST off sends zero to every controller."
+  },
+  {
+    "q": "All four controller rows read 20%. What does that prove?",
+    "answers": [
+      "The motors spin at equal speeds",
+      "The motors use equal power",
+      "The commands match",
+      "The motors draw equal current"
+    ],
+    "correct": 3,
+    "seconds": 20,
+    "why": "The display shows the signals sent to the controllers, so you still need measurements to compare speed, power or current."
+  },
+  {
+    "q": "A 5 V supply drives a yellow LED and a resistor in series. The LED drops 2.1 V. What is left across the resistor?",
+    "answers": [
+      "7.1 V",
+      "2.1 V",
+      "2.9 V",
+      "5 V"
+    ],
+    "correct": 3,
+    "seconds": 30,
+    "why": "Subtract the LED’s 2.1 V drop from the 5 V supply to get 2.9 V across the resistor."
+  },
+  {
+    "q": "Bug Hunt needs 5–8 mA. With 2.9 V across the resistor, which value lands the hit?",
+    "answers": [
+      "390 Ω",
+      "220 Ω",
+      "1 kΩ",
+      "82 Ω"
+    ],
+    "correct": 1,
+    "seconds": 60,
+    "why": "Divide 2.9 V by 390 Ω and multiply by 1,000 to get about 7.4 mA, inside the target range."
+  },
+  {
+    "q": "The resistor connects to the positive supply. Which leg of the virtual LED should face the resistor?",
+    "answers": [
+      "Short leg (−)",
+      "Either leg",
+      "Both legs",
+      "Long leg (+)"
+    ],
+    "correct": 4,
+    "seconds": 20,
+    "why": "The long leg is the anode and belongs on the positive side of this circuit."
+  },
+  {
+    "q": "The LED’s long leg connects through a resistor to 5 V. Where does the short leg go to complete the loop?",
+    "answers": [
+      "Back to 5 V",
+      "GND (0 V)",
+      "The long leg",
+      "Leave it loose"
+    ],
+    "correct": 2,
+    "seconds": 20,
+    "why": "GND provides the return path to the supply, letting current flow through the resistor and LED."
+  }
+];
+const media=[{"src": "four-motors/watch/bench.mp4", "seconds": 15, "notes": ["0–4 s · With TEST on and the dial at the left, only ESC1 gets the 20% command.", "4–6 s · TEST goes off. The dial moves right. All commands are zero.", "6–9 s · TEST comes back on. Each of the four rows reads 20%. The panel reports commands. Actual speed and current need their own measurements.", "9–15 s · TEST goes off. All four commands return to zero."], "track": "data:text/vtt;base64,V0VCVlRUCgowMDowMC4wMDAgLS0+IDAwOjA0LjAwMApURVNUIG9uIHdpdGggdGhlIGRpYWwgYXQgdGhlIGxlZnQuCkVTQzEgcmVhZHMgMjAlLiBUaGUgb3RoZXIgcm93cyByZWFkIHplcm8uCgowMDowNC4wMDAgLS0+IDAwOjA2LjIwMApURVNUIG9mZi4gQWxsIGZvdXIgY29tbWFuZHMgcmVhZCB6ZXJvLgpUaGUgZGlhbCBtb3ZlcyByaWdodC4KCjAwOjA2LjIwMCAtLT4gMDA6MDkuMjAwCldpdGggVEVTVCBvbiwgRVNDMSB0aHJvdWdoIEVTQzQKZWFjaCByZWFkIDIwJS4KCjAwOjA5LjIwMCAtLT4gMDA6MTUuMDAwClRFU1Qgb2ZmLiBBbGwgY29tbWFuZHMgcmV0dXJuIHRvIHplcm8uClRoZSBiZW5jaCBhbmQgQ2lyY3VpdCBRdWVzdCBsb2dvIGFwcGVhci4K"}, {"src": "../resistor-challenge/recorded-move.mp4", "seconds": 8, "notes": ["0–2 s · The player picks 390 Ω. The yellow LED uses 2.1 V, leaving 2.9 V across the resistor.", "2–6 s · The long leg faces the resistor on the positive side. The short leg returns to GND.", "6–8 s · The test shows 7.4 mA. This attack hits Flipwick for 40 damage."], "track": "data:text/vtt;base64,V0VCVlRUCgowMDowMC4wMDAgLS0+IDAwOjAxLjYwMApUaGUgcGxheWVyIHNlbGVjdHMgMzkwIM6pLgoKMDA6MDEuNjAwIC0tPiAwMDowNS43MDAKVGhleSBjaG9vc2UgdGhlIExFRCBkaXJlY3Rpb24gYW5kIEdORCByZXR1cm4sCnRoZW4gcHJlc3Mg4oCcVGVzdCBjaXJjdWl0LuKAnQoKMDA6MDUuNzAwIC0tPiAwMDowOC4wMDAKNy40IG1BOiBjaXJjdWl0IGNoYXJnZWQuClRoaXMgcmVjb3JkZWQgbW92ZSBoaXRzIGZvciA0MCBkYW1hZ2UuCg=="}];
+const app=document.getElementById('app'),get=id=>document.getElementById(id);
+const names=['Four motors','Bug Hunt'],marks=['A','B','C','D'];
+let order=[],idx=0,selected=-1,answers=[],screen='start',group=false;
+function bind(id,fun){get(id).onclick=fun}
+function render(markup,focus=true){
+ const video=app.querySelector('video');if(video)video.pause();
+ app.innerHTML=markup;
+ const heading=app.querySelector('h1,h2');
+ if(focus){heading.tabIndex=-1;heading.focus({preventScroll:true});window.scrollTo(0,0)}
+}
+function start(focus=true){
+ screen='start';answers=[];order=[];idx=0;selected=-1;group=false;
+ get('again').hidden=true;
+ render('<p class="kicker">Circuit quiz &nbsp; / &nbsp; 8 predictions</p><h1>Beat the <span class="gold">Replay</span></h1>'+
+ '<p class="lead">One dial controls four motors. Does the signal split? Pick your answers before the footage gives the game away.</p>'+
+ '<div class="grid"><div class="mode"><small>01 &nbsp; / &nbsp; 15 SEC</small><span>Four motors</span><p>Follow one command across four rows.</p></div>'+
+ '<div class="mode"><small>02 &nbsp; / &nbsp; 8 SEC</small><span>Bug Hunt</span><p>Find the resistor that charges an attack.</p></div></div>'+
+ '<nav><button class="start" id="solo">Play solo →</button><button id="group">Host a group vote →</button></nav>'+
+ '<details><summary>How to play</summary><p>Choose A, B, C or D. Change your mind until you lock it in. After four picks, watch a Circuit Quest recording and check your answers. Then take on the second clip.</p>'+
+ '<p>Hosting? Have everyone vote with one to four fingers. Lock in the room’s choice. For a tie, hear one reason from each side and vote again. A projector and one browser are enough.</p>'+
+ '<p>No time limit, sign-in or sound required. Each recording has a text replay. Picks stay in this tab and disappear on restart or refresh.</p></details>',focus);
+ bind('solo',()=>begin(false));bind('group',()=>begin(true));
+}
+function begin(mode){group=mode;order=bank.map((x,i)=>i);answers=[];idx=0;get('again').hidden=false;question()}
+function question(){
+ screen='question';selected=-1;
+ const q=bank[order[idx]], r=idx<4?0:1;
+ render('<p class="kicker">'+names[r]+' &nbsp; / &nbsp; '+(idx%4+1)+' of 4</p>'+
+ '<div class="dots" aria-hidden="true">'+order.map((_,i)=>'<i class="'+(i<idx?'past':i===idx?'here':'')+'"></i>').join('')+'</div>'+
+ '<h2 id="prompt">'+q.q+'</h2>'+
+ '<p class="note">'+(r===0?'The test setting is 20%. The dial can select one or more channels. ESC means electronic speed controller.':'In this virtual circuit, the supply is 5 V. The yellow LED drops 2.1 V and needs 5–8 mA. Current in mA equals 1,000 × resistor voltage ÷ resistance in Ω.')+'</p>'+
+ '<div class="grid" role="group" aria-labelledby="prompt">'+q.answers.map((x,i)=>'<button class="pick" aria-pressed="false"><span class="letter">'+marks[i]+'</span>'+x+'</button>').join('')+'</div>'+
+ '<nav><span class="note">'+(group?'Vote 1–4. Pick the room’s answer.':'Pick A–D. Change until locked.')+'</span><button class="start" id="lock" disabled>Lock it in</button></nav>');
+ const picks=Array.from(app.querySelectorAll('.pick'));
+ picks.forEach((b,i)=>{b.onclick=()=>{
+ selected=i;picks.forEach((item,j)=>item.setAttribute('aria-pressed',String(i===j)));get('lock').disabled=false;
+ get('lock').textContent='Lock '+marks[i]+(idx%4===3?' & reveal →':' →');
+ }});
+ bind('lock',()=>{if(selected<0)return;answers.push(selected);idx++;if(idx%4===0)reveal(r);else question()});
+}
+function reveal(r){
+ screen='reveal';selected=-1;
+ const m=media[r];let score=0;
+ const result=bank.slice(r*4,r*4+4).map((q,i)=>{
+ const chosen=answers[r*4+i],ok=chosen===q.correct-1;
+ if(ok)score++;
+ return '<article><small class="'+(ok?'pass':'miss')+'">'+(i+1)+' / '+(ok?'CORRECT':'YOUR PICK · '+marks[chosen])+'</small><p>'+q.q+'</p><strong>'+marks[q.correct-1]+' · '+q.answers[q.correct-1]+'</strong><p>'+q.why+'</p></article>'
+ }).join('');
+ const tally=answers.filter((x,i)=>x===bank[i].correct-1).length;
+ render('<p class="kicker">'+names[r]+' / '+score+' of 4</p><h2>'+(r?(group?'Room score':'Your score')+' · '+tally+' / 8':'Watch the four readouts.')+'</h2>'+
+ '<p class="note">Press play to check the '+(r?'LED move':'test sequence')+'. The score is for your predictions in this quiz.</p>'+
+ '<div class="check"><div class="guide"><video controls playsinline muted preload="none" aria-label="'+names[r]+' capture from Circuit Quest" aria-describedby="replay-note"></video>'+
+ '<p class="note" id="replay-note">'+m.seconds+' seconds · Recorded simulation</p><details><summary>Read the replay</summary>'+m.notes.map(t=>'<p>'+t+'</p>').join('')+'</details></div><div>'+result+'</div></div>'+
+ '<nav><button id="next" class="start">'+(r?'Play again →':'Next · Bug Hunt →')+'</button></nav>'+
+ (r&&!group?'<article style="margin-top:26px"><strong>Your turn in Bug Hunt</strong><p>In Circuit Quest, open Quest → Bug Hunt. Pick Attack → Live Wire in battle. Bug Hunt is free. Plus is optional.</p><div class="row"><a href="https://apps.apple.com/app/apple-store/id6819515995?pt=128392373&amp;ct=cq_replay_lab&amp;mt=8">App Store ↗</a><a href="https://play.google.com/store/apps/details?id=com.blackravenai.circuitquest&amp;referrer=utm_source%3Dcircuitquest%26utm_medium%3Dweb%26utm_campaign%3Dcq_replay_lab">Google Play ↗</a></div></article>':''));
+ const v=app.querySelector('video');v.src=m.src;
+ const track=document.createElement('track');track.kind='captions';track.label='English';track.srclang='en';track.default=true;track.src=m.track;v.append(track);
+ bind('next',()=>r?start():question());
+}
+document.addEventListener('keydown',e=>{
+ if(screen!=='question'||e.altKey||e.ctrlKey||e.metaKey||e.repeat)return;
+ const i='abcd'.indexOf(e.key.toLowerCase()),j='1234'.indexOf(e.key);
+ if(i<0&&j<0)return;
+ e.preventDefault();app.querySelectorAll('.pick')[Math.max(i,j)].click();get('lock').focus();
+});
+bind('again',()=>start());start(false);
+</script>
+</body>
+</html>
