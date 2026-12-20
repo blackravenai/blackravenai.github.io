@@ -40,7 +40,7 @@
 <meta name="twitter:image:alt" content="Circuit Quest shows an LED build and a Bug Hunt battle. Free to start on Android, iPhone and iPad with optional Plus.">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://www.blackravenai.com/#organization","name":"BlackRaven","alternateName":"BlackRaven AI","legalName":"BlackRaven AI LLC","url":"https://www.blackravenai.com/","logo":"https://www.blackravenai.com/assets/brand/mono/tile-light.png","email":"support@blackravenai.com","slogan":"Make something matter.","description":"An independent software studio designing and developing web and mobile apps, games, and AI experiences.","contactPoint":{"@type":"ContactPoint","contactType":"customer support","email":"support@blackravenai.com","url":"https://www.blackravenai.com/contact.html"}},{"@type":"WebSite","@id":"https://www.blackravenai.com/#website","url":"https://www.blackravenai.com/","name":"BlackRaven","alternateName":"BlackRaven AI","inLanguage":"en","publisher":{"@id":"https://www.blackravenai.com/#organization"}},{"@type":"WebPage","@id":"https://www.blackravenai.com/apps/circuit-quest/#webpage","url":"https://www.blackravenai.com/apps/circuit-quest/","name":"Circuit Quest | Learn Electronics on Android, iPhone & iPad","description":"Make an LED blink, repair a circuit and learn Arduino electronics in Circuit Quest. Free core lessons and simulation for Android, iPhone and iPad. No hardware needed to start.","inLanguage":"en","isPartOf":{"@id":"https://www.blackravenai.com/#website"},"about":{"@id":"https://www.blackravenai.com/#organization"},"primaryImageOfPage":{"@type":"ImageObject","url":"https://www.blackravenai.com/assets/social/circuit-quest-play.png","width":1200,"height":630}}]}</script>
 <!-- /Search metadata -->
-<script defer src="coding-visit.js?v=lab4"></script>
+<script defer src="coding-visit.js?v=2507a4875c"></script>
 <script defer src="weekly.js?v=1"></script>
   <style>
     .clip-picker{margin-top:.75rem;max-width:34rem}
@@ -63,6 +63,26 @@
         <p class="eyebrow">Learn electronics by playing</p>
         <h1 id="hero-heading">No parts?<br><span>Make it blink.</span></h1>
         <p class="lead">Wire a virtual LED. Watch it flash. Then use those same skills to beat a bug in a turn-based battle.</p>
+        <template id="combo-choice">
+          <div class="blink-pick" role="group" aria-labelledby="combo-question">
+            <p id="combo-question">Your first hit deals <strong>40</strong> damage. You rebuild the same LED circuit in Blind Build. With a <strong>×2 combo</strong>, what number pops up?</p>
+            <div class="pick-lines" style="grid-template-columns:repeat(3,minmax(0,1fr))">
+              <button type="button" style="min-height:46px" aria-pressed="false">40</button>
+              <button type="button" style="min-height:46px" aria-pressed="false">50</button>
+              <button type="button" style="min-height:46px" aria-pressed="false">80</button>
+            </div>
+            <p role="status" aria-atomic="true">Pick a number to check this fight.</p>
+          </div>
+        </template>
+        <template id="combo-recording">
+          <div class="screen-label"><span class="pixel-dot" aria-hidden="true"></span>FLIPWICK IN TWO TURNS</div>
+          <video id="combo-replay" controls playsinline preload="none" poster="gameplay/two-hits/poster.jpg" width="804" height="1748" style="display:block;width:100%;height:auto;max-height:69vh;border-radius:7px;background:#100e22" aria-label="Two hits against Flipwick in Circuit Quest" aria-describedby="combo-caption">
+            <source src="gameplay/two-hits/two-turns.mp4" type="video/mp4">
+            <track kind="captions" src="gameplay/two-hits/two-turns.en.vtt" srclang="en" label="English descriptions" default>
+            <a href="gameplay/two-hits/two-turns.mp4">Open the gameplay recording</a>
+          </video>
+          <figcaption id="combo-caption">Edited iOS gameplay, silent<br><a href="gameplay/two-hits/">Read the two turns</a></figcaption>
+        </template>
         <template id="blink-choice">
           <div class="blink-pick" role="group" aria-labelledby="blink-goal">
             <p id="blink-goal">Keep the LED on for two seconds. Which delay would you change to <strong>2000 ms</strong>?</p>

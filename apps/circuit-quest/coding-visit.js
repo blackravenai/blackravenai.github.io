@@ -1,5 +1,5 @@
 (() => {
-  // Offer a coding puzzle to readers arriving from coding-game directories.
+  // Match the opening example to the directory that linked to it.
   // Use only a fixed store campaign. No cookies or per-visitor identifiers.
   if (!document.referrer) return;
   let source;
@@ -18,11 +18,45 @@
   const breakpoint = source.origin === "https://breakpoint.games" ||
     (fromLanding && location.search === "?via=breakpoint");
   const listicle = landing && source.origin === "https://listicle.fulinlabs.com";
-  if (!listicle && !breakpoint && !(syntax && (landing || puzzle))) return;
-  const campaign = listicle ? "cq_listicle" : syntax ? "cq_syntax_arcade" : "cq_breakpoint";
-  const via = listicle ? "listicle" : syntax ? "syntax" : "breakpoint";
+  const inquirer = landing && source.origin === "https://appinquirer.com";
+  if (!inquirer && !listicle && !breakpoint && !(syntax && (landing || puzzle))) return;
+  const campaign = inquirer ? "cq_appinquirer" : listicle ? "cq_listicle" : syntax ? "cq_syntax_arcade" : "cq_breakpoint";
+  const via = inquirer ? "inquirer" : listicle ? "listicle" : syntax ? "syntax" : "breakpoint";
 
-  if (listicle) {
+  if (inquirer) {
+    // App Inquirer leads with Bug Hunt. Reuse the exact two turns in the public replay.
+    const hero = document.querySelector(".hero-copy");
+    const template = document.getElementById("combo-choice");
+    const shot = document.querySelector(".hero-shot");
+    const reel = document.getElementById("combo-recording");
+    if (hero && template && shot && reel) {
+      const pick = template.content.firstElementChild.cloneNode(true);
+      const buttons = pick.querySelectorAll("button");
+      const status = pick.querySelector('[role="status"]');
+      for (const button of buttons) {
+        button.addEventListener("click", () => {
+          for (const other of buttons) {
+            other.setAttribute("aria-pressed", String(other === button));
+          }
+          const result = button.textContent === "50" ? "You called it!" : "The hit shows 50.";
+          status.textContent = result + " Blind Build starts at 45. The streak adds 10%, so 49.5 rounds to 50.";
+        });
+      }
+      hero.querySelector(".eyebrow").textContent = "Bug Hunt";
+      const title = hero.querySelector("h1");
+      title.replaceChildren("Same LED.", document.createElement("br"), document.createElement("span"));
+      title.lastElementChild.textContent = "Double hit?";
+      hero.querySelector(".lead").replaceWith(pick);
+      hero.querySelector(".hero-detail").textContent = "Try Bug Hunt free. No kit or account needed.";
+      const jump = hero.querySelector('a[href="#hunt"]');
+      jump.href = "#combo-replay";
+      jump.textContent = "Watch both hits in 12 seconds ↓";
+      const play = hero.querySelector('a[href="#first-puzzle"]');
+      play.href = "resistor-challenge/#blind";
+      play.textContent = "Wire the winning move in your browser →";
+      shot.replaceChildren(reel.content.cloneNode(true));
+    }
+  } else if (listicle) {
     const warmup = document.querySelector('.hero-copy a[href="#first-puzzle"]');
     if (warmup) {
       warmup.href = "stop-on-gold/pass-the-blink/?duel=spark";
