@@ -28,7 +28,7 @@ header {margin-bottom:clamp(18px,4vh,42px)}
 .ticks i {display:block;width:34px;height:8px;background:#39495e}
 .ticks .on {background:var(--gold)}
 h1,h2,p {margin:0}
-h1 {font-size:clamp(2rem,4.4vw,3.75rem);letter-spacing:-.05em;line-height:1.08;margin:14px 0 8px;outline:none}
+h1,.room-title {font-size:clamp(2rem,4.4vw,3.75rem);letter-spacing:-.05em;line-height:1.08;margin:14px 0 8px;outline:none}
 .lead {font-size:clamp(1rem,1.65vw,1.4rem);color:var(--sub)}
 .setup,.options,.summary {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
 .setup {background:#14212e;border:1px solid #32475b;border-radius:16px;padding:18px 0;margin:24px 0 16px;gap:0}
@@ -102,7 +102,7 @@ footer p {margin-bottom:6px}
   .logo {width:125px}
   .progress {font-size:.78rem}
   .ticks i {width:20px;height:6px}
-  h1 {font-size:clamp(1.75rem,7.7vw,2.6rem)}
+  h1,.room-title {font-size:clamp(1.75rem,7.7vw,2.6rem)}
   .lead {font-size:.94rem}
   .setup {padding:14px 0;margin:18px 0 12px}
   .setup span {font-size:.68rem;letter-spacing:.025em}
@@ -131,7 +131,7 @@ footer p {margin-bottom:6px}
   main {padding-top:12px}
   header {margin-bottom:14px}
   .logo {width:160px}
-  h1 {font-size:2.6rem}
+  h1,.room-title {font-size:2.6rem}
   .setup {padding:10px 0;margin:15px 0}
   .options button {min-height:140px}
   .result {min-height:4.9rem}

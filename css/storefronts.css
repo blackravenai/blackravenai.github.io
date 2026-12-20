@@ -17,3 +17,5 @@
 @media (hover:hover) and (prefers-reduced-motion:no-preference){.store-example:hover img{transform:scale(1.045)}}
 @media(max-width:1020px){.storefront-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:540px){.storefront-grid{grid-template-columns:1fr}.store-shot{aspect-ratio:1.55}.store-example h3{margin-top:14px}}
+
+.guide-link{display:inline-block;font-size:15px;color:#bdcdf8;line-height:1.45;margin-top:14px;text-decoration:underline;text-underline-offset:4px}.guide-link:hover{color:#fff}

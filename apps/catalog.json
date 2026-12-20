@@ -80,16 +80,12 @@
  },
  {
   "slug": "songlens",
-  "name": "Songlens",
-  "kind": "Mobile music-learning app",
-  "tagline": "Hear it. See it. Play it.",
-  "description": "Play any song out loud and see its chords and notes on guitar, piano, drums or bass, transcribed entirely on your phone.",
-  "features": [
-   "Listens through the mic, analyses on-device",
-   "Fretboard, keys, drum lanes and bass neck",
-   "Slow down, loop and play along"
-  ],
-  "accent": "#ffb84d"
+  "name": "SongLens",
+  "kind": "iPhone music app",
+  "tagline": "Hear it. Catch it. Play it.",
+  "description": "Catch a riff on iPhone, see estimated notes and chords, then loop the recording at your own pace with guitar tab, bass tab or piano.",
+  "features": ["Catch the last 4, 8 or 16 seconds", "Guitar tab, bass tab and piano", "Slow down and loop recordings"],
+  "accent": "#74edc1"
  },
  {"slug": "circuit-quest", "name": "Circuit Quest", "kind": "Electronics learning for Android, iPhone and iPad", "tagline": "A tiny circuit. A real first win.", "description": "Learn Arduino electronics with a 3D breadboard, circuit simulation, guided builds and pixel-art quests. Free core lessons; no hardware needed to start.", "features": ["Free core designer, simulator and lessons", "Circuit puzzles and guided wiring", "Available on Android, iPhone and iPad with optional Plus"], "accent": "#ffda60"}
 ]
