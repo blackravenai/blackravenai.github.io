@@ -17,14 +17,14 @@
 <meta property="og:image" content="https://www.blackravenai.com/apps/circuit-quest/haunted-button/question.png">
 <meta property="og:image:alt" content="Circuit Quest’s button puzzle">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="count.css">
-<script src="count.js" defer></script>
+<link rel="stylesheet" href="count.css?v=a40534fda">
+<script src="count.js?v=9d2716068" defer></script>
 </head>
 <body data-mode="web">
 <main>
 <header><img width="583" height="163" src="../../resistor-challenge/circuit-quest-pixel-wordmark.png" alt="Circuit Quest"><span id="progress">CLIP 1 / 2</span></header>
 <h1>Trust the <em>counter?</em></h1>
-<p class="lead" id="lead">Two clips. Both numbers look suspicious. Only one circuit needs a fix.</p>
+<p class="lead" id="lead">Two clips. Only one circuit needs a fix. Make three calls, then send a friend your score to beat.</p>
 <noscript>Turn on JavaScript to play both rounds and see the answer key.</noscript>
 <section id="gold" class="stage" aria-labelledby="q0">
   <video id="ring" width="1080" height="1920" controls playsinline preload="metadata" poster="../../stop-on-gold/watch/cover.jpg" aria-label="A light travels around a ring in three rounds. Count its visits to the star.">
@@ -66,6 +66,17 @@
 <section id="done" aria-labelledby="score" hidden>
   <p class="stamp">Case closed</p>
   <h2 id="score" tabindex="-1"></h2>
+  <div id="rematch">
+    <h3 id="versus"></h3>
+    <div class="tools">
+      <button type="button" id="sendScore" hidden>Challenge a friend</button>
+      <button type="button" id="copyScore">Copy link</button>
+      <a id="saveCard" download="Circuit-Quest-Beat-My-Score.png" hidden>Save score card ↓</a>
+    </div>
+    <p class="small">The link and card share your score out of three. Your answers stay here.</p>
+    <p class="small" id="matchStatus" role="status"></p>
+    <textarea id="manual" rows="4" aria-label="Score and challenge link to copy" hidden readonly></textarea>
+  </div>
   <p id="report"></p>
   <div class="case">
     <h3>Four hits. Keep the ring.</h3>
