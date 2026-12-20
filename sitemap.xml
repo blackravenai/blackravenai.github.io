@@ -315,4 +315,10 @@
   <url>
     <loc>https://www.blackravenai.com/apps/gnash/</loc>
   </url>
+  <url>
+    <loc>https://www.blackravenai.com/apps/circuit-quest/led-resistor-calculator/bands/labels/</loc>
+    <image:image>
+      <image:loc>https://www.blackravenai.com/apps/circuit-quest/led-resistor-calculator/bands/labels/drawer.png</image:loc>
+    </image:image>
+  </url>
 </urlset>

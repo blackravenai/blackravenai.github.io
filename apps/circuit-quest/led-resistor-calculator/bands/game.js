@@ -2,6 +2,12 @@
 (() => {
   const el = id => document.getElementById(id);
   const rounds = Array.from(document.querySelectorAll('[data-round]'));
+  // Only the printed strip and label reader use these two fixed routes.
+  const campaign = location.search === '?via=drawer' ? 'cq_drawer_quiz' :
+    location.search === '?via=labels' ? 'cq_parts_labels' : '';
+  if (campaign) document.querySelectorAll('#app .stores a').forEach(a => {
+    a.href = a.href.replace('cq_band_game', campaign);
+  });
   let index = 0;
   let points = 0;
   function reset() {

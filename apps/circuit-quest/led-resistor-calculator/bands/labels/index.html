@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#101025">
+<title>Resistor color code calculator and 144 printable drawer labels | Circuit Quest</title>
+<meta name="description" content="Read a four-band resistor with a gold tolerance band. Find its exact row and column on six free E24 label sheets, then try a three-round resistor game.">
+<link rel="canonical" href="https://www.blackravenai.com/apps/circuit-quest/led-resistor-calculator/bands/labels/">
+<link rel="icon" href="../../../assets/icon.png">
+<meta property="og:title" content="Which drawer does this resistor go in?">
+<meta property="og:description" content="Match three stripes to a drawer label. Includes 144 printable labels and a challenge for the parts cabinet.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.blackravenai.com/apps/circuit-quest/led-resistor-calculator/bands/labels/">
+<meta property="og:image" content="https://www.blackravenai.com/apps/circuit-quest/led-resistor-calculator/bands/labels/drawer.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Labels for 330, 360, 390 and 430 ohm resistors with the band names written below.">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+:root{color-scheme:dark;background:#101025;color:#faf6ff;font:100%/1.48 system-ui,sans-serif;--gold:#ffce6a;--mint:#83f5d6;--muted:#d3cfee}
+*{box-sizing:border-box}body{width:min(100% - 32px,650px);margin:0 auto;overflow-wrap:anywhere}
+a{color:var(--mint);text-underline-offset:3px}a:focus-visible,select:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
+header,.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}header{padding:17px 0 14px;font-size:.93rem}
+header img{width:132px;max-width:38vw;height:auto;display:block}h1,h2,p{margin:0 0 .55rem}p{color:var(--muted)}
+h1{font-size:clamp(1.72rem,6.8vw,2.65rem);letter-spacing:-.04em;line-height:1.07}
+h2{font-size:1.32rem;line-height:1.18;letter-spacing:-.02em}
+strong{color:#fff}.tag{color:var(--mint);font-weight:700;font-size:.77rem;text-transform:uppercase;letter-spacing:.12em}
+main{padding-bottom:14px}section,.panel{border-radius:20px;background:#211e40;border:1px solid #4d4772;padding:clamp(12px,3.4vw,22px);margin:15px 0}
+section p:last-child{margin-bottom:0}.hero{background:radial-gradient(ellipse at top center,#372959,#1c1938 72%)}
+#part{display:block;width:min(100%,355px);height:auto;margin:0 auto 10px}
+form{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+label{font-size:.85rem;color:var(--muted);font-weight:600}select{display:block;width:100%;background:#100f26;color:white;border-radius:10px;border:1px solid #71678d;padding:8px 5px;min-height:46px;font:1rem system-ui;margin-top:5px}
+#readout{text-align:center;margin:13px 0 4px;display:block}#value{display:block;font-size:clamp(1.75rem,7vw,2.4rem);letter-spacing:-.035em;font-weight:800;color:var(--gold);line-height:1.18}
+#math,#position{display:block;margin:7px 0}#math,.note,footer{font-size:.89rem;color:var(--muted)}
+.button{display:flex;align-items:center;justify-content:center;background:var(--mint);color:#0d1c20;min-height:46px;font-weight:750;padding:.68rem .83rem;text-align:center;border-radius:12px;text-decoration:none}
+.button:hover{background:#acffe9}.row>*{flex:1 1 125px}.store{margin-top:15px}.store a{background:#ffcf69;color:#25152c}
+.note{margin-top:10px}details{margin-top:12px}summary{cursor:pointer;color:var(--mint);font-weight:600}
+ol{padding-left:1.5rem}li{margin-bottom:6px}footer{border-top:1px solid #504a73;padding:18px 0 32px}footer a{display:inline-block;margin:7px 16px 0 0}
+@media(max-width:369px){form{grid-template-columns:1fr}label{display:grid;grid-template-columns:1fr 1.25fr;align-items:center}select{margin:2px 0}}
+</style>
+</head>
+<body>
+<header><a href="../../../"><img src="../../../resistor-challenge/circuit-quest-pixel-wordmark.png" width="583" height="163" alt="Circuit Quest"></a><a href="../">Play Spot the Stripe →</a></header>
+<main>
+<p class="tag">Four-band resistor calculator</p>
+<h1>Which drawer does it go in?</h1>
+<p>Hold the resistor with the <strong>gold tolerance band on the right</strong>. Match the other three colors from left to right.</p>
+<section class="hero" aria-label="Color reader">
+<svg id="part" viewBox="0 0 360 82" role="img" aria-labelledby="stripes" xmlns="http://www.w3.org/2000/svg">
+<title id="stripes">Orange, white, brown, gold</title>
+<rect x="0" y="36" height="9" width="360" fill="#c3badb" rx="4"/>
+<path fill="#f1d5a5" d="M42 21H50V12H310V21H318V61H310V70H50V61H42Z"/>
+<path fill="#fff4d7" d="M52 16H308V22H52Z"/>
+<path fill="#c39262" d="M51 62H309V70H51Z"/>
+<rect id="bar0" x="78" y="12" width="28" height="58" fill="#ff8618"/>
+<rect id="bar1" x="124" y="12" width="28" height="58" fill="#ffffff"/>
+<rect id="bar2" x="170" y="12" width="28" height="58" fill="#864329"/>
+<rect x="258" y="12" width="28" height="58" fill="#c69732"/>
+</svg>
+<form id="reader" hidden style="display:none">
+<label>1 · First digit<select id="first"><option value="1">Brown</option><option value="2">Red</option><option value="3" selected>Orange</option><option value="4">Yellow</option><option value="5">Green</option><option value="6">Blue</option><option value="7">Violet</option><option value="8">Gray</option><option value="9">White</option></select></label>
+<label>2 · Second digit<select id="second"><option value="0">Black</option><option value="1">Brown</option><option value="2">Red</option><option value="3">Orange</option><option value="4">Yellow</option><option value="5">Green</option><option value="6">Blue</option><option value="7">Violet</option><option value="8">Gray</option><option value="9" selected>White</option></select></label>
+<label>3 · Multiplier<select id="third"><option value="-1">Gold</option><option value="0">Black</option><option value="1" selected>Brown</option><option value="2">Red</option><option value="3">Orange</option><option value="4">Yellow</option></select></label>
+</form>
+<noscript><p>The example is orange, white, brown and gold. Turn on JavaScript to change colors.</p></noscript>
+<output for="first second third" id="readout" aria-live="polite" aria-atomic="true">
+<span id="value">390 Ω ±5%</span>
+<span id="math">39 × 10 Ω · 370.5 to 409.5 Ω</span>
+<span id="position">Sheet 3 · Row 4 · Column 3</span>
+</output>
+<a class="button" id="sheet" href="Resistor-Drawer-Labels.pdf#page=3">Open sheet 3 in the PDF</a>
+<p class="note">Six sheets · 24 labels per page · 44 × 23 mm each. Count rows from the top and columns from the left.</p>
+</section>
+<section>
+<p class="tag">At the workbench</p>
+<h2>Label a drawer. Leave a puzzle.</h2>
+<p><a href="Resistor-Drawer-Labels.pdf" download>Save all 144 labels as a PDF ↓</a> Print the page you need at 100% on Letter or A4. Measure the 25 mm line before cutting.</p>
+<p>Put the challenge strip on the parts cabinet. Ask a friend to pick 390 Ω before they scan. The two parts look almost identical.</p>
+<p><a href="../?via=labels">Try the three-round color game →</a></p>
+<details><summary>Which page should I print?</summary>
+<ol><li><a href="Resistor-Drawer-Labels.pdf#page=1">1 Ω to 9.1 Ω</a></li><li><a href="Resistor-Drawer-Labels.pdf#page=2">10 Ω to 91 Ω</a></li><li><a href="Resistor-Drawer-Labels.pdf#page=3">100 Ω to 910 Ω</a></li><li><a href="Resistor-Drawer-Labels.pdf#page=4">1 kΩ to 9.1 kΩ</a></li><li><a href="Resistor-Drawer-Labels.pdf#page=5">10 kΩ to 91 kΩ</a></li><li><a href="Resistor-Drawer-Labels.pdf#page=6">100 kΩ to 910 kΩ</a></li></ol>
+<p class="note">The sheets cover six decades of the E24 series. The reader handles extra combinations that do not have a printed label.</p></details>
+<details><summary>How do the stripes work?</summary>
+<p>The first two bands give a two-digit number. The third multiplies it. Brown means ×10, red means ×100 and gold in the third position means ×0.1. A final gold band allows 5% either side of the marked value.</p>
+<p>Use this reader for four bands ending in gold, with multipliers from ×0.1 to ×10,000. Five-band parts use a different pattern.</p>
+<p class="note"><a href="https://www.vishay.com/docs/20143/colorcod.pdf">Vishay color code and standard resistance series (PDF) ↗</a></p></details>
+</section>
+<section>
+<p class="tag">Circuit Quest · Bug Hunt</p>
+<h2>Can the right resistor win a battle?</h2>
+<p>Pick a resistor, finish the circuit and test your move against a bug. <a href="../../../#hunt">Watch the gameplay first →</a></p>
+<div class="row store"><a class="button" href="https://apps.apple.com/app/apple-store/id6819515995?pt=128392373&amp;ct=cq_parts_labels&amp;mt=8">App Store ↗</a><a class="button" href="https://play.google.com/store/apps/details?id=com.blackravenai.circuitquest&amp;referrer=utm_source%3Dcircuitquest%26utm_medium%3Dweb%26utm_campaign%3Dcq_parts_labels">Google Play ↗</a></div>
+<p class="note">Free to start · Optional Plus subscription</p>
+</section>
+<a href="../../">Choose a resistor for an LED →</a>
+</main>
+<footer>Made by the Circuit Quest team at BlackRaven AI. The reader, game and labels are free web resources. No account required.<br>
+<a href="../../../warm-ups/">More electronics puzzles</a><a href="/legal/circuit-quest/support.html">Feedback</a></footer>
+<script>
+(() => {
+  'use strict'
+  const byId = id => document.getElementById(id)
+  const palette = ["#181821", "#864329", "#ed384c", "#ff8618", "#ffe040", "#119756", "#2c65ee", "#843ac7", "#93989e", "#ffffff", "#c69732"]
+  const e24 = [10, 11, 12, 13, 15, 16, 18, 20, 22, 24, 27, 30, 33, 36, 39, 43, 47, 51, 56, 62, 68, 75, 82, 91]
+  const channels = ['first','second','third'].map(byId)
+  const names = channels.map(item => item.options)
+  const display = n => Number(n.toFixed(3)).toLocaleString('en-US',{maximumFractionDigits:3})
+  function read() {
+    const [a,b,m] = channels.map(item => Number(item.value))
+    const digits = a * 10 + b
+    const scale = 10 ** m
+    const ohms = digits * scale
+    const fmt = ohms >= 1000 ? display(ohms/1000)+' kΩ' : display(ohms)+' Ω'
+    const position = e24.indexOf(digits)
+    const page = m + 2
+    const idx = [a,b,m===-1?10:m]
+    idx.forEach((color,i) => byId('bar'+i).setAttribute('fill',palette[color]))
+    byId('stripes').textContent = channels.map((item,i)=>names[i][item.selectedIndex].textContent).join(', ')+', Gold'
+    byId('value').textContent = fmt+' ±5%'
+    byId('math').textContent = digits+' × '+display(scale)+' Ω · '+display(ohms*0.95)+' to '+display(ohms*1.05)+' Ω'
+    byId('position').textContent = position<0 ? 'No matching E24 label on these sheets.' :
+      'Sheet '+page+' · Row '+(Math.floor(position/4)+1)+' · Column '+(position%4+1)
+    byId('sheet').textContent = position<0 ? 'Browse all six sheets' : 'Open sheet '+page+' in the PDF'
+    byId('sheet').href = 'Resistor-Drawer-Labels.pdf'+(position<0?'':'#page='+page)
+  }
+  byId('reader').hidden = false
+  byId('reader').style.removeProperty('display')
+  channels.forEach(item=>item.addEventListener('change',read))
+  window.addEventListener('pageshow',read)
+  read()
+})()
+</script></body></html>
