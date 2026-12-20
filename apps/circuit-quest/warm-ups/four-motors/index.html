@@ -26,6 +26,16 @@
 #preview a.pill img{display:none}
 #preview .muted{font-size:.88rem;margin:.7em auto 0}
 @media(min-width:620px){#preview a.pill{flex-direction:column}#preview a.pill img{display:block;image-rendering:pixelated}}
+#swap{scroll-margin-top:1rem;margin-top:1.3rem}
+#swap h2{margin-top:.35rem}
+#labels{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+#labels button{flex-direction:column;gap:.32rem;min-height:78px;padding:9px 0;font-weight:500}
+#labels button b{font-size:1.18rem}
+#labels button[aria-pressed=true]{background:#47321f;box-shadow:inset 0 0 0 2px currentColor}
+#swapResult{color:var(--gold);font-weight:650;margin:1rem 0}
+#labels button:focus-visible{outline:3px solid var(--aqua);outline-offset:2px}
+@media(max-width:400px){#labels{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media print{#labels{display:none}}
 </style>
 </head>
 <body><header><a href="../../"><img src="../../resistor-challenge/circuit-quest-pixel-wordmark.png" width="583" height="163" alt="Circuit Quest"></a><a href="../">All warm-ups</a></header>
@@ -47,7 +57,7 @@
 <p class="muted">Three silent excerpts from the iOS preview. ESC means electronic speed controller. Read the final four rows in each clip.</p>
 <div id="clips"><figure><video controls playsinline muted preload="metadata" width="650" height="450" aria-label="1 · Far left, TEST on" aria-describedby="cap-one"><source src="one.mp4" type="video/mp4"><a href="one.mp4">Open the silent recording</a></video><figcaption id="cap-one"><b>1 · Far left, TEST on</b><br>ESC1 reads 20%. The other three read 0%.</figcaption></figure><figure><video controls playsinline muted preload="metadata" width="650" height="450" aria-label="2 · Far right, TEST on" aria-describedby="cap-four"><source src="four.mp4" type="video/mp4"><a href="four.mp4">Open the silent recording</a></video><figcaption id="cap-four"><b>2 · Far right, TEST on</b><br>All four read 20%.</figcaption></figure><figure><video controls playsinline muted preload="metadata" width="650" height="450" aria-label="3 · Far right, TEST off" aria-describedby="cap-off"><source src="off.mp4" type="video/mp4"><a href="off.mp4">Open the silent recording</a></video><figcaption id="cap-off"><b>3 · Far right, TEST off</b><br>All four read 0%.</figcaption></figure></div>
 </details>
-<p><a class="button" href="spot-the-fault.html">Which motor is lying? →</a> Five panels. Find one fake reading on each.</p>
+<p><a class="button" href="spot-the-fault.html">Which motor is lying? →</a> Five panels. Find one fake reading on each. Or <a href="#swap">catch two swapped labels ↓</a></p>
 <section class="card" id="step">
 <h2>Find the smallest change that wakes up ESC3.</h2>
 <p>The sketch reads a number from 0 to 1023. With TEST on, it starts with one channel and adds one for every full group of 256.</p>
@@ -73,6 +83,23 @@
 <p class="muted">Hub → Missions → Robotics &amp; Drones → Four-Motor Test Bench → <b>Try free preview</b> → Run simulation.</p>
 <p class="muted">Free simulation and build steps. No XP or saved progress in preview. Full mission access requires Plus outside <a href="../../#plus">its free week</a>.</p>
 </div>
+<section class="card" id="swap" aria-labelledby="swapTitle">
+<p class="tag">Swapped Labels</p>
+<h2 id="swapTitle">The readings are right. Two labels are wrong.</h2>
+<p>TEST is on. The dial reads <strong>511</strong>. On this virtual bench, only the first two controllers should get a 20% command. Which two labels traded places?</p>
+<div id="labels" role="group" aria-label="Pick two controller labels to swap" hidden>
+<button type="button" aria-pressed="false">ESC1 <b>20%</b></button>
+<button type="button" aria-pressed="false">ESC2 <b>0%</b></button>
+<button type="button" aria-pressed="false">ESC3 <b>0%</b></button>
+<button type="button" aria-pressed="false">ESC4 <b>20%</b></button>
+</div>
+<p id="swapResult" role="status" aria-atomic="true" hidden>Tap two labels. Tap again to undo.</p>
+<noscript><p>ESC1 gets 20%, ESC2 gets 0%, ESC3 gets 0% and ESC4 gets 20%.</p>
+<details><summary>Show the pair</summary><p>Swap ESC2 and ESC4. The 20% under ESC4 belongs under ESC2.</p></details></noscript>
+<p id="followSwap" hidden>Set the dial to 768 and the mistake disappears. All four readings match. <a href="#preview">Try it in the free motor preview →</a></p>
+<p><a href="https://github.com/blackravenai/circuit-quest-breadboard-lab/releases/download/v1.11.0/Circuit-Quest-Swapped-Labels.xlsx" rel="noreferrer">Get six offline cases for Excel ↓</a> <small>10 KB, no macros</small></p>
+<p class="muted">These readings are a puzzle. <a href="https://github.com/blackravenai/circuit-quest-breadboard-lab/tree/main/swapped-labels" rel="noreferrer">Run a five-minute team challenge</a> or compare the recordings above.</p>
+</section>
 <details><summary>Run this with a partner</summary><p>Give one person the ranges 0–255, 256–511, 512–767 and 768–1023. The other calls out a number. Name the last active channel, then check the slider. Swap roles every three turns.</p></details>
 <p><a href="../one-wheel/">Two motors this time. Can you steer a robot with just one wheel running? →</a></p>
 <p><a href="../">Pick another electronics puzzle →</a></p>
@@ -80,6 +107,21 @@
 <script>
 (() => {
  const el=id=>document.getElementById(id);
+ const box=el('labels'),keys=Array.from(box.children),hint=el('swapResult')
+ const reset=()=>keys.forEach(k=>k.setAttribute('aria-pressed','false'))
+ const chosen=()=>keys.filter(k=>k.getAttribute('aria-pressed')==='true')
+ keys.forEach(k=>k.addEventListener('click',()=>{
+  if(chosen().length===2)reset()
+  k.setAttribute('aria-pressed',String(k.getAttribute('aria-pressed')!=='true'))
+  const pair=chosen().map(x=>keys.indexOf(x)+1)
+  const solved=pair[0]===2&&pair[1]===4
+  el('followSwap').hidden=!solved
+  if(!pair.length)hint.textContent='Tap two labels. Tap again to undo.'
+  else if(pair.length===1)hint.textContent='ESC'+pair[0]+' selected. Pick its partner.'
+  else if(solved)hint.textContent='ESC2 and ESC4. Yes! Move that last 20% back to the second column.'
+  else hint.textContent='ESC'+pair[0]+' and ESC'+pair[1]+(pair[0]+pair[1]===5?' show the same value. Swapping them changes nothing.':' leave a 20% outside the first two columns.')+' Tap a new pair.'
+ }))
+ box.hidden=hint.hidden=false
  const choices=Array.from(el('answers').children);
  choices.forEach((button,i)=>button.addEventListener('click',()=>{
   choices.forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
