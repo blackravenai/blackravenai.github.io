@@ -1,9 +1,10 @@
 (() => {
   // Match the opening example to the directory that linked to it.
   // Use only a fixed store campaign. No cookies or per-visitor identifiers.
-  if (!document.referrer) return;
+  const preview = location.search === "?try=repair";
+  if (!document.referrer && !preview) return;
   let source;
-  try { source = new URL(document.referrer); } catch { return; }
+  try { source = new URL(document.referrer || location.href); } catch { return; }
   const root = "/apps/circuit-quest/";
   const landing = location.pathname === root;
   const puzzle = location.pathname === root + "hold-the-light/";
@@ -19,11 +20,45 @@
     (fromLanding && location.search === "?via=breakpoint");
   const listicle = landing && source.origin === "https://listicle.fulinlabs.com";
   const inquirer = landing && source.origin === "https://appinquirer.com";
-  if (!inquirer && !listicle && !breakpoint && !(syntax && (landing || puzzle))) return;
-  const campaign = inquirer ? "cq_appinquirer" : listicle ? "cq_listicle" : syntax ? "cq_syntax_arcade" : "cq_breakpoint";
-  const via = inquirer ? "inquirer" : listicle ? "listicle" : syntax ? "syntax" : "breakpoint";
+  // An explicit demo keeps ordinary store links. Leave deep links and tagged visits alone.
+  const review = landing && !location.search && !location.hash && source.origin === "https://iapp4me.com";
+  const repair = review || (landing && preview);
+  if (!repair && !inquirer && !listicle && !breakpoint && !(syntax && (landing || puzzle))) return;
+  const campaign = review ? "cq_iapp4me" : inquirer ? "cq_appinquirer" : listicle ? "cq_listicle" : syntax ? "cq_syntax_arcade" : "cq_breakpoint";
+  const via = review ? "iapp4me" : inquirer ? "inquirer" : listicle ? "listicle" : syntax ? "syntax" : "breakpoint";
 
-  if (inquirer) {
+  if (repair) {
+    const hero = document.querySelector(".hero-copy");
+    const template = document.getElementById("repair-choice");
+    const shot = document.querySelector(".hero-shot");
+    const reel = document.getElementById("repair-recording");
+    if (!hero || !template || !shot || !reel) return;
+    const pick = template.content.firstElementChild.cloneNode(true);
+    const buttons = pick.querySelectorAll("button");
+    const status = pick.querySelector('[role="status"]');
+    buttons.forEach((button, index) => {
+      button.addEventListener("click", () => {
+        for (const other of buttons) other.setAttribute("aria-pressed", String(other === button));
+        status.textContent = index === 1
+          ? "It lights up! The LED was backwards. Now the meter reads 9.1 mA."
+          : "Still dark. A bigger resistor limits current. It can’t turn a backwards LED around. Try the other move.";
+      });
+    });
+    hero.querySelector(".eyebrow").textContent = "Repair Shop";
+    const title = hero.querySelector("h1");
+    title.replaceChildren("It never", document.createElement("br"), document.createElement("span"));
+    title.lastElementChild.textContent = "lit.";
+    hero.querySelector(".lead").replaceWith(pick);
+    hero.querySelector(".hero-detail").textContent = "The next LED flashes once, then dies. Open Hub → Playground → Repair Shop in Circuit Quest to find out why.";
+    const jump = hero.querySelector('a[href="#hunt"]');
+    jump.href = "#repair-replay";
+    jump.textContent = "Watch the 7-second fix ↓";
+    const play = hero.querySelector('a[href="#first-puzzle"]');
+    play.href = "repair-shop/one-move.html";
+    play.textContent = "Take the two-part meter challenge →";
+    shot.replaceChildren(reel.content.cloneNode(true));
+    if (!review) return;
+  } else if (inquirer) {
     // App Inquirer leads with Bug Hunt. Reuse the exact two turns in the public replay.
     const hero = document.querySelector(".hero-copy");
     const template = document.getElementById("combo-choice");

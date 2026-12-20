@@ -40,7 +40,7 @@
 <meta name="twitter:image:alt" content="Circuit Quest shows an LED build and a Bug Hunt battle. Free to start on Android, iPhone and iPad with optional Plus.">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://www.blackravenai.com/#organization","name":"BlackRaven","alternateName":"BlackRaven AI","legalName":"BlackRaven AI LLC","url":"https://www.blackravenai.com/","logo":"https://www.blackravenai.com/assets/brand/mono/tile-light.png","email":"support@blackravenai.com","slogan":"Make something matter.","description":"An independent software studio designing and developing web and mobile apps, games, and AI experiences.","contactPoint":{"@type":"ContactPoint","contactType":"customer support","email":"support@blackravenai.com","url":"https://www.blackravenai.com/contact.html"}},{"@type":"WebSite","@id":"https://www.blackravenai.com/#website","url":"https://www.blackravenai.com/","name":"BlackRaven","alternateName":"BlackRaven AI","inLanguage":"en","publisher":{"@id":"https://www.blackravenai.com/#organization"}},{"@type":"WebPage","@id":"https://www.blackravenai.com/apps/circuit-quest/#webpage","url":"https://www.blackravenai.com/apps/circuit-quest/","name":"Circuit Quest | Learn Electronics on Android, iPhone & iPad","description":"Make an LED blink, repair a circuit and learn Arduino electronics in Circuit Quest. Free core lessons and simulation for Android, iPhone and iPad. No hardware needed to start.","inLanguage":"en","isPartOf":{"@id":"https://www.blackravenai.com/#website"},"about":{"@id":"https://www.blackravenai.com/#organization"},"primaryImageOfPage":{"@type":"ImageObject","url":"https://www.blackravenai.com/assets/social/circuit-quest-play.png","width":1200,"height":630}}]}</script>
 <!-- /Search metadata -->
-<script defer src="coding-visit.js?v=2507a4875c"></script>
+<script defer src="coding-visit.js?v=d6c62a106e"></script>
 <script defer src="weekly.js?v=1"></script>
   <style>
     .clip-picker{margin-top:.75rem;max-width:34rem}
@@ -63,6 +63,27 @@
         <p class="eyebrow">Learn electronics by playing</p>
         <h1 id="hero-heading">No parts?<br><span>Make it blink.</span></h1>
         <p class="lead">Wire a virtual LED. Watch it flash. Then use those same skills to beat a bug in a turn-based battle.</p>
+        <template id="repair-choice">
+          <div class="blink-pick" role="group" aria-labelledby="repair-question">
+            <p id="repair-question">The red LED is dark. The 5 V supply, wires and 330 Ω resistor all check out. Your meter reads <strong>0.0 mA</strong>. What’s your one move?</p>
+            <div class="pick-lines">
+              <button type="button" style="min-height:46px" aria-pressed="false">Bigger resistor</button>
+              <button type="button" style="min-height:46px" aria-pressed="false">Flip the LED</button>
+            </div>
+            <p role="status" aria-atomic="true">Pick a fix, then watch the meter.</p>
+          </div>
+        </template>
+        <template id="repair-recording">
+          <div class="screen-label"><span class="pixel-dot" aria-hidden="true"></span>REPAIR SHOP · CASE 01</div>
+          <video id="repair-replay" controls playsinline preload="none" poster="repair-shop/it-never-lit.jpg" width="1080" height="1920" style="display:block;width:100%;height:auto;max-height:69vh;border-radius:7px;background:#100e22" aria-label="A one-move repair in Circuit Quest" aria-describedby="repair-caption">
+            <source src="repair-shop/it-never-lit.mp4" type="video/mp4">
+            <track kind="captions" src="repair-shop/it-never-lit.en.vtt" srclang="en" label="English descriptions" default>
+            <a href="repair-shop/it-never-lit.mp4">Open the repair recording</a>
+          </video>
+          <figcaption id="repair-caption">iOS simulation · 7 seconds · Silent
+            <details><summary style="cursor:pointer">Read the fix</summary>The player flips the LED. The red light comes on and the meter jumps from 0.0 to 9.1 mA. The resistor stays at 330 Ω.</details>
+          </figcaption>
+        </template>
         <template id="combo-choice">
           <div class="blink-pick" role="group" aria-labelledby="combo-question">
             <p id="combo-question">Your first hit deals <strong>40</strong> damage. You rebuild the same LED circuit in Blind Build. With a <strong>×2 combo</strong>, what number pops up?</p>
@@ -108,11 +129,12 @@
         <details class="clip-picker" id="clips">
           <summary>Saw a clip? Play a challenge</summary>
           <nav aria-label="Challenges from the videos">
+            <a href="warm-ups/four-motors/watch/"><strong>Four motors</strong><span>Freeze all four at 20% →</span></a>
+            <a href="repair-shop/one-move.html"><strong>Dark LED</strong><span>Fix it in one move and call the meter reading →</span></a>
             <a href="gameplay/two-hits/"><strong>Flipwick</strong><span>Predict the second hit in another fight →</span></a>
             <a href="circuit-detective/"><strong>Two holes</strong><span>Spot the hidden connection →</span></a>
             <a href="stop-on-gold/"><strong>Stop on Gold</strong><span>Can you land three in a row? →</span></a>
             <a href="haunted-button/"><strong>Haunted Button</strong><span>Catch the phantom press →</span></a>
-            <a href="warm-ups/four-motors/"><strong>Four motors</strong><span>Does the signal split four ways? →</span></a>
             <a href="warm-ups/six-little-lights/"><strong>Holiday lights</strong><span>One goes dark. Which ones stay lit? →</span></a>
           </nav>
         </details>
