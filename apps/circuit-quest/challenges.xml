@@ -6,9 +6,18 @@
     <description>Short electronics puzzles for maker clubs, classrooms and curious beginners. Predict a result, test it in your browser and compare notes. No hardware needed. Made by BlackRaven AI LLC.</description>
     <language>en-us</language>
     <copyright>BlackRaven AI LLC</copyright>
-    <lastBuildDate>Sun, 20 Dec 2026 01:06:05 GMT</lastBuildDate>
+    <lastBuildDate>Sun, 20 Dec 2026 04:11:08 GMT</lastBuildDate>
     <atom:link rel="self" type="application/rss+xml" href="https://www.blackravenai.com/apps/circuit-quest/challenges.xml"/>
     <atom:link rel="hub" href="https://pubsubhubbub.appspot.com/"/>
+    <item>
+      <title>Turn left. Which motor should run?</title>
+      <link>https://www.blackravenai.com/apps/circuit-quest/warm-ups/one-wheel/</link>
+      <guid isPermaLink="true">https://www.blackravenai.com/apps/circuit-quest/warm-ups/one-wheel/</guid>
+      <pubDate>Sun, 20 Dec 2026 04:11:08 GMT</pubDate>
+      <category>Robotics</category>
+      <atom:link rel="related" href="https://apps.apple.com/app/apple-store/id6819515995?pt=128392373&amp;ct=cq_one_wheel&amp;mt=8" title="Circuit Quest on the App Store"/>
+      <description><![CDATA[<p>Only the left sensor sees the line. Do you power the left wheel, the right wheel, both or neither?</p><p><a href="https://www.blackravenai.com/apps/circuit-quest/warm-ups/one-wheel/">Drive One Wheel Run</a> in a browser. Make five motor calls, then give a friend the same track. The free puzzle uses the control rule from the Line-Following Robot mission in Circuit Quest.</p>]]></description>
+    </item>
     <item>
       <title>Eight cards. Three beeps. Can you open the safe?</title>
       <link>https://www.blackravenai.com/apps/circuit-quest/warm-ups/three-beeps/</link>

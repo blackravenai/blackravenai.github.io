@@ -321,4 +321,10 @@
       <image:loc>https://www.blackravenai.com/apps/circuit-quest/led-resistor-calculator/bands/labels/drawer.png</image:loc>
     </image:image>
   </url>
+  <url>
+    <loc>https://www.blackravenai.com/apps/circuit-quest/warm-ups/one-wheel/</loc>
+    <image:image>
+      <image:loc>https://www.blackravenai.com/apps/circuit-quest/warm-ups/one-wheel/turn.png</image:loc>
+    </image:image>
+  </url>
 </urlset>

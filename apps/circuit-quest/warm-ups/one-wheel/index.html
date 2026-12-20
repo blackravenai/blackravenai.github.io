@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#100f24">
+<meta name="color-scheme" content="dark">
+<title>Line-following robot game | One Wheel Run by Circuit Quest</title>
+<meta name="description" content="Two sensors, two motors, five calls. Choose which wheel turns at each bend, watch the robot follow the route and send the same track to a friend.">
+<link rel="canonical" href="https://www.blackravenai.com/apps/circuit-quest/warm-ups/one-wheel/">
+<link rel="icon" href="../../assets/icon.png">
+<meta property="og:title" content="The robot needs to turn left. Which wheel should run?">
+<meta property="og:description" content="Read the sensors and drive the same five calls as a friend. A free browser puzzle from Circuit Quest.">
+<meta property="og:url" content="https://www.blackravenai.com/apps/circuit-quest/warm-ups/one-wheel/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://www.blackravenai.com/apps/circuit-quest/warm-ups/one-wheel/turn.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Top view of a tiny two-wheeled robot at a left bend. The left sensor sees the line. Which motor should run?">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+:root{background:#100f24;color:#f9f6ff;font:100%/1.42 system-ui,sans-serif;--gold:#ffcf64;--mint:#8bf8d6;--muted:#c8c5e0;--pink:#ff9cbc;--border:#534b7d}
+[hidden]{display:none!important}*{box-sizing:border-box}body{margin:0 auto;width:min(646px,100% - 28px);overflow-wrap:anywhere;padding-bottom:24px}
+header,.line,.row{display:flex;align-items:center;justify-content:space-between;gap:9px;flex-wrap:wrap}
+header{padding:14px 0}header img{width:129px;max-width:39vw;height:auto;display:block}
+a{color:var(--mint);text-underline-offset:3px}a,button,textarea,summary{touch-action:manipulation}
+a:focus-visible,button:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+h1,h2,p{margin:0 0 7px}h1{font-size:clamp(1.9rem,8vw,2.65rem);line-height:1.05;letter-spacing:-.05em}
+h1 span{color:var(--gold)}h2{font-size:clamp(1.12rem,5vw,1.44rem);line-height:1.23}
+p,details{color:var(--muted)}strong{color:white}.tag{font-weight:750;font-size:.8rem;color:var(--mint);letter-spacing:.07em;text-transform:uppercase}
+#stage{position:relative;overflow:hidden;margin:10px 0;border:1px solid var(--border);border-radius:18px;background:radial-gradient(ellipse at center,#2c2756,#171532)}
+#stage:before{content:"";position:absolute;inset:0;background-image:radial-gradient(#605785 1px,transparent 1px);background-size:17px 17px;opacity:.6;pointer-events:none}
+#map{position:relative;width:100%;height:clamp(164px,25svh,253px);display:block}
+#bar{position:relative;padding:10px 15px 0;color:var(--muted);font-size:.85rem;font-weight:720}
+#points{color:var(--gold)}#lamps{display:grid;grid-template-columns:1fr 1fr;gap:8px;position:relative;padding:0 10px 10px}
+#lamps span{font-weight:750;text-align:center;font-size:clamp(.8rem,3.5vw,1rem);padding:7px 3px;border:1px solid #686189;border-radius:10px;color:#ccc6df;background:#15132a}
+#lamps .on{background:var(--mint);color:#102735;border-color:var(--mint)}
+#answers{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
+button,.store{min-height:46px;background:#2b2651;color:white;font:inherit;font-weight:720;border-radius:11px;border:1px solid #746b9e;cursor:pointer;padding:10px 9px;text-align:center;text-decoration:none}
+button:hover,.store:hover{border-color:var(--mint)}button:disabled{cursor:default}
+button b{display:block;font-size:.82rem;color:#cdc6e7}
+.hot,.store,#answers .right,#answers .right b{background:var(--gold);color:#211937;border-color:var(--gold)}
+#answers .wrong{border:2px solid var(--pink);color:var(--pink)}
+#answers button:disabled:not(.right,.wrong){opacity:.64}
+#next{width:100%}#verdict{font-size:1.04rem;color:var(--mint);font-weight:700}#why{margin:2px auto 10px}
+#utility{display:flex;gap:4px 16px;flex-wrap:wrap;margin:3px 0}#utility button{background:none;color:var(--mint);font-size:.91rem;padding:4px 0;text-decoration:underline;text-underline-offset:4px;border:none}
+#note:empty{display:none}textarea{font:inherit;width:100%;background:#15132a;color:white}
+.box{border:1px solid var(--border);background:#1c1939;border-radius:16px;padding:16px;margin:15px 0}
+summary{cursor:pointer;color:#fff;font-weight:700;padding:5px 0}
+#end{border-color:var(--gold)}#end strong{color:var(--gold)}
+.row>*{flex:1 1 128px}.store{display:flex;align-items:center;flex-direction:column;gap:8px}
+.store img{display:none}#cta .row{margin:14px 0 8px}
+.fine,footer{font-size:.9rem;color:var(--muted)}footer{margin-top:21px}
+code{color:var(--mint);font-size:1.02em}
+@media(min-width:640px){.store img{display:block;image-rendering:pixelated;width:144px;height:auto}}
+@media(max-height:660px){header{padding:7px 0}#map{height:136px}#stage{margin:6px 0}#answers button{padding:6px}}
+</style>
+<script defer src="run.js?v=dd8fd8714f"></script></head>
+<body>
+<header><a href="../../"><img src="../../resistor-challenge/circuit-quest-pixel-wordmark.png" width="583" height="163" alt="Circuit Quest"></a><a href="../">More puzzles →</a></header>
+<main>
+<h1>One Wheel <span>Run</span></h1>
+<p id="intro">You’re the robot’s brain. Make five motor calls.</p>
+<section id="game" hidden aria-label="Drive the robot">
+<div id="stage">
+<div class="line" id="bar"><span id="round"></span><span id="points"></span></div>
+<svg id="map" role="img" aria-labelledby="mapText" xmlns="http://www.w3.org/2000/svg">
+<title id="mapText">Two-wheeled robot</title>
+<g fill="none" stroke-linecap="round" stroke-linejoin="round">
+<path id="edge" stroke="#5b5387" stroke-width="34"/><path id="road" stroke="#0e0c20" stroke-width="28"/><path id="dots" stroke="#d7cef7" stroke-width="4" stroke-dasharray="3 9"/>
+<path id="done" stroke="#75e7ca" stroke-width="6"/>
+</g>
+<g id="target" fill="#ffcf64"><circle r="15" stroke="#0e0c20" stroke-width="4"/><path fill="#161227" d="M-6 -6h6v6h-6zM0 0h6v6h-6z"/></g>
+<g id="bot">
+<rect x="-30" y="-17" width="60" height="41" rx="9" fill="#0b0c22" opacity=".7"/>
+<rect x="-30" y="-15" width="12" height="30" rx="3" fill="#17132b" stroke="#e0d5ff" stroke-width="2"/>
+<rect x="18" y="-15" width="12" height="30" rx="3" fill="#17132b" stroke="#e0d5ff" stroke-width="2"/>
+<path id="leftGrip" d="M-28 -8h8m-8 8h8m-8 8h8" stroke="#9e95c4" stroke-width="4"/>
+<path id="rightGrip" d="M20 -8h8m-8 8h8m-8 8h8" stroke="#9e95c4" stroke-width="4"/>
+<path d="M-18 -19h36v34h-5v5h-26v-5h-5z" fill="#ffcd57" stroke="#fff2ba" stroke-width="2"/>
+<rect x="-14" y="-11" width="28" height="17" rx="5" fill="#16132d"/>
+<path fill="#90fdda" d="M-9 -7h5v8h-5zM4 -7h5v8H4Z"/>
+<path fill="#6c3d41" d="M-8 10H8V13H-8Z"/>
+<rect id="leftEye" x="-17" y="-27" width="12" height="10" rx="2" stroke="#121024" stroke-width="2"/>
+<rect id="rightEye" x="5" y="-27" width="12" height="10" rx="2" stroke="#121024" stroke-width="2"/>
+</g></svg>
+<div id="lamps"><span id="left"></span><span id="right"></span></div>
+</div>
+<div id="play">
+<h2 id="question" tabindex="-1"></h2>
+<p class="fine">Left and right are from the robot’s seat.</p>
+<div id="answers" role="group" aria-labelledby="question">
+<button data-choice="1">Left only<b>D9</b></button>
+<button data-choice="2">Right only<b>D10</b></button>
+<button data-choice="3">Both motors<b>D9 + D10</b></button>
+<button data-choice="0">Neither<b>Stop</b></button>
+</div>
+<div id="response" hidden role="status"><p id="verdict" tabindex="-1"></p><p id="why"></p><button id="next" class="hot">Next call</button></div>
+</div>
+<div class="box" id="end" hidden><h2 id="score" tabindex="-1"></h2><p id="summary"></p><button class="hot" id="rematch">Send this track to a friend</button></div>
+<div id="utility"><button id="retry">Restart</button><button id="change">New track</button><button id="copy">Copy track link</button></div>
+<p id="note" role="status"></p>
+<textarea id="manual" readonly hidden rows="3" aria-label="Copy challenge"></textarea>
+</section>
+<section id="fallback" class="box">
+<h2>Only the left sensor sees the line. Which wheel runs?</h2>
+<details><summary>Check your answer</summary><p>The right wheel drives forward. With the left wheel stopped, the robot turns left. Try enabling JavaScript to steer through all five calls.</p></details>
+</section>
+<section id="cta" class="box">
+<p class="tag">Circuit Quest · Robotics &amp; Drones</p>
+<h2>Build the Line-Following Robot</h2>
+<p>In the app, open <strong>Hub → Missions</strong> and find <strong>Line-Following Robot</strong>. Trace the two sensors to the motor controls.</p>
+<p id="week">Look for <strong>Free this week</strong> in the app. The featured mission rotates.</p>
+<p id="reminder" hidden><a href="../../assets/mission-robot.ics" download>Save the December 21 reminder ↓</a></p>
+<div class="row"><a class="store" href="https://apps.apple.com/app/apple-store/id6819515995?pt=128392373&amp;ct=cq_one_wheel&amp;mt=8"><img width="144" height="144" loading="lazy" src="ios.png" alt="">App Store ↗</a><a class="store" href="https://play.google.com/store/apps/details?id=com.blackravenai.circuitquest&amp;referrer=utm_source%3Dcircuitquest%26utm_medium%3Dweb%26utm_campaign%3Dcq_one_wheel"><img width="144" height="144" loading="lazy" src="play.png" alt="">Google Play ↗</a></div>
+<p class="fine">Free to start · Optional Plus subscription. Full access to this mission requires Plus outside its free rotation.</p>
+</section>
+<details class="box"><summary>How does the robot steer?</summary>
+<p>In this mission each sensor switches on the opposite motor. The left sensor on D2 controls D10 on the right. The right sensor on D4 controls D9 on the left.</p>
+<p>Both sensors on the line? Both wheels drive straight. Neither? The robot stops. When one wheel runs, the other stays still and becomes the pivot.</p>
+<p>The browser game uses the mission’s control rule. Each reading is a separate step. Turns are drawn as quarter circles. The game shows the correct move after each choice, even after a miss.</p>
+</details>
+<a href="../four-motors/">What happens with four motors? →</a>
+</main>
+<footer>Free web challenge by Circuit Quest · BlackRaven AI. Scores stay in the page. Shared links contain the track number. The mobile app is separate.</footer>
+</body></html>
