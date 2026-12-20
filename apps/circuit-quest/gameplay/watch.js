@@ -31,11 +31,42 @@
       share:{title:'The silver chest | Circuit Quest',text:'Six seconds. One silver chest. Which bonus shows the bigger percentage, damage or Overload?',url:canonical+'?t=20'}
     }
   ];
+  // Keep only a campaign label. No referrer is saved or passed to a store.
+  const indie = window.top === window && !location.search &&
+    /^https:\/\/built\.indie\.pit\.world\//.test(document.referrer);
+  const lab = byId('swap-lab'), dial = byId('ohms');
+  const directLab = new URL(location.href).searchParams.get('try') === 'swap';
   let current;
+  function updateLab() {
+    const r = dial.valueAsNumber;
+    const ma = 2900 / r;
+    const hint = ma > 8 ? 'Too high. Add resistance.' :
+      ma < 5 ? 'Too low. Reduce resistance.' :
+      2900 / (r - 5) > 8 ? 'You found the edge! At 360 Ω the current jumps to 8.06 mA.' :
+      'In range. Can you go lower on resistance?';
+    byId('resistance').textContent = r + ' Ω';
+    dial.setAttribute('aria-valuetext', r + ' ohms');
+    byId('less').disabled = r === Number(dial.min);
+    byId('more').disabled = r === Number(dial.max);
+    byId('meter').style.setProperty('--position', (ma / 20 * 100) + '%');
+    byId('amps').textContent = ma.toFixed(2) + ' mA · ' + hint;
+    lab.dataset.hit = String(ma >= 5 && ma <= 8);
+  }
+  dial.addEventListener('input', updateLab);
+  for (const [id,value] of [['less',-5],['more',5],['low',220],['high',390]]) {
+    byId(id).addEventListener('click', () => {
+      dial.value = value > 5 ? value : dial.valueAsNumber + value;
+      updateLab();
+    });
+  }
   function setQuestion(chest) {
     const q = questions[Number(chest)];
     if (q === current) return;
     current = q;
+    lab.hidden = chest || !directLab;
+    lab.open = !lab.hidden;
+    dial.value = '220';
+    updateLab();
     document.querySelector('h1 span').textContent = q.start;
     document.querySelector('h1 em').textContent = q.end;
     prompt.textContent = q.text;
@@ -52,10 +83,11 @@
     byId('manual').hidden = true;
     byId('copied').textContent = '';
     byId('install-note').textContent = chest ? 'Play Bug Hunt free and earn Relic Chests. This reward came from one recorded hunt. Yours may differ.' : defaultNote;
-    storeLinks.forEach(({el,url}) => { el.href = chest ? url.replace('cq_gameplay_watch','cq_chest_replay') : url; });
+    const campaign = chest ? 'cq_chest_replay' : indie ? 'cq_built_indie' : 'cq_gameplay_watch';
+    storeLinks.forEach(({el,url}) => { el.href = url.replace('cq_gameplay_watch',campaign); });
     codes.forEach(({el,src}) => {
-      el.setAttribute('src', chest ? 'chest-'+src : src);
-      el.width = el.height = src === 'play.png' ? 183 : (chest ? 135 : 147);
+      el.setAttribute('src', chest ? 'chest-'+src : indie ? 'indie-'+src : src);
+      el.width = el.height = src === 'play.png' ? 183 : (chest || indie ? 135 : 147);
     });
   }
   let deepLink = time(location.href);
@@ -92,6 +124,7 @@
       choices.forEach(b => b.setAttribute('aria-pressed', String(b === choice)));
       verdict.textContent = (i === current.right ? 'You caught it! ' : 'Look again. ') + current.answer;
       again.hidden = false;
+      if (current === questions[0]) lab.hidden = false;
     });
   });
   byId('vote').hidden = false;

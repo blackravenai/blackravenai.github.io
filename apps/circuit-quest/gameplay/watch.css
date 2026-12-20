@@ -81,3 +81,22 @@ nav a{min-width:0;display:grid;place-content:center;min-height:48px}
 #vote button{min-width:0;overflow-wrap:anywhere}
 #again a{display:inline-block;padding:6px 0}
 @media(max-width:365px){nav a,#vote button{font-size:.78rem}nav span{font-size:.68rem}}
+
+#swap-lab{margin:12px 0 4px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:0 14px;scroll-margin-top:16px}
+#swap-lab summary{padding:13px 0;color:var(--gold);font-weight:700}
+#swap-lab p{margin:0 0 10px}
+#swap-lab .dial,.presets{display:flex;gap:8px;justify-content:space-between;align-items:center;flex-wrap:wrap}
+#resistance,#amps{font-variant-numeric:tabular-nums}
+.tune{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;gap:10px;margin:6px 0 16px}
+#ohms{width:100%;margin:0;accent-color:var(--gold);cursor:pointer}
+#swap-lab button{min-height:44px;font:inherit;border-radius:9px;background:var(--ink);color:var(--sky);border:1px solid var(--line)}
+#swap-lab button:disabled{opacity:.45}
+#swap-lab .tune button{font-size:1.4rem}
+#swap-lab button:hover{border-color:var(--sky)}
+#meter{position:relative;height:10px;background:linear-gradient(to right,var(--line) 25%,#79f6bf 25% 40%,var(--line) 40%);border-radius:5px;margin:2px 5px 12px}
+#meter i{position:absolute;left:var(--position);transform:translateX(-50%);width:7px;height:18px;top:-4px;background:var(--gold);border:1px solid var(--ink);border-radius:4px}
+#amps{color:var(--gold);min-height:3em}
+#swap-lab[data-hit="true"] #amps{color:#79f6bf}
+.presets{margin-bottom:10px}
+.presets button{flex:1 1 102px}
+#swap-link{display:inline-block;margin-bottom:14px}

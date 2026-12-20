@@ -12,7 +12,7 @@
   <link rel="canonical" href="https://www.blackravenai.com/apps/circuit-quest/gameplay/">
   <link rel="icon" href="../assets/icon.png">
   <link rel="preload" href="../assets/pixelify.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="watch.css?v=3">
+  <link rel="stylesheet" href="watch.css?v=05d54ba5ff">
   <meta property="og:type" content="video.other">
   <meta property="og:site_name" content="Circuit Quest">
   <meta property="og:url" content="https://www.blackravenai.com/apps/circuit-quest/gameplay/">
@@ -48,7 +48,7 @@
     ]
   }
   </script>
-  <script src="watch.js?v=3" defer></script>
+  <script src="watch.js?v=8bd426b7d1" defer></script>
 </head>
 <body>
   <header>
@@ -83,6 +83,25 @@
         <button type="button" value="tie">Same value</button>
       </div>
       <p id="verdict" role="status" aria-atomic="true"></p>
+      <details id="swap-lab" hidden>
+        <summary>Bonus round · How low can you go?</summary>
+        <p>Find the <strong>smallest resistor</strong> that keeps the yellow LED between <strong>5 and 8 mA</strong>. Move in 5 Ω steps.</p>
+        <p class="small">Web experiment · 5 V source, fixed 2.1 V LED drop. The game offers a smaller set of choices.</p>
+        <div class="dial"><label for="ohms">Resistance</label><strong id="resistance"></strong></div>
+        <div class="tune">
+          <button type="button" id="less" aria-label="Decrease resistance by 5 ohms">−</button>
+          <input type="range" id="ohms" min="150" max="1000" step="5" value="220">
+          <button type="button" id="more" aria-label="Increase resistance by 5 ohms">+</button>
+        </div>
+        <div id="meter" aria-hidden="true"><i></i></div>
+        <p id="amps" role="status" aria-atomic="true"></p>
+        <div class="presets">
+          <button type="button" id="low">Try 220 Ω</button>
+          <button type="button" id="high">Try 390 Ω</button>
+        </div>
+        <p class="small">Check your math · 2,900 ÷ resistance in ohms = current in mA.</p>
+        <a id="swap-link" href="?try=swap#swap-lab">Fresh round to share →</a>
+      </details>
       <p class="small" id="again" hidden><a href="?t=20">Try the silver chest question →</a></p>
       <noscript><p>Use the video controls to pause at 0:04.5 and 0:14. Check your answer in the transcript below.</p></noscript>
       <section aria-labelledby="install">
@@ -123,6 +142,7 @@
       <h2 id="host-title">One screen. <em>Everyone votes.</em></h2>
       <p>Play the clip once. Have everyone hold up one finger for Bug Hunt, two for the LED build or three for a tie. Reveal both values, then switch the question to current.</p>
       <p><a href="poll/">Open the watch party →</a></p>
+      <p><a href="../warm-ups/beat-the-replay.html">Eight more votes on motors and Bug Hunt →</a></p>
       <p><a href="../#warmups">Follow more warm-ups by RSS</a></p>
       <p><a href="Circuit-Quest-Watch-Party.html" download>Download the offline version · 3.7 MB</a></p>
       <p class="small">Save the HTML file and open it in a desktop browser. The video, captions, text clues and answers are built in. Links and the QR code need internet. No votes are collected.</p>
