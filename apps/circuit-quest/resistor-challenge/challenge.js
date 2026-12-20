@@ -52,7 +52,8 @@
   const copyStatus = document.getElementById('copy-status');
   const manualCopy = document.getElementById('manual-copy');
   const shareMessage = document.getElementById('share-message');
-  const message = '5 V supply. 2.1 V LED. Target: 5–8 mA. Which resistor fits: 220 Ω, 390 Ω or 1 kΩ? Try this one-question Circuit Quest challenge — no app or parts needed: https://www.blackravenai.com/apps/circuit-quest/resistor-challenge/';
+  const {passLink, passText} = document.getElementById("challenge").dataset;
+  const message = passLink && passText ? passText + "\n" + passLink : '5 V supply. 2.1 V LED. Target: 5–8 mA. Which resistor fits: 220 Ω, 390 Ω or 1 kΩ? Try this one-question Circuit Quest challenge — no app or parts needed: https://www.blackravenai.com/apps/circuit-quest/resistor-challenge/';
   shareMessage.value = message;
   copyButton.addEventListener('click', async () => {
     copyButton.disabled = true;

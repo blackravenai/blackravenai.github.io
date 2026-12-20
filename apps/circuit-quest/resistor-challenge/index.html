@@ -26,7 +26,7 @@
   <meta name="twitter:image:alt" content="Circuit Quest free browser challenge: Which resistor lands the hit? 5 V supply, 2.1 V LED, target 5–8 mA; unselected choices 220 Ω, 390 Ω and 1 kΩ.">
   <link rel="stylesheet" href="challenge.css?v=2">
   <link rel="stylesheet" href="blind.css?v=2">
-  <script src="challenge.js?v=2" defer></script>
+  <script src="challenge.js?v=3" defer></script>
   <script src="blind.js?v=2" defer></script>
   <style>
     #flipwick{display:inline-block;padding:10px 0 5px;font-weight:700;font-size:.94rem;line-height:1.5}
@@ -61,6 +61,20 @@
 .short-turn p{font:500 .96rem/1.45 system-ui,sans-serif;margin:6px 0 0;color:#c3d5e9}
 .short-turn a{color:#a9efca;font-weight:750;display:inline-flex;align-items:center;min-height:44px;margin-right:16px}
 .short-turn [hidden]{display:none!important}
+#attack-entry{display:inline-block;font-weight:700;font-size:1rem;min-height:44px;padding:10px 0}
+#turn-tools{display:flex;align-items:center;justify-content:space-between;min-height:44px;gap:10px;margin-top:4px}
+#turn-count{color:var(--mint);font-size:.95rem;font-weight:700}
+#retry-turn{background:transparent;border:0;color:var(--muted);min-height:44px;padding:7px 0 7px 12px;font:700 .9rem system-ui;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+#charged-next{max-width:100%;flex:1 1 10rem}
+#invite-result{color:var(--mint);font-size:.94rem;margin:8px 0}
+#invite-result:empty{display:none}
+#invite-manual{display:block;width:100%;padding:9px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit}
+#replay-next{margin:12px 0}
+#replay-next .win-stores{margin-top:12px}
+#replay-next .win-stores a{flex:1 1 7.2rem;display:inline-flex;align-items:center;justify-content:center;text-align:center;min-height:46px;padding:9px 5px}
+#story-download{display:inline-block;line-height:1.45;padding:12px 0;font-weight:700}
+button:focus-visible,#attack-entry:focus-visible{outline:3px solid var(--mint);outline-offset:3px}
+@media print{#turn-tools,#charged-next,#replay-next{display:none!important}}
 @media print{.short-turn{display:none!important}}
 </style>
 </head>
@@ -75,7 +89,7 @@
     <section class="intro" aria-labelledby="page-title">
       <p class="eyebrow">One choice · real gameplay</p>
       <h1 id="page-title">Pick the resistor.<br><span>Watch the hit.</span></h1>
-      <p class="lead">Play a Bug Hunt warm-up without a kit or account.<br><a id="flipwick" href="../gameplay/two-hits/">Another Flipwick fight · Does ×2 double the hit?</a></p>
+      <p class="lead">Play a Bug Hunt warm-up without a kit or account.<br><a id="attack-entry" href="?try=attack" hidden>Try the full attack · 3 picks →</a></p>
       <a id="blind-start" href="#blind" hidden>Flipwick · 23 HP left</a>
       <a id="wire-start" href="live-wire/">Live Wire · 45 sec →</a>
       <noscript><p>For the three-round practice game, turn on JavaScript. You can still play the warm-up and check your answer here.</p></noscript>
@@ -166,6 +180,10 @@
         <button class="choice" type="button" data-ohms="390" aria-pressed="false">390 <span>Ω</span></button>
         <button class="choice" type="button" data-ohms="1000" aria-pressed="false">1 <span>kΩ</span></button>
       </div>
+      <div id="turn-tools" hidden>
+        <span id="turn-count" aria-live="polite">0 picks</span>
+        <button type="button" id="retry-turn" hidden>Start over</button>
+      </div>
       <div class="feedback" id="feedback" role="status" aria-live="polite" aria-atomic="true" hidden>
         <p class="feedback-title" id="feedback-title">Choose a resistor to check its current.</p>
         <p class="calculation" id="feedback-math" hidden></p>
@@ -173,6 +191,11 @@
       </div>
       <div id="next-step" hidden>
         <button id="play-move" type="button" aria-controls="recorded-move">Watch the hit · 8 sec <span aria-hidden="true">▶</span></button>
+        <div id="charged-next" hidden>
+          <button id="invite-friend" type="button" class="share-button">Challenge a friend</button>
+          <p id="invite-result" role="status"></p>
+          <textarea id="invite-manual" aria-label="Challenge message" rows="5" readonly hidden></textarea>
+        </div>
         <a id="blind-after" href="#blind" hidden>Try all three choices →</a>
         <div class="win-game">
           <p><strong>Can you land the next hit?</strong><br>Open Circuit Quest and choose <b>Quest → Bug Hunt</b>. In battle, pick <b>Attack → Live Wire</b>.</p>
@@ -217,6 +240,10 @@
               Your browser does not support this video. <a href="recorded-move.mp4">Open the recorded gameplay clip</a> or read the transcript below.
             </video>
           </div>
+          <div id="replay-next" class="win-game" hidden>
+            <p><strong>Your turn.</strong> In Circuit Quest, open Quest → Bug Hunt. In battle, choose Attack → Live Wire.</p>
+            <small>Free download · Optional Plus · May include ads</small>
+          </div>
           <p id="player-note" role="status" hidden>Press Play on the video, or read the transcript below.</p>
           <p><a href="../gameplay/two-hits/">40 damage. Does the ×2 combo make it 80? Watch both hits →</a></p>
           <a class="after-move" href="#get-game">Your turn · Get Circuit Quest ↓</a>
@@ -247,12 +274,14 @@
       <h2 id="share-title">Let a friend take a turn.</h2>
       <p>Share the question. Leave the answer for them.</p>
       <button class="share-button" id="copy-challenge" type="button" hidden>Copy the challenge link</button>
+      <p><a id="story-download" href="assets/Bug-Hunt-Three-Picks.png" download="Bug-Hunt-Three-Picks.png">Save the three-pick challenge card ↓</a><br><small>For a group chat, Story or club screen · PNG with a QR code · No answers</small></p>
       <p class="copy-status" id="copy-status" role="status" aria-live="polite"></p>
       <div class="manual-copy" id="manual-copy" hidden>
         <label for="share-message">Select and copy this spoiler-free message:</label>
         <textarea id="share-message" readonly rows="5"></textarea>
       </div>
       <noscript><p class="muted">You can share this page’s address. The question and answer key work without JavaScript.</p></noscript>
+      <p><a id="flipwick" href="../gameplay/two-hits/">Another Flipwick fight · Does ×2 double the hit?</a></p>
       <p>Playing with a group? <a href="room/">Try Voltage Switch, three rounds on one screen</a>.</p>
       <p>Can you spot the resistor swap? <a href="../gameplay/">Watch the battle and the blink build in 30 seconds</a>.</p>
       <p>What if the parts vary? <a href="../led-resistor-calculator/">Test the current range in the LED resistor calculator</a>.</p>
@@ -284,67 +313,161 @@
 </template>
 <script data-short-turn>
 (() => {
-  const plain = window.self === window.top && !location.search && !location.hash;
-  let fromVideo = false;
-  if (plain && document.referrer) {
+  'use strict';
+  const by = key => document.getElementById(key);
+  const target = 'https://www.blackravenai.com/apps/circuit-quest/resistor-challenge/?try=duel';
+  const primary = document.querySelector('.intro .lead');
+  const handoff = by('attack-entry');
+  if (window.self !== window.top) return;
+  // An explicit route wins over a referring site. Never infer YouTube from a copied link.
+  const modes = new Map([
+    ['?try=attack', 'cq_attack_play'],
+    ['?try=duel', 'cq_attack_pass'],
+    ['?try=card', 'cq_attack_card']
+  ]);
+  const hash = location.hash;
+  const args = new URLSearchParams(location.search);
+  const unique = args.getAll('try').length === 1;
+  const tagged = (!hash || hash === '#challenge') && unique && modes.get('?try=' + args.get('try'));
+  let video = false;
+  if (!location.search && !hash && document.referrer) {
     try {
-      fromVideo = ["https://www.youtube.com", "https://m.youtube.com", "https://youtube.com"]
+      video = ['https://www.youtube.com', 'https://m.youtube.com', 'https://youtube.com']
         .includes(new URL(document.referrer).origin);
     } catch {}
   }
-  const preview = window.self === window.top && location.search === "?try=short" && !location.hash;
-  if (!fromVideo && !preview) return;
-  if (fromVideo) {
-    // Keep separate finish, share and browser banner labels unchanged.
+  const preview = location.search === '?try=short' && !hash;
+  if (!video && !preview && !tagged) {
+    handoff.hidden = false;
+    return;
+  }
+  const campaign = video ? 'cq_yt_build' : tagged;
+  if (campaign) {
     for (const a of document.links) {
       const u = new URL(a.href);
-      const ios = u.origin === "https://apps.apple.com" && u.pathname === "/app/apple-store/id6819515995"
-        && u.searchParams.get("ct") === "cq_resistor_challenge";
-      const play = u.origin === "https://play.google.com" && u.pathname === "/store/apps/details"
-        && u.searchParams.get("id") === "com.blackravenai.circuitquest"
-        && new URLSearchParams(u.searchParams.get("referrer")).get("utm_campaign") === "cq_resistor_challenge";
+      const ios = u.origin === 'https://apps.apple.com' && u.pathname === '/app/apple-store/id6819515995'
+        && u.searchParams.get('ct') === 'cq_resistor_challenge';
+      const play = u.origin === 'https://play.google.com' && u.pathname === '/store/apps/details'
+        && u.searchParams.get('id') === 'com.blackravenai.circuitquest'
+        && new URLSearchParams(u.searchParams.get('referrer')).get('utm_campaign') === 'cq_resistor_challenge';
       if (!ios && !play) continue;
-      a.href = a.href.replace("cq_resistor_challenge", "cq_yt_build");
-      const code = a.querySelector("img");
-      if (code) code.src = "../assets/scan-yt-build-" + (ios ? "ios" : "play") + ".png";
+      a.href = a.href.replace('cq_resistor_challenge', campaign);
+      const qr = a.querySelector('img');
+      if (qr) qr.src = (video ? '../assets/scan-yt-build' : 'assets/' + campaign) + (ios ? '-ios.png' : '-play.png');
     }
   }
-  const id = key => document.getElementById(key);
-  const turn = id("finish-template").content.firstElementChild.cloneNode(true);
-  const [long, short, positive, ground] = turn.querySelectorAll("button");
+
+  const turn = by('finish-template').content.firstElementChild.cloneNode(true);
+  const [long, short, positive, ground] = turn.querySelectorAll('.pair-pick button');
   const status = turn.querySelector('[role="status"]');
-  const last = turn.querySelector("#return-turn");
-  const select = (buttons, target) => {
-    for (const button of buttons) button.setAttribute("aria-pressed", String(button === target));
+  const last = turn.querySelector('#return-turn');
+  const test = by('play-move'), clip = by('recorded-move').querySelector('video');
+  const retry = by('retry-turn'), after = by('charged-next'), score = by('turn-count');
+  const shareButton = by('invite-friend'), info = by('invite-result'), manual = by('invite-manual');
+  const clean = 'Can you land the hit in three picks? Try Circuit Quest’s Bug Hunt challenge in your browser.';
+  let count = 0, finished = false;
+  const selected = (buttons, choice) => {
+    buttons.forEach(b => b.setAttribute('aria-pressed', String(b === choice)));
   };
-  document.querySelector(".intro .eyebrow").textContent = "Live Wire · Three picks";
-  document.querySelector(".intro .lead").firstChild.textContent = "Can you charge the attack before you watch the hit?";
-  id("question-title").textContent = "1 / 3 · Which resistor puts the LED in range?";
-  id("question-note").textContent = "Choose a resistor, then finish the loop. No timer.";
-  id("next-step").prepend(turn);
-  // The warm-up handles the resistance calculation and shows the replay immediately.
-  id("choices").addEventListener("click", event => {
-    if (!event.target.closest("button[data-ohms]")) return;
+  const update = (done = false) => {
+    finished = done;
+    score.textContent = count + (count === 1 ? ' pick' : ' picks');
+    retry.hidden = count === 0;
+    test.textContent = done ? 'Test circuit · Watch the hit ▶' : 'Watch the hit · 8 sec ▶';
+    after.hidden = !done;
+    info.textContent = '';
+    manual.hidden = true;
+  };
+  document.querySelector('.intro .eyebrow').textContent = 'Bug Hunt · Live Wire';
+  by('page-title').replaceChildren('Three picks.', document.createElement('br'));
+  const headline = document.createElement('span');
+  headline.textContent = 'Can you land the hit?';
+  by('page-title').append(headline);
+  primary.textContent = 'Pick a resistor, turn the LED and close the loop. Then watch the recorded attack.';
+  by('question-title').textContent = '1 / 3 · Which resistor puts the LED in range?';
+  by('question-note').textContent = 'Aim for three picks. Retry as often as you like.';
+  document.querySelector('.adaptation-note').textContent = 'Browser practice uses a shorter resistor list. The replay shows the same winning circuit in the app.';
+  by('turn-tools').hidden = false;
+  by('challenge').dataset.passLink = target;
+  by('challenge').dataset.passText = clean;
+  by('next-step').prepend(turn);
+  by('blind-after').textContent = 'Try a three-round rematch →';
+  by('share-title').textContent = 'Who can do it in three?';
+  update();
+  by('choices').addEventListener('click', event => {
+    if (!event.target.closest('button[data-ohms]')) return;
+    count++;
+    update();
     last.hidden = true;
-    select([long, short, positive, ground], null);
-    status.textContent = "The yellow LED only lights one way. Pick a leg.";
-    if (!id("next-step").hidden) id("feedback-explanation").textContent = "390 Ω fits. Two connections left.";
+    selected([long, short, positive, ground], null);
+    status.textContent = 'This LED only lights one way. Pick a leg.';
+    if (!by('next-step').hidden) by('feedback-explanation').textContent = '390 Ω fits. Two connections left.';
   });
-  for (const b of [long, short]) b.addEventListener("click", () => {
-    select([long, short], b);
-    select([positive, ground], null);
+  for (const b of [long, short]) b.addEventListener('click', () => {
+    if (by('next-step').hidden) return;
+    count++;
+    update();
+    selected([long, short], b);
+    selected([positive, ground], null);
     last.hidden = b !== long;
-    status.textContent = b === long ? "Long leg toward positive. One connection left."
-      : "That turns this LED backwards. Try the other leg.";
+    status.textContent = b === long ? 'Long leg toward positive. One connection left.'
+      : 'That turns this LED backwards. Try the other leg.';
   });
-  for (const b of [positive, ground]) b.addEventListener("click", () => {
-    if (last.hidden) return;
-    select([positive, ground], b);
-    status.textContent = b === ground
-      ? "Charged! 390 Ω, long leg, GND. Watch that same circuit land a 40-point hit on Flipwick."
-      : "Both ends would be at +5 V. Choose a return that gives the loop a voltage difference.";
+  for (const b of [positive, ground]) b.addEventListener('click', () => {
+    if (last.hidden || by('next-step').hidden) return;
+    count++;
+    selected([positive, ground], b);
+    update(b === ground);
+    status.textContent = finished
+      ? 'Charged in ' + count + ' picks! 390 Ω, long leg, GND. Watch this circuit land a 40-point hit on Flipwick.'
+      : 'Both ends would be at +5 V. Choose a return that gives the loop a voltage difference.';
   });
-  id("blind-after").textContent = "Try a three-round rematch →";
+  retry.onclick = () => {
+    count = 0;
+    update();
+    last.hidden = by('next-step').hidden = true;
+    selected([...document.querySelectorAll('#choices button'), long, short, positive, ground], null);
+    by('feedback-title').textContent = 'Choose a resistor to check its current.';
+    by('feedback-math').hidden = by('feedback-explanation').hidden = true;
+    delete by('feedback').dataset.verdict;
+    by('recorded-move').open = false;
+    by('choices').querySelector('button').focus();
+    by('challenge').scrollIntoView({block:'start'});
+  };
+
+  // Copying remains available when the native share sheet is unsupported or blocked.
+  const payload = {title:'Circuit Quest · Bug Hunt', text:clean, url:target};
+  let native = typeof navigator.share === 'function';
+  try {if (native && navigator.canShare) native = navigator.canShare(payload);}
+  catch {native = false;}
+  shareButton.textContent = native ? 'Challenge a friend' : 'Copy a rematch link';
+  shareButton.onclick = async () => {
+    if (!finished) return;
+    info.textContent = '';
+    manual.hidden = true;
+    const text = 'I charged the circuit in ' + count + ' picks. ' + clean;
+    try {
+      if (native) await navigator.share({...payload, text});
+      else {
+        await navigator.clipboard.writeText(text + '\n' + target);
+        info.textContent = 'Copied with your pick count. No answers included.';
+      }
+    } catch (error) {
+      if (error && error.name === 'AbortError') return;
+      manual.value = text + '\n' + target;
+      manual.hidden = false;
+      manual.select();
+      info.textContent = 'Copy the selected challenge below.';
+    }
+  };
+  const prompt = by('replay-next');
+  prompt.append(document.querySelector('#next-step .win-stores').cloneNode(true));
+  clip.addEventListener('ended', () => {
+    if (by('recorded-move').open && !by('challenge').hidden) {
+      prompt.hidden = false;
+      document.querySelector('.after-move').hidden = true;
+    }
+  });
 })();
 </script>
 </body>
