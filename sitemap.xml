@@ -403,4 +403,11 @@
       <image:loc>https://www.blackravenai.com/apps/circuit-quest/warm-ups/Circuit-Quest-Snack-Menu.png</image:loc>
     </image:image>
   </url>
+  <url>
+    <loc>https://www.blackravenai.com/apps/circuit-quest/warm-ups/cookie-gate.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image>
+      <image:loc>https://www.blackravenai.com/apps/circuit-quest/warm-ups/Who-Gets-a-Cookie.png</image:loc>
+    </image:image>
+  </url>
 </urlset>
