@@ -6,9 +6,18 @@
     <description>Short electronics puzzles for maker clubs, classrooms and curious beginners. Predict a result, test it in your browser and compare notes. No hardware needed. Made by BlackRaven AI LLC.</description>
     <language>en-us</language>
     <copyright>BlackRaven AI LLC</copyright>
-    <lastBuildDate>Sat, 19 Dec 2026 15:55:42 GMT</lastBuildDate>
+    <lastBuildDate>Sun, 20 Dec 2026 01:06:05 GMT</lastBuildDate>
     <atom:link rel="self" type="application/rss+xml" href="https://www.blackravenai.com/apps/circuit-quest/challenges.xml"/>
     <atom:link rel="hub" href="https://pubsubhubbub.appspot.com/"/>
+    <item>
+      <title>Eight cards. Three beeps. Can you open the safe?</title>
+      <link>https://www.blackravenai.com/apps/circuit-quest/warm-ups/three-beeps/</link>
+      <guid isPermaLink="true">https://www.blackravenai.com/apps/circuit-quest/warm-ups/three-beeps/</guid>
+      <pubDate>Sun, 20 Dec 2026 01:06:05 GMT</pubDate>
+      <category>Breadboard puzzles</category>
+      <atom:link rel="related" href="https://apps.apple.com/app/apple-store/id6819515995?pt=128392373&amp;ct=cq_three_beeps&amp;mt=8" title="Circuit Quest on the App Store"/>
+      <description><![CDATA[<p>Two holes touch one metal strip. Their card beeps. Eight cards are on the table and exactly three beep. Can your team find the three digits that open the safe?</p><p><a href="https://www.blackravenai.com/apps/circuit-quest/warm-ups/three-beeps/">Play Three Beeps</a> or <a href="https://www.blackravenai.com/apps/circuit-quest/warm-ups/three-beeps/Three-Beeps.pdf">print the eight cards</a> for a maker club. Cover the answer key, sort the pairs, then read the three winning card numbers from low to high. Each QR code lets you try its pair on an empty virtual breadboard.</p><p>Why can two neighboring holes be silent while two farther apart connect? <a href="https://www.youtube.com/shorts/Bnqg0ZQ1ols">See the hidden strips in 18 seconds</a>.</p><p>Made by Circuit Quest at BlackRaven AI. The puzzle is free without an account. Try a separate Blink build on the <a href="https://apps.apple.com/app/apple-store/id6819515995?pt=128392373&amp;ct=cq_three_beeps&amp;mt=8">App Store</a> or <a href="https://play.google.com/store/apps/details?id=com.blackravenai.circuitquest&amp;referrer=utm_source%3Dcircuitquest%26utm_medium%3Dweb%26utm_campaign%3Dcq_three_beeps">Google Play</a>. The app offers optional purchases.</p>]]></description>
+    </item>
     <item>
       <title>Six little lights. One burns out. How many stay lit?</title>
       <link>https://www.blackravenai.com/apps/circuit-quest/warm-ups/six-little-lights/</link>

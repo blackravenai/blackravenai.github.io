@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Three Beeps | A breadboard escape game | Circuit Quest</title>
+<meta name="description" content="Pick the three pairs that share hidden metal strips. Open the safe on your phone or print eight cards for your club. No kit or account needed.">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#100e26">
+<link rel="canonical" href="https://www.blackravenai.com/apps/circuit-quest/warm-ups/three-beeps/">
+<link rel="alternate" type="application/rss+xml" title="Circuit Quest electronics warm-ups" href="../../challenges.xml">
+<link rel="icon" href="../../assets/icon.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Three Beeps · Which three cards open the safe?">
+<meta property="og:description" content="Eight pairs. Only three beep. Can you crack the code on an empty breadboard?">
+<meta property="og:url" content="https://www.blackravenai.com/apps/circuit-quest/warm-ups/three-beeps/">
+<meta property="og:image" content="https://www.blackravenai.com/apps/circuit-quest/warm-ups/three-beeps/cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Eight pairs of breadboard addresses and three empty number slots.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://www.blackravenai.com/apps/circuit-quest/warm-ups/three-beeps/cover.png">
+<style>
+@font-face{font-family:Pixel;src:url(../../assets/pixelify.woff2) format("woff2");font-display:swap}
+*{box-sizing:border-box}body{margin:0 auto;width:min(92%,676px);background:#100e26;color:#fcf8ec;font:1rem/1.45 system-ui,sans-serif;overflow-wrap:anywhere}
+header,.row,.lock,.tools{display:flex;align-items:center;flex-wrap:wrap;gap:10px}header{padding:15px 0;border-bottom:1px solid #4c426b;justify-content:space-between;margin-bottom:19px;font-size:.91rem}
+header img{display:block}p{margin:.55rem 0}a{color:#7ef0d2;text-underline-offset:.24em}h1,h2,h3{line-height:1.1;margin:0 0 8px}h1{font:600 clamp(2.3rem,10vw,3.6rem)/1 Pixel,system-ui,sans-serif}h2{font-size:1.42rem}h3{font-size:1.15rem}
+.tag,.pin,#code,.pairs button{font-family:ui-monospace,monospace;font-weight:700}.tag{font-size:.81rem;letter-spacing:.09em;color:#ffcf63;text-transform:uppercase}.muted,footer{color:#d2cbe5;font-size:.92rem}
+button,.btn,input,summary{font:inherit}button,.btn,summary{cursor:pointer;touch-action:manipulation}button,.btn{border:1px solid #716794;border-radius:12px;min-height:46px;background:#272344;color:#fcf8ec;padding:10px 13px;font-weight:660}
+.btn{display:inline-grid;place-items:center;text-decoration:none}button:hover,a.btn:hover{border-color:#fff1b9}button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #fc9;outline-offset:3px}
+#try,.hot{background:#72e9c5;color:#101327;border-color:transparent}#try:disabled{background:#37334c;color:#c1bad9}
+.pairs{display:grid;gap:8px;grid-template-columns:1fr 1fr;margin:13px 0}
+.pairs button{display:flex;align-items:center;text-align:left;gap:clamp(6px,2vw,15px);padding:10px;font-size:clamp(.92rem,4vw,1.28rem);font-variant-numeric:tabular-nums;min-width:0}
+.pin{display:grid;place-items:center;min-width:30px;min-height:30px;border-radius:6px;background:#ffcf63;color:#15142c}
+.pairs button[aria-pressed=true]{background:#18453e;border-color:#73f6cf;box-shadow:inset 0 0 0 1px #73f6cf}
+.pairs button[aria-pressed=true] .pin{background:#75f7ce}.pairs button:disabled{opacity:1}
+.pairs button:disabled[aria-pressed=false]{opacity:.7}
+.lock{justify-content:space-between;background:#1c1936;border:1px solid #534874;border-radius:14px;padding:9px}
+#code{color:#ffcf63;letter-spacing:.27em;font-size:1.65rem;padding-left:.3em}
+#feedback{min-height:1.5em;font-weight:550;color:#ffda94}#feedback:focus,#open:focus{outline-offset:4px}
+summary{color:#84eed0;font-weight:600;min-height:44px;padding:10px 0}.tip{border-left:3px solid #8980b7;padding-left:13px}
+.tools{margin:9px 0}.tools button,.tools a{font-size:.93rem}.tools a{min-height:44px;display:flex;align-items:center}
+section{margin:18px 0;padding:19px;border-radius:16px;background:#211c3c}#win{border:1px solid #68dbbf;background:#183336}.row{margin-top:11px}
+#shared:empty{margin:0}input{width:100%;padding:10px}footer{margin:22px 0 36px}footer p{font-size:.87rem}
+[hidden]{display:none!important}
+@media(max-width:385px){.pairs{gap:6px}.pairs button{padding:8px 6px;gap:6px;font-size:.82rem}.pin{min-width:23px;min-height:28px}.lock{padding:7px}#code{font-size:1.4rem}#try{padding:8px 12px}}
+@media(prefers-reduced-motion:no-preference){#win{animation:pop .3s ease-out}@keyframes pop{from{opacity:.4;transform:translateY(6px)}}}
+</style>
+</head>
+<body>
+<header><a href="../../"><img width="124" height="35" src="../../resistor-challenge/circuit-quest-pixel-wordmark.png" alt="Circuit Quest"></a><a href="../">More puzzles</a></header>
+<main>
+<p class="tag" id="edition">Pocket escape game</p>
+<h1>Three Beeps</h1>
+<p>Eight cards. Each shows two holes on an empty breadboard. <strong>Pick the three pairs that share a metal strip</strong> to open the safe.</p>
+<div id="game" hidden>
+<div class="pairs" id="cards" role="group" aria-label="Select three cards"></div>
+<div class="lock"><span id="code" aria-label="No cards selected">_ _ _</span><button id="try" disabled>Open safe</button></div>
+<p id="feedback" tabindex="-1" role="status" aria-live="polite">Your three card numbers go in order automatically.</p>
+</div>
+<noscript><p>Use the <a href="Three-Beeps.pdf">printable cards and answer key</a> to play without JavaScript.</p></noscript>
+<section id="win" hidden>
+<h2 tabindex="-1" id="open">Safe open!</h2>
+<p id="why"></p>
+<p><a href="https://www.youtube.com/shorts/Bnqg0ZQ1ols">See the hidden connections in 18 seconds on YouTube ↗</a></p>
+<h3>Can you make an LED blink?</h3>
+<p>Open Circuit Quest and pick the Blink project. Watch where the resistor legs go.</p>
+<div class="row"><a class="btn hot" href="https://apps.apple.com/app/apple-store/id6819515995?pt=128392373&amp;ct=cq_three_beeps&amp;mt=8">App Store ↗</a><a class="btn hot" href="https://play.google.com/store/apps/details?id=com.blackravenai.circuitquest&amp;referrer=utm_source%3Dcircuitquest%26utm_medium%3Dweb%26utm_campaign%3Dcq_three_beeps">Google Play ↗</a></div>
+<p class="muted">Free to start with optional purchases. Store links identify this puzzle. Your picks stay on this device.</p>
+</section>
+<details><summary>Hint · What does a9 mean?</summary>
+<div class="tip"><p>The letter and number locate a hole. For each number, one strip connects <strong>a b c d e</strong> and another connects <strong>f g h i j</strong>. The gap breaks the path between e and f.</p><p>A beep means both holes touch the same strip. Sound is optional in the <a href="../../breadboard-basics/beep/">virtual tester</a>. This puzzle is silent.</p></div></details>
+<div class="tools" id="tools" hidden><button id="shuffle">New lock</button><button id="share">Copy this lock</button><a id="paper" href="https://www.blackravenai.com/apps/circuit-quest/warm-ups/three-beeps/">Back to print edition</a></div>
+<p role="status" id="shared" class="muted"></p><input id="manual" readonly hidden aria-label="Challenge link to copy">
+<section id="print">
+<p class="tag">1–4 players · 3 min · Ages 13+</p>
+<h2>Leave a puzzle in a kit.</h2>
+<p>Print one sheet. Play as a group, or cut out the eight cards and slip one into each breadboard loan kit. Every code opens the exact pair on our free virtual tester.</p>
+<a class="btn hot" href="Three-Beeps.pdf">Get all eight cards · PDF ↓</a>
+<p class="muted">The print edition always uses the original lock. Cover the answer key and sort the cards into beep and silence piles. Agree on three beeps, then read their card numbers from lowest to highest. Check the upside-down key.</p>
+<p class="muted">Use the sheet at home, in class, at a club or in a library. No phone, account or parts needed. For other uses, share this page.</p>
+</section>
+<p><a href="../../breadboard-basics/">See how the holes connect in the app →</a></p>
+</main>
+<footer>Game, diagrams and printable cards by Circuit Quest · BlackRaven AI LLC.<p>Models the terminal strips of a split breadboard. Power rails and wires are left out. <a href="../../#kit-guide">For kit makers</a></p></footer>
+<script>
+(() => {
+  'use strict'
+  const $ = id => document.getElementById(id)
+  const base = document.querySelector('link[rel=canonical]').href
+  const original = [["e9", "f9"], ["a9", "e9"], ["e9", "e12"], ["b10", "g10"], ["f12", "j12"], ["f9", "f10"], ["b11", "d11"], ["h10", "g12"]]
+  const same = (a,b) => a.slice(1) === b.slice(1) && (a[0] < 'f') === (b[0] < 'f')
+  function deck(seed) {
+    if (!seed) return original
+    // Each lock uses 3 connected strips, 2 center gaps, 2 number changes and a diagonal.
+    let n = seed
+    const pick = max => {
+      n = (1664525 * n + 1013904223) >>> 0
+      return Math.floor(n / 4294967296 * max)
+    }
+    const pool = [[],[],[],[]]
+    const holes = Array.from({length:40},(_,i) => 'abcdefghij'[i%10]+(9+Math.floor(i/10)))
+    for (const [i,a] of holes.entries()) for (const b of holes.slice(i+1)) {
+      const group = same(a,b) ? 0 : a.slice(1) === b.slice(1) ? 1 : a[0] === b[0] ? 2 : 3
+      pool[group].push([a,b])
+    }
+    const rows = [0,0,0,1,1,2,2,3].map(g=>pool[g].splice(pick(pool[g].length),1)[0])
+    for (let i=7; i>0; i--) {
+      const j=pick(i+1)
+      const row=rows[j]
+      rows[j]=rows[i]
+      rows[i]=row
+    }
+    return rows
+  }
+  let seed, cards, picked, finished, revision = 0
+  function show() {
+    for (const [i,node] of [...$('cards').children].entries()) {
+      const active = picked.includes(i)
+      node.setAttribute('aria-pressed',String(active))
+      node.firstChild.textContent = (active ? '✓' : '')+(i+1)
+      node.disabled = finished
+    }
+    const digits=picked.map(i=>i+1)
+    $('code').textContent=digits.concat(Array(3-digits.length).fill('_')).join(' ')
+    $('code').setAttribute('aria-label',digits.length ? 'Selected cards '+digits.join(', ') : 'No cards selected')
+    $('try').disabled=picked.length!==3 || finished
+  }
+  function choose(i) {
+    if (finished) return
+    if (picked.includes(i)) picked=picked.filter(n=>n!==i)
+    else if (picked.length===3) {
+      $('feedback').textContent='Tap a selected card to swap it out.'
+      return
+    } else picked.push(i)
+    picked.sort((a,b)=>a-b)
+    show()
+    $('feedback').textContent=picked.length===3 ? 'Ready to try the lock?' : ['Pick three pairs.','Two more cards.','One more card.'][picked.length]
+  }
+  function reset() {
+    revision++
+    const hash=location.hash.match(/^#lock-([1-9][0-9]{0,3})$/)
+    seed=hash ? Number(hash[1]) : 0
+    cards=deck(seed)
+    picked=[]
+    finished=false
+    $('edition').textContent=seed ? 'Pocket escape · Lock '+seed : 'Pocket escape · Print edition'
+    $('paper').hidden=!seed
+    $('win').hidden=true
+    $('feedback').textContent='Your three card numbers go in order automatically.'
+    $('shared').textContent=''
+    $('manual').hidden=true
+    $('manual').value=''
+    $('cards').replaceChildren()
+    cards.forEach((row,i)=>{
+      const b=document.createElement('button'),num=document.createElement('span')
+      num.className='pin'
+      b.append(num,document.createTextNode(row.join(' + ')))
+      b.setAttribute('aria-label','Card '+(i+1)+', '+row.join(' and '))
+      b.onclick=()=>choose(i)
+      $('cards').append(b)
+    })
+    $('game').hidden=$('tools').hidden=false
+    show()
+  }
+  $('try').onclick=()=>{
+    if (finished || picked.length!==3) return
+    const miss=picked.find(i=>!same(...cards[i]))
+    if (miss!==undefined) {
+      const [a,b]=cards[miss]
+      picked=picked.filter(n=>n!==miss)
+      show()
+      $('feedback').textContent='Card '+(miss+1)+' stays silent. '+a+' and '+b+(a.slice(1)!==b.slice(1)?' have different numbers.':' sit across the gap.')+' Try another card.'
+      $('cards').children[miss].focus({preventScroll:true})
+      return
+    }
+    finished=true
+    show()
+    $('feedback').textContent='All three pairs beep.'
+    $('open').textContent='Safe open! Code '+picked.map(n=>n+1).join('')
+    $('why').textContent=picked.map(i=>cards[i].join(' + ')).join(', ')+'. Each pair has the same number on the same side of the gap.'
+    $('win').hidden=false
+    $('open').focus()
+  }
+  $('shuffle').onclick=()=>{
+    const next=1+Math.floor(Math.random()*9999)
+    location.hash='lock-'+(seed===next ? 1+next%9999 : next)
+  }
+  $('share').onclick=async()=>{
+    const link=base+(seed?'#lock-'+seed:'')
+    const at=revision
+    try {
+      await navigator.clipboard.writeText(link)
+      if (at===revision) $('shared').textContent='Copied. The next player gets this lock with no answers.'
+    } catch {
+      if (at!==revision) return
+      $('shared').textContent='Copy this link. It hides your picks.'
+      $('manual').value=link
+      $('manual').hidden=false
+      $('manual').select()
+    }
+  }
+  window.addEventListener('hashchange',()=>{reset();$('cards').firstChild.focus()})
+  reset()
+})()
+</script>
+</body>
+</html>

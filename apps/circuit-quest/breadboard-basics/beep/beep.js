@@ -7,6 +7,18 @@
       link.href = link.href.replace('cq_beep_test', 'cq_beep_case')
     }
   }
+  // Loan-kit cards carry a shared campaign label. No pair, answer or lock ID goes to a store.
+  const paper = location.search === '?via=paper'
+  if (paper) {
+    for (const a of document.querySelectorAll('.stores a')) {
+      a.href = a.href.replace('cq_beep_test', 'cq_paper_probe')
+    }
+    // Standard desktop QR codes have the ordinary tester label.
+    for (const tag of document.querySelectorAll('.stores .scan')) tag.remove()
+    el('paper-check').hidden = false
+    el('paper-link').href = '../../warm-ups/three-beeps/'
+    el('paper-link').textContent = 'Play all eight cards →'
+  }
   const letters = 'abcdefghij'
   const numbers = [9, 10, 11, 12]
   const examples = [['e9', 'f9'], ['a10', 'e10'], ['d11', 'd12'], ['f12', 'j12'], ['c10', 'h10'], ['b11', 'd11']]
@@ -156,6 +168,7 @@
   function ask(next, step = -1) {
     trial = step
     pair = [...next]
+    if (paper) el('paper-win').hidden = true
     guessing = true
     refreshTrial()
     probe = 1
@@ -168,6 +181,7 @@
   }
   function reveal(answer) {
     const first = guessing
+    if (paper) el('paper-win').hidden = false
     guessing = false
     refreshTrial()
     el('guess').hidden = true
