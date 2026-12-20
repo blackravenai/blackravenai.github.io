@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#100d20">
+<title>Can you freeze all four motors at 20%? | Circuit Quest</title>
+<meta name="description" content="Play a 15-second video challenge on the Four-Motor Test Bench. Catch the first frame when all four ESC commands read 20%, then send a friend your score.">
+<meta name="robots" content="index,follow,max-image-preview:large,max-video-preview:-1">
+<link rel="icon" href="../../../assets/icon.png">
+<link rel="canonical" href="https://www.blackravenai.com/apps/circuit-quest/warm-ups/four-motors/watch/">
+<link rel="alternate" type="application/rss+xml" title="Circuit Quest electronics warm-ups" href="../../../challenges.xml">
+<meta property="og:type" content="video.other">
+<meta property="og:title" content="Can you freeze all four motors at 20%? | Circuit Quest">
+<meta property="og:description" content="Play a 15-second video challenge on the Four-Motor Test Bench. Catch the first frame when all four ESC commands read 20%, then send a friend your score.">
+<meta property="og:image" content="https://www.blackravenai.com/apps/circuit-quest/warm-ups/four-motors/watch/bench.jpg">
+<meta property="og:image:alt" content="The virtual breadboard in Four Motors. Zero Takeoff.">
+<meta property="og:url" content="https://www.blackravenai.com/apps/circuit-quest/warm-ups/four-motors/watch/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://www.blackravenai.com/apps/circuit-quest/warm-ups/four-motors/watch/bench.jpg">
+<meta name="apple-itunes-app" content="app-id=6819515995, affiliate-data=pt=128392373&amp;ct=cq_motor_watch">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoObject", "name": "Can you freeze all four motors at 20%? | Circuit Quest", "description": "Play a 15-second video challenge on the Four-Motor Test Bench. Catch the first frame when all four ESC commands read 20%, then send a friend your score.", "contentUrl": "https://www.blackravenai.com/apps/circuit-quest/warm-ups/four-motors/watch/bench.mp4", "thumbnailUrl": "https://www.blackravenai.com/apps/circuit-quest/warm-ups/four-motors/watch/bench.jpg", "url": "https://www.blackravenai.com/apps/circuit-quest/warm-ups/four-motors/watch/", "uploadDate": "2026-12-20T09:18:05+00:00", "duration": "PT15S", "inLanguage": "en", "isAccessibleForFree": true, "creator": {"@type": "Organization", "name": "BlackRaven AI LLC", "url": "https://www.blackravenai.com/"}}</script>
+<style>
+@font-face{font-family:Pixel;src:url(../../../assets/pixelify.woff2) format('woff2');font-display:swap}
+:root{color-scheme:dark;--mint:#74f6d3;--yellow:#ffd369;--text:#f8f6ff;--dim:#ccc5e0;--card:#201933;--line:#493964}
+*{box-sizing:border-box}body{margin:0;color:var(--text);background:radial-gradient(circle at 10% 0,#282045,transparent 32rem),#100d20;font:16px/1.46 system-ui,sans-serif}
+main,header,footer{width:min(880px,92vw);margin:auto}
+header,footer,.row,.tools{display:flex;gap:.7rem;align-items:center;justify-content:space-between;flex-wrap:wrap}
+header,footer{padding:16px 0;font-size:.93rem}header img{display:block;width:133px;height:auto}
+a{color:var(--mint);text-underline-offset:4px}a:hover{color:var(--yellow)}
+.panel{display:grid;grid-template-columns:minmax(0,1fr) minmax(228px,320px);gap:16px 32px;align-items:center;grid-template-areas:'ask film' 'play film' 'bench film';padding-top:6px}
+.ask{grid-area:ask;align-self:end}.game{grid-area:play;align-self:start}.film{grid-area:film;min-width:0}
+video{width:100%;max-height:77svh;background:#080715;aspect-ratio:9/16;display:block;border:1px solid var(--line);border-radius:15px;object-fit:contain}
+.eyebrow{color:var(--mint);text-transform:uppercase;font:bold .81rem/1.3 ui-monospace,monospace;letter-spacing:.08em}
+h1,h2{font-family:Pixel,ui-monospace,monospace;font-weight:700;line-height:1.03;margin:8px 0;font-size:clamp(2.25rem,5.3vw,3.45rem);letter-spacing:-.035em}
+h2{font-size:1.7rem}em{font-style:normal;color:var(--yellow)}p{margin:8px 0;color:var(--dim)}b,strong{color:var(--text)}
+button,.store{font:700 1rem/1.2 system-ui,sans-serif;background:var(--card);color:var(--mint);border:1px solid var(--line);border-radius:11px;min-height:46px;padding:12px 15px;text-align:center;text-decoration:none;cursor:pointer;touch-action:manipulation}
+button:disabled{opacity:.55;cursor:default}button:hover,.store:hover{border-color:var(--yellow)}
+:focus-visible{outline:3px solid var(--yellow);outline-offset:4px}
+#go{background:var(--yellow);color:#161027;min-height:54px;font-size:1.07rem;flex:2 1 160px}
+#go[data-ready="yes"]{background:var(--mint)}.tools{margin:10px 0}.tools button{padding:9px;flex:auto}
+#score{font-size:1rem;min-height:2.8em;margin:.6rem 0}#score.win{color:var(--mint);font-weight:650}
+#answer{width:100%;font:inherit;color:var(--text);padding:12px;background:#100d20;border:1px solid var(--line)}
+.bench,details{border:1px solid var(--line);border-radius:16px;background:var(--card);padding:15px 18px}
+.bench{grid-area:bench;align-self:end}.bench p,details p,footer{font-size:.94rem}
+.store{background:#15112a;flex:1 1 114px;color:var(--mint);display:flex;align-items:center;justify-content:center;gap:8px}
+.store img{width:82px;height:auto;border-radius:6px}
+details{margin:16px 0}summary{font-weight:700;cursor:pointer}li{margin:8px 0}small{color:var(--dim);display:block;margin-top:10px}
+[hidden]{display:none!important}
+@media(max-width:855px){.store img{display:none}}
+@media(max-width:670px){
+.panel{display:flex;flex-direction:column;gap:8px}.ask,.game,.bench{width:100%}.film{width:min(100%,max(193px,28svh))}video{max-height:none}
+h1{font-size:clamp(2rem,8.4vw,2.65rem)}.ask p{margin-bottom:2px}header{padding:10px 0}header img{width:110px}
+.tools{margin:5px 0}.bench{margin-top:6px}#score{margin:6px 0}
+}
+</style>
+</head>
+<body>
+<header><a href="../../../"><img src="../../../resistor-challenge/circuit-quest-pixel-wordmark.png" width="583" height="163" alt="Circuit Quest"></a><a href="../">Motor lab ↗</a></header>
+<main>
+<div class="panel">
+<div class="ask">
+<div class="eyebrow">Freeze frame · 15 seconds</div>
+<h1>Catch <em>all four.</em></h1>
+<p>Freeze the video as soon as <b>all four rows</b> read <b>20%</b>. One row gets there early. Don’t fall for it.</p>
+</div>
+<div class="film">
+<video controls playsinline preload="metadata" poster="bench.jpg" width="1080" height="1920" style="height:auto" aria-label="Four-Motor Test Bench in Circuit Quest. Visual demo with sound effects." aria-describedby="readout"><source src="bench.mp4" type="video/mp4"><a href="bench.mp4">Play the video</a></video>
+</div>
+<section class="game" aria-label="Play freeze frame">
+<div class="row" id="controls" hidden><button type="button" id="go">Start challenge ▶</button><button type="button" id="again" disabled>Retry</button></div>
+<p id="score" role="status" aria-atomic="true">Use the video controls to pause. Check your frame against the replay notes below.</p>
+<div id="result" hidden><div class="tools"><button type="button" id="copy">Copy challenge</button><button type="button" id="share" hidden>Share score ↗</button></div>
+<label for="answer" id="manual" hidden>Copy this challenge<textarea id="answer" rows="4" readonly></textarea></label><small id="status" role="status"></small></div>
+<noscript><a href="bench.mp4">Open the video</a> · <a href="#notes">Check the answer</a></noscript>
+</section>
+<section class="bench" aria-labelledby="three">
+<h2 id="three">Now catch <em>three.</em></h2>
+<p>The clip skips from one to four. Can you get exactly three in the app? Try the slider just past halfway, then switch TEST on.</p>
+<div class="row"><a class="store" href="https://apps.apple.com/app/apple-store/id6819515995?pt=128392373&amp;ct=cq_motor_watch&amp;mt=8" rel="noreferrer"><img src="data:image/png;base64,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" alt="" width="198" height="198">App Store</a><a class="store" href="https://play.google.com/store/apps/details?id=com.blackravenai.circuitquest&amp;referrer=utm_source%3Dcircuitquest%26utm_medium%3Dweb%26utm_campaign%3Dcq_motor_watch" rel="noreferrer"><img src="data:image/png;base64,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" alt="" width="198" height="198">Google Play</a></div>
+<p>In <b>Circuit Quest</b>, open Missions → Robotics &amp; Drones → Four-Motor Test Bench → Try free preview → Run simulation.</p>
+<small>Free preview without XP or saving. The full mission requires Plus outside its free week. <a href="../#step">Try the slider on the web</a>.</small>
+</section>
+</div>
+<details id="notes"><summary>Replay notes &amp; answer</summary>
+<p id="readout">Circuit Quest simulation. These numbers are commands sent to virtual speed controllers, not measurements of motor speed or power. Sound is optional.</p>
+<ol>
+<li><b>0–4 seconds</b> · A breadboard appears. Switch TEST on with the dial on the left. Only ESC1 reads 20%. The other three rows read zero.</li>
+<li><b>4–6 seconds</b> · Move the dial to the right. With TEST off, all four rows read zero.</li>
+<li><b>About 6–9 seconds</b> · TEST switches on. All four rows now read 20% each. The slider selects channels. It never divides the command.</li>
+<li><b>9–15 seconds</b> · TEST switches off and all four rows go back to zero. The virtual bench and the Circuit Quest logo appear.</li>
+</ol>
+<p>Scores count frames of this 30 fps video from the first matching frame. You can scrub or replay. Device playback can affect the result.</p>
+<a href="../spot-the-fault.html">Spot one impossible reading in each of five panels →</a>
+</details>
+</main>
+<footer><a href="../../">More electronics warm-ups</a><a href="bench.mp4">Open clip · 2.8 MB</a></footer>
+<script>
+(()=>{
+'use strict';
+const $=id=>document.getElementById(id),v=document.querySelector('video'),go=$('go'),score=$('score'),first=188,last=276,url=document.querySelector('link[rel=canonical]').href;
+let msg='',ended=false,pending=false;
+const tell=s=>{$('status').textContent=s};
+function reset(){
+  $('result').hidden=$('manual').hidden=true;score.className='';tell('');msg='';
+}
+function playing(){
+  reset();ended=false;pending=false;go.textContent='Freeze!';go.dataset.ready='yes';$('again').disabled=false;
+  score.textContent='Watch ESC1 through ESC4. Freeze when every row says 20%.';
+}
+function freeze(){
+  if(v.ended||ended)return;
+  pending=false;go.textContent='Resume ▶';go.dataset.ready='no';reset();
+  const f=Math.floor(v.currentTime*30+0.0001);
+  if(f<first){score.textContent='Too early. Wait for the dial to slide right, then watch the four numbers.';return}
+  if(f>last){score.textContent='Too late. TEST has switched off. Try again just after the dial moves right.';go.textContent='Play again ▶';ended=true;return}
+  const n=f-first;
+  score.className='win';score.textContent=n===0?'Perfect! You caught the first matching frame.':'All four! '+n+' frame'+(n===1?'':'s')+' after the first match. Can you get closer?';
+  msg=n===0?'I caught all four on the first possible frame. Can you match it?':'I caught all four '+n+' frame'+(n===1?'':'s')+' after the first match. Can you get closer to zero?';
+  $('result').hidden=false;$('share').hidden=!navigator.share;go.textContent='Play on ▶';
+}
+function fail(){pending=false;go.textContent='Try play ▶';go.dataset.ready='no';score.textContent='Use the video’s Play control or open the clip below.'}
+function start(retry){
+  if(pending)return;reset();pending=true;
+  if(retry||ended||v.ended)v.currentTime=0;
+  ended=false;
+  try{const p=v.play();if(p)p.catch(()=>{if(v.paused&&pending)fail()});if(!v.paused)playing()}catch{fail()}
+}
+go.onclick=()=>{if(v.paused)start(false);else v.pause()};
+$('again').onclick=()=>start(true);
+v.addEventListener('play',playing);v.addEventListener('pause',freeze);
+v.addEventListener('seeked',()=>{if(v.paused&&!v.ended&&!pending){ended=false;freeze()}});
+v.addEventListener('ended',()=>{reset();pending=false;ended=true;score.textContent='Missed it? Look for the switch just after the slider moves.';go.textContent='Play again ▶';go.dataset.ready='no'});
+v.addEventListener('error',fail);
+$('copy').onclick=async()=>{const full=msg+' '+url;try{await navigator.clipboard.writeText(full);tell('Challenge copied.')}catch{$('manual').hidden=false;$('answer').value=full;$('answer').select();tell('Select and copy the challenge above.')}};
+$('share').onclick=async()=>{try{await navigator.share({text:msg,url})}catch(e){if(e.name!=='AbortError')$('copy').click()}};
+$('controls').hidden=false;score.textContent='The first matching frame scores zero. Lower is better.';
+})();
+</script>
+</body>
+</html>

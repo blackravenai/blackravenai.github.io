@@ -152,6 +152,9 @@
       location.search==="?utm_source=bestdaily.games&utm_medium=referral")) return "cq_relay_bdg";
     if (origin==="https://www.alldle.net" || origin==="https://alldle.net") return "cq_relay_alldle";
     if (origin==="https://guilyx.github.io") return "cq_relay_gdm";
+    // WordleWeb uses an explicit source tag. Do not count unrelated GitHub links.
+    if ((!document.referrer || origin==="https://github.com") &&
+        location.search==="?utm_source=wordleweb") return "cq_relay_ww";
     return "cq_morse_relay";
   }
   function prepareLED(text) {
