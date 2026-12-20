@@ -327,4 +327,10 @@
       <image:loc>https://www.blackravenai.com/apps/circuit-quest/warm-ups/one-wheel/turn.png</image:loc>
     </image:image>
   </url>
+  <url>
+    <loc>https://www.blackravenai.com/apps/circuit-quest/warm-ups/lights-for-you/</loc>
+    <image:image>
+      <image:loc>https://www.blackravenai.com/apps/circuit-quest/warm-ups/lights-for-you/card.png</image:loc>
+    </image:image>
+  </url>
 </urlset>

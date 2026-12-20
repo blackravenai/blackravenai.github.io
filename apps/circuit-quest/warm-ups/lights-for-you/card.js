@@ -1,0 +1,106 @@
+(() => {
+  "use strict";
+  const game=window.cardLab, el=id=>document.getElementById(id);
+  const base=document.querySelector('link[rel=canonical]').href;
+  const note=el('note'), switches=[...el('pad').children], lamps=[...el('row').children];
+  const start=el('headline').innerHTML, rule=el('rule').textContent;
+  let level, greeting, board, moves, fileUrl="", serial="";
+  function clean() {
+    if(fileUrl) URL.revokeObjectURL(fileUrl);
+    fileUrl="";
+    el('file').hidden=true;
+    el('file').removeAttribute('href');
+    el('manual').hidden=true;
+    el('fileStatus').textContent="";
+    el('replay').hidden=true;
+  }
+  function noteChange(){
+    el('address').hidden=true;
+    el('sent').textContent="";
+    el('cardName').textContent="Puzzle "+(level+1)+" of "+game.count+" · "+game.solution(level).length+" moves at best. Use New puzzle to change it.";
+  }
+  function offer(){
+    serial=JSON.stringify(game.project(level),null,2);
+    el('solve').textContent="A shortest route is "+game.solution(level).map(n=>"ABCD"[n]).join(" → ")+".";
+    el('replay').hidden=false;
+    try{
+      fileUrl=URL.createObjectURL(new Blob([serial],{type:"application/json"}));
+      el('file').href=fileUrl;
+      el('file').download="Lights-for-You-"+(level+1)+".ohm.json";
+      el('file').hidden=false;
+    }catch{el('fileStatus').textContent="Copy the project text to import it."}
+  }
+  function draw(){
+    const won=game.lit(board), min=game.solution(level).length;
+    switches.forEach(btn=>{btn.disabled=won;btn.classList.remove("try");});
+    el('hint').hidden=won;
+    el('help').textContent="";
+    document.querySelector('.night').classList.toggle('done',won);
+    lamps.forEach((lamp,i)=>lamp.classList.toggle('on',!!board[i]));
+    const lit=board.map((value,i)=>value?i+1:0).filter(Boolean);
+    if(won){
+      el('tag').textContent="Your note";
+      el('headline').textContent=note.options[greeting].text;
+      el('rule').textContent=moves===min?"Perfect. You found a shortest route!":"You did it. Can you do it in "+min+" moves?";
+      el('progress').textContent="All five lit in "+moves+" moves.";
+      offer();
+      el('headline').focus({preventScroll:true});
+      if(el('headline').getBoundingClientRect().top<0)el('headline').scrollIntoView({block:"start"});
+    }else{
+      el('tag').textContent="Lights for You";
+      el('headline').innerHTML=start;
+      el('rule').textContent=rule;
+      el('progress').textContent="Lit · "+lit.join(", ")+"   /   "+moves+" "+(moves===1?"move":"moves")+" · Best "+min;
+    }
+  }
+  function reset(){
+    clean();board=game.initial(level);moves=0;draw();noteChange();
+  }
+  function load(){
+    const match=/^#card=([1-9]|10|11)\.([1-8])$/.exec(location.hash);
+    level=match?Number(match[1])-1:0;
+    greeting=match?Number(match[2])-1:0;
+    note.selectedIndex=1;
+    reset();
+  }
+  switches.forEach((btn,i)=>btn.onclick=()=>{
+    if(game.lit(board))return;
+    board=game.toggle(board,i);moves++;draw();
+  });
+  el('reset').onclick=reset;
+  el('next').onclick=()=>{
+    level=(level+1)%game.count;
+    greeting=note.selectedIndex;
+    try{history.replaceState(null,"","#card="+(level+1)+"."+(greeting+1));}catch{}
+    reset();
+  };
+  el('hint').onclick=()=>{
+    const i=board.indexOf(0);
+    if(i<0 || i>3)return;
+    switches[i].classList.add("try");
+    el('help').textContent="Work from the left. Tap "+"ABCD"[i]+" to light bulb "+(i+1)+". Leave that switch alone after that.";
+  };
+  function link(){return base+"#card="+(level+1)+"."+(note.selectedIndex+1)}
+  async function copy(text,id,status,ok){
+    const area=el(id);
+    try{await navigator.clipboard.writeText(text);area.hidden=true;el(status).textContent=ok}
+    catch{area.value=text;area.hidden=false;area.focus();area.select();el(status).textContent="Select and copy the text above."}
+  }
+  el('copyBuild').onclick=()=>copy(serial,"manual","fileStatus","Project copied. Paste it into Workbench → Import.");
+  el('copyLink').onclick=()=>copy(link(),"address","sent","Card link copied. Send it to a friend.");
+  el('send').onclick=async()=>{
+    const url=link();
+    if(navigator.share){
+      try{await navigator.share({title:"Lights for You",text:"I hid a note in five lights. Can you open it?",url});return}
+      catch(e){if(e.name==="AbortError")return}
+    }
+    await copy(url,"address","sent","Card link copied. Send it to a friend.");
+  };
+  document.querySelector('a[href="#write"]').onclick=e=>{
+    e.preventDefault();
+    el("write").scrollIntoView({block:"start"});note.focus({preventScroll:true});
+  };
+  note.onchange=noteChange;
+  window.addEventListener("hashchange",()=>{if(location.hash.startsWith("#card=")||!location.hash)load()});
+  load();
+})();

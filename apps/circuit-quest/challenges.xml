@@ -6,9 +6,18 @@
     <description>Short electronics puzzles for maker clubs, classrooms and curious beginners. Predict a result, test it in your browser and compare notes. No hardware needed. Made by BlackRaven AI LLC.</description>
     <language>en-us</language>
     <copyright>BlackRaven AI LLC</copyright>
-    <lastBuildDate>Sun, 20 Dec 2026 04:11:08 GMT</lastBuildDate>
+    <lastBuildDate>Sun, 20 Dec 2026 07:13:14 GMT</lastBuildDate>
     <atom:link rel="self" type="application/rss+xml" href="https://www.blackravenai.com/apps/circuit-quest/challenges.xml"/>
     <atom:link rel="hub" href="https://pubsubhubbub.appspot.com/"/>
+    <item>
+      <title>Can you light all five to open a secret note?</title>
+      <link>https://www.blackravenai.com/apps/circuit-quest/warm-ups/lights-for-you/</link>
+      <guid isPermaLink="true">https://www.blackravenai.com/apps/circuit-quest/warm-ups/lights-for-you/</guid>
+      <pubDate>Sun, 20 Dec 2026 07:13:14 GMT</pubDate>
+      <category>Logic</category>
+      <atom:link rel="related" href="https://apps.apple.com/app/apple-store/id6819515995?pt=128392373&amp;ct=cq_light_note&amp;mt=8" title="Circuit Quest on the App Store"/>
+      <description><![CDATA[<p>Only bulb 2 is on. Each switch flips two neighbors. Can you light all five in three moves?</p><p><a href="https://www.blackravenai.com/apps/circuit-quest/warm-ups/lights-for-you/">Open the card</a>, then hide a new note for a friend. Try all 11 puzzles in your browser for free. To see a shortest fix run on a virtual breadboard, import the optional five-LED project into Circuit Quest.</p>]]></description>
+    </item>
     <item>
       <title>Turn left. Which motor should run?</title>
       <link>https://www.blackravenai.com/apps/circuit-quest/warm-ups/one-wheel/</link>
