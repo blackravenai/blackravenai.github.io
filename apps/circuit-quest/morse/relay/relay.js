@@ -142,12 +142,21 @@
   let transfer, projectText, download, qrSet, version=0;
   const ledPage = text => url+"#led="+index(text);
   const storeButtons = [...get("bridge").querySelectorAll(".pair a")].map(a=>[a,a.href]);
+  const robotLink=url+"?play=hi";
+  const robotMode=()=>location.search==="?play=hi" && !location.hash;
   function storeGroup(receiving) {
     if (receiving) return "cq_relay_transfer";
+    if (robotMode()) return "cq_relay_hi";
     // The directory might add its documented tags. Only classify a known
     // origin or a precise pair of public tags if the referrer was stripped.
     let origin="";
     try { origin=new URL(document.referrer).origin; } catch {}
+    // Only the two verified outbound links or the directory origin itself.
+    // The LED transfer, daily score and friend links never carry referral tags.
+    if (origin==="https://arcadeindex.io" || (!document.referrer && (
+      location.search==="?utm_source=arcadeindex&utm_medium=referral&utm_campaign=game_zsszwf&utm_content=play_external" ||
+      location.search==="?utm_source=arcadeindex&utm_medium=referral&utm_campaign=game_zsszwf&utm_content=source_attribution"
+    ))) return "cq_relay_arcade";
     if (origin==="https://bestdaily.games" || (!document.referrer &&
       location.search==="?utm_source=bestdaily.games&utm_medium=referral")) return "cq_relay_bdg";
     if (origin==="https://www.alldle.net" || origin==="https://alldle.net") return "cq_relay_alldle";
@@ -279,6 +288,35 @@
       if(id===version)write("qrStatus","Code unavailable. Use the project link below.");
     }
   };
+  function robotRound(){
+    get("receiver").hidden=get("reply").hidden=get("rules").hidden=true;
+    get("bridge").hidden=get("robotAnswer").hidden=get("robotText").hidden=true;
+    get("silent").open=false;
+    write("date","Morse Relay · One round");
+    write("lead","Six beeps each. One robot said HI. The other got the letters backwards.");
+    document.querySelector("h1").innerHTML='Which robot said <em>HI?</em>';
+    write("robotStatus","");
+    const sound=get("duet");
+    sound.src="two-robots.wav";
+    const buttons=[get("robotA"),get("robotB")];
+    buttons.forEach((button,i)=>{
+      button.disabled=false;
+      button.className="";
+      button.onclick=()=>{
+        sound.pause();
+        for(const b of buttons)b.disabled=true;
+        button.classList.add("guess");
+        buttons[1].classList.add("yes");
+        write("robotVerdict",i===1?"Right! B said HI.":"A said IH. B said HI.");
+        get("robotAnswer").hidden=false;
+        showProject("HI",false);
+        write("intro","Watch four flashes, a pause, then two flashes on a virtual breadboard. No parts needed.");
+        get("robotVerdict").focus();
+      };
+    });
+    get("robotLED").onclick=get("toLED").onclick;
+    get("copyRobot").onclick=()=>copy("Two robots. Six beeps each. Which one said HI? Pick A or B.\n"+robotLink,"robotStatus","robotText");
+  }
   function start(focus) {
     get("outcome").dispatchEvent(new Event("relayreset"));
     clearProject();
@@ -293,6 +331,13 @@
     get("invalid").hidden=!!(transfer||personal) || !/^#(note|led)/.test(location.hash);
     day=utc();
     stamp=new Date(day*86400000).toISOString().slice(0,10);
+    get("duet").pause();
+    get("robots").hidden=!robotMode();
+    get("tryRobot").hidden=robotMode();
+    get("robotSheet").hidden=!!transfer;
+    get("reply").hidden=false;
+    if(robotMode()){robotRound();return;}
+    document.querySelector("h1").innerHTML='Morse <em>Relay</em>';
     rounds=personal ? custom(personal) : daily(day);
     at=0; answers=[];
     roundLink=personal ? challenge(personal) : url;
@@ -314,7 +359,7 @@
     render(focus);
   }
   function updateDay() {
-    if (!transfer && !personal && utc()!==day) { start(false); return true; }
+    if (!robotMode() && !transfer && !personal && utc()!==day) { start(false); return true; }
     return false;
   }
   function showPattern(show) {
@@ -446,11 +491,11 @@
   get("reply").hidden=false;
   start(false);
   window.addEventListener("hashchange",()=>{
-    if(location.hash==="#rules"&&!transfer&&!personal){get("rules").open=true;return;}
+    if(location.hash==="#rules"&&!transfer&&!personal&&get("robots").hidden){get("rules").open=true;return;}
     start(true);
   });
   document.addEventListener("visibilitychange",()=>{
-    if(document.hidden){get("listen").pause();get("preview").pause();}
+    if(document.hidden){get("duet").pause();get("listen").pause();get("preview").pause();}
     else updateDay();
   });
   setInterval(updateDay,30000);

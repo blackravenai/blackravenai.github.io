@@ -24,7 +24,7 @@
 <link rel="stylesheet" href="../morse.css?v=card1">
 <link rel="stylesheet" href="relay.css?v=2a6116bf2">
 <script defer src="story.js?v=a65e56f35"></script>
-<script defer src="relay.js?v=b7cf93251"></script>
+<script defer src="relay.js?v=99dad0b98"></script>
 <style>
 #timing{height:20px;position:relative;background:#100e22;margin:1rem auto .35rem;border-radius:5px}
 #timing i{position:absolute;top:2px;bottom:2px;border-radius:4px;background:var(--ice)}
@@ -32,6 +32,17 @@
 #timingText{font:700 .87rem/1.5 ui-monospace,monospace;overflow-wrap:anywhere}
 #toLED{width:100%;min-height:45px;text-align:center;margin:.45rem auto;background:var(--ice);color:var(--bg)}
 #bridge{scroll-margin-top:1rem}
+#robots audio{margin:10px 0}
+#robots .key{margin:10px 0}
+#robots .key div{font-size:clamp(1rem,4.6vw,1.35rem)}
+#robots .pair button{font-size:1.15rem;min-height:52px}
+#robots .pair .yes{background:var(--ice);color:var(--bg);opacity:1}
+#robots .pair .guess{outline:2px solid var(--gold)}
+#robots .pattern{font:700 clamp(1rem,4.7vw,1.25rem)/1.6 monospace;white-space:pre;color:var(--ice)}
+#robots .robotLinks{margin-bottom:0}
+#robotAnswer{margin-top:1rem}
+#robotSheet{margin-top:1.25rem}
+#robotSheet strong{color:var(--gold)}
 </style></head>
 <body>
 <header>
@@ -50,6 +61,32 @@
   </details>
   <noscript>Enable JavaScript to play Morse Relay. You can also try the <a href="../#club">paper puzzle</a>.</noscript>
   <p id="invalid" role="status" hidden>This link is incomplete. You’re playing today’s puzzle instead.</p>
+  <section class="card" id="robots" aria-label="Two robots" hidden>
+    <div class="roundbar"><span class="label">Robot A → Robot B</span><span class="hint">9 sec</span></div>
+    <div class="key">
+      <div>H <em>••••</em><small>Four beeps</small></div>
+      <div>I <em>••</em><small>Two beeps</small></div>
+    </div>
+    <audio controls id="duet" preload="none" aria-label="Robot A followed by robot B"></audio>
+    <p class="hint">Start with the volume low. The long pause splits the letters.</p>
+    <details id="silent"><summary>Play with sound off</summary>
+      <p class="pattern" aria-hidden="true">A   ••    /   ••••<br>B   ••••  /   ••</p>
+      <p class="hint">A beeps twice, pauses, then beeps four times. B beeps four times, pauses, then beeps twice.</p>
+    </details>
+    <h2 id="askRobot">Pick a robot</h2>
+    <div class="pair" role="group" aria-labelledby="askRobot">
+      <button type="button" id="robotA">Robot A</button>
+      <button type="button" id="robotB">Robot B</button>
+    </div>
+    <div id="robotAnswer" hidden>
+      <h2 id="robotVerdict" tabindex="-1"></h2>
+      <p>A split the six beeps after two. That spells I then H. B waited until beep four. H then I.</p>
+      <button type="button" id="robotLED">Make HI blink on an LED ↓</button>
+    </div>
+    <div class="bar"><button type="button" id="copyRobot">Challenge a friend</button><a href="./">Play the daily puzzle →</a></div>
+    <p id="robotStatus" class="hint" role="status"></p>
+    <textarea id="robotText" rows="4" aria-label="Robot challenge link to copy" readonly hidden></textarea>
+  </section>
   <section class="card" id="receiver" aria-label="Received Morse message" hidden>
     <div class="roundbar"><span class="label" id="stage">Signal 1 of 3</span><span id="duration"></span></div>
     <p id="tip"></p>
@@ -92,8 +129,8 @@
     <div id="timing" role="img" aria-label="LED timing"></div>
     <p id="timingText"></p>
     <div class="pair">
-      <a href="https://apps.apple.com/app/apple-store/id6819515995?pt=128392373&amp;ct=cq_morse_relay&amp;mt=8">App Store ↗</a>
-      <a href="https://play.google.com/store/apps/details?id=com.blackravenai.circuitquest&amp;referrer=utm_source%3Dcircuitquest%26utm_medium%3Dweb%26utm_campaign%3Dcq_morse_relay">Google Play ↗</a>
+      <a target="_blank" rel="noopener noreferrer" href="https://apps.apple.com/app/apple-store/id6819515995?pt=128392373&amp;ct=cq_morse_relay&amp;mt=8">App Store ↗</a>
+      <a target="_blank" rel="noopener noreferrer" href="https://play.google.com/store/apps/details?id=com.blackravenai.circuitquest&amp;referrer=utm_source%3Dcircuitquest%26utm_medium%3Dweb%26utm_campaign%3Dcq_morse_relay">Google Play ↗</a>
     </div>
     <p class="hint">Free download · Optional Plus · The app may show ads.</p>
       <details id="take">
@@ -122,6 +159,15 @@
       <p><a id="build">Choose different letters →</a></p>
       <a id="returnDaily" href="./" hidden>Play today’s Morse Relay →</a>
     </div>
+  </section>
+  <section id="robotSheet" aria-label="Two robots activity">
+    <p id="tryRobot"><a href="./?play=hi">Which robot said HI? Try the nine-second puzzle →</a></p>
+    <details>
+      <summary>Host it on a podcast or at a club</summary>
+      <p>Two robots. Six beeps each. One got its letters backwards. Play the clip, take an A/B vote, then reveal who said <strong>HI</strong>.</p>
+      <p><a download href="two-robots.zip">Download the host kit · ZIP</a> or <a download href="two-robots.wav">just the audio · WAV</a>.</p>
+      <p class="hint">The kit includes a 35-second script with the answer, separate and combined audio, a silent round and the link for your show notes. Puzzle and tones by Circuit Quest.</p>
+    </details>
   </section>
   <details id="reply" hidden>
     <summary>Make a two-letter message</summary>
