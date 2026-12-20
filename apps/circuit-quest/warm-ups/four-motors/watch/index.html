@@ -54,6 +54,9 @@ details{margin:16px 0}summary{font-weight:700;cursor:pointer}li{margin:8px 0}sma
 h1{font-size:clamp(2rem,8.4vw,2.65rem)}.ask p{margin-bottom:2px}header{padding:10px 0}header img{width:110px}
 .tools{margin:5px 0}.bench{margin-top:6px}#score{margin:6px 0}
 }
+#target{padding:9px 13px;color:var(--yellow);border:1px solid var(--line);border-radius:12px;font-weight:bold}
+#preview{width:min(100%,286px);height:auto;border:1px solid var(--line);border-radius:10px;display:block;margin:10px auto}
+#cardPanel .tools{justify-content:center}
 </style>
 </head>
 <body>
@@ -63,15 +66,21 @@ h1{font-size:clamp(2rem,8.4vw,2.65rem)}.ask p{margin-bottom:2px}header{padding:1
 <div class="ask">
 <div class="eyebrow">Freeze frame · 15 seconds</div>
 <h1>Catch <em>all four.</em></h1>
+<p id="target" hidden></p>
 <p>Freeze the video as soon as <b>all four rows</b> read <b>20%</b>. One row gets there early. Don’t fall for it.</p>
 </div>
 <div class="film">
-<video controls playsinline preload="metadata" poster="bench.jpg" width="1080" height="1920" style="height:auto" aria-label="Four-Motor Test Bench in Circuit Quest. Visual demo with sound effects." aria-describedby="readout"><source src="bench.mp4" type="video/mp4"><a href="bench.mp4">Play the video</a></video>
+<video controls playsinline preload="metadata" poster="bench.jpg" width="1080" height="1920" style="height:auto" aria-label="Four-Motor Test Bench in Circuit Quest. Visual demo with sound effects." aria-describedby="readout"><source src="bench.mp4" type="video/mp4"><track kind="captions" src="bench.en.vtt" srclang="en" label="English · Row readings"><a href="bench.mp4">Play the video</a></video>
 </div>
 <section class="game" aria-label="Play freeze frame">
 <div class="row" id="controls" hidden><button type="button" id="go">Start challenge ▶</button><button type="button" id="again" disabled>Retry</button></div>
 <p id="score" role="status" aria-atomic="true">Use the video controls to pause. Check your frame against the replay notes below.</p>
-<div id="result" hidden><div class="tools"><button type="button" id="copy">Copy challenge</button><button type="button" id="share" hidden>Share score ↗</button></div>
+<div id="result" hidden><div class="tools"><button type="button" id="copy">Copy challenge</button><button type="button" id="share" hidden>Share score ↗</button><button id="makeCard" type="button">Make score card</button></div>
+<small>Send a friend your frame count to beat. No name or sign-in needed.</small>
+<div id="cardPanel" hidden>
+<img id="preview" alt="" width="1080" height="1350">
+<div class="tools"><a id="saveCard" download="Four-Motors.png">Save card · PNG</a><button id="sendCard" hidden type="button">Share card ↗</button></div>
+</div>
 <label for="answer" id="manual" hidden>Copy this challenge<textarea id="answer" rows="4" readonly></textarea></label><small id="status" role="status"></small></div>
 <noscript><a href="bench.mp4">Open the video</a> · <a href="#notes">Check the answer</a></noscript>
 </section>
@@ -91,7 +100,7 @@ h1{font-size:clamp(2rem,8.4vw,2.65rem)}.ask p{margin-bottom:2px}header{padding:1
 <li><b>About 6–9 seconds</b> · TEST switches on. All four rows now read 20% each. The slider selects channels. It never divides the command.</li>
 <li><b>9–15 seconds</b> · TEST switches off and all four rows go back to zero. The virtual bench and the Circuit Quest logo appear.</li>
 </ol>
-<p>Scores count frames of this 30 fps video from the first matching frame. You can scrub or replay. Device playback can affect the result.</p>
+<p>Scores count frames of this 30 fps video from the first matching frame. You can scrub or replay. Device playback can affect the result. The score in a challenge link is editable. Play for fun. Open the English captions to follow the four readings in text.</p>
 <a href="../spot-the-fault.html">Spot one impossible reading in each of five panels →</a>
 </details>
 </main>
@@ -102,7 +111,117 @@ h1{font-size:clamp(2rem,8.4vw,2.65rem)}.ask p{margin-bottom:2px}header{padding:1
 const $=id=>document.getElementById(id),v=document.querySelector('video'),go=$('go'),score=$('score'),first=188,last=276,url=document.querySelector('link[rel=canonical]').href;
 let msg='',ended=false,pending=false;
 const tell=s=>{$('status').textContent=s};
+const stores=[...document.querySelectorAll('a.store')].map(a=>({a,href:a.href,img:a.querySelector('img'),src:a.querySelector('img').src}));
+const raceCodes=["data:image/png;base64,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", "data:image/png;base64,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"];
+let target=null,points=null,generation=0,cardFile=null,cardURL='',gridPromise;
+const frames=n=>n+' frame'+(n===1?'':'s');
+const raceURL=n=>url+'#race='+n;
+function readTarget(){
+  const m=/^#race=(0|[1-9][0-9]?)$/.exec(location.hash);
+  target=m&&Number(m[1])<=last-first?Number(m[1]):null;
+  $('target').hidden=target===null;
+  $('target').textContent=target===null?'':target===0?'Match the first frame. Zero is perfect.':'Score to beat · '+frames(target)+' late. Lower wins.';
+  stores.forEach(({a,href,img,src},i)=>{
+    a.href=target===null?href:href.replace('cq_motor_watch','cq_motor_race');
+    img.src=target===null?src:raceCodes[i];
+  });
+}
+function verdict(n){
+  const result=target===null?'':n===target?'Tie! ':n<target?'You win by '+frames(target-n)+'! ':'Missed the target by '+frames(n-target)+'. ';
+  return result+(n===0?'Perfect! First matching frame.':frames(n)+' after all four hit 20%.');
+}
+function clearCard(){
+  generation++;points=null;cardFile=null;
+  if(cardURL)URL.revokeObjectURL(cardURL);
+  cardURL='';
+  $('cardPanel').hidden=$('sendCard').hidden=true;
+  $('saveCard').removeAttribute('href');$('preview').removeAttribute('src');
+  $('makeCard').hidden=false;$('makeCard').disabled=false;
+  $('answer').value='';
+}
+function grid(){
+  if(!gridPromise)gridPromise=new Promise((resolve,reject)=>{
+    const picture=new Image();
+    picture.onload=()=>resolve(picture);
+    picture.onerror=()=>{gridPromise=null;reject(Error('Score codes unavailable'))};
+    picture.src='race-grid.png';
+  });
+  return gridPromise;
+}
+function paint(n,code,logo){
+  if(code.naturalWidth!==441||code.naturalHeight!==490||!logo.naturalWidth)throw Error('Image unavailable');
+  const card=document.createElement('canvas');card.width=1080;card.height=1350;
+  const c=card.getContext('2d'),gold='#ffdc61',ice='#85f4ed',white='#fff9ee',ink='#150f2b',trim='#47375f',dim='#c8c0e6';
+  const rect=(x,y,w,h,color)=>{c.fillStyle=color;c.fillRect(x,y,w,h)};
+  const circle=(x,y,r,color)=>{c.fillStyle=color;c.beginPath();c.arc(x,y,r,0,Math.PI*2);c.fill()};
+  const type=(x,y,txt,size,color,weight=700,width=934,align='center')=>{
+    c.textAlign=align;c.textBaseline='middle';c.fillStyle=color;c.font=weight+' '+size+'px system-ui, sans-serif';c.fillText(txt,x,y,width);
+  };
+  rect(0,0,1080,1350,ink);
+  for(let j=28;j<1350;j+=38)for(let i=28;i<1080;i+=38)circle(i,j,2,'#372954');
+  rect(47,45,986,1260,trim);rect(51,49,978,1252,ink);
+  c.imageSmoothingEnabled=false;c.drawImage(logo,94,91,320,90);
+  type(980,137,'15 S   /   FREEZE FRAME',29,dim,700,490,'right');
+  type(540,280,n===0?'Match my zero.':'Beat my freeze.',97,white,800,915);
+  type(540,397,n===0?'First frame!':frames(n)+' late',89,gold,800);
+  for(let i=0;i<4;i++){
+    const x=203+i*225,y=623;
+    rect(x-103,y-129,206,302,'#2b2147');
+    type(x,y-88,'ESC '+(i+1),27,dim);
+    circle(x,y+11,71,trim);circle(x,y+11,67,ink);
+    c.save();c.translate(x,y+11);c.rotate(i*.27+.23);
+    for(let j=0;j<4;j++){
+      rect(-7,-50,14,45,ice);rect(5,-52,11,30,ice);rect(15,-49,6,19,ice);c.rotate(Math.PI/2);
+    }
+    circle(0,0,19,ink);circle(0,0,12,gold);c.restore();
+    type(x,y+125,'20%',45,ice);
+  }
+  type(540,881,'Stop when all four hit 20%.',57,white,750);
+  type(540,950,'Closest to the first matching frame wins.',38,dim,500);
+  const side=49*5;
+  c.drawImage(code,n%9*49,Math.floor(n/9)*49,49,49,116,1018,side,side);
+  type(423,1084,'Scan to play',59,gold,800,550,'left');
+  type(423,1156,'Four-Motor Test Bench',36,white,600,559,'left');
+  type(423,1214,'Free browser challenge',34,dim,500,556,'left');
+  return card;
+}
+$('makeCard').onclick=async()=>{
+  if(points===null)return;
+  const n=points,token=generation;$('makeCard').disabled=true;
+  try{
+    const image=await grid();
+    if(token!==generation)return;
+    const card=paint(n,image,document.querySelector('header img'));
+    const png=await new Promise(resolve=>card.toBlob(resolve,'image/png'));
+    if(token!==generation)return;
+    if(!png)throw Error('No card');
+    cardURL=URL.createObjectURL(png);
+    $('preview').src=$('saveCard').href=cardURL;
+    $('preview').alt='Four motors at 20%. Target '+frames(n)+' late. QR code opens the same challenge.';
+    $('cardPanel').hidden=false;$('makeCard').hidden=true;
+    tell('Card ready. The QR code includes your score.');
+    if(navigator.share&&navigator.canShare&&window.File){
+      try{
+        cardFile=new File([png],'Four-Motors.png',{type:'image/png'});
+        $('sendCard').hidden=!navigator.canShare({files:[cardFile]});
+      }catch{$('sendCard').hidden=true}
+    }
+  }catch{if(token===generation){$('makeCard').disabled=false;tell('Use Copy challenge to send your score instead.')}}
+};
+$('sendCard').onclick=async()=>{
+  if(!cardFile)return;
+  const token=generation;
+  try{await navigator.share({files:[cardFile]})}
+  catch(e){if(token===generation&&e.name!=='AbortError')tell('Try Save card instead.')}
+};
+readTarget();
+window.addEventListener('hashchange',()=>{
+  readTarget();
+  if(points!==null)score.textContent=verdict(points);
+});
+
 function reset(){
+  clearCard();
   $('result').hidden=$('manual').hidden=true;score.className='';tell('');msg='';
 }
 function playing(){
@@ -116,7 +235,7 @@ function freeze(){
   if(f<first){score.textContent='Too early. Wait for the dial to slide right, then watch the four numbers.';return}
   if(f>last){score.textContent='Too late. TEST has switched off. Try again just after the dial moves right.';go.textContent='Play again ▶';ended=true;return}
   const n=f-first;
-  score.className='win';score.textContent=n===0?'Perfect! You caught the first matching frame.':'All four! '+n+' frame'+(n===1?'':'s')+' after the first match. Can you get closer?';
+  points=n;score.className='win';score.textContent=verdict(n);
   msg=n===0?'I caught all four on the first possible frame. Can you match it?':'I caught all four '+n+' frame'+(n===1?'':'s')+' after the first match. Can you get closer to zero?';
   $('result').hidden=false;$('share').hidden=!navigator.share;go.textContent='Play on ▶';
 }
@@ -133,8 +252,17 @@ v.addEventListener('play',playing);v.addEventListener('pause',freeze);
 v.addEventListener('seeked',()=>{if(v.paused&&!v.ended&&!pending){ended=false;freeze()}});
 v.addEventListener('ended',()=>{reset();pending=false;ended=true;score.textContent='Missed it? Look for the switch just after the slider moves.';go.textContent='Play again ▶';go.dataset.ready='no'});
 v.addEventListener('error',fail);
-$('copy').onclick=async()=>{const full=msg+' '+url;try{await navigator.clipboard.writeText(full);tell('Challenge copied.')}catch{$('manual').hidden=false;$('answer').value=full;$('answer').select();tell('Select and copy the challenge above.')}};
-$('share').onclick=async()=>{try{await navigator.share({text:msg,url})}catch(e){if(e.name!=='AbortError')$('copy').click()}};
+$('copy').onclick=async()=>{
+  if(points===null)return;
+  const full=msg+' '+raceURL(points),token=generation;
+  try{await navigator.clipboard.writeText(full);if(token===generation)tell('Challenge copied with your score.')}
+  catch{if(token!==generation)return;$('manual').hidden=false;$('answer').value=full;$('answer').select();tell('Select and copy the challenge above.')}
+};
+$('share').onclick=async()=>{
+  if(points===null)return;
+  const token=generation;
+  try{await navigator.share({text:msg,url:raceURL(points)})}catch(e){if(token===generation&&e.name!=='AbortError')$('copy').click()}
+};
 $('controls').hidden=false;score.textContent='The first matching frame scores zero. Lower is better.';
 })();
 </script>

@@ -149,7 +149,7 @@
   </url>
   <url>
     <loc>https://www.blackravenai.com/apps/circuit-quest/haunted-button/watch/</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-20</lastmod>
     <video:video>
       <video:thumbnail_loc>https://www.blackravenai.com/apps/circuit-quest/haunted-button/watch/cover.jpg</video:thumbnail_loc>
       <video:title>12 pulses. How many real presses? | Circuit Quest</video:title>
@@ -241,7 +241,7 @@
   </url>
   <url>
     <loc>https://www.blackravenai.com/apps/circuit-quest/stop-on-gold/watch/</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-20</lastmod>
     <video:video>
       <video:thumbnail_loc>https://www.blackravenai.com/apps/circuit-quest/stop-on-gold/watch/cover.jpg</video:thumbnail_loc>
       <video:title>Pause on Gold · Count the hits in slow motion | Circuit Quest</video:title>
@@ -355,6 +355,15 @@
   </url>
   <url>
     <loc>https://www.blackravenai.com/apps/circuit-quest/warm-ups/four-beeps/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <video:video>
+      <video:thumbnail_loc>https://www.blackravenai.com/apps/circuit-quest/warm-ups/four-beeps/poster.jpg</video:thumbnail_loc>
+      <video:title>Four Beeps · A two-letter Morse code puzzle | Circuit Quest</video:title>
+      <video:description>Count the beeps before the longest pause. Four identical tones and matching lights spell two letters. Watch the replay, then choose ES, II or SE.</video:description>
+      <video:content_loc>https://www.blackravenai.com/apps/circuit-quest/warm-ups/four-beeps/lunar.mp4</video:content_loc>
+      <video:duration>8</video:duration>
+      <video:publication_date>2026-12-20T15:18:56Z</video:publication_date>
+    </video:video>
     <image:image>
       <image:loc>https://www.blackravenai.com/apps/circuit-quest/warm-ups/four-beeps/cover.png</image:loc>
     </image:image>
