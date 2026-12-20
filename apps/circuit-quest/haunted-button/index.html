@@ -127,12 +127,15 @@ footer{padding:23px 0 34px;flex-wrap:wrap}
 #traces img{display:block;width:100%;height:auto;margin:15px 0 7px}
 #traces .pair button{background:#25193c}
 #traces button[aria-pressed=true]{border-color:var(--gold);box-shadow:inset 0 0 0 1px var(--gold);color:var(--gold)}
-#traceReply[data-win=yes]{color:var(--mint)}
+#slowRead{border:1px solid var(--line);border-radius:14px;padding:15px;margin:16px 0}
+#slowRead h3{margin-top:4px}
+#benchNext{border-top:1px solid var(--line);padding-top:15px}
+#sampleReply[data-win=yes],#traceReply[data-win=yes]{color:var(--mint)}
 #traceLink{color:var(--blue);margin-top:15px}
 #traceNote,#traceLinks{overflow-wrap:anywhere}
 #traces .pair{margin-bottom:8px}
 #traceReply{margin-top:6px}
-@media print{#traces{break-inside:avoid}#traceLink,#traceNote,#contactVote{display:none}}
+@media print{#traces{break-inside:avoid}#traceLink,#traceNote,#contactVote,#slowRead,#hostRound{display:none}}
 #build{scroll-margin-top:48px}
 .stores img,.scan-note{display:none}
 @media screen and (min-width:740px),screen and (min-width:540px) and (pointer:fine){
@@ -241,12 +244,31 @@ footer{padding:23px 0 34px;flex-wrap:wrap}
 </div>
 <p id="traceReply" role="status">Pick the light that comes on only while you press.</p>
 </div>
+<section id="slowRead" aria-labelledby="pollTitle" hidden>
+<h3 id="pollTitle">Round 2 · Which press did you miss?</h3>
+<p>Imagine checking D2 only at 0, 300, 600 and 900 ms. Press 1 runs from 200 to 500 ms. Press 2 runs from 700 to 800 ms.</p>
+<div class="pair" role="group" aria-label="Which press goes undetected?">
+<button type="button" id="miss1" aria-pressed="false">Press 1</button>
+<button type="button" id="miss2" aria-pressed="false">Press 2</button>
+</div>
+<p id="sampleReply" role="status">A reading of 0 counts as a press.</p>
+<div id="benchNext" hidden>
+<h3>Try the button yourself</h3>
+<p>In Circuit Quest, open <strong>Hub → Open bench → Missions</strong>. Find <strong>Button-Controlled Light</strong>, start the build and hold BTN1 under Inputs. What happens when you let go?</p>
+<div class="stores">
+<a href="https://apps.apple.com/app/apple-store/id6819515995?pt=128392373&amp;ct=cq_bench_vote&amp;mt=8">App Store<span>iPhone &amp; iPad</span></a>
+<a href="https://play.google.com/store/apps/details?id=com.blackravenai.circuitquest&amp;referrer=utm_source%3Dcircuitquest%26utm_medium%3Dweb%26utm_campaign%3Dcq_bench_vote">Google Play<span>Android</span></a>
+</div>
+<p class="small">Free build. Optional Plus subscription. The app may show ads.</p>
+</div>
+</section>
 <details id="traceAnswer">
 <summary>See the fix and try it yourself</summary>
 <p>Y is on when D2 reads zero. X follows the voltage, so it lights up when nobody is pressing. In X, swap <code>== HIGH</code> for <code>== LOW</code>.</p>
 <p>To reverse Y in Circuit Quest, open <a href="#build">Button-Controlled Light</a> and choose <strong>Make it yours</strong>. In the copy, use <strong>Test → My code</strong>. Change the comparison from LOW to HIGH, wait for <strong>saved</strong>, run the simulation and press BTN1. Stay in My code to test your edit. Auto uses the built-in behavior.</p>
 </details>
 <p id="traceLinks" class="small">What if you check just once every 300 ms? <a href="https://github.com/blackravenai/circuit-quest-breadboard-lab/tree/main/haunted-button/trace" rel="noreferrer">Try the WaveDrom and VCD lab →</a></p>
+<p class="small" id="hostRound">Hosting a stream or club night? <a href="bench-break/">Run two audience votes</a> or <a href="https://github.com/blackravenai/circuit-quest-breadboard-lab/releases/download/v1.10.0/Bench-Break.zip">save the offline kit</a>.</p>
 <button type="button" id="traceLink" hidden>Send the puzzle to a friend ↗</button>
 <p class="small" role="status" id="traceNote" hidden></p>
 </section>
@@ -328,8 +350,29 @@ el('reset').onclick=()=>{
 };
 el('contactVote').hidden=false;
 el('traceLink').hidden=false;
+// Only the public play-along link starts the second round. Answers stay on this page.
+const benchRound=location.search==='?from=bench';
+function choosePress(which){
+  const correct=which===2;
+  el('miss1').setAttribute('aria-pressed',String(which===1));
+  el('miss2').setAttribute('aria-pressed',String(correct));
+  el('sampleReply').dataset.win=correct?'yes':'no';
+  el('sampleReply').textContent=correct?
+    'Right. The four reads are 1, 0, 1, 1. Press 2 fits between the last two checks. Start 100 ms later and the checks at 400 and 700 ms catch both.':
+    which===1?'At 300 ms the button is already down. That catches press 1. What happens between 600 and 900 ms?':
+    'A reading of 0 counts as a press.';
+  el('benchNext').hidden=!correct;
+}
+if(benchRound){
+  el('miss1').onclick=()=>choosePress(1);
+  el('miss2').onclick=()=>choosePress(2);
+}
 function chooseLight(name){
   const right=name==='Y';
+  if(benchRound){
+    if(!right)choosePress(null);
+    el('slowRead').hidden=!right;
+  }
   el('voteX').setAttribute('aria-pressed',String(!right));
   el('voteY').setAttribute('aria-pressed',String(right));
   el('traceReply').dataset.win=right?'yes':'no';
@@ -340,7 +383,7 @@ function chooseLight(name){
 el('voteX').onclick=()=>chooseLight('X');
 el('voteY').onclick=()=>chooseLight('Y');
 el('traceLink').onclick=async()=>{
-  const url=document.querySelector('link[rel=canonical]').href+'#traces';
+  const url=document.querySelector('link[rel=canonical]').href+(benchRound?'?from=bench':'')+'#traces';
   const text='Two taps. Both lights switch four times. Which one follows your finger?';
   const msg=el('traceNote');msg.hidden=true;
   if(navigator.share){

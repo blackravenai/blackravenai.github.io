@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#100e24">
+<meta name="color-scheme" content="dark">
+<meta name="robots" content="noindex,follow">
+<title>Bench Break · Two live button puzzles | Circuit Quest</title>
+<meta name="description" content="Host two audience votes using a simulated button and two lights. Open the 90-second show or reveal each answer at your own pace.">
+<meta property="og:title" content="Which light follows your finger?">
+<meta property="og:description" content="Two button presses. Two audience votes. A free, silent puzzle for streams and club nights.">
+<meta property="og:image" content="https://www.blackravenai.com/apps/circuit-quest/haunted-button/bench-break/01-vote.png">
+<meta property="og:image:alt" content="D2 and two LED traces from two Circuit Quest runs. Choose X or Y.">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#100e24;color:#fff5dc;font:1rem/1.5 system-ui,sans-serif}main{max-width:1100px;margin:auto;padding:16px}h1{font-size:clamp(1.25rem,3vw,1.8rem);margin:0}a{color:#75ffdc;text-underline-offset:.22em}header,nav,footer{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header{justify-content:space-between}header a,nav a,nav button{min-height:46px;display:inline-flex;align-items:center}nav button,nav a{border-radius:10px;font:inherit;font-weight:700;background:#312d50;border:1px solid #75709b;color:#fef5de;padding:8px 15px;text-decoration:none;cursor:pointer}button:disabled{opacity:.5;cursor:default}a:focus-visible,button:focus-visible{outline:3px solid #ffcf62;outline-offset:4px}#next{background:#70f5ce;color:#100e24;border-color:#70f5ce}#status{color:#ffd068;font-weight:800;letter-spacing:.07em}figure{margin:12px 0}img{display:block;width:100%;height:auto}figcaption{margin:8px 0;font-size:1.04rem;max-width:72ch}footer{margin-top:12px;gap:18px}small{display:block;color:#c7c2e6;margin-top:18px}#clock{display:none}[hidden]{display:none!important}
+.stage main,.stage figure{margin:0;padding:0;max-width:none}.stage header,.stage nav,.stage footer,.stage small,.stage figcaption,.stage p,.stage noscript{display:none}.stage figure{position:fixed;inset:0;background:#100e24;display:grid;place-items:center;cursor:pointer}.stage img{width:min(100vw,177.777778vh);height:auto}.running #clock{display:block;position:fixed;bottom:0;left:0;height:1.1vh;background:#71f4ce;pointer-events:none}
+</style>
+</head>
+<body>
+<main id="stage">
+<header><h1>Bench Break</h1><a href="https://www.blackravenai.com/apps/circuit-quest/haunted-button/?from=bench#traces">Play on your phone ↗</a></header>
+<figure id="screen">
+<img src="01-vote.png" width="1920" height="1080" alt="Round one. Which light follows your finger?" id="frame">
+<figcaption id="description" aria-live="polite">A press takes D2 to zero. X matches D2, while Y does the opposite. Which light is on only when you press?</figcaption>
+</figure>
+<nav aria-label="Presentation">
+<button type="button" id="back" disabled>Back</button>
+<span id="status" role="status">1 / 4</span>
+<button type="button" id="next">Reveal answer</button>
+<a id="big" href="#stage">Present</a>
+<a href="#auto">Play 90 seconds</a>
+</nav>
+<p>Ask for a show of hands or a vote in chat. The quiz runs locally. It doesn’t collect votes.</p>
+<p>In presentation mode, tap the slide or use the arrow keys to change slides. The timed version gives each question 30 seconds and each answer 15 seconds, then holds the final answer. Tap or use Space to pause or resume the timed show. Press Escape to return.</p>
+<footer>
+<a href="https://github.com/blackravenai/circuit-quest-breadboard-lab/releases/download/v1.10.0/Bench-Break.zip">Get the offline kit ↓</a>
+<a href="https://github.com/blackravenai/circuit-quest-breadboard-lab/tree/main/haunted-button/bench-break">Host script and OBS setup ↗</a>
+<a href="https://github.com/blackravenai/circuit-quest-breadboard-lab/tree/main/haunted-button/trace">View the signal data ↗</a>
+</footer>
+<small>Made by the Circuit Quest team at BlackRaven AI LLC. The diagrams show readings from two simulated runs with the same scripted presses. No parts, accounts or app purchases needed. Web links and phone play require a connection.</small>
+<noscript><p>JavaScript is off. Open the <a href="02-reveal.png">first answer</a>, <a href="03-vote.png">second question</a> and <a href="04-reveal.png">last answer</a> in order.</p></noscript>
+</main>
+<div id="auto"><div id="clock" aria-hidden="true"></div></div>
+<script>
+(() => {
+'use strict';
+const slides=[
+ ['01-vote.png','A press takes D2 to zero. X matches D2, while Y does the opposite. Which light is on only when you press?'],
+ ['02-reveal.png','Y is on during both presses. At 200 ms, D2 and X drop to zero. Y rises to one. Change the test in X from HIGH to LOW to fix it.'],
+ ['03-vote.png','Press 1 lasts from 200 to 500 ms. Press 2 lasts from 700 to 800 ms. You check the pin at 0, 300, 600 and 900 ms. Which press do you miss?'],
+ ['04-reveal.png','You miss press 2. The four readings are 1, 0, 1, 1. If you start 100 ms later, the checks at 400 and 700 ms catch both presses.']
+];
+const id=name=>document.getElementById(name);
+const captions=['Reveal answer','Next round','Reveal answer','Start again'];
+const cache=slides.map(([file])=>{const img=new Image();img.src=file;return img;});
+let index=0,timer=null,running=false,left=0,end=0;
+const length=i=>(i%2?15000:30000);
+function pause(){
+ if(!running)return;
+ left=Math.max(0,end-performance.now());
+ running=false;clearInterval(timer);timer=null;
+ document.body.classList.remove('running');
+}
+function show(i){
+ pause();index=Math.max(0,Math.min(3,i));left=length(index);
+ id('frame').src=slides[index][0];id('frame').alt=slides[index][1];id('description').textContent=slides[index][1];
+ id('status').textContent=(index+1)+' / 4';id('back').disabled=index===0;
+ id('next').textContent=captions[index];
+}
+function tick(){
+ const remaining=end-performance.now();
+ id('clock').style.width=100*Math.max(remaining,0)/length(index)+'%';
+ if(remaining>0)return;
+ if(index===3){pause();return;}
+ show(index+1);resume();
+}
+function resume(){
+ if(!left||running)return;
+ running=true;document.body.classList.add('running');
+ end=performance.now()+left;timer=setInterval(tick,100);tick();
+}
+function mode(){
+ const auto=location.hash==='#auto';
+ const presenting=auto||location.hash==='#stage';
+ pause();document.body.classList.toggle('stage',presenting);
+ if(auto){show(0);resume();}
+}
+function step(){show((index+1)%4);}
+id('next').onclick=step;
+id('back').onclick=()=>show(index-1);
+id('screen').onclick=()=>{
+ if(location.hash==='#auto'){if(running)pause();else if(left>0)resume();else{show(0);resume();}}
+ else if(location.hash==='#stage'){if(index===3)location.hash='';else step();}
+};
+window.addEventListener('keydown',e=>{
+ if(e.altKey||e.metaKey||e.ctrlKey||e.repeat)return;
+ if(e.key==='Escape'&&document.body.classList.contains('stage'))location.hash='';
+ else if(e.key==='ArrowLeft')show(index-1);
+ else if(e.key==='ArrowRight')step();
+ else if(e.key===' '&&document.body.classList.contains('stage'))id('screen').click();
+ else return;
+ e.preventDefault();
+});
+window.addEventListener('hashchange',mode);mode();
+})();
+</script>
+</body>
+</html>
