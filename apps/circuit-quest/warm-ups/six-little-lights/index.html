@@ -77,13 +77,19 @@ button.lamp:hover{border-color:var(--aqua)}
 @media(max-height:700px){main{padding-top:10px}header{padding:5px 0}.branch{min-height:55px}.lamp svg{max-width:52px}}
 @media(max-width:352px){header img{width:102px}header a{font-size:.85rem}#choices{gap:4px}#prompt{font-size:1rem}}
 @media print{#game{display:none!important}#paper{display:block!important}#paper details>*{display:block}body,#paper{background:#100e22!important;color:#faf8ff!important;print-color-adjust:exact;-webkit-print-color-adjust:exact}#paper summary{color:var(--gold)}#takeaway,header,footer,.stores{display:none!important}}
+#artImage{display:block;width:min(100%,235px);height:auto;margin:12px auto;border:1px solid #514775;border-radius:8px}
+#makeArt{width:100%;margin-top:9px}#artMessage,#art p,#starter{font-size:.9rem;margin:8px 0}#artMessage:empty{display:none}
+#artLink{width:100%;font-size:1rem;background:var(--night);color:var(--aqua)}
+#starter{padding:8px 0}#starter a{display:inline-block;padding:6px 0}#art [hidden],#custom [hidden]{display:none!important}
+@media print{#starter{display:none}}
 </style>
 <script src="lights.js" defer></script>
+<script src="cards.js?v=5a6009f244" defer></script>
 </head>
 <body>
 <header><a href="../../"><img src="../../resistor-challenge/circuit-quest-pixel-wordmark.png" width="583" height="163" alt="Circuit Quest"></a><a href="../">More puzzles →</a></header>
 <main>
-<h1>Six Little <em>Lights</em></h1>
+<h1 id="try-312-BE">Six Little <em>Lights</em></h1>
 <section id="game" aria-labelledby="prompt" hidden>
 <div id="mode" class="tag"><span id="round"></span><span id="status"></span></div>
 <h2 id="prompt" tabindex="-1"></h2>
@@ -97,9 +103,17 @@ button.lamp:hover{border-color:var(--aqua)}
 <div class="row"><button id="shuffle" type="button">Rewire</button><button id="preview" type="button">Test it</button><button class="hot" type="button" id="send">Copy link</button></div>
 <p id="notice" role="status"></p>
 <textarea id="manual" rows="3" readonly aria-label="Copy this puzzle link" hidden></textarea>
+<button id="makeArt" type="button" hidden disabled>Make a picture card</button>
+<p id="artMessage" role="status"></p>
+<div id="art" hidden>
+<img id="artImage" width="1080" height="1920" alt="">
+<div class="row"><button id="shareArt" type="button" hidden>Share image</button><a class="button" id="downloadArt" download>Save PNG</a><button type="button" id="copyArt">Copy card link</button></div>
+<p>On the same phone? Send the link with the image, or add it as a link sticker.</p>
+<textarea id="artLink" rows="3" readonly aria-label="Card link" hidden></textarea></div>
 </div>
 <div id="tools"><button id="design" type="button">Make a puzzle for a friend</button><button id="again" type="button">Restart</button></div>
 </section>
+<p id="starter"><a href="two-bulbs.png" download>Save a puzzle for your group chat ↓</a> · <a href="#try-312-BE">Play that card</a></p>
 <section id="paper" class="card">
 <h2>One bulb burns out. How many stay lit?</h2>
 <p>Six lamps are lit. Three paths run from + to −. The top path holds A and B, the middle C and D, and the bottom E and F. B breaks the top path. Vote before you check.</p>
