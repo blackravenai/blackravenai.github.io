@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#110e25">
+<meta name="color-scheme" content="dark">
+<title>Four Beeps · A two-letter Morse code puzzle | Circuit Quest</title>
+<meta name="description" content="Four identical beeps can spell three messages. Find the long pause, challenge a friend and try your signal on a virtual LED. No Morse experience needed.">
+<link rel="canonical" href="https://www.blackravenai.com/apps/circuit-quest/warm-ups/four-beeps/">
+<link rel="icon" href="../../assets/icon.png">
+<link rel="alternate" type="application/rss+xml" title="Electronics warm-ups" href="../../challenges.xml">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.blackravenai.com/apps/circuit-quest/warm-ups/four-beeps/">
+<meta property="og:title" content="Four beeps. Two letters. Can you hear the split?">
+<meta property="og:description" content="Pick ES, II or SE. Watch the lights if your sound is off.">
+<meta property="og:image" content="https://www.blackravenai.com/apps/circuit-quest/warm-ups/four-beeps/cover.png">
+<meta property="og:image:alt" content="Four turquoise signal lights over the Circuit Quest logo.">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+@font-face{font-family:Pixelify;src:url(../../assets/pixelify.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Inter;src:url(/assets/fonts/inter-medium-latin.woff2) format("woff2");font-display:swap}
+:root{--sky:#82eff2;--gold:#ffda61;--line:#574681;--muted:#ccc3e4;--ink:#110e25}
+*{box-sizing:border-box}
+body{width:min(932px,100% - 32px);background:var(--ink);margin:auto;color:#fff7ec;font:1rem/1.48 Inter,system-ui,sans-serif}
+header,footer,.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+header{padding:18px 0 20px;font-size:.88rem}
+header img{display:block;width:150px;height:auto}
+a,summary{color:var(--sky);text-underline-offset:4px}
+:focus-visible{outline:3px solid white;outline-offset:4px}
+[hidden]{display:none!important}
+main{display:grid;grid-template-columns:minmax(240px,38%) 1fr;gap:0 clamp(28px,6vw,72px);grid-template-areas:"viewer intro" "viewer action";grid-template-rows:auto 1fr;align-items:start}
+#intro{grid-area:intro}#viewer{grid-area:viewer;min-width:0;position:sticky;top:12px}#action{grid-area:action;min-width:0}
+video{width:100%;display:block;border-radius:15px;outline:1px solid var(--line);height:auto;aspect-ratio:9/16;margin:auto;background:#20153d}
+h1,h2{margin:0;font:normal clamp(2.2rem,5vw,3.8rem)/1.02 Pixelify,system-ui,sans-serif;text-wrap:balance}
+h2{font-size:1.8rem}
+strong{color:var(--gold)}p{margin:9px 0 15px}
+.vote,.stores{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0}
+button,.stores a,.cta{cursor:pointer;border:1px solid var(--line);border-radius:11px;background:#261b48;color:white;font:inherit;padding:11px 8px;min-height:46px;text-decoration:none;text-align:center}
+button:hover,.cta:hover{border-color:var(--sky)}
+.vote button{font-size:1.13rem;font-weight:700}
+.vote span{display:block;font-size:.83rem;font-weight:400;color:var(--muted)}
+.vote button[aria-pressed=true]{border-color:var(--gold);color:var(--gold)}
+.stores{grid-template-columns:1fr 1fr}
+.stores a{background:var(--gold);color:var(--ink);font-weight:bold}
+.cta{color:var(--sky);display:block;margin-top:10px}
+#explain{border-left:3px solid var(--gold);padding-left:12px;color:var(--gold)}
+#explain:empty,#status:empty{margin:0}
+details,footer,#pass{padding-top:14px;margin-top:18px;border-top:1px solid var(--line)}
+small,.note,footer{font-size:.84rem;color:var(--muted)}
+summary{cursor:pointer;padding:6px 0}
+#pass .row{justify-content:flex-start;gap:9px}
+#pass button{padding:9px 14px}
+#status{color:var(--sky)}
+input{width:100%;padding:10px;font:inherit}
+footer{padding-bottom:28px;margin-top:26px}
+@media(max-width:700px){
+ body{width:min(460px,100% - 26px)}
+ header{padding:11px 0 13px;font-size:.8rem}header img{width:117px}
+ main{display:flex;flex-direction:column;align-items:stretch}
+ h1{font-size:clamp(1.77rem,7.4vw,2.25rem)}
+ #intro{text-align:center;font-size:.91rem}#intro p{margin:6px 0 11px}
+ #viewer{position:static}
+ video{width:min(100%,285px,max(188px,29vh));width:min(100%,285px,max(188px,29svh))}
+ .vote{margin-top:14px}.vote button{font-size:1rem;padding:8px 1px}
+}
+</style>
+</head>
+<body>
+<header><a href="../../"><img src="../../resistor-challenge/circuit-quest-pixel-wordmark.png" alt="Circuit Quest" width="583" height="163"></a><a href="../">More warm-ups</a></header>
+<main>
+<div id="intro">
+<h1>Where’s the <strong>pause?</strong></h1>
+<p>Play the clip. Count the lights before the long gap. Each group spells a letter. <strong>E</strong> is one beep, <strong>I</strong> is two and <strong>S</strong> is three.</p>
+</div>
+<div id="viewer">
+<video id="clip" aria-label="Four beeps and matching lights, played twice" controls playsinline preload="none" poster="poster.jpg" width="1080" height="1920" src="lunar.mp4"><track kind="captions" label="English" srclang="en" src="lunar.vtt"><a href="lunar.mp4">Open the video</a></video>
+</div>
+<div id="action">
+<div id="vote" class="vote" role="group" aria-label="Which pair of letters did the clip spell?" hidden>
+<button>A · ES<span>1 then 3</span></button>
+<button>B · II<span>2 then 2</span></button>
+<button>C · SE<span>3 then 1</span></button>
+</div>
+<noscript><p>Three beeps, a gap, then one beep. That’s SE. <a href="../../morse/relay/">Play Morse Relay</a> with JavaScript enabled.</p></noscript>
+<p id="explain" role="status" aria-atomic="true"></p>
+<section id="result" hidden>
+<div class="row"><button id="next">Try another clip →</button><a href="../../morse/relay/">Play the daily puzzle</a></div>
+<a id="project" class="cta" href="../../morse/relay/">Open this LED project →</a>
+<p class="note">Want to build it? Import the signal into Circuit Quest and run it on a virtual breadboard.</p>
+<div class="stores">
+<a href="https://apps.apple.com/app/apple-store/id6819515995?pt=128392373&amp;ct=cq_four_beeps&amp;mt=8">App Store</a>
+<a href="https://play.google.com/store/apps/details?id=com.blackravenai.circuitquest&amp;referrer=utm_source%3Dcircuitquest%26utm_medium%3Dweb%26utm_campaign%3Dcq_four_beeps">Google Play</a>
+</div>
+<small>Free download · Optional Plus · Four Beeps plays here on the web.</small>
+</section>
+<details><summary>Read the signal in text</summary><p id="pattern">Beep beep beep, long pause, beep. The clip repeats once.</p></details>
+<section id="pass" hidden>
+<h2>Settle it in the group chat.</h2>
+<p>Send the same clip. Ask everyone to pick A, B or C before anyone explains.</p>
+<div class="row"><button id="copy">Copy puzzle</button><button id="share" hidden>Share</button><a id="save" href="lunar.mp4" download="Four-Beeps.mp4">Save clip</a></div>
+<p id="status" role="status"></p>
+<input hidden id="fallback" aria-label="Puzzle text to copy" readonly>
+</section>
+<details><summary>Why does one gap matter?</summary><p>Each beep lasts 0.24 seconds. A gap inside a letter lasts one beat. Between letters the silence lasts three beats. Moving that longer gap changes the message without changing the total time.</p><p><a href="https://www.itu.int/rec/R-REC-M.1677-1-200910-I/en">International Morse code</a></p></details>
+</div>
+</main>
+<footer>Made by BlackRaven AI LLC. Answers stay on this device. Store links include a campaign label. <a href="../../morse/relay/">Morse Relay</a></footer>
+<script>
+(()=>{
+'use strict';
+const by=id=>document.getElementById(id),video=by('clip'),buttons=Array.from(by('vote').querySelectorAll('button'));
+const page=document.querySelector('link[rel=canonical]').href;
+const rounds=[['comet','ES','123'],['orbit','II','217'],['lunar','SE','473']];
+let i=rounds.findIndex(v=>v[0]===new URL(location.href).searchParams.get('clip'));
+if(i<0)i=2;
+let ticket=0;
+const phrase=n=>Array(n).fill('beep').join(' ');
+function render(){
+ const [key,answer,led]=rounds[i];
+ ticket++;
+ by('explain').textContent=by('status').textContent='';
+ by('result').hidden=by('fallback').hidden=true;
+ by('fallback').value='';
+ by('project').href='../../morse/relay/#led='+led;
+ by('project').textContent='Open the '+answer+' LED project →';
+ const desc=by('pattern').parentElement;
+ desc.open=false;
+ by('pattern').textContent=phrase(i+1)+', long pause, '+phrase(3-i)+'. The clip repeats once.';
+ const src=key+'.mp4';
+ if(video.getAttribute('src')!==src){
+  video.pause();
+  video.querySelector('track').src=key+'.vtt';
+  video.querySelector('a').href=src;video.src=src;video.load();
+ }
+ by('save').href=src;
+ buttons.forEach(b=>b.setAttribute('aria-pressed','false'));
+}
+buttons.forEach((b,j)=>b.addEventListener('click',()=>{
+ buttons.forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
+ const group=i===1?'two and two':i===0?'one then three':'three then one';
+ by('explain').textContent=(i===j?'You got it! ':'Listen for the long gap. ')+
+ 'The split is '+group+'. That spells '+rounds[i][1]+'.';
+ by('result').hidden=false;
+}));
+by('next').onclick=()=>{
+ i=(i+1)%3;
+ try{history.replaceState(null,'',page+'?clip='+rounds[i][0]);}catch{}
+ render();video.focus();video.scrollIntoView({block:'center'});
+};
+const puzzle=()=>({title:'Four Beeps · Circuit Quest',text:'Four beeps, two letters. What did you hear? A · ES, B · II or C · SE?',url:page+'?clip='+rounds[i][0]});
+by('copy').onclick=async()=>{
+ const data=puzzle(),value=data.text+' '+data.url,seq=ticket;
+ by('fallback').hidden=true;
+ try{await navigator.clipboard.writeText(value);if(ticket===seq)by('status').textContent='Puzzle copied. The answer stays hidden.';}
+ catch{if(ticket!==seq)return;const field=by('fallback');field.value=value;field.hidden=false;field.select();by('status').textContent='Select and copy the puzzle below.';}
+};
+if(navigator.share){
+ by('share').hidden=false;
+ by('share').onclick=async()=>{const data=puzzle();try{await navigator.share(data);}catch(error){if(error.name!=='AbortError')by('status').textContent='Use Copy puzzle instead.';}};
+}
+render();
+by('vote').hidden=by('pass').hidden=false;
+})();
+</script>
+</body>
+</html>

@@ -6,9 +6,18 @@
     <description>Short electronics puzzles for maker clubs, classrooms and curious beginners. Predict a result, test it in your browser and compare notes. No hardware needed. Made by BlackRaven AI LLC.</description>
     <language>en-us</language>
     <copyright>BlackRaven AI LLC</copyright>
-    <lastBuildDate>Sun, 20 Dec 2026 07:13:14 GMT</lastBuildDate>
+    <lastBuildDate>Sun, 20 Dec 2026 15:17:21 GMT</lastBuildDate>
     <atom:link rel="self" type="application/rss+xml" href="https://www.blackravenai.com/apps/circuit-quest/challenges.xml"/>
     <atom:link rel="hub" href="https://pubsubhubbub.appspot.com/"/>
+    <item>
+      <title>Four beeps, two letters. Where is the long pause?</title>
+      <link>https://www.blackravenai.com/apps/circuit-quest/warm-ups/four-beeps/</link>
+      <guid isPermaLink="true">https://www.blackravenai.com/apps/circuit-quest/warm-ups/four-beeps/</guid>
+      <pubDate>Sun, 20 Dec 2026 15:17:21 GMT</pubDate>
+      <category>Signals</category>
+      <atom:link rel="related" href="https://apps.apple.com/app/apple-store/id6819515995?pt=128392373&amp;ct=cq_four_beeps&amp;mt=8" title="Circuit Quest on the App Store"/>
+      <description><![CDATA[<p>One beep means E, two mean I and three mean S. Four beeps could spell ES, II or SE. A single pause decides.</p><p><a href="https://www.blackravenai.com/apps/circuit-quest/warm-ups/four-beeps/">Watch the first signal</a> with sound on or off. Vote before the replay, send a different clip to a friend or open a matching LED project for Circuit Quest. The browser puzzle is free.</p>]]></description>
+    </item>
     <item>
       <title>Can you light all five to open a secret note?</title>
       <link>https://www.blackravenai.com/apps/circuit-quest/warm-ups/lights-for-you/</link>
