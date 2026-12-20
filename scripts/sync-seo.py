@@ -25,6 +25,7 @@ SITE = {'@type': 'WebSite', '@id': ORIGIN + '/#website', 'url': ORIGIN + '/',
         'name': 'BlackRaven', 'alternateName': 'BlackRaven AI', 'inLanguage': 'en',
         'publisher': {'@id': ORGANIZATION['@id']}}
 IMAGES = {
+    'circuit-detective': 'Circuit Detective: three free breadboard puzzles in your browser or on paper, with holes a9 and e9 highlighted. No app or parts needed. Made by Circuit Quest.',
     'circuit-quest': 'Circuit Quest electronics learning app, with an actual circuit puzzle and free iPhone and iPad availability.',
     'circuit-quest-breadboard': 'Move one leg. Same circuit? A Circuit Quest breadboard shows a resistor at e9 and e12. Would moving e9 to a9 change its connections?',
     'circuit-quest-play': 'Circuit Quest shows an LED build and a Bug Hunt battle. Free to start on Android, iPhone and iPad with optional Plus.',
@@ -83,7 +84,12 @@ def render_page(page):
     current = Head(); current.feed(head)
     title = page.get('title', current.title)
     description = page.get('description', current.meta.get('description', ''))
-    head = re.sub(re.escape(START) + '.*?' + re.escape(END), '', head, flags=re.S)
+    # Preserve the position of the managed block relative to analytics and page assets.
+    if START in head and END in head:
+        head, tail = head.split(START, 1)
+        suffix = tail.split(END, 1)[1]
+    else:
+        suffix = '\n'
     head = re.sub(r'<title>.*?</title>', '', head, flags=re.S | re.I)
     def remove_managed_tag(match):
         tag = match.group()
@@ -116,7 +122,7 @@ def render_page(page):
     if '/studio.css?' in head:
         lines.append('<link rel="preload" href="/assets/fonts/inter-light-latin.woff2" as="font" type="font/woff2" crossorigin>')
     lines.append(END)
-    return head.rstrip() + '\n' + '\n'.join(lines) + '\n</head>' + body
+    return head.rstrip() + '\n' + '\n'.join(lines) + suffix + '</head>' + body
 
 
 def outputs():
@@ -130,15 +136,18 @@ def outputs():
         result, count = re.subn(pattern, tag, source, flags=re.I)
         if not count: result = source.replace('</head>', tag + '</head>', 1)
         yield path, result
-    ns = 'http://www.sitemaps.org/schemas/sitemap/0.9'
-    ET.register_namespace('', ns)
-    sitemap = ET.Element('{' + ns + '}urlset')
-    for page in PAGES:
-        if page.get('sitemap'):
-            entry = ET.SubElement(sitemap, '{' + ns + '}url')
-            ET.SubElement(entry, '{' + ns + '}loc').text = ORIGIN + page['url']
-    ET.indent(sitemap)
-    yield ROOT / 'sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n' + ET.tostring(sitemap, encoding='unicode') + '\n'
+    # Keep hand-authored image, video and modification data on existing canonical URLs.
+    path = ROOT / 'sitemap.xml'
+    source = path.read_text()
+    existing = {node.findtext('{*}loc') for node in ET.fromstring(source)}
+    required = [ORIGIN + page['url'] for page in PAGES if page.get('sitemap')]
+    required.extend(ORIGIN + slug for slug in json.loads((ROOT / 'seo/custom-paths.json').read_text()))
+    extra = existing - set(required)
+    if extra:
+        raise ValueError(f'Check unregistered sitemap URLs before removing media: {sorted(extra)}')
+    additions = ''.join('  <url>\n    <loc>' + escape(url) + '</loc>\n  </url>\n'
+                        for url in required if url not in existing)
+    yield path, source.replace('</urlset>', additions + '</urlset>')
 
 
 if __name__ == '__main__':

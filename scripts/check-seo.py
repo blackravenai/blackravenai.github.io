@@ -90,6 +90,16 @@ for page in PAGES:
 
 require(len(titles) == len(set(titles)), 'Duplicate public titles')
 require(len(descriptions) == len(set(descriptions)), 'Duplicate public descriptions')
+# Standalone campaign pages own their markup and media. Verify them independently.
+for slug in json.loads((ROOT / 'seo/custom-paths.json').read_text()):
+    url = ORIGIN + slug
+    require(url not in expected_urls, f'Duplicate sitemap registration: {url}')
+    custom = Document()
+    custom.feed(local_url(url).read_text().split('</head>',1)[0])
+    require([x['href'] for x in custom.links if x.get('rel') == 'canonical'] == [url], f'{slug}: canonical mismatch')
+    require('noindex' not in ' '.join(custom.meta.get('robots', [])).lower() and robots.can_fetch('Googlebot', url), f'{slug}: crawl blocked')
+    require(len(custom.titles) == 1 and custom.titles[0].strip(), f'{slug}: title missing')
+    expected_urls.add(url)
 root = ET.parse(ROOT / 'sitemap.xml').getroot()
 urls = [x.text for x in root.findall('{*}url/{*}loc')]
 require(set(urls) == expected_urls and len(urls) == len(expected_urls), 'Sitemap differs from public canonical pages')
