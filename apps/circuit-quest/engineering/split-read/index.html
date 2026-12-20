@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#100e20">
+<title>The dial never hit zero. Why did the log say 00? | Circuit Quest</title>
+<meta name="description" content="Read two pins at different times and a moving dial can report a position it never visited. Try binary, Gray code and a single snapshot.">
+<link rel="canonical" href="https://www.blackravenai.com/apps/circuit-quest/engineering/split-read/">
+<link rel="icon" href="../../assets/icon.png">
+<link rel="alternate" href="https://www.blackravenai.com/apps/circuit-quest/engineering/feed.xml" type="application/rss+xml" title="Circuit Quest Engineering Notes">
+<link rel="stylesheet" href="../notes.css">
+<meta property="og:title" content="The dial never hit zero. Why did the log say 00?">
+<meta property="og:description" content="Read two pins at different times and a moving dial can report a position it never visited. Try binary, Gray code and a single snapshot.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://www.blackravenai.com/apps/circuit-quest/engineering/split-read/">
+<meta property="og:image" content="https://www.blackravenai.com/apps/circuit-quest/engineering/split.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A sample of 01 and a sample of 10 produce the reading 00.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="apple-itunes-app" content="app-id=6819515995, affiliate-data=pt=128392373&amp;ct=cq_split_read">
+
+</head>
+<body>
+<header><a href="../../"><img src="../../resistor-challenge/circuit-quest-pixel-wordmark.png" width="583" height="163" alt="Circuit Quest"></a><a href="../">All engineering notes</a></header>
+<main>
+<article>
+<p class="kicker">Engineering notes · <time datetime="2026-12-20">20 Dec 2026</time></p>
+<h1>The dial never hit zero. <em>Why did the log say 00?</em></h1>
+<p class="lede">A dial moves one click from position 1 to 2. The first read is right. So is the second. Together they put the dial somewhere it never went.</p>
+<div class="lab" id="bench">
+<div class="bar"><strong>Try the timing bug</strong><button class="reset" id="reset">Reset</button></div>
+<p class="fine">Read the highlighted bit in each frame. The dial moves between reads.</p>
+<div class="frames" id="frames">
+<div>Position 1<div class="bits"><mark>0</mark><span>1</span></div><small>First read</small></div>
+<div>Position 2<div class="bits"><span>1</span><mark>0</mark></div><small>Last read</small></div>
+</div>
+<div role="status" aria-live="polite" aria-atomic="true">
+<p id="result"><strong>00</strong> · Position 0</p>
+<p id="reason">Position 0 never occurred. We combined the old left bit with the new right bit.</p>
+</div>
+<div id="controls" hidden>
+<div class="row" role="group" aria-label="Encoding"><button id="binary" aria-pressed="true">Binary</button><button id="gray" aria-pressed="false">Gray code</button></div>
+<div class="row" role="group" aria-label="Travel"><button id="step" aria-pressed="true">One step</button><button id="skip" aria-pressed="false">Two steps</button></div>
+<div class="row" role="group" aria-label="Read order"><button id="lr" aria-pressed="true">Left first</button><button id="rl" aria-pressed="false">Right first</button><button id="pair" aria-pressed="false">Together</button></div>
+</div>
+<noscript>Enable JavaScript to change the timing. The example above shows binary with two separate reads.</noscript>
+</div>
+<h2>Two correct reads, one bad sample</h2>
+<p>Here’s the whole bug in pseudocode. The left input is the high bit, the right input the low bit.</p>
+<pre><code>left  = read(LEFT)    // 0 from 01
+// The dial moves to 10.
+right = read(RIGHT)   // 0 from 10
+code  = (left &lt;&lt; 1) | right</code></pre>
+<p>The dial jumps from <strong>01</strong> to <strong>10</strong>. Our log says <strong>00</strong>. Reverse the read order and it says <strong>11</strong>. Checking whether the code is in range won’t help. All four patterns are legal.</p>
+<h2>Change the code, then break it again</h2>
+<ol>
+<li>Pick <strong>Gray code</strong> and <strong>One step</strong>. Positions 0 through 3 now read 00, 01, 11, 10. Between 1 and 2 only the left bit changes. Either read order returns a position the dial visited.</li>
+<li>Pick <strong>Left first</strong> and <strong>Two steps</strong>. The dial visits 01, 11 and 10. We read the first 0 and the last 0. The impossible zero is back.</li>
+<li>Try <strong>Together</strong>. Both bits come from the final frame. That gives a consistent position in this model, even if a step went unseen.</li>
+</ol>
+<p>When you need the position, capture both signals in one coherent sample if your device supports it. When you need every step, test whether your sampling misses intermediate states. Those are different requirements.</p>
+<p class="fine">This model uses ideal, stable digital states. It skips contact bounce, electrical noise and what happens during a transition. The code order follows <a href="https://www.analog.com/media/en/training-seminars/tutorials/mt-009.pdf">Analog Devices MT-009</a>.</p>
+<div class="bar" id="send" hidden><button id="share">Copy this test case</button><a href="#bench">Back to the dial ↑</a></div>
+<p id="status" role="status" class="fine"></p>
+<input id="manual" readonly hidden aria-label="Test case link">
+<script>
+(()=>{
+ const by=id=>document.getElementById(id),codes={binary:['00','01','10','11'],gray:['00','01','11','10']};
+ const groups=[['binary','gray'],['step','skip'],['lr','rl','pair']];
+ const defaults=['binary','step','lr'];
+ const supplied=location.hash.slice(1).split('-');
+ let state=groups.every((g,i)=>g.includes(supplied[i]))&&supplied.length===3?supplied:defaults.slice();
+ const render=()=>{
+  const [mode,travel,order]=state,book=codes[mode],seq=travel==='step'?[1,2]:[1,2,3];
+  const last=seq.length-1,firstBit=order==='rl'?1:0;
+  const code=['',''];by('frames').replaceChildren();
+  seq.forEach((pos,i)=>{
+   const box=document.createElement('div'),bits=document.createElement('div'),label=document.createElement('small');
+   box.append('Position '+pos);bits.className='bits';
+   book[pos].split('').forEach((bit,k)=>{
+    const use=order==='pair'?i===last:i===(k===firstBit?0:last);
+    const node=document.createElement(use?'mark':'span');node.textContent=bit;
+    if(use){code[k]=bit;node.setAttribute('aria-label',(k?'Right':'Left')+' read '+bit)}
+    bits.append(node)
+   });
+   label.textContent=order==='pair'?(i===last?'Both bits':'Skipped'):i===0?'First read':i===last?'Last read':'Skipped';
+   box.append(bits,label);by('frames').append(box)
+  });
+  const sample=code.join(''),n=book.indexOf(sample),real=seq.includes(n);
+  const strong=document.createElement('strong');strong.textContent=sample;
+  by('result').replaceChildren(strong,' · Position '+n);
+  by('result').dataset.real=String(real);
+  by('reason').textContent=order==='pair'?'Both reads use the final frame. This gives the last position.':!real?'Position '+n+' never occurred. We combined the old '+(firstBit?'right':'left')+' bit with the new '+(firstBit?'left':'right')+' bit.':n===1?'A real position, but already out of date. We got the starting value.':n===seq[last]?'The two reads happen to give the final position.':'The result matches an intermediate position. We missed the final one.';
+  groups.forEach((g,i)=>g.forEach(v=>by(v).setAttribute('aria-pressed',String(v===state[i]))));
+  by('status').textContent='';by('manual').hidden=true;
+ };
+ groups.forEach((g,i)=>g.forEach(v=>by(v).onclick=()=>{state[i]=v;render()}));
+ by('reset').onclick=()=>{state=defaults.slice();render()};
+ by('share').onclick=async()=>{
+  const link=document.querySelector('link[rel=canonical]').href+'#'+state.join('-');
+  try{await navigator.clipboard.writeText(link);by('status').textContent='Copied. The link opens with these readings.'}
+  catch{by('manual').hidden=false;by('manual').value=link;by('manual').select();by('status').textContent='Copy the selected link.'}
+ };
+ render();by('controls').hidden=false;by('send').hidden=false;
+})();
+</script>
+</article>
+<section>
+<h2>Build the four-position display</h2>
+<p>One Light at a Time converts a single virtual knob reading into two LED outputs. Compare the four Gray patterns on the board. The split read above is a separate experiment.</p>
+<p><a href="../../warm-ups/gray-code/#build">Copy the project and see the import steps →</a></p>
+<p class="fine">In Circuit Quest, choose Bench → Import. Paste the project, add it to your builds, then choose Open designer → Test → My code → Run simulation.</p>
+<div class="row"><a class="btn" href="https://apps.apple.com/app/apple-store/id6819515995?pt=128392373&amp;ct=cq_split_read&amp;mt=8">App Store ↗</a><a class="btn" href="https://play.google.com/store/apps/details?id=com.blackravenai.circuitquest&amp;referrer=utm_source%3Dcircuitquest%26utm_medium%3Dweb%26utm_campaign%3Dcq_split_read">Google Play ↗</a></div>
+<p class="fine">Free download · Optional Plus subscription. Store links use campaign labels. This web experiment runs locally.</p>
+</section>
+<section>Next experiment · <a href="https://www.blackravenai.com/apps/circuit-quest/engineering/knob-boundary/">Why 75% reads 767</a></section>
+</main>
+<footer><span>By BlackRaven AI LLC, makers of Circuit Quest.</span><a href="../feed.xml">RSS</a></footer>
+</body>
+</html>

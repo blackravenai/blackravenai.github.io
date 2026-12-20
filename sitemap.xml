@@ -375,4 +375,25 @@
       <image:loc>https://www.blackravenai.com/apps/circuit-quest/warm-ups/gray-code/cover.png</image:loc>
     </image:image>
   </url>
+  <url>
+    <loc>https://www.blackravenai.com/apps/circuit-quest/engineering/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image>
+      <image:loc>https://www.blackravenai.com/apps/circuit-quest/engineering/split.png</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.blackravenai.com/apps/circuit-quest/engineering/split-read/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image>
+      <image:loc>https://www.blackravenai.com/apps/circuit-quest/engineering/split.png</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.blackravenai.com/apps/circuit-quest/engineering/knob-boundary/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image>
+      <image:loc>https://www.blackravenai.com/apps/circuit-quest/engineering/knob.png</image:loc>
+    </image:image>
+  </url>
 </urlset>

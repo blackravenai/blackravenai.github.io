@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#100e20">
+<title>Engineering notes | Circuit Quest</title>
+<meta name="description" content="Interactive debugging lessons for embedded programmers. Reproduce a strange reading in your browser and test the fix, with no hardware required.">
+<link rel="canonical" href="https://www.blackravenai.com/apps/circuit-quest/engineering/">
+<link rel="icon" href="../assets/icon.png">
+<link rel="alternate" href="https://www.blackravenai.com/apps/circuit-quest/engineering/feed.xml" type="application/rss+xml" title="Circuit Quest Engineering Notes">
+<link rel="stylesheet" href="./notes.css">
+<meta property="og:title" content="Engineering notes">
+<meta property="og:description" content="Interactive debugging lessons for embedded programmers. Reproduce a strange reading in your browser and test the fix, with no hardware required.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.blackravenai.com/apps/circuit-quest/engineering/">
+<meta property="og:image" content="https://www.blackravenai.com/apps/circuit-quest/engineering/split.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A sample of 01 and a sample of 10 produce the reading 00.">
+<meta name="twitter:card" content="summary_large_image">
+
+
+</head>
+<body>
+<header><a href="../"><img src="../resistor-challenge/circuit-quest-pixel-wordmark.png" width="583" height="163" alt="Circuit Quest"></a><a href="#rss">Get the RSS feed</a></header>
+<main>
+<p class="kicker">Circuit Quest · Embedded systems</p>
+<h1>Engineering notes</h1>
+<p class="lede">Start with a number that looks wrong. Change one thing and see what makes it happen. All you need is a browser.</p>
+<a class="tile" href="https://www.blackravenai.com/apps/circuit-quest/engineering/split-read/"><small>20 Dec 2026 · Sampling</small><h2>The dial never hit zero. Why did the log say 00?</h2>Read two pins at different times and a moving dial can report a position it never visited. Try binary, Gray code and a single snapshot.<span>Run the experiment →</span></a>
+<a class="tile" href="https://www.blackravenai.com/apps/circuit-quest/engineering/knob-boundary/"><small>20 Dec 2026 · Boundary tests</small><h2>Why 75% reads 767</h2>A one-character change breaks a boundary check in a virtual LED circuit. All 101 slider positions miss the bug. Try the one input that catches it.<span>Run the experiment →</span></a>
+<section id="rss">
+<h2>Read the next experiment</h2>
+<p>Paste the <a href="feed.xml">engineering RSS feed</a> into your reader for more debugging notes.</p>
+<input aria-label="Engineering RSS feed" id="source" readonly value="https://www.blackravenai.com/apps/circuit-quest/engineering/feed.xml">
+<p>Teaching a club? <a href="../warm-ups/">Try a quick electronics puzzle →</a></p>
+</section>
+</main>
+<footer><span>By BlackRaven AI LLC, makers of Circuit Quest.</span><a href="./feed.xml">RSS</a></footer>
+</body>
+</html>

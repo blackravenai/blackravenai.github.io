@@ -1,0 +1,27 @@
+<?xml version='1.0' encoding='utf-8'?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Circuit Quest Engineering Notes</title>
+    <link>https://www.blackravenai.com/apps/circuit-quest/engineering/</link>
+    <description>Interactive debugging lessons for embedded programmers. Reproduce a strange reading in your browser and test the fix, with no hardware required.</description>
+    <language>en-us</language>
+    <lastBuildDate>Sun, 20 Dec 2026 18:16:56 GMT</lastBuildDate>
+    <atom:link rel="self" href="https://www.blackravenai.com/apps/circuit-quest/engineering/feed.xml" type="application/rss+xml" />
+    <item>
+      <title>The dial never hit zero. Why did the log say 00?</title>
+      <link>https://www.blackravenai.com/apps/circuit-quest/engineering/split-read/</link>
+      <description>Read two pins at different times and a moving dial can report a position it never visited. Try binary, Gray code and a single snapshot.</description>
+      <category>Embedded systems</category>
+      <pubDate>Sun, 20 Dec 2026 18:16:56 GMT</pubDate>
+      <guid isPermaLink="true">https://www.blackravenai.com/apps/circuit-quest/engineering/split-read/</guid>
+    </item>
+    <item>
+      <title>Why 75% reads 767</title>
+      <link>https://www.blackravenai.com/apps/circuit-quest/engineering/knob-boundary/</link>
+      <description>A one-character change breaks a boundary check in a virtual LED circuit. All 101 slider positions miss the bug. Try the one input that catches it.</description>
+      <category>Embedded systems</category>
+      <pubDate>Sun, 20 Dec 2026 18:16:56 GMT</pubDate>
+      <guid isPermaLink="true">https://www.blackravenai.com/apps/circuit-quest/engineering/knob-boundary/</guid>
+    </item>
+  </channel>
+</rss>

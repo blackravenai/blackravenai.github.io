@@ -51,5 +51,8 @@
   "/apps/circuit-quest/warm-ups/one-wheel/",
   "/apps/circuit-quest/warm-ups/lights-for-you/",
   "/apps/circuit-quest/warm-ups/four-beeps/",
-  "/apps/circuit-quest/warm-ups/gray-code/"
+  "/apps/circuit-quest/warm-ups/gray-code/",
+  "/apps/circuit-quest/engineering/",
+  "/apps/circuit-quest/engineering/split-read/",
+  "/apps/circuit-quest/engineering/knob-boundary/"
 ]

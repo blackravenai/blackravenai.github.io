@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#100e20">
+<title>Why 75% reads 767 | Circuit Quest</title>
+<meta name="description" content="A one-character change breaks a boundary check in a virtual LED circuit. All 101 slider positions miss the bug. Try the one input that catches it.">
+<link rel="canonical" href="https://www.blackravenai.com/apps/circuit-quest/engineering/knob-boundary/">
+<link rel="icon" href="../../assets/icon.png">
+<link rel="alternate" href="https://www.blackravenai.com/apps/circuit-quest/engineering/feed.xml" type="application/rss+xml" title="Circuit Quest Engineering Notes">
+<link rel="stylesheet" href="../notes.css">
+<meta property="og:title" content="Why 75% reads 767">
+<meta property="og:description" content="A one-character change breaks a boundary check in a virtual LED circuit. All 101 slider positions miss the bug. Try the one input that catches it.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://www.blackravenai.com/apps/circuit-quest/engineering/knob-boundary/">
+<meta property="og:image" content="https://www.blackravenai.com/apps/circuit-quest/engineering/knob.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A reading of 767 at 75% jumps to 777 at 76%. Where is 768?">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="apple-itunes-app" content="app-id=6819515995, affiliate-data=pt=128392373&amp;ct=cq_adc_boundary">
+<style>
+#quant{font-variant-numeric:tabular-nums}
+#quant output{display:block}
+#quant label{font-weight:bold}
+#q-dial{display:block;width:100%;margin:2px 0 6px;min-height:40px;padding:0;accent-color:var(--gold)}
+#quant .q-quick,#quant .q-lamps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#quant [hidden]{display:none}
+#quant .q-quick button{min-width:0;min-height:44px;padding:6px 0}
+#quant [aria-pressed=true]{background:var(--gold);color:var(--bg)}
+#quant .q-eq{margin:16px 0 10px;font-size:clamp(.96rem,3.5vw,1.16rem)}
+#q-value{font-size:1.4em;color:var(--green)}
+#quant .q-lamp{padding:9px 4px;text-align:center;border:1px solid var(--line);border-radius:12px}
+#quant .q-lamp::before{content:"";display:block;width:18px;height:18px;margin:3px auto 5px;background:var(--bg);border:2px solid var(--line);border-radius:50%}
+#quant .q-lamp[data-lit]::before{background:var(--lamp);border-color:var(--lamp);box-shadow:0 0 14px -2px var(--lamp)}
+#quant .q-lamp strong{display:block}
+#quant .q-lamp:first-child{--lamp:var(--gold)}
+#quant .q-lamp:last-child{--lamp:var(--green)}
+</style>
+</head>
+<body>
+<header><a href="../../"><img src="../../resistor-challenge/circuit-quest-pixel-wordmark.png" width="583" height="163" alt="Circuit Quest"></a><a href="../">All engineering notes</a></header>
+<main>
+<article>
+<p class="kicker">Engineering notes · <time datetime="2026-12-20">20 Dec 2026</time></p>
+<h1>Why 75% reads 767</h1>
+<p>The green LED should go dark when the reading hits <strong>768</strong>. Turn the virtual knob three quarters of the way. The light stays on. Move one more step and watch the number jump.</p>
+
+<div class="lab" id="quant">
+<label for="q-dial">POT1 · <span id="q-pct">75%</span></label>
+<input id="q-dial" type="range" min="0" max="100" step="1" value="75" disabled>
+<div class="q-quick" hidden>
+<button type="button" data-q="75">75%</button>
+<button type="button" data-q="76">76%</button>
+</div>
+<output for="q-dial" aria-live="polite" aria-atomic="true">
+<span class="q-eq" style="display:block">A0 · <span id="q-raw">767.25</span> → <strong id="q-value">767</strong></span>
+<span class="q-lamps">
+<span class="q-lamp" data-lit>Left LED<strong id="q-left">On</strong></span>
+<span class="q-lamp" data-lit>Right LED<strong id="q-right">On</strong></span>
+</span>
+</output>
+<p class="fine">Circuit Quest 1.2.0 · One Light at a Time · <code>MIRROR = 0</code></p>
+</div>
+<h2>Count the gaps</h2>
+<p>The virtual input has <strong>1,024 readings</strong>, numbered 0 through 1,023. That makes <strong>1,023 gaps</strong> between the endpoints. The simulator scales the knob across those gaps and rounds to the nearest integer.</p>
+<p>At 75%, <code>0.75 × 1023 = 767.25</code> rounds to 767. At 76%, <code>0.76 × 1023 = 777.48</code> rounds to 777. The slider moves in whole percentage points, so it skips every reading from 768 through 776.</p>
+<h2>Catch a one-character bug</h2>
+<p>The sketch turns on the right LED for readings from 256 through 767. Imagine someone changes <code>dial &lt; 768</code> to <code>dial &lt;= 768</code>. Try every slider position and both versions still look identical.</p>
+<p><strong>Test the cutoff directly.</strong> In a copy of the sketch, replace <code>int dial = analogRead(A0);</code> with <code>int dial = 768;</code>. Run it once with each comparison.</p>
+<ul>
+<li>At 767, both versions light the right LED.</li>
+<li>At <strong>768</strong>, only the version with <code>&lt;=</code> lights it.</li>
+<li>At 769, both versions turn it off.</li>
+</ul>
+<p>Restore the original line and <code>&lt;</code> to use the knob again. When a control can skip a cutoff, test the value just below it, exactly on it and just above it.</p>
+<script>
+(()=>{
+ const root=document.getElementById('quant');
+ const by=id=>root.querySelector('#q-'+id);
+ const slider=by('dial'), buttons=root.querySelectorAll('[data-q]');
+ function lamp(id,on){
+  const text=by(id);
+  text.textContent=on?'On':'Off';
+  text.parentElement.toggleAttribute('data-lit',on);
+ }
+ function refresh(){
+  const percent=Number(slider.value),raw=percent*1023/100,dial=Math.round(raw);
+  slider.setAttribute('aria-valuetext',percent+'%');
+  by('pct').textContent=percent+'%';
+  by('raw').textContent=raw.toFixed(2);
+  by('value').textContent=dial;
+  lamp('left',dial>=512);
+  lamp('right',dial>=256&&dial<768);
+  buttons.forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.q)===percent)));
+ }
+ slider.disabled=false;
+ slider.addEventListener('input',refresh);
+ buttons.forEach(b=>b.addEventListener('click',()=>{slider.value=b.dataset.q;refresh()}));
+ root.querySelector('.q-quick').hidden=false;
+ refresh();
+})();
+</script>
+</article>
+<section>
+<h2>Try the cutoff in the sketch</h2>
+<p>Use the One Light at a Time project. Leave MIRROR at 0 and try the 768 test in a copy before you change the knob.</p>
+<p><a href="../../warm-ups/gray-code/#build">Copy the project and see the import steps →</a></p>
+<p class="fine">In Circuit Quest, choose Bench → Import. Paste the project, add it to your builds, then choose Open designer → Test → My code → Run simulation.</p>
+<div class="row"><a class="btn" href="https://apps.apple.com/app/apple-store/id6819515995?pt=128392373&amp;ct=cq_adc_boundary&amp;mt=8">App Store ↗</a><a class="btn" href="https://play.google.com/store/apps/details?id=com.blackravenai.circuitquest&amp;referrer=utm_source%3Dcircuitquest%26utm_medium%3Dweb%26utm_campaign%3Dcq_adc_boundary">Google Play ↗</a></div>
+<p class="fine">Free download · Optional Plus subscription. Store links use campaign labels. This web experiment runs locally.</p>
+</section>
+<section>Next experiment · <a href="https://www.blackravenai.com/apps/circuit-quest/engineering/split-read/">The dial never hit zero. Why did the log say 00?</a></section>
+</main>
+<footer><span>By BlackRaven AI LLC, makers of Circuit Quest.</span><a href="../feed.xml">RSS</a></footer>
+</body>
+</html>
