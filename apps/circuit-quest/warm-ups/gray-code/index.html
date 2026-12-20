@@ -1,0 +1,432 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#110e24">
+<title>One Light at a Time · Gray code dial puzzle | Circuit Quest</title>
+<meta name="description" content="Can two LEDs show four dial positions with just one change per step? Solve a two-bit Gray code puzzle, then try the virtual circuit in Circuit Quest.">
+<link rel="canonical" href="https://www.blackravenai.com/apps/circuit-quest/warm-ups/gray-code/">
+<link rel="icon" href="../../assets/icon.png">
+<link rel="alternate" type="application/rss+xml" href="../../challenges.xml" title="Circuit Quest electronics warm-ups">
+<meta property="og:type" content="website">
+<meta property="og:title" content="What’s on at stop 3?">
+<meta property="og:description" content="Two lights. Four stops. Only one light may change at a time.">
+<meta property="og:url" content="https://www.blackravenai.com/apps/circuit-quest/warm-ups/gray-code/">
+<meta property="og:image" content="https://www.blackravenai.com/apps/circuit-quest/warm-ups/gray-code/cover.png">
+<meta property="og:image:alt" content="Two dark lights at stop one. Just the right light is on at stop two. What comes next?">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+@font-face{font-family:Pixel;src:url(../../assets/pixelify.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Inter;src:url(/assets/fonts/inter-medium-latin.woff2) format("woff2");font-display:swap}
+:root{--bg:#110e24;--panel:#241b45;--line:#584779;--white:#fff5ea;--dim:#cdc4e1;--gold:#ffda5f;--mint:#77f4b3}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--white);font:1rem/1.52 Inter,system-ui,sans-serif;width:min(684px,100% - 30px);margin:auto}
+header,.bar,.slide{display:flex;align-items:center;justify-content:space-between;gap:10px}
+header{padding:22px 0 30px;font-size:.9rem}
+header img{display:block;width:146px;height:auto}
+a,summary{color:var(--mint);text-underline-offset:4px}summary{cursor:pointer;padding:8px 0}
+h1,h2{margin:0;font:normal clamp(2.1rem,6vw,4rem)/1.04 Pixel,system-ui,sans-serif;text-wrap:balance}
+h2{font-size:clamp(1.76rem,4vw,2.4rem)}
+p{margin:10px 0 14px}
+.tag,small,footer,.fine{color:var(--dim);font-size:.86rem}
+.tag{text-transform:uppercase;letter-spacing:.13em;margin-bottom:6px;color:var(--mint)}
+em,strong,code{color:var(--gold);font-style:normal}
+section,footer{margin-top:23px;padding:22px 0 0;border-top:1px solid var(--line);scroll-margin-top:12px}
+ol{padding-left:1.35rem}li{margin:10px 0}footer{padding-bottom:34px}
+.track,.choices,.stores,.four{display:grid;gap:10px;grid-template-columns:repeat(4,minmax(0,1fr))}
+.track{margin:21px 0 16px;list-style:none;padding:0}
+.track li{display:flex;flex-direction:column;justify-content:space-between;align-items:center;margin:0;padding:12px 0;min-width:0;min-height:132px;border:2px solid var(--line);background:var(--panel);border-radius:14px;font-size:.86rem}
+.track li[data-next],.track li[data-selected]{border-color:var(--gold);color:var(--gold)}
+.track li[data-selected]{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--gold)}
+.pair{display:flex;gap:clamp(6px,1.5vw,14px);justify-content:center;align-items:center}
+.pair i{width:clamp(20px,7.5vw,42px);aspect-ratio:1;border-radius:50%;background:#433460;border:3px solid var(--bg);outline:1px solid #867aaa}
+.pair i.on{background:var(--gold);outline-color:var(--gold);box-shadow:0 0 16px #ffda5f38}
+.pair i.on+i.on,.pair i+i.on{background:var(--mint);outline-color:var(--mint);box-shadow:0 0 16px #77f4b34a}
+.track b{font:normal 2.1rem Pixel,system-ui,sans-serif}
+button,.button{display:inline-flex;align-items:center;justify-content:center;cursor:pointer;font:inherit;border-radius:11px;min-height:48px;background:var(--panel);border:1px solid var(--line);color:var(--white);padding:9px;text-align:center;text-decoration:none}
+button:hover,.button:hover,button[aria-pressed=true]{border-color:var(--gold);color:var(--gold)}
+.button.primary,.primary,.primary:hover{background:var(--gold);color:var(--bg);font-weight:700}
+:focus-visible{outline:3px solid var(--white);outline-offset:4px}
+.bar{flex-wrap:wrap}.bar>*{flex:1 1 165px}
+#reply:empty,#notice:empty,#sent:empty{margin:0}
+#reply,#notice,#sent{color:var(--mint)}
+#reply:not(:empty){border-left:3px solid var(--mint);padding-left:12px}
+#hint{color:var(--dim)}
+#lab{margin-top:10px}
+#lab .pair{margin:15px auto}
+#lab .pair i{width:46px}
+input[type=range]{width:100%;accent-color:var(--gold);margin:0;min-height:48px}
+label[for=dial],output{display:block;text-align:center;font-variant-numeric:tabular-nums}
+output{margin:5px 0 12px;color:var(--mint)}
+.stores{grid-template-columns:1fr 1fr;margin-bottom:7px}
+figure{margin:10px 0;text-align:center;flex:1 1 145px}
+figure img{max-width:min(100%,177px);height:auto;display:block;margin:auto auto 6px}
+#manual,#shareText{width:100%;font:inherit;background:var(--panel);color:var(--white);padding:8px}
+[hidden]{display:none!important}
+@media(max-width:525px){
+ header{padding:13px 0 20px}header img{width:115px}
+ .track,.four{gap:6px}.choices{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .track li{font-size:.75rem;min-height:111px;border-radius:10px}.track small{font-size:.73rem}
+ .four button{font-size:.85rem;padding:6px 2px}
+ .tag{font-size:.76rem}
+ .bar>*{flex-basis:135px}
+}
+@media(max-width:350px){.track li{font-size:.69rem}.track small{font-size:.69rem}.pair i{width:18px}}
+</style>
+</head>
+<body>
+<header><a href="../../"><img src="../../resistor-challenge/circuit-quest-pixel-wordmark.png" width="583" height="163" alt="Circuit Quest"></a><a href="../">More puzzles</a></header>
+<main>
+<p class="tag">One light at a time</p>
+<h1>What’s on at <em>stop 3?</em></h1>
+<p>A dial has four stops. Each stop needs a <strong>different pattern</strong>. Exactly <strong>one light</strong> must change at each step.</p>
+<ol class="track" aria-label="Dial positions">
+<li><small>Stop 1</small><span class="pair" aria-hidden="true"><i></i><i></i></span><span>Both off</span></li>
+<li><small>Stop 2</small><span class="pair" aria-hidden="true"><i></i><i class="on"></i></span><span>Right only</span></li>
+<li data-next><small>Stop 3</small><b>?</b><span>Pick one</span></li>
+<li><small>Stop 4</small><b>···</b><span>Hidden</span></li>
+</ol>
+<div class="choices" id="vote" role="group" aria-label="Choose the lights at stop 3" hidden>
+<button data-bits="10">A · Left only</button><button data-bits="01">B · Right only</button>
+<button data-bits="11">C · Both on</button><button data-bits="00">D · Neither</button>
+</div>
+<p role="status" id="reply" aria-atomic="true"></p>
+<noscript><p>Stop 3 has both lights on. The left light comes on, then the right light goes off for stop 4. Enable JavaScript for the interactive dial.</p></noscript>
+<div id="lab" hidden>
+<label for="dial">Slide the dial or jump to a step.</label>
+<div class="slide"><button id="minus" aria-label="Move one percent left">−</button><input type="range" id="dial" min="0" max="100" step="1" value="50"><button id="plus" aria-label="Move one percent right">+</button></div>
+<output id="reading" for="dial"></output>
+<div class="four" id="presets" role="group" aria-label="Try a dial setting"><button>0%</button><button>33%</button><button>67%</button><button>100%</button></div>
+<details><summary>Why does this work?</summary>
+<p>Read left to right. Off is 0, on is 1. The four patterns are <strong>00 → 01 → 11 → 10</strong>. Only one bit changes between neighbors. That’s a two-bit Gray code.</p>
+<p>Count in ordinary binary and the middle step goes from 01 to 10. Both lights would need to switch. Our dial uses 11 instead.</p>
+<p>Try 49% and 50%. The dial crosses the halfway mark. Which light stays on?</p>
+</details>
+</div>
+<section id="build" aria-labelledby="try">
+<p class="tag">Take it to your phone</p>
+<h2 id="try">Make the dial work.</h2>
+<p>Import a virtual board with a knob and two LEDs into Circuit Quest. Turn the knob, then change one line of code to swap the lights.</p>
+<div class="stores">
+<a class="button primary" href="https://apps.apple.com/app/apple-store/id6819515995?pt=128392373&amp;ct=cq_gray_dial&amp;mt=8">App Store ↗</a>
+<a class="button primary" href="https://play.google.com/store/apps/details?id=com.blackravenai.circuitquest&amp;referrer=utm_source%3Dcircuitquest%26utm_medium%3Dweb%26utm_campaign%3Dcq_gray_dial">Google Play ↗</a>
+</div>
+<small>Free download · Optional Plus · This puzzle plays in your browser.</small>
+<details id="scan"><summary>Scan to open the build or get the app</summary>
+<div class="bar"><figure><img src="project.png" alt="QR code to open this project section" loading="lazy"><figcaption>This project</figcaption></figure>
+<figure><img src="ios.png" alt="QR code for the App Store link" loading="lazy"><figcaption>App Store</figcaption></figure>
+<figure><img src="android.png" alt="QR code for the Google Play link" loading="lazy"><figcaption>Google Play</figcaption></figure></div>
+</details>
+<p><strong>Already installed?</strong> Copy the project here, then switch to Circuit Quest.</p>
+<div class="bar"><button id="copy" hidden>Copy project</button><a class="button" href="One-Light-at-a-Time.ohm.json" download>Save project file ↓</a></div>
+<p id="notice" role="status"></p><textarea id="manual" hidden aria-label="Project to copy" rows="4" readonly></textarea>
+<ol>
+<li>Open <strong>Bench → Import</strong>. Paste the project or choose the saved file.</li>
+<li>Choose <strong>Add to your builds → Open designer → Test → My code → Run simulation</strong>.</li>
+<li>Both lights start on. Scroll down to <strong>POT1 — knob</strong>. Start at the far left, then try 33%, 67% and 100%. Watch <strong>Live output</strong>.</li>
+<li>Change <code>MIRROR = 0</code> to <code>MIRROR = 1</code> in the sketch. Wait for “saved” and run <strong>My code</strong> again. Which light comes on first now?</li>
+</ol>
+</section>
+<section id="pass">
+<h2>Give a friend one guess.</h2>
+<p>Show just the card. Ask for A, B, C or D. Then scan the code to test the answer together.</p>
+<div class="bar"><a class="button" href="Dial-challenge.png" download>Save puzzle card ↓</a><button id="invite" hidden>Copy puzzle link</button></div>
+<p id="sent" role="status"></p><input id="shareText" hidden aria-label="Puzzle to copy" readonly>
+<p>Want a bigger challenge? <a href="../four-motors/watch/">Try to freeze all four motors at once →</a></p>
+</section>
+</main>
+<footer>Created by BlackRaven AI LLC, makers of Circuit Quest. Your guesses stay on this device. Store links include a campaign label.</footer>
+<script type="application/json" id="project">{
+  "format": "ohm.build",
+  "version": 1,
+  "catalogVersion": 1,
+  "build": {
+    "name": "One Light at a Time",
+    "summary": "Four dial positions, two lights. In Test, choose My code and run the simulation. Slide POT1 all the way left, then slowly to the right. Can you predict which LED changes next?",
+    "difficulty": "starter",
+    "icon": "bulb",
+    "accent": "flux",
+    "supplyVoltage": 5,
+    "simProgram": "none",
+    "placements": [
+      {
+        "ref": "UNO",
+        "partId": "arduino-uno",
+        "slot": {
+          "surface": "free",
+          "col": 0
+        },
+        "position": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "ref": "BB",
+        "partId": "breadboard-half",
+        "slot": {
+          "surface": "free",
+          "col": 0
+        },
+        "position": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "ref": "POT1",
+        "partId": "potentiometer-10k",
+        "slot": {
+          "surface": "breadboard",
+          "col": 5,
+          "row": "e"
+        },
+        "position": [
+          -10.5,
+          0,
+          0
+        ]
+      },
+      {
+        "ref": "R1",
+        "partId": "resistor",
+        "slot": {
+          "surface": "breadboard",
+          "col": 11,
+          "row": "e"
+        },
+        "position": [
+          -4.5,
+          0,
+          0
+        ],
+        "value": 330
+      },
+      {
+        "ref": "LEFT",
+        "partId": "led-yellow",
+        "slot": {
+          "surface": "breadboard",
+          "col": 14,
+          "row": "e"
+        },
+        "position": [
+          -1.5,
+          0,
+          0
+        ]
+      },
+      {
+        "ref": "R2",
+        "partId": "resistor",
+        "slot": {
+          "surface": "breadboard",
+          "col": 20,
+          "row": "e"
+        },
+        "position": [
+          4.5,
+          0,
+          0
+        ],
+        "value": 330
+      },
+      {
+        "ref": "RIGHT",
+        "partId": "led-green",
+        "slot": {
+          "surface": "breadboard",
+          "col": 23,
+          "row": "e"
+        },
+        "position": [
+          7.5,
+          0,
+          0
+        ]
+      }
+    ],
+    "connections": [
+      {
+        "from": {
+          "p": 2,
+          "pin": "t1"
+        },
+        "to": {
+          "p": 0,
+          "pin": "5V"
+        },
+        "kind": "wire",
+        "color": "#ff6677"
+      },
+      {
+        "from": {
+          "p": 2,
+          "pin": "t2"
+        },
+        "to": {
+          "p": 0,
+          "pin": "GND"
+        },
+        "kind": "wire",
+        "color": "#2b3446"
+      },
+      {
+        "from": {
+          "p": 2,
+          "pin": "wiper"
+        },
+        "to": {
+          "p": 0,
+          "pin": "A0"
+        },
+        "kind": "wire",
+        "color": "#5ac8fa"
+      },
+      {
+        "from": {
+          "p": 0,
+          "pin": "D2"
+        },
+        "to": {
+          "p": 3,
+          "pin": "a"
+        },
+        "kind": "wire",
+        "color": "#5ac8fa"
+      },
+      {
+        "from": {
+          "p": 3,
+          "pin": "b"
+        },
+        "to": {
+          "p": 4,
+          "pin": "anode"
+        },
+        "kind": "wire",
+        "color": "#ffc93c"
+      },
+      {
+        "from": {
+          "p": 4,
+          "pin": "cathode"
+        },
+        "to": {
+          "p": 0,
+          "pin": "GND2"
+        },
+        "kind": "wire",
+        "color": "#2b3446"
+      },
+      {
+        "from": {
+          "p": 0,
+          "pin": "D3"
+        },
+        "to": {
+          "p": 5,
+          "pin": "a"
+        },
+        "kind": "wire",
+        "color": "#5ac8fa"
+      },
+      {
+        "from": {
+          "p": 5,
+          "pin": "b"
+        },
+        "to": {
+          "p": 6,
+          "pin": "anode"
+        },
+        "kind": "wire",
+        "color": "#ffc93c"
+      },
+      {
+        "from": {
+          "p": 6,
+          "pin": "cathode"
+        },
+        "to": {
+          "p": 0,
+          "pin": "GND3"
+        },
+        "kind": "wire",
+        "color": "#2b3446"
+      }
+    ],
+    "code": "// One Light at a Time | Circuit Quest simulation\n// Drag POT1 from left to right. Watch the two LEDs at each quarter.\n// Try setting MIRROR to 1. Which light comes on first now?\nconst int MIRROR = 0;\nvoid setup() {\n  pinMode(2, OUTPUT);\n  pinMode(3, OUTPUT);\n}\nvoid loop() {\n  int dial = analogRead(A0);\n  int leftOn = dial >= 512;\n  int rightOn = dial >= 256 && dial < 768;\n  digitalWrite(2, MIRROR ? rightOn : leftOn);\n  digitalWrite(3, MIRROR ? leftOn : rightOn);\n}",
+    "tags": [
+      "potentiometer",
+      "gray-code",
+      "led"
+    ],
+    "estMinutes": 3
+  }
+}
+</script>
+<script>
+(()=>{
+'use strict';
+const by=id=>document.getElementById(id),all=selector=>Array.from(document.querySelectorAll(selector));
+const states=['00','01','11','10'],names=['Both off','Right only','Both on','Left only'];
+const tiles=all('.track li'),picks=all('#vote button'),dial=by('dial');
+if(location.search==='?via=card'){
+ all('.stores a').forEach(el=>{el.href=el.href.replace('cq_gray_dial','cq_gray_card');});
+ ['ios','android'].forEach((name,i)=>{all('#scan img')[i+1].src='card-'+name+'.png';});
+}
+function turn(percent){
+ dial.value=percent;
+ const x=Number(dial.value),raw=Math.round(1023*x/100),i=Math.floor(raw/256);
+ tiles.forEach((t,j)=>t.toggleAttribute('data-selected',i===j));
+ by('reading').textContent=x+'% · Stop '+(i+1)+' · '+names[i]+' · '+states[i];
+ dial.setAttribute('aria-valuetext',x+'%, stop '+(i+1)+', '+names[i]);
+ by('minus').disabled=x===0;by('plus').disabled=x===100;
+}
+function reveal(){
+ picks.forEach(b=>b.disabled=true);
+ [2,3].forEach(n=>{
+  const pair=tiles[n].querySelector('b');
+  if(pair){
+   const lights=document.createElement('span');
+   lights.className='pair';lights.setAttribute('aria-hidden','true');
+   for(const mark of states[n]){
+    const lamp=document.createElement('i');
+    if(mark==='1')lamp.className='on';
+    lights.append(lamp);
+   }
+   pair.replaceWith(lights);tiles[n].lastElementChild.textContent=names[n];tiles[n].removeAttribute('data-next');
+  }
+ });
+ by('lab').hidden=false;turn(50);
+}
+picks.forEach(btn=>btn.onclick=()=>{
+ const answer=btn.dataset.bits;
+ picks.forEach(b=>b.setAttribute('aria-pressed',String(b===btn)));
+ const msg=answer==='11'?'Yes. Only the left light switches on.':answer==='10'?'That would flip both lights. Try a single change.':answer==='01'?'That repeats stop 2. One light must switch.':'That repeats stop 1. Try a new pattern.';
+ by('reply').textContent=msg+(answer==='11'?' Now turn off the right light for stop 4.':'');
+ if(answer==='11')reveal();
+});
+dial.oninput=()=>turn(dial.value);
+by('minus').onclick=()=>turn(Number(dial.value)-1);
+by('plus').onclick=()=>turn(Number(dial.value)+1);
+all('#presets button').forEach(b=>b.onclick=()=>turn(parseInt(b.textContent,10)));
+async function copy(value,status,field,ok){
+ by(field).hidden=true;
+ try{await navigator.clipboard.writeText(value);by(status).textContent=ok;}
+ catch{const input=by(field);input.value=value;input.hidden=false;input.select();by(status).textContent='Select and copy the text below.';}
+}
+by('copy').onclick=()=>copy(by('project').textContent,'notice','manual','Project copied. Open Bench → Import and paste.');
+by('invite').onclick=()=>copy('Two lights, four stops. What’s on at stop 3? '+document.querySelector('link[rel=canonical]').href,'sent','shareText','Copied. The link starts with the answer hidden.');
+['vote','copy','invite'].forEach(k=>by(k).hidden=false);
+})();
+</script>
+</body>
+</html>

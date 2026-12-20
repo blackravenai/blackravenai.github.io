@@ -1,0 +1,231 @@
+{
+  "format": "ohm.build",
+  "version": 1,
+  "catalogVersion": 1,
+  "build": {
+    "name": "One Light at a Time",
+    "summary": "Four dial positions, two lights. In Test, choose My code and run the simulation. Slide POT1 all the way left, then slowly to the right. Can you predict which LED changes next?",
+    "difficulty": "starter",
+    "icon": "bulb",
+    "accent": "flux",
+    "supplyVoltage": 5,
+    "simProgram": "none",
+    "placements": [
+      {
+        "ref": "UNO",
+        "partId": "arduino-uno",
+        "slot": {
+          "surface": "free",
+          "col": 0
+        },
+        "position": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "ref": "BB",
+        "partId": "breadboard-half",
+        "slot": {
+          "surface": "free",
+          "col": 0
+        },
+        "position": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "ref": "POT1",
+        "partId": "potentiometer-10k",
+        "slot": {
+          "surface": "breadboard",
+          "col": 5,
+          "row": "e"
+        },
+        "position": [
+          -10.5,
+          0,
+          0
+        ]
+      },
+      {
+        "ref": "R1",
+        "partId": "resistor",
+        "slot": {
+          "surface": "breadboard",
+          "col": 11,
+          "row": "e"
+        },
+        "position": [
+          -4.5,
+          0,
+          0
+        ],
+        "value": 330
+      },
+      {
+        "ref": "LEFT",
+        "partId": "led-yellow",
+        "slot": {
+          "surface": "breadboard",
+          "col": 14,
+          "row": "e"
+        },
+        "position": [
+          -1.5,
+          0,
+          0
+        ]
+      },
+      {
+        "ref": "R2",
+        "partId": "resistor",
+        "slot": {
+          "surface": "breadboard",
+          "col": 20,
+          "row": "e"
+        },
+        "position": [
+          4.5,
+          0,
+          0
+        ],
+        "value": 330
+      },
+      {
+        "ref": "RIGHT",
+        "partId": "led-green",
+        "slot": {
+          "surface": "breadboard",
+          "col": 23,
+          "row": "e"
+        },
+        "position": [
+          7.5,
+          0,
+          0
+        ]
+      }
+    ],
+    "connections": [
+      {
+        "from": {
+          "p": 2,
+          "pin": "t1"
+        },
+        "to": {
+          "p": 0,
+          "pin": "5V"
+        },
+        "kind": "wire",
+        "color": "#ff6677"
+      },
+      {
+        "from": {
+          "p": 2,
+          "pin": "t2"
+        },
+        "to": {
+          "p": 0,
+          "pin": "GND"
+        },
+        "kind": "wire",
+        "color": "#2b3446"
+      },
+      {
+        "from": {
+          "p": 2,
+          "pin": "wiper"
+        },
+        "to": {
+          "p": 0,
+          "pin": "A0"
+        },
+        "kind": "wire",
+        "color": "#5ac8fa"
+      },
+      {
+        "from": {
+          "p": 0,
+          "pin": "D2"
+        },
+        "to": {
+          "p": 3,
+          "pin": "a"
+        },
+        "kind": "wire",
+        "color": "#5ac8fa"
+      },
+      {
+        "from": {
+          "p": 3,
+          "pin": "b"
+        },
+        "to": {
+          "p": 4,
+          "pin": "anode"
+        },
+        "kind": "wire",
+        "color": "#ffc93c"
+      },
+      {
+        "from": {
+          "p": 4,
+          "pin": "cathode"
+        },
+        "to": {
+          "p": 0,
+          "pin": "GND2"
+        },
+        "kind": "wire",
+        "color": "#2b3446"
+      },
+      {
+        "from": {
+          "p": 0,
+          "pin": "D3"
+        },
+        "to": {
+          "p": 5,
+          "pin": "a"
+        },
+        "kind": "wire",
+        "color": "#5ac8fa"
+      },
+      {
+        "from": {
+          "p": 5,
+          "pin": "b"
+        },
+        "to": {
+          "p": 6,
+          "pin": "anode"
+        },
+        "kind": "wire",
+        "color": "#ffc93c"
+      },
+      {
+        "from": {
+          "p": 6,
+          "pin": "cathode"
+        },
+        "to": {
+          "p": 0,
+          "pin": "GND3"
+        },
+        "kind": "wire",
+        "color": "#2b3446"
+      }
+    ],
+    "code": "// One Light at a Time | Circuit Quest simulation\n// Drag POT1 from left to right. Watch the two LEDs at each quarter.\n// Try setting MIRROR to 1. Which light comes on first now?\nconst int MIRROR = 0;\nvoid setup() {\n  pinMode(2, OUTPUT);\n  pinMode(3, OUTPUT);\n}\nvoid loop() {\n  int dial = analogRead(A0);\n  int leftOn = dial >= 512;\n  int rightOn = dial >= 256 && dial < 768;\n  digitalWrite(2, MIRROR ? rightOn : leftOn);\n  digitalWrite(3, MIRROR ? leftOn : rightOn);\n}",
+    "tags": [
+      "potentiometer",
+      "gray-code",
+      "led"
+    ],
+    "estMinutes": 3
+  }
+}
