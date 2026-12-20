@@ -92,6 +92,29 @@
 <meta name="twitter:image:alt" content="Circuit Detective: three free breadboard puzzles in your browser or on paper, with holes a9 and e9 highlighted. No app or parts needed. Made by Circuit Quest.">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://www.blackravenai.com/#organization","name":"BlackRaven","alternateName":"BlackRaven AI","legalName":"BlackRaven AI LLC","url":"https://www.blackravenai.com/","logo":"https://www.blackravenai.com/assets/brand/mono/tile-light.png","email":"support@blackravenai.com","slogan":"Make something matter.","description":"An independent software studio designing and developing web and mobile apps, games, and AI experiences.","contactPoint":{"@type":"ContactPoint","contactType":"customer support","email":"support@blackravenai.com","url":"https://www.blackravenai.com/contact.html"}},{"@type":"WebSite","@id":"https://www.blackravenai.com/#website","url":"https://www.blackravenai.com/","name":"BlackRaven","alternateName":"BlackRaven AI","inLanguage":"en","publisher":{"@id":"https://www.blackravenai.com/#organization"}},{"@type":"WebPage","@id":"https://www.blackravenai.com/apps/circuit-quest/circuit-detective/#webpage","url":"https://www.blackravenai.com/apps/circuit-quest/circuit-detective/","name":"Circuit Detective | Free Breadboard Puzzle & Workshop PDF","description":"Solve three breadboard connection puzzles in 15 minutes. A free printable activity with facilitator answers, an editable kit, and no app or parts required.","inLanguage":"en","isPartOf":{"@id":"https://www.blackravenai.com/#website"},"about":{"@id":"https://www.blackravenai.com/#organization"},"primaryImageOfPage":{"@type":"ImageObject","url":"https://www.blackravenai.com/assets/social/circuit-detective.png","width":1200,"height":630}}]}</script>
 <!-- /Search metadata -->
+<style>
+.short-turn{box-sizing:border-box;width:100%;margin:12px 0 18px;padding:15px;background:#162333;color:#eff4fc;border:1px solid #547383;border-radius:14px;font:500 1rem/1.45 system-ui,sans-serif;text-align:left}
+.short-turn strong{display:block;color:#ffd48c;font-size:1.06rem}
+.short-turn .pair-pick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:12px 0 8px}
+.short-turn button{cursor:pointer;min-height:47px;color:#eff4fc;background:#24374e;border:1px solid #8292b6;border-radius:8px;font:700 1rem/1.26 system-ui,sans-serif;padding:8px 4px;touch-action:manipulation}
+.short-turn button:is(:hover,[aria-pressed="true"]){border-color:#ffce77;color:#ffda92;background:#382e30}
+.short-turn button:focus-visible{outline:3px solid #a9efca;outline-offset:2px}
+.short-turn p{font:500 .96rem/1.45 system-ui,sans-serif;margin:6px 0 0;color:#c3d5e9}
+.short-turn a{color:#a9efca;font-weight:750;display:inline-flex;align-items:center;min-height:44px;margin-right:16px}
+.short-turn [hidden]{display:none!important}
+@media print{.short-turn{display:none!important}}
+</style>
+<style>
+.near-pins{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;max-width:390px;margin:12px auto}
+.near-pins span{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:#313e56;border-radius:7px;padding:6px 2px}
+.near-pins i{font:bold .84rem/1.5 monospace;text-align:center;color:#c2d7e4}
+.near-pins i::before{display:block;content:"";background:#0a1019;border:1px solid #8997a7;width:9px;height:9px;margin:1px auto 4px;border-radius:50%}
+.near-pins i:nth-child(1),.near-pins span:first-child i:last-child{color:#ffda92}
+.near-pins span:first-child i:last-child::before{background:#ffce77}
+.near-pins.lit span:first-child{background:#195347;outline:2px solid #a9efca}
+.near-pins.lit span:first-child i::before{background:#a9efca}
+@media screen{main.has-short .lead{display:none}}
+</style>
 </head><body><main>
 <nav class="resource-back" aria-label="Lesson and app"><a href="../breadboard-basics/">← Breadboard basics</a><span class="app-pair" role="group" aria-label="Get Circuit Quest"><a href="https://apps.apple.com/app/apple-store/id6819515995?pt=128392373&amp;ct=cq_detective_kit&amp;mt=8" aria-label="App Store · Circuit Quest for iPhone and iPad">App Store</a><a href="https://play.google.com/store/apps/details?id=com.blackravenai.circuitquest&amp;referrer=utm_source%3Dcircuitquest%26utm_medium%3Dweb%26utm_campaign%3Dcq_detective_kit" aria-label="Google Play · Circuit Quest for Android">Google Play</a></span></nav>
 <header><div><p class="eyebrow"><span class="paper-only">15-minute paper challenge</span><span class="online-only">Two holes. One connection?</span></p><h1>Circuit Detective</h1></div><img class="brand" src="data:image/png;base64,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" alt="Circuit Quest"></header>
@@ -199,6 +222,21 @@
   <p class="cta android-download"><a href="https://play.google.com/store/apps/details?id=com.blackravenai.circuitquest&amp;referrer=utm_source%3Dcircuitquest%26utm_medium%3Dweb%26utm_campaign%3Dcq_detective_kit">Explore Circuit Quest on Android ↗</a></p>
 </div>
 <p>Optional app practice: circuit tools, guided builds and quests. The paper activity needs no app, account or purchase. Circuit Quest offers free core features and optional paid Plus.</p><p class="small">Optional App Store links may include an education, maker or newsletter source label for aggregate reporting. This activity sends no visit or answer analytics.</p><p><strong>Made by Circuit Quest / Black Raven AI.</strong> You may print, share and adapt this original activity for educational or editorial use with credit “Made by Circuit Quest”; label adaptations. No partnership or endorsement is implied. Version 1 · 7 Dec 2026.</p><button class="print-button" type="button" onclick="window.print()">Print one-page activity</button></footer>
+<template id="near-template">
+<section class="short-turn" id="near-turn" aria-labelledby="near-title">
+<strong id="near-title">Which hole shares a metal strip with e9?</strong>
+<p>One is farther away. One is just across the gap.</p>
+<div class="near-pins" role="img" aria-label="Row 9. A through E on the left. A gap, then F through J on the right. E is marked.">
+<span><i>a</i><i>b</i><i>c</i><i>d</i><i>e</i></span><span><i>f</i><i>g</i><i>h</i><i>i</i><i>j</i></span>
+</div>
+<div class="pair-pick" role="group" aria-labelledby="near-title">
+<button type="button" aria-pressed="false">a9 · far left</button>
+<button type="button" aria-pressed="false">f9 · next door</button>
+</div>
+<p role="status" aria-atomic="true">Pick the hole that would make a continuity tester beep.</p>
+<div class="near-follow" hidden><a href="#connection-quiz">Try all three cases ↓</a><a href="#phone-stores">Get the Blink build ↓</a></div>
+</section>
+</template>
 </main><script data-campaign-routing>
 // Keep source groups on the optional store link only; no activity telemetry.
 (() => {
@@ -219,6 +257,34 @@
       params.get('utm_campaign') === 'newsletter') {
     campaign = 'cq_kit_arw';
   }
+  const plain = window.self === window.top && !location.search && !location.hash;
+  let fromVideo = false;
+  if (plain && document.referrer) {
+    try {
+      fromVideo = ["https://www.youtube.com", "https://m.youtube.com", "https://youtube.com"]
+        .includes(new URL(document.referrer).origin);
+    } catch {}
+  }
+  const preview = window.self === window.top && location.search === "?try=short" && !location.hash;
+  if (fromVideo || preview) {
+    const main = document.querySelector("main");
+    const turn = document.getElementById("near-template").content.firstElementChild.cloneNode(true);
+    const pins = turn.querySelector(".near-pins");
+    const buttons = turn.querySelectorAll("button");
+    buttons.forEach((button, i) => {
+      button.addEventListener("click", () => {
+        for (const other of buttons) other.setAttribute("aria-pressed", String(other === button));
+        pins.classList.toggle("lit", i === 0);
+        turn.querySelector('[role="status"]').textContent = i === 0
+          ? "Beep! One metal strip joins a9 through e9. Put both resistor legs there and current can go around the resistor."
+          : "Silent. The strip stops at e9. The gap separates f9 from it. Try the far end of the row.";
+        turn.querySelector(".near-follow").hidden = i !== 0;
+      });
+    });
+    main.querySelector(".lead").after(turn);
+    main.classList.add("has-short");
+  }
+  if (fromVideo) campaign = "cq_yt_build";
   if (!campaign) return;
   if (campaign === 'cq_kit_duel') {
     document.querySelector('main .lead').textContent =
@@ -264,6 +330,8 @@
   const apple = panel.querySelector('.cta a');
   const google = panel.querySelector('.android-download a');
   const destinations = new Map([
+    ['https://apps.apple.com/app/apple-store/id6819515995?pt=128392373&ct=cq_yt_build&mt=8', '../assets/scan-yt-build-ios.png'],
+    ['https://play.google.com/store/apps/details?id=com.blackravenai.circuitquest&referrer=utm_source%3Dcircuitquest%26utm_medium%3Dweb%26utm_campaign%3Dcq_yt_build', '../assets/scan-yt-build-play.png'],
     ['https://apps.apple.com/app/apple-store/id6819515995?pt=128392373&ct=cq_kit_duel&mt=8', 'qr-duel-ios.png'],
     ['https://play.google.com/store/apps/details?id=com.blackravenai.circuitquest&referrer=utm_source%3Dcircuitquest%26utm_medium%3Dweb%26utm_campaign%3Dcq_kit_duel', 'qr-duel-play.png'],
     ['https://apps.apple.com/app/apple-store/id6819515995?pt=128392373&ct=cq_detective_kit&mt=8', 'qr-cq_detective_kit.png'],
