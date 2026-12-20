@@ -6,9 +6,18 @@
     <description>Short electronics puzzles for maker clubs, classrooms and curious beginners. Predict a result, test it in your browser and compare notes. No hardware needed. Made by BlackRaven AI LLC.</description>
     <language>en-us</language>
     <copyright>BlackRaven AI LLC</copyright>
-    <lastBuildDate>Sun, 20 Dec 2026 15:17:21 GMT</lastBuildDate>
+    <lastBuildDate>Sun, 20 Dec 2026 22:24:54 GMT</lastBuildDate>
     <atom:link rel="self" type="application/rss+xml" href="https://www.blackravenai.com/apps/circuit-quest/challenges.xml"/>
     <atom:link rel="hub" href="https://pubsubhubbub.appspot.com/"/>
+    <item>
+      <title>No signal? Make one. A silent snack game for two</title>
+      <link>https://www.blackravenai.com/apps/circuit-quest/warm-ups/snack-code.html</link>
+      <guid isPermaLink="true">https://www.blackravenai.com/apps/circuit-quest/warm-ups/snack-code.html</guid>
+      <pubDate>Sun, 20 Dec 2026 22:24:54 GMT</pubDate>
+      <category>Signals</category>
+      <atom:link rel="related" href="https://apps.apple.com/app/apple-store/id6819515995?pt=128392373&amp;ct=cq_snack_code&amp;mt=8" title="Circuit Quest on the App Store"/>
+      <description><![CDATA[<p>Green, green, red. Someone just ordered a snack. Green means 1 and red means 0. Did they order fries (110) or popcorn (100)? Change just the middle light to order the other one.</p><p><a href="https://www.blackravenai.com/apps/circuit-quest/warm-ups/snack-code.html">Play Snack Code</a> or <a href="https://www.blackravenai.com/apps/circuit-quest/warm-ups/Circuit-Quest-Snack-Menu.png">save the eight-snack menu</a> before a trip. Take turns ordering in silence. A fist means 0 and an open hand means 1. Leave a beat between signs. Can your partner get three in a row?</p><p>Made by Circuit Quest at BlackRaven AI LLC. The web game is free. For a matching LED simulation, copy your order into Circuit Quest on <a href="https://apps.apple.com/app/apple-store/id6819515995?pt=128392373&amp;ct=cq_snack_code&amp;mt=8">iOS</a> or <a href="https://play.google.com/store/apps/details?id=com.blackravenai.circuitquest&amp;referrer=utm_source%3Dcircuitquest%26utm_medium%3Dweb%26utm_campaign%3Dcq_snack_code">Android</a>. The app offers optional purchases.</p>]]></description>
+    </item>
     <item>
       <title>Four beeps, two letters. Where is the long pause?</title>
       <link>https://www.blackravenai.com/apps/circuit-quest/warm-ups/four-beeps/</link>

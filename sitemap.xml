@@ -396,4 +396,11 @@
       <image:loc>https://www.blackravenai.com/apps/circuit-quest/engineering/knob.png</image:loc>
     </image:image>
   </url>
+  <url>
+    <loc>https://www.blackravenai.com/apps/circuit-quest/warm-ups/snack-code.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image>
+      <image:loc>https://www.blackravenai.com/apps/circuit-quest/warm-ups/Circuit-Quest-Snack-Menu.png</image:loc>
+    </image:image>
+  </url>
 </urlset>
