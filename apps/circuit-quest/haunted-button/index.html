@@ -145,6 +145,15 @@ footer{padding:23px 0 34px;flex-wrap:wrap}
  .stores img{display:block;margin:3px auto 9px;max-width:100%;height:auto;image-rendering:pixelated;border-radius:5px}
 }
 @media print{#patch{display:none}}
+#opposites{margin-top:14px;line-height:1.5;font-size:.98rem}
+#opposites summary{color:var(--mint)}
+#opposites .actions{align-items:center;gap:12px}
+#opposites a{display:inline-flex;align-items:center;min-height:44px}
+#opposites ol{padding-left:1.4em}
+#opposites li{margin:.58em 0}
+#opposites textarea{width:100%;font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px}
+#pairNote:empty{display:none}
+#opposites code{white-space:normal;overflow-wrap:anywhere}
 </style>
 </head>
 <body>
@@ -228,6 +237,24 @@ footer{padding:23px 0 34px;flex-wrap:wrap}
 <div class="stores"><a href="https://apps.apple.com/app/apple-store/id6819515995?pt=128392373&amp;ct=cq_haunted_button&amp;mt=8"><img src="scan-ios.png" width="196" height="196" alt="" loading="lazy">App Store<span>iPhone &amp; iPad</span></a><a href="https://play.google.com/store/apps/details?id=com.blackravenai.circuitquest&amp;referrer=utm_source%3Dcircuitquest%26utm_medium%3Dweb%26utm_campaign%3Dcq_haunted_button"><img src="scan-play.png" width="183" height="183" alt="" loading="lazy">Google Play<span>Android</span></a></div>
 <p class="route"><strong>Hub → Open bench → Missions.</strong> In Search builds, enter <strong>Button-Controlled Light</strong>. Open it and choose <strong>Try it</strong> or <strong>Try it again</strong>.</p>
 <p class="route">Under Inputs, hold BTN1. What happens to LED1 when you let go?</p>
+<details id="opposites">
+<summary>Bonus · Can you swap two lights with one word?</summary>
+<p>Button B now controls two LEDs. You hold the button and one lights up. You let go and the other takes over. Which color do you think stays on?</p>
+<div class="actions">
+<button type="button" id="pairCopy" hidden>Copy project</button>
+<a href="Opposite-Lights.ohm.json" download="Opposite-Lights.ohm.json">Save project file ↓</a>
+</div>
+<p class="small" role="status" id="pairNote"></p>
+<textarea id="pairText" hidden readonly rows="4" aria-label="Project text for manual copy"></textarea>
+<ol>
+<li>In Circuit Quest, open <strong>Workbench → Import</strong>. Paste the project or select the saved file.</li>
+<li>Choose <strong>Add to your builds → Open designer → Test → My code → Run simulation</strong>.</li>
+<li>Under <strong>Inputs</strong>, hold BTN1 and release it. Watch LED1 and LED2.</li>
+</ol>
+<details><summary>Check your guess and swap them</summary>
+<p>Red stays on when you let go. Pressing B pulls D2 LOW and lights green. In the line with <code>bool pressed</code>, change <code>== LOW</code> to <code>== HIGH</code>. Run it again. Now which color stays on?</p>
+</details>
+</details>
 <p class="small">Optional Plus subscription. <a href="../#plus">Compare features by device</a>.</p>
 </section>
 </div>
@@ -294,11 +321,261 @@ footer{padding:23px 0 34px;flex-wrap:wrap}
 </section>
 </main>
 <footer><a href="../circuit-detective/">Try Circuit Detective →</a><a href="../">About Circuit Quest</a><span>By BlackRaven AI LLC</span></footer>
+<script type="application/json" id="pairedProject">
+{
+  "format": "ohm.build",
+  "version": 1,
+  "catalogVersion": 1,
+  "build": {
+    "name": "Opposite Lights",
+    "summary": "Hold BTN1 and then release it. Can you swap the lights by changing one word in the code?",
+    "difficulty": "starter",
+    "icon": "button",
+    "accent": "signal",
+    "supplyVoltage": 5,
+    "simProgram": "none",
+    "placements": [
+      {
+        "ref": "UNO",
+        "partId": "arduino-uno",
+        "slot": {
+          "surface": "free",
+          "col": 0
+        },
+        "position": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "ref": "BB",
+        "partId": "breadboard-half",
+        "slot": {
+          "surface": "free",
+          "col": 0
+        },
+        "position": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "ref": "BTN1",
+        "partId": "pushbutton",
+        "slot": {
+          "surface": "breadboard",
+          "col": 6,
+          "row": "e"
+        },
+        "position": [
+          -9.5,
+          0,
+          0
+        ]
+      },
+      {
+        "ref": "R1",
+        "partId": "resistor",
+        "slot": {
+          "surface": "breadboard",
+          "col": 12,
+          "row": "e"
+        },
+        "position": [
+          -3.5,
+          0,
+          0
+        ],
+        "value": 330
+      },
+      {
+        "ref": "LED1",
+        "partId": "led-green",
+        "slot": {
+          "surface": "breadboard",
+          "col": 14,
+          "row": "e"
+        },
+        "position": [
+          -1.5,
+          0,
+          0
+        ]
+      },
+      {
+        "ref": "R2",
+        "partId": "resistor",
+        "slot": {
+          "surface": "breadboard",
+          "col": 19,
+          "row": "e"
+        },
+        "position": [
+          3.5,
+          0,
+          0
+        ],
+        "value": 330
+      },
+      {
+        "ref": "LED2",
+        "partId": "led-red",
+        "slot": {
+          "surface": "breadboard",
+          "col": 21,
+          "row": "e"
+        },
+        "position": [
+          5.5,
+          0,
+          0
+        ]
+      }
+    ],
+    "connections": [
+      {
+        "from": {
+          "p": 0,
+          "pin": "D2"
+        },
+        "to": {
+          "p": 2,
+          "pin": "a"
+        },
+        "color": "#5ac8fa",
+        "kind": "wire"
+      },
+      {
+        "from": {
+          "p": 2,
+          "pin": "b"
+        },
+        "to": {
+          "p": 0,
+          "pin": "GND"
+        },
+        "color": "#2b3446",
+        "kind": "wire"
+      },
+      {
+        "from": {
+          "p": 0,
+          "pin": "D9"
+        },
+        "to": {
+          "p": 3,
+          "pin": "a"
+        },
+        "color": "#5ac8fa",
+        "kind": "wire"
+      },
+      {
+        "from": {
+          "p": 3,
+          "pin": "b"
+        },
+        "to": {
+          "p": 4,
+          "pin": "anode"
+        },
+        "color": "#5be37d",
+        "kind": "wire"
+      },
+      {
+        "from": {
+          "p": 4,
+          "pin": "cathode"
+        },
+        "to": {
+          "p": 0,
+          "pin": "GND2"
+        },
+        "color": "#2b3446",
+        "kind": "wire"
+      },
+      {
+        "from": {
+          "p": 0,
+          "pin": "D10"
+        },
+        "to": {
+          "p": 5,
+          "pin": "a"
+        },
+        "color": "#5ac8fa",
+        "kind": "wire"
+      },
+      {
+        "from": {
+          "p": 5,
+          "pin": "b"
+        },
+        "to": {
+          "p": 6,
+          "pin": "anode"
+        },
+        "color": "#ff6578",
+        "kind": "wire"
+      },
+      {
+        "from": {
+          "p": 6,
+          "pin": "cathode"
+        },
+        "to": {
+          "p": 0,
+          "pin": "GND3"
+        },
+        "color": "#2b3446",
+        "kind": "wire"
+      }
+    ],
+    "code": "// Opposite Lights | Circuit Quest\n// What happens if LOW on the pressed line becomes HIGH?\nconst int BUTTON = 2;\nconst int GREEN = 9;\nconst int RED = 10;\n\nvoid setup() {\n  pinMode(BUTTON, INPUT_PULLUP);\n  pinMode(GREEN, OUTPUT);\n  pinMode(RED, OUTPUT);\n}\n\nvoid loop() {\n  bool pressed = digitalRead(BUTTON) == LOW;\n  digitalWrite(GREEN, pressed ? HIGH : LOW);\n  digitalWrite(RED, pressed ? LOW : HIGH);\n}\n",
+    "tags": [
+      "button",
+      "led",
+      "input"
+    ],
+    "estMinutes": 2
+  }
+}
+</script>
 <script>
 'use strict';
 const el=id=>document.getElementById(id);
 const controls=[el('a'),el('b')];
 const original=el('wave').getAttribute('d'), intro=el('explain').textContent, hint=el('result').textContent;
+// Use only a recognized YouTube origin on the plain puzzle page.
+// Never pass an incoming URL, query string or viewer identifier to a store.
+if (window.self === window.top && !location.search && !location.hash) {
+  try {
+    if (["https://www.youtube.com","https://m.youtube.com","https://youtube.com"].includes(new URL(document.referrer).origin)) {
+      for (const link of document.querySelectorAll("#buttonLaunch .stores a")) {
+        const store = new URL(link.href).origin;
+        if (!["https://apps.apple.com","https://play.google.com"].includes(store)) continue;
+        link.href = link.href.replace("cq_haunted_button","cq_yt_play");
+        const img = link.querySelector("img");
+        const platform = store === "https://apps.apple.com" ? "ios" : "play";
+        img.src = "../stop-on-gold/"+platform+"-cq_yt_play.png";
+      }
+    }
+  } catch {}
+}
+el("pairCopy").hidden=false;
+el("pairCopy").onclick=async()=>{
+  const box=el("pairText"), msg=el("pairNote");
+  const text=el("pairedProject").textContent.trim();
+  box.hidden=true;
+  try {
+    await navigator.clipboard.writeText(text);
+    msg.textContent="Project copied. Paste it into Workbench → Import.";
+  } catch {
+    box.hidden=false; box.value=text; box.focus(); box.select();
+    msg.textContent="Copy the selected text or save the project file.";
+  }
+};
 const seen=new Set();
 function trace(fixed){
   el('scope').classList.toggle('fixed',fixed);
@@ -345,6 +622,7 @@ controls.forEach(button=>button.onclick=()=>{
 });
 el('reset').onclick=()=>{
   controls.forEach(b=>render(b,false));seen.clear();trace(false);
+  el('opposites').open=false;el('pairText').hidden=true;el('pairNote').textContent='';
   el('patch').hidden=true;answer('');
   el('result').textContent=hint;el('sharemsg').hidden=true;
 };

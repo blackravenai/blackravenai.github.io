@@ -497,6 +497,7 @@ function arcadeLabel(){
   ))return "cq_gold_arcade";
   try {
     const origin=new URL(document.referrer).origin;
+    if(!location.search && !location.hash && ["https://www.youtube.com","https://m.youtube.com","https://youtube.com"].includes(origin))return "cq_yt_play";
     // SlowDen links to the game in a new tab as well as embedding it.
     if(origin==="https://just1more.games")return "cq_gold_j1m";
     if(origin==="https://slowden.com")return "cq_gold_slowden";
