@@ -410,4 +410,11 @@
       <image:loc>https://www.blackravenai.com/apps/circuit-quest/warm-ups/Who-Gets-a-Cookie.png</image:loc>
     </image:image>
   </url>
+  <url>
+    <loc>https://www.blackravenai.com/apps/circuit-quest/haunted-button/banana-vs-spoon.html</loc>
+    <lastmod>2026-12-21</lastmod>
+    <image:image>
+      <image:loc>https://www.blackravenai.com/apps/circuit-quest/haunted-button/Banana-vs-Spoon.png</image:loc>
+    </image:image>
+  </url>
 </urlset>
