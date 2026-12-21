@@ -54,7 +54,7 @@ code{color:var(--mint);font-size:1.02em}
 @media(min-width:640px){.store img{display:block;image-rendering:pixelated;width:144px;height:auto}}
 @media(max-height:660px){header{padding:7px 0}#map{height:136px}#stage{margin:6px 0}#answers button{padding:6px}}
 </style>
-<script defer src="run.js?v=dd8fd8714f"></script></head>
+<script defer src="run.js?v=694798553d"></script></head>
 <body>
 <header><a href="../../"><img src="../../resistor-challenge/circuit-quest-pixel-wordmark.png" width="583" height="163" alt="Circuit Quest"></a><a href="../">More puzzles →</a></header>
 <main>
@@ -96,7 +96,7 @@ code{color:var(--mint);font-size:1.02em}
 </div>
 <div id="response" hidden role="status"><p id="verdict" tabindex="-1"></p><p id="why"></p><button id="next" class="hot">Next call</button></div>
 </div>
-<div class="box" id="end" hidden><h2 id="score" tabindex="-1"></h2><p id="summary"></p><button class="hot" id="rematch">Send this track to a friend</button></div>
+<div class="box" id="end" hidden><h2 id="score" tabindex="-1"></h2><p id="summary"></p><div class="row"><button id="build" type="button" aria-controls="cta">Build this robot in Circuit Quest ↓</button><button class="hot" id="rematch">Send this track to a friend</button></div></div>
 <div id="utility"><button id="retry">Restart</button><button id="change">New track</button><button id="copy">Copy track link</button></div>
 <p id="note" role="status"></p>
 <textarea id="manual" readonly hidden rows="3" aria-label="Copy challenge"></textarea>
@@ -107,12 +107,12 @@ code{color:var(--mint);font-size:1.02em}
 </section>
 <section id="cta" class="box">
 <p class="tag">Circuit Quest · Robotics &amp; Drones</p>
-<h2>Build the Line-Following Robot</h2>
+<h2 id="mission" tabindex="-1">Build the Line-Following Robot</h2>
 <p>In the app, open <strong>Hub → Missions</strong> and find <strong>Line-Following Robot</strong>. Trace the two sensors to the motor controls.</p>
 <p id="week">Look for <strong>Free this week</strong> in the app. The featured mission rotates.</p>
 <p id="reminder" hidden><a href="../../assets/mission-robot.ics" download>Save the December 21 reminder ↓</a></p>
 <div class="row"><a class="store" href="https://apps.apple.com/app/apple-store/id6819515995?pt=128392373&amp;ct=cq_one_wheel&amp;mt=8"><img width="144" height="144" loading="lazy" src="ios.png" alt="">App Store ↗</a><a class="store" href="https://play.google.com/store/apps/details?id=com.blackravenai.circuitquest&amp;referrer=utm_source%3Dcircuitquest%26utm_medium%3Dweb%26utm_campaign%3Dcq_one_wheel"><img width="144" height="144" loading="lazy" src="play.png" alt="">Google Play ↗</a></div>
-<p class="fine">Free to start · Optional Plus subscription. Full access to this mission requires Plus outside its free rotation.</p>
+<p class="fine">Free to start · Optional Plus subscription. Full access to this mission requires Plus outside its free rotation. Store links include a campaign label.</p>
 </section>
 <details class="box"><summary>How does the robot steer?</summary>
 <p>In this mission each sensor switches on the opposite motor. The left sensor on D2 controls D10 on the right. The right sensor on D4 controls D9 on the left.</p>

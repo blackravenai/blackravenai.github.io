@@ -177,6 +177,23 @@
       timer=setTimeout(availability,Math.max(1000,midnight-now+120))
     }
   }
+  // The Short solves track 1. The channel link opens a fresh route.
+  // Only the store buttons and their QR codes carry this campaign label.
+  // sameTrack() builds player shares from the untagged canonical URL.
+  if(location.search==='?from=youtube-track2'){
+    if(!location.hash)history.replaceState(null,'','#lap-2')
+    for(const store of document.querySelectorAll('#cta a.store')){
+      const ios=store.hostname==='apps.apple.com'
+      store.href=ios?'https://apps.apple.com/app/apple-store/id6819515995?pt=128392373&ct=cq_yt_lap2&mt=8':
+        'https://play.google.com/store/apps/details?id=com.blackravenai.circuitquest&referrer=utm_source%3Dyoutube%26utm_medium%3Dprofile%26utm_campaign%3Dcq_yt_lap2'
+      store.querySelector('img').src=ios?'yt-ios.png':'yt-play.png'
+    }
+  }
+  if(el('build'))el('build').onclick=()=>{
+    // A hash link here would reset the completed track.
+    el('mission').focus({preventScroll:true})
+    el('cta').scrollIntoView({block:'start'})
+  }
   controls.forEach(btn=>btn.onclick=()=>pick(btn))
   el('next').onclick=next
   el('copy').onclick=()=>send(false)
