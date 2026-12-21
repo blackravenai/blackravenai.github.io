@@ -6,9 +6,18 @@
     <description>Short electronics puzzles for maker clubs, classrooms and curious beginners. Predict a result, test it in your browser and compare notes. No hardware needed. Made by BlackRaven AI LLC.</description>
     <language>en-us</language>
     <copyright>BlackRaven AI LLC</copyright>
-    <lastBuildDate>Sun, 20 Dec 2026 22:24:54 GMT</lastBuildDate>
+    <lastBuildDate>Mon, 21 Dec 2026 23:37:51 GMT</lastBuildDate>
     <atom:link rel="self" type="application/rss+xml" href="https://www.blackravenai.com/apps/circuit-quest/challenges.xml"/>
     <atom:link rel="hub" href="https://pubsubhubbub.appspot.com/"/>
+    <item>
+      <title>One pencil, two paths. Can the blue dot keep up?</title>
+      <link>https://www.blackravenai.com/apps/circuit-quest/warm-ups/one-wheel/race.html</link>
+      <guid isPermaLink="true">https://www.blackravenai.com/apps/circuit-quest/warm-ups/one-wheel/race.html</guid>
+      <pubDate>Mon, 21 Dec 2026 23:37:51 GMT</pubDate>
+      <category>Robotics</category>
+      <atom:link rel="related" href="https://apps.apple.com/app/apple-store/id6819515995?pt=128392373&amp;ct=cq_pivot_math&amp;mt=8" title="Circuit Quest on the App Store"/>
+      <description><![CDATA[<p>Hold the pencil tip still. The eraser sweeps a 12 cm arc. A blue dot sits halfway along the pencil. How far does the dot go?</p><p><a href="https://www.blackravenai.com/apps/circuit-quest/warm-ups/one-wheel/race.html">Try three turns in The Pencil Race</a> or trace the paths on paper and measure them with string. Then use the same pivot to steer a two-wheel robot.</p><p>Free browser activity from Circuit Quest. No login or hardware kit needed. The separate app has optional purchases.</p>]]></description>
+    </item>
     <item>
       <title>No signal? Make one. A silent snack game for two</title>
       <link>https://www.blackravenai.com/apps/circuit-quest/warm-ups/snack-code.html</link>

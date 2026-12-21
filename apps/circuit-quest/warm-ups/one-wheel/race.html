@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The pencil race | A robot puzzle in three turns | Circuit Quest</title>
+<meta name="description" content="One pencil, two paths. Guess how far a dot travels when the eraser turns, then slide the pencil to compare. A free geometry game with a robot follow-up.">
+<meta name="theme-color" content="#100f22">
+<link rel="canonical" href="https://www.blackravenai.com/apps/circuit-quest/warm-ups/one-wheel/race.html">
+<link rel="icon" href="../../assets/icon.png">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#100f22;color:#fcf9ea;font:1rem/1.44 system-ui,sans-serif}
+main{max-width:33rem;margin:auto;padding:1rem clamp(.85rem,4vw,1.4rem) 2rem}
+a{color:#86f4d6;text-underline-offset:4px}h1,h2,p{margin:.55rem 0}
+h1{font-size:clamp(1.7rem,7vw,2.3rem);line-height:1.1;letter-spacing:-.045em;margin-top:1.1rem}
+h2{font-size:1.18rem}header,.row,nav{display:flex;justify-content:space-between;gap:.55rem;flex-wrap:wrap;align-items:center}
+header img{width:123px;height:auto;display:block;image-rendering:pixelated}
+header span,.mono{font:bold .8rem/1.5 ui-monospace,monospace;color:#8cf4d9;letter-spacing:.05em}
+.muted,footer{color:#c5bfdf;font-size:.93rem}
+.board{border-radius:16px;padding:.7rem .9rem .5rem;background:#211d3b;border:1px solid #534878;margin:.85rem 0 .75rem}
+svg{display:block;max-width:100%;height:auto;margin:auto}
+svg text{font:bold 13px ui-monospace,monospace}
+label{display:flex;gap:.7rem;align-items:center;font-size:.87rem;white-space:nowrap}
+input[type=range]{min-width:3rem;flex:1;height:2.3rem;accent-color:#84f5d2;cursor:pointer}
+output{font:700 .9rem ui-monospace,monospace;min-width:2.2rem;text-align:right}
+button,nav a,.go{flex:1;min-height:48px;background:#312952;border:1px solid #7363a6;border-radius:11px;color:#fff9e9;padding:.65rem .45rem;font:bold 1.03rem system-ui,sans-serif;text-align:center;text-decoration:none;cursor:pointer}
+button:hover:enabled,nav a:hover,.go:hover{border-color:#82f4d3}
+button:disabled{cursor:default;opacity:.57}
+button.hit:disabled,.go{display:block;opacity:1;background:#89f6d5;color:#151328;border-color:#89f6d5}
+button.miss:disabled{opacity:1;border-color:#ffa7a5;color:#ffcbca}
+:focus-visible{outline:3px solid #ffcf61;outline-offset:3px}
+#result:not(:empty){border-left:3px solid #ffd268;padding-left:.75rem;margin:1rem 0}
+#ask{font-size:1.16rem;font-weight:700;line-height:1.35}
+#advance,.go{width:100%;margin:.65rem 0}
+[hidden]{display:none!important}
+details,footer{border-top:1px solid #483c69;margin-top:1.15rem;padding-top:1rem}
+summary{color:#ffd36b;font-weight:700;cursor:pointer}
+nav a{font-size:.95rem;flex-basis:7rem}
+@media print{header,button,label,footer,nav,.go,#result{display:none}body{background:white;color:#111}.board{background:#211d3b;print-color-adjust:exact}.muted,summary{color:#333}}
+</style></head><body>
+<main>
+<header><a href="../../"><img src="../../resistor-challenge/circuit-quest-pixel-wordmark.png" alt="Circuit Quest"></a><span>ROBOT LAB / 03</span></header>
+<h1>The pencil race</h1>
+<p>Hold the tip still. Swing the eraser a quarter turn. The blue dot rides along.</p>
+<section id="play" aria-label="Pencil race" hidden>
+<div class="board">
+<div class="row"><span class="mono" id="round">TURN 1 / 3</span><span class="mono" id="score">0 RIGHT</span></div>
+<svg viewBox="0 0 320 202" width="338" role="img" aria-labelledby="diagram">
+<title id="diagram">A pencil pivots around its left tip. The dot is halfway to the eraser.</title>
+<defs><pattern id="grid" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#544970"/></pattern></defs>
+<rect x="1" y="4" width="318" height="190" fill="url(#grid)"/>
+<path d="M82 164V24M82 164H222" stroke="#756b92" stroke-dasharray="4 4" fill="none"/>
+<g stroke-width="3" stroke-linecap="round" fill="none">
+<path d="M222 164 A140 140 0 0 0 82 24" stroke="#f797ae" opacity=".45" stroke-dasharray="2 6"/>
+<path id="guide" stroke="#89bfff" opacity=".7" stroke-dasharray="2 5"/>
+<path id="outPath" stroke="#ff9eb3"/><path id="inPath" stroke="#79c6ff"/>
+</g>
+<g id="pencil">
+<path d="M82 164l17 -9h108v18H99Z" fill="#ffcc56" stroke="#1c142a" stroke-width="2"/>
+<path d="M82 164l17 -8v16Z" fill="#f7ddad"/><path d="M83 164l7 -3v6Z" fill="#29213e"/>
+<path d="M101 159h100" stroke="#fff0ae" stroke-width="3"/><path d="M101 170h100" stroke="#e49437" stroke-width="4"/>
+<rect x="206" y="155" width="20" height="18" rx="4" fill="#ff9eb3"/><path d="M205 155v18" stroke="#b8acc8" stroke-width="9"/>
+</g>
+<circle cx="82" cy="164" r="5" fill="#88f9d4" stroke="#141128" stroke-width="2"/>
+<circle id="rim" r="4" fill="#7d234d" stroke="#ffe0e6" stroke-width="2"/>
+<circle id="dot" r="8" fill="#66baff" stroke="#141128" stroke-width="3"/>
+<text x="70" y="169" fill="#8cf4d9" text-anchor="end">TIP</text>
+<path d="M82 185h140m-140 -4v8m140 -8v8" stroke="#9e92c3"/>
+<path id="tick" stroke="#79c6ff" stroke-width="4"/>
+<text id="far" x="236" y="167" fill="#ffafc1">12 cm</text>
+<text x="222" y="25" fill="#88cfff" id="frac">DOT ½</text>
+</svg>
+<label>Turn it<input type="range" id="angle" min="0" max="90" step="1" value="0" aria-label="Turn the pencil in degrees"><output id="readout" for="angle">0°</output></label>
+</div>
+<p id="ask" tabindex="-1"></p>
+<div class="row" id="choices" role="group" aria-labelledby="ask"><button></button><button></button><button></button></div>
+<p id="result" role="status" aria-live="polite"></p>
+<button id="advance" hidden>Next turn →</button>
+<div id="final" hidden><h2 id="points"></h2><p>Now imagine a wheel at each end. With the tip fixed, which motor turned the robot left?</p><a href="./#lap-3" class="go">Drive the robot on Track 3 →</a><button id="again">Race again</button></div>
+</section>
+<noscript>Put a dot halfway between the tip and the eraser. If the eraser traces a 12 cm arc, the dot traces 6 cm. Try moving the dot to the quarter mark. What changes?</noscript>
+<details><summary>Try it at a desk</summary>
+<p>Lay a pencil on paper. Put a small mark halfway down. Hold the tip in place and swing the eraser through a quarter turn. Have a partner mark a few positions of the eraser and the middle dot. Join each set with a smooth curve.</p>
+<p>Lay string along each curve, then straighten it to compare lengths. Follow each curve from start to finish. Which string is twice as long?</p>
+<p>Both points turn through the same angle. The dot is half as far from the pivot, so its arc is half as long. The numbers in the game are examples. Your pencil can be any length.</p>
+<p><a href="pencil.html">Get the five-move robot activity and teacher key</a></p></details>
+<footer><strong>Build the line-following robot</strong><p>This browser puzzle is free. Find Line-Following Robot in Circuit Quest under Hub → Missions. Full access to this mission requires Plus outside its free rotation.</p>
+<nav><a href="https://apps.apple.com/app/apple-store/id6819515995?pt=128392373&amp;ct=cq_pivot_math&amp;mt=8">App Store</a><a href="https://play.google.com/store/apps/details?id=com.blackravenai.circuitquest&amp;referrer=utm_source%3Dcircuitquest%26utm_medium%3Dweb%26utm_campaign%3Dcq_pivot_math">Google Play</a></nav>
+<p>By Circuit Quest · BlackRaven AI LLC. Scores stay on this page.</p></footer>
+</main>
+<script>
+(()=>{
+const $=id=>document.getElementById(id);
+const turns=[
+ [12,0.5,'½','halfway',[3,6,12]],
+ [16,0.25,'¼','a quarter of the way',[4,8,12]],
+ [20,0.75,'¾','three quarters of the way',[5,10,15]]
+];
+const buttons=Array.from($('choices').querySelectorAll('button'));
+let n=0,score=0,locked=false;
+function draw(){
+ const angle=Number($('angle').value),radians=angle*Math.PI/180,r=140*turns[n][1];
+ const pos=r=>[82+r*Math.cos(radians),164-r*Math.sin(radians)];
+ const arc=r=>'M'+(82+r)+' 164 A'+r+' '+r+' 0 0 0 '+pos(r).join(' ');
+ $('pencil').setAttribute('transform','rotate('+(-angle)+' 82 164)');
+ $('guide').setAttribute('d','M'+(82+r)+' 164 A'+r+' '+r+' 0 0 0 82 '+(164-r));
+ $('tick').setAttribute('d','M'+(82+r)+' 180v10');
+ for(const [p,c,rad] of [['inPath','dot',r],['outPath','rim',140]]){
+  $(p).setAttribute('d',angle?arc(rad):'M82 164');
+  $(c).setAttribute('cx',pos(rad)[0]);$(c).setAttribute('cy',pos(rad)[1]);
+ }
+ $('readout').textContent=angle+'°';
+ $('diagram').textContent='Pencil turned '+angle+' degrees. The dot is '+turns[n][3]+' from tip to eraser. The eraser travels '+turns[n][0]+' cm over the full quarter turn.';
+}
+function start(focus){
+ locked=false;
+ const [cm,fraction,label,place,values]=turns[n];
+ $('round').textContent='TURN '+(n+1)+' / 3';$('score').textContent=score+' RIGHT';
+ $('ask').textContent='The eraser traces '+cm+' cm in a full quarter turn. The dot is '+place+' from tip to eraser. How far does it travel?';
+ $('far').textContent=cm+' cm';$('frac').textContent='DOT '+label;
+ $('result').textContent='';$('advance').hidden=true;$('final').hidden=true;
+ buttons.forEach((b,i)=>{b.disabled=false;b.className='';b.textContent=values[i]+' cm'});
+ $('angle').value=0;draw();
+ if(focus)$('ask').focus({preventScroll:false});
+}
+function pick(i){
+ if(locked)return;locked=true;
+ const [cm,fraction,label,place,values]=turns[n],right=cm*fraction,won=values[i]===right;
+ if(won)score++;
+ buttons.forEach((b,j)=>{b.disabled=true;b.className=values[j]===right?'hit':i===j?'miss':''});
+ $('angle').value=90;draw();
+ $('score').textContent=score+' RIGHT';
+ $('result').textContent=(won?'Got it! ':'The dot goes '+right+' cm. ')+'Same angle, different paths. '+label+' × '+cm+' cm = '+right+' cm.';
+ if(n===turns.length-1){$('points').textContent=score+' of 3 correct';$('final').hidden=false}
+ else $('advance').hidden=false;
+}
+$('angle').addEventListener('input',draw);
+buttons.forEach((b,i)=>b.onclick=()=>pick(i));
+$('advance').onclick=()=>{if(locked&&n<2){n++;start(true)}};
+$('again').onclick=()=>{score=0;n=0;start(true)};
+$('play').hidden=false;start(false);
+})();
+</script></body></html>
