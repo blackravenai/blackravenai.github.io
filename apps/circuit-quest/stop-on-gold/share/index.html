@@ -154,6 +154,21 @@ footer p{max-width:76ch}
 .storyAsset img{display:block;width:100%;height:auto;border-radius:8px;border:1px solid var(--line)}
 .storyAsset p{font-size:.94rem;margin:.55em 0}
 #group{scroll-margin-top:18px}
+#hunt[hidden],#quick[hidden]{display:none!important}
+#quick{display:inline-flex;min-height:44px;align-items:center;color:var(--gold);font-weight:700;margin-top:6px}
+#hunt{margin-top:24px;border:1px solid var(--line);background:#21183c;border-radius:14px;padding:clamp(14px,3vw,23px)}
+#hunt .eyebrow{margin:0 0 8px}
+#hunt h2{color:var(--gold)}
+#hunt video{display:block;margin:6px auto 12px;width:min(100%,265px);height:auto;border-radius:12px}
+#hunt summary{min-height:44px;font-weight:700}
+#hunt details{border-block:1px solid var(--line);margin-bottom:16px}
+#hunt details p{padding-bottom:16px}
+#hunt .stores{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(130px,100%),1fr));gap:12px}
+#hunt .stores a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:var(--mint);border-radius:10px;color:#141028;padding:10px 3px;min-height:46px;text-decoration:none;font-weight:750;margin:0}
+#hunt .stores a:hover{background:var(--gold)}
+#hunt .stores img{display:block;width:164px;max-width:100%;height:auto;image-rendering:pixelated;border-radius:6px}
+#hunt .note{margin:11px 0 0;font-size:.88rem}
+@media(max-width:960px),(pointer:coarse){#hunt .stores img{display:none}}
 </style>
 </head>
 <body>
@@ -166,6 +181,7 @@ footer p{max-width:76ch}
 <p class="eyebrow">Stop on Gold &nbsp; / &nbsp; Host kit</p>
 <h1>Can your ears<br><span>beat your eyes?</span></h1>
 <p class="lead">Let your readers try it. Stop a moving light on the gold star three times. Then turn on the chime and see if the score changes.</p>
+<div id="quick" hidden><a href="#preview">Play now ↓</a>&nbsp; · &nbsp;<a href="#hunt">Watch Bug Hunt ↓</a></div>
 <noscript><p><a href="../?via=host">Share the free game</a> or <a href="../?via=host&amp;pace=steady">share the slower version</a>. JavaScript is needed to play. <a href="stop-on-gold.png" download>Download the Story card</a>.</p></noscript>
 <div id="tools" hidden>
 <fieldset>
@@ -206,6 +222,24 @@ footer p{max-width:76ch}
 <h2 id="try">Play the preview</h2>
 <iframe src="../?via=host" referrerpolicy="no-referrer" title="Stop on Gold by Circuit Quest" loading="lazy" id="game"></iframe>
 <a id="open" href="../?via=host" target="_blank" rel="noopener noreferrer">Open the game in a new tab ↗</a>
+<section id="hunt" hidden aria-labelledby="attack-title">
+<p class="eyebrow">Inside Circuit Quest · Bug Hunt</p>
+<h2 id="attack-title">Can a resistor beat a monster?</h2>
+<p>Watch the first ten seconds. The player picks a 390 Ω resistor and wires up an LED. How much damage does the hit do?</p>
+<details id="demo"><summary>Watch the battle · 30 seconds</summary>
+<video controls playsinline preload="none" width="1080" height="1920" aria-label="Circuit Quest on iOS, silent gameplay" poster="../../assets/bug-hunt-preview.jpg">
+<source src="../../assets/circuit-quest-gameplay-overview.mp4" type="video/mp4">
+<track kind="captions" src="../../gameplay/gameplay.en.vtt" srclang="en" label="English descriptions">
+<a href="../../gameplay/">Watch the clip and read the transcript</a></video>
+<p>Recorded on iOS · Silent · <a href="../../gameplay/">Open the page with the transcript</a></p></details>
+<details><summary>Check your answer</summary><p>40 damage. The next build uses a different resistor, 220 Ω, to blink a light. Spot it at 14 seconds.</p></details>
+<p>Take your turn in <strong>Bug Hunt</strong>. Play free on your phone without a kit or an account.</p>
+<div class="stores">
+<a href="https://apps.apple.com/app/apple-store/id6819515995?pt=128392373&amp;ct=cq_gold_host_hunt&amp;mt=8" target="_blank" rel="noopener noreferrer"><img src="hunt-ios.png" loading="lazy" width="164" height="164" alt="">App Store ↗</a>
+<a href="https://play.google.com/store/apps/details?id=com.blackravenai.circuitquest&amp;referrer=utm_source%3Dcircuitquest%26utm_medium%3Dweb%26utm_campaign%3Dcq_gold_host_hunt" target="_blank" rel="noopener noreferrer"><img src="hunt-play.png" loading="lazy" width="164" height="164" alt="">Google Play ↗</a>
+</div>
+<p class="note">Circuit Quest is free to start. Plus is optional. Stop on Gold is a separate browser game.</p>
+</section>
 </aside>
 </main>
 <footer>
@@ -260,6 +294,14 @@ el('copyLink').addEventListener('click',()=>copy('link'));
 el('copyHTML').addEventListener('click',()=>copy('HTML'));
 refresh(false);
 el('tools').hidden=false;
+if(window.self===window.top){
+  el('quick').hidden=false;
+  el('hunt').hidden=false;
+  el('demo').addEventListener('toggle',()=>{
+    const v=el('demo').querySelector('video');
+    if(!el('demo').open&&!v.paused)v.pause();
+  });
+}
 </script>
 </body>
 </html>
