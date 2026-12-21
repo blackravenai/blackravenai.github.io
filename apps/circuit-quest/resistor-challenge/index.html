@@ -3,6 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- A framed puzzle never shows the app handoff, even before the game loads. -->
+  <style>html:not(.standalone) [data-standalone] { display: none !important; }</style>
+  <script>
+    if (window.self === window.top) document.documentElement.classList.add('standalone');
+  </script>
   <meta name="apple-itunes-app" content="app-id=6819515995, affiliate-data=pt=128392373&amp;ct=cq_safari_banner">
   <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#10151e">
@@ -27,7 +32,7 @@
   <link rel="stylesheet" href="challenge.css?v=2">
   <link rel="stylesheet" href="blind.css?v=2">
   <script src="challenge.js?v=3" defer></script>
-  <script src="blind.js?v=2" defer></script>
+  <script src="blind.js?v=3" defer></script>
   <style>
     #flipwick{display:inline-block;padding:10px 0 5px;font-weight:700;font-size:.94rem;line-height:1.5}
     .win-game{flex:1 0 100%;background:#112b27;border:1px solid #497f70;padding:12px 14px;border-radius:12px;margin-top:6px}
@@ -83,7 +88,7 @@ button:focus-visible,#attack-entry:focus-visible{outline:3px solid var(--mint);o
   <main>
     <header class="page-header">
       <a class="brand-link" href="../" aria-label="Circuit Quest app overview"><img class="brand" src="circuit-quest-pixel-wordmark.png" width="583" height="163" alt="Circuit Quest"></a>
-      <nav class="app-pair" aria-label="Get Circuit Quest"><a href="https://apps.apple.com/app/apple-store/id6819515995?pt=128392373&amp;ct=cq_resistor_challenge&amp;mt=8" aria-label="App Store · Circuit Quest for iPhone and iPad">App Store</a><a href="https://play.google.com/store/apps/details?id=com.blackravenai.circuitquest&amp;referrer=utm_source%3Dcircuitquest%26utm_medium%3Dweb%26utm_campaign%3Dcq_resistor_challenge" aria-label="Google Play · Circuit Quest for Android">Google Play</a></nav>
+      <nav data-standalone class="app-pair" aria-label="Get Circuit Quest"><a target="_blank" rel="noopener noreferrer" href="https://apps.apple.com/app/apple-store/id6819515995?pt=128392373&amp;ct=cq_resistor_challenge&amp;mt=8" aria-label="App Store · Circuit Quest for iPhone and iPad">App Store</a><a target="_blank" rel="noopener noreferrer" href="https://play.google.com/store/apps/details?id=com.blackravenai.circuitquest&amp;referrer=utm_source%3Dcircuitquest%26utm_medium%3Dweb%26utm_campaign%3Dcq_resistor_challenge" aria-label="Google Play · Circuit Quest for Android">Google Play</a></nav>
     </header>
 
     <section class="intro" aria-labelledby="page-title">
@@ -91,7 +96,7 @@ button:focus-visible,#attack-entry:focus-visible{outline:3px solid var(--mint);o
       <h1 id="page-title">Pick the resistor.<br><span>Watch the hit.</span></h1>
       <p class="lead">Play a Bug Hunt warm-up without a kit or account.<br><a id="attack-entry" href="?try=attack" hidden>Try the full attack · 3 picks →</a></p>
       <a id="blind-start" href="#blind" hidden>Flipwick · 23 HP left</a>
-      <a id="wire-start" href="live-wire/">Live Wire · 45 sec →</a>
+      <a data-standalone id="wire-start" href="live-wire/">Live Wire · 45 sec →</a>
       <noscript><p>For the three-round practice game, turn on JavaScript. You can still play the warm-up and check your answer here.</p></noscript>
     </section>
 
@@ -129,14 +134,14 @@ button:focus-visible,#attack-entry:focus-visible{outline:3px solid var(--mint);o
             <p id="b-note" class="b-muted" role="status" hidden></p>
             <details><summary>Read the finish</summary>
               <p>A 390 Ω resistor, the long LED leg facing it and a return to GND give 7.4 mA. The Blind Build hit shows 50 damage. Flipwick falls. The victory screen shows three stars and a score of 1,400.</p>
-              <p><a href="../gameplay/two-hits/">Why did the second hit land harder?</a></p>
+              <p data-standalone><a href="../gameplay/two-hits/">Why did the second hit land harder?</a></p>
             </details>
             <p>In Circuit Quest, open <b>Bug Hunt</b>. In battle, try <b>Attack → Blind Build</b>.</p>
-            <nav aria-label="Play Bug Hunt in Circuit Quest">
-              <a href="https://apps.apple.com/app/apple-store/id6819515995?pt=128392373&amp;ct=cq_flip_finish&amp;mt=8"><img loading="lazy" width="164" height="164" src="finish-ios.png" alt="">App Store ↗</a>
-              <a href="https://play.google.com/store/apps/details?id=com.blackravenai.circuitquest&amp;referrer=utm_source%3Dcircuitquest%26utm_medium%3Dweb%26utm_campaign%3Dcq_flip_finish"><img loading="lazy" width="164" height="164" src="finish-play.png" alt="">Google Play ↗</a>
+            <nav data-standalone aria-label="Play Bug Hunt in Circuit Quest">
+              <a target="_blank" rel="noopener noreferrer" href="https://apps.apple.com/app/apple-store/id6819515995?pt=128392373&amp;ct=cq_flip_finish&amp;mt=8"><img loading="lazy" width="164" height="164" src="finish-ios.png" alt="">App Store ↗</a>
+              <a target="_blank" rel="noopener noreferrer" href="https://play.google.com/store/apps/details?id=com.blackravenai.circuitquest&amp;referrer=utm_source%3Dcircuitquest%26utm_medium%3Dweb%26utm_campaign%3Dcq_flip_finish"><img loading="lazy" width="164" height="164" src="finish-play.png" alt="">Google Play ↗</a>
             </nav>
-            <p class="b-small">Bug Hunt is free. Plus is optional. The app may show ads.</p>
+            <p data-standalone class="b-small">Bug Hunt is free. Plus is optional. The app may show ads.</p>
           </div>
         </section>
         <button type="button" id="b-next"></button>
@@ -144,23 +149,23 @@ button:focus-visible,#attack-entry:focus-visible{outline:3px solid var(--mint);o
       <div id="b-end" hidden>
         <h3 id="b-result" tabindex="-1"></h3>
         <p id="b-summary"></p>
-        <p class="b-muted">The game changes the parts and targets. Can you land your next hit in Bug Hunt?</p>
-        <div id="b-stores">
-          <a id="b-ios" rel="noopener noreferrer">App Store ↗</a>
-          <a id="b-android" rel="noopener noreferrer">Google Play ↗</a>
+        <p data-standalone class="b-muted">The game changes the parts and targets. Can you land your next hit in Bug Hunt?</p>
+        <div data-standalone id="b-stores">
+          <a id="b-ios" target="_blank" rel="noopener noreferrer">App Store ↗</a>
+          <a id="b-android" target="_blank" rel="noopener noreferrer">Google Play ↗</a>
         </div>
-        <p class="b-muted">Free in Circuit Quest · Optional purchases</p>
+        <p data-standalone class="b-muted">Free in Circuit Quest · Optional purchases</p>
         <div class="b-links">
-          <a id="b-short" href="https://www.youtube.com/shorts/zitAVMJvpzg" rel="noopener noreferrer" target="_blank">Watch the no-hints hunt · 14s on YouTube ↗</a>
+          <a data-standalone id="b-short" href="https://www.youtube.com/shorts/zitAVMJvpzg" rel="noopener noreferrer" target="_blank">Watch the no-hints hunt · 14s on YouTube ↗</a>
         </div>
-        <button type="button" id="b-copy" class="share-button">Copy a rematch</button>
+        <button data-standalone type="button" id="b-copy" class="share-button">Copy a rematch</button>
         <button type="button" id="b-reset">Play again</button>
         <p class="b-muted" id="b-status" role="status"></p>
         <textarea id="b-manual" hidden readonly rows="4" aria-label="Select and copy this rematch"></textarea>
       </div>
       <div class="b-links">
-        <a href="../gameplay/two-hits/">Watch both hits against Flipwick →</a>
-        <a href="#get-game">Find Blind Build in the app ↓</a>
+        <a data-standalone href="../gameplay/two-hits/">Watch both hits against Flipwick →</a>
+        <a data-standalone href="#get-game">Find Blind Build in the app ↓</a>
         <a href="#challenge">Back to the warm-up</a>
       </div>
       <p class="b-small">Browser practice inspired by Circuit Quest. The yellow round uses the choices from a recorded turn. This exercise does not affect your in-app progress.</p>
@@ -191,17 +196,17 @@ button:focus-visible,#attack-entry:focus-visible{outline:3px solid var(--mint);o
       </div>
       <div id="next-step" hidden>
         <button id="play-move" type="button" aria-controls="recorded-move">Watch the hit · 8 sec <span aria-hidden="true">▶</span></button>
-        <div id="charged-next" hidden>
+        <div data-standalone id="charged-next" hidden>
           <button id="invite-friend" type="button" class="share-button">Challenge a friend</button>
           <p id="invite-result" role="status"></p>
           <textarea id="invite-manual" aria-label="Challenge message" rows="5" readonly hidden></textarea>
         </div>
         <a id="blind-after" href="#blind" hidden>Try all three choices →</a>
-        <div class="win-game">
+        <div data-standalone class="win-game">
           <p><strong>Can you land the next hit?</strong><br>Open Circuit Quest and choose <b>Quest → Bug Hunt</b>. In battle, pick <b>Attack → Live Wire</b>.</p>
           <div class="win-stores">
-            <a class="store-link" href="https://apps.apple.com/app/apple-store/id6819515995?pt=128392373&amp;ct=cq_resistor_challenge&amp;mt=8">App Store ↗</a>
-            <a class="store-link secondary" href="https://play.google.com/store/apps/details?id=com.blackravenai.circuitquest&amp;referrer=utm_source%3Dcircuitquest%26utm_medium%3Dweb%26utm_campaign%3Dcq_resistor_challenge">Google Play ↗</a>
+            <a target="_blank" rel="noopener noreferrer" class="store-link" href="https://apps.apple.com/app/apple-store/id6819515995?pt=128392373&amp;ct=cq_resistor_challenge&amp;mt=8">App Store ↗</a>
+            <a target="_blank" rel="noopener noreferrer" class="store-link secondary" href="https://play.google.com/store/apps/details?id=com.blackravenai.circuitquest&amp;referrer=utm_source%3Dcircuitquest%26utm_medium%3Dweb%26utm_campaign%3Dcq_resistor_challenge">Google Play ↗</a>
           </div>
           <small>Bug Hunt is free. Plus is optional. The app may show ads.</small>
         </div>
@@ -240,13 +245,13 @@ button:focus-visible,#attack-entry:focus-visible{outline:3px solid var(--mint);o
               Your browser does not support this video. <a href="recorded-move.mp4">Open the recorded gameplay clip</a> or read the transcript below.
             </video>
           </div>
-          <div id="replay-next" class="win-game" hidden>
+          <div data-standalone id="replay-next" class="win-game" hidden>
             <p><strong>Your turn.</strong> In Circuit Quest, open Quest → Bug Hunt. In battle, choose Attack → Live Wire.</p>
             <small>Free download · Optional Plus · May include ads</small>
           </div>
           <p id="player-note" role="status" hidden>Press Play on the video, or read the transcript below.</p>
-          <p><a href="../gameplay/two-hits/">40 damage. Does the ×2 combo make it 80? Watch both hits →</a></p>
-          <a class="after-move" href="#get-game">Your turn · Get Circuit Quest ↓</a>
+          <p data-standalone><a href="../gameplay/two-hits/">40 damage. Does the ×2 combo make it 80? Watch both hits →</a></p>
+          <a data-standalone class="after-move" href="#get-game">Your turn · Get Circuit Quest ↓</a>
           <p class="video-context" id="video-context">Recorded iOS gameplay · November 2026 · silent, normal speed. This recorded move deals 40 damage; results vary by encounter.</p>
           <details class="transcript">
             <summary>Read the video transcript</summary>
@@ -257,20 +262,20 @@ button:focus-visible,#attack-entry:focus-visible{outline:3px solid var(--mint);o
       </details>
     </section>
 
-    <section class="download-card" id="get-game" tabindex="-1" aria-labelledby="download-title">
+    <section data-standalone class="download-card" id="get-game" tabindex="-1" aria-labelledby="download-title">
       <p class="eyebrow">Your next move</p>
       <h2 id="download-title">Build your attack<br>in Circuit Quest.</h2>
       <p>In <strong>Quest → Bug Hunt</strong>, pick a resistor, turn the LED and close the loop. Bug Hunt is free to play. Plus is optional.</p>
       <p id="b-route" hidden>After the welcome, open <strong>Quest → Bug Hunt</strong>. Pick a hunt and enter battle. Choose <strong>Attack → Blind Build</strong>. The first circuit move includes a practice build with its own target.</p>
       <p class="scan-instruction">Scan with your phone or choose a store.</p>
       <div class="store-links">
-        <a class="store-link" href="https://apps.apple.com/app/apple-store/id6819515995?pt=128392373&amp;ct=cq_resistor_challenge&amp;mt=8"><img src="assets/scan-ios.png" width="180" height="180" alt="" loading="lazy"><span>Get it on the App Store <span aria-hidden="true">↗</span></span></a>
-        <a class="store-link secondary" href="https://play.google.com/store/apps/details?id=com.blackravenai.circuitquest&amp;referrer=utm_source%3Dcircuitquest%26utm_medium%3Dweb%26utm_campaign%3Dcq_resistor_challenge"><img src="assets/scan-play.png" width="183" height="183" alt="" loading="lazy"><span>Get it on Google Play <span aria-hidden="true">↗</span></span></a>
+        <a target="_blank" rel="noopener noreferrer" class="store-link" href="https://apps.apple.com/app/apple-store/id6819515995?pt=128392373&amp;ct=cq_resistor_challenge&amp;mt=8"><img src="assets/scan-ios.png" width="180" height="180" alt="" loading="lazy"><span>Get it on the App Store <span aria-hidden="true">↗</span></span></a>
+        <a target="_blank" rel="noopener noreferrer" class="store-link secondary" href="https://play.google.com/store/apps/details?id=com.blackravenai.circuitquest&amp;referrer=utm_source%3Dcircuitquest%26utm_medium%3Dweb%26utm_campaign%3Dcq_resistor_challenge"><img src="assets/scan-play.png" width="183" height="183" alt="" loading="lazy"><span>Get it on Google Play <span aria-hidden="true">↗</span></span></a>
       </div>
       <p class="ad-note">iPhone and Android can show ads after completed quests or builds. iPad is ad-free.</p>
     </section>
 
-    <section class="share-section" aria-labelledby="share-title">
+    <section data-standalone class="share-section" aria-labelledby="share-title">
       <h2 id="share-title">Let a friend take a turn.</h2>
       <p>Share the question. Leave the answer for them.</p>
       <button class="share-button" id="copy-challenge" type="button" hidden>Copy the challenge link</button>
@@ -290,8 +295,8 @@ button:focus-visible,#attack-entry:focus-visible{outline:3px solid var(--mint);o
 
     <footer>
       <p><strong>Made by Circuit Quest / BlackRaven AI.</strong> A game-based calculation challenge for teens 13+ and adults.</p>
-      <p>This page sends no visit or answer analytics. Store links and QR codes include separate campaign labels for aggregate reporting. No signup or purchase is needed to solve it.</p>
-      <nav aria-label="More from Circuit Quest"><a href="../circuit-detective/">Try Circuit Detective</a><a href="../">App overview</a><a href="/legal/circuit-quest/privacy.html">App privacy</a><a href="/legal/circuit-quest/support.html">Support</a></nav>
+      <p>This page sends no visit or answer analytics. <span data-standalone>Store links and QR codes include separate campaign labels for aggregate reporting.</span> No signup or purchase is needed to solve it.</p>
+      <nav data-standalone aria-label="More from Circuit Quest"><a href="../circuit-detective/">Try Circuit Detective</a><a href="../">App overview</a><a href="/legal/circuit-quest/privacy.html">App privacy</a><a href="/legal/circuit-quest/support.html">Support</a></nav>
     </footer>
   </main>
 <template id="finish-template">
@@ -318,7 +323,15 @@ button:focus-visible,#attack-entry:focus-visible{outline:3px solid var(--mint);o
   const target = 'https://www.blackravenai.com/apps/circuit-quest/resistor-challenge/?try=duel';
   const primary = document.querySelector('.intro .lead');
   const handoff = by('attack-entry');
-  if (window.self !== window.top) return;
+  const embedded = window.self !== window.top;
+  if (embedded) {
+    // Keep play inside the host. Never inherit a referral campaign from a frame.
+    document.querySelector('meta[name="apple-itunes-app"]').remove();
+    document.querySelector('.brand-link').removeAttribute('href');
+    document.querySelectorAll('[data-standalone]').forEach(node => { node.hidden = true; });
+    document.querySelectorAll('[data-standalone] a, a[data-standalone]').forEach(a => a.removeAttribute('href'));
+    document.querySelectorAll('[data-standalone] img').forEach(img => img.removeAttribute('src'));
+  }
   // An explicit route wins over a referring site. Never infer YouTube from a copied link.
   const modes = new Map([
     ['?try=attack', 'cq_attack_play'],
@@ -330,19 +343,19 @@ button:focus-visible,#attack-entry:focus-visible{outline:3px solid var(--mint);o
   const unique = args.getAll('try').length === 1;
   const tagged = (!hash || hash === '#challenge') && unique && modes.get('?try=' + args.get('try'));
   let video = false;
-  if (!location.search && !hash && document.referrer) {
+  if (!embedded && !location.search && !hash && document.referrer) {
     try {
       video = ['https://www.youtube.com', 'https://m.youtube.com', 'https://youtube.com']
         .includes(new URL(document.referrer).origin);
     } catch {}
   }
   const preview = location.search === '?try=short' && !hash;
-  if (!video && !preview && !tagged) {
+  if (!embedded && !video && !preview && !tagged) {
     handoff.hidden = false;
     return;
   }
   const campaign = video ? 'cq_yt_build' : tagged;
-  if (campaign) {
+  if (!embedded && campaign) {
     for (const a of document.links) {
       const u = new URL(a.href);
       const ios = u.origin === 'https://apps.apple.com' && u.pathname === '/app/apple-store/id6819515995'
@@ -374,7 +387,7 @@ button:focus-visible,#attack-entry:focus-visible{outline:3px solid var(--mint);o
     score.textContent = count + (count === 1 ? ' pick' : ' picks');
     retry.hidden = count === 0;
     test.textContent = done ? 'Test circuit · Watch the hit ▶' : 'Watch the hit · 8 sec ▶';
-    after.hidden = !done;
+    after.hidden = embedded || !done;
     info.textContent = '';
     manual.hidden = true;
   };
@@ -460,6 +473,7 @@ button:focus-visible,#attack-entry:focus-visible{outline:3px solid var(--mint);o
       info.textContent = 'Copy the selected challenge below.';
     }
   };
+  if (embedded) return;
   const prompt = by('replay-next');
   prompt.append(document.querySelector('#next-step .win-stores').cloneNode(true));
   clip.addEventListener('ended', () => {

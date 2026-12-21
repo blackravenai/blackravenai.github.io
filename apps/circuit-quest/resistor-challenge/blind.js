@@ -14,9 +14,11 @@
   const warmup = Array.from(title.childNodes);
   const eyebrow = intro.querySelector('.eyebrow'), original = eyebrow.textContent;
   const card = by('blind');
-  const stores = document.querySelectorAll('#get-game .store-link');
-  el('ios').href = stores[0].href;
-  el('android').href = stores[1].href;
+  if (window.self === window.top) {
+    const stores = document.querySelectorAll('#get-game .store-link');
+    el('ios').href = stores[0].href;
+    el('android').href = stores[1].href;
+  }
   const label = r => r === 0 ? 'Wire only' : r >= 1000 ? r / 1000 + ' kΩ' : r + ' Ω';
   const points = () => hits.filter(Boolean).length;
   let hits = [], tested = false, rival = null, active = false, token = 0;
