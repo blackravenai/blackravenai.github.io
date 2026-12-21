@@ -119,7 +119,7 @@
     el('tip').textContent = 'Moving ' + 'AB'[probe] + '. Select the other probe to switch.'
   }
   // Both the starter pair and the loose-leg puzzle offer three predictions.
-  // A manual change to either probe returns the meter to free exploration.
+  // Other moves stay available for free exploration.
   const readings = {
     j11: {
       stops: ['e11', 'g11', 'g10'],
@@ -158,12 +158,19 @@
     el('compare-next').textContent = trial < stops.length - 1
       ? 'Move B to ' + stops[trial + 1] + ' and predict →' : 'Try the three readings again'
   }
+  function askReading(step) {
+    ask([pair[0], readings[pair[0]].stops[step]], step)
+    el('yes').focus()
+  }
+  function followReading(which, name) {
+    // Moving B to the suggested hole should ask the same question as the button.
+    if (which !== 1 || guessing || trial < 0 || readings[pair[0]].stops[trial + 1] !== name) return false
+    askReading(trial + 1)
+    return true
+  }
   el('compare-next').addEventListener('click', () => {
     if (trial < 0 || guessing) return
-    const { stops } = readings[pair[0]]
-    const next = (trial + 1) % stops.length
-    ask([pair[0], stops[next]], next)
-    el('yes').focus()
+    askReading((trial + 1) % readings[pair[0]].stops.length)
   })
   function ask(next, step = -1) {
     trial = step
@@ -206,6 +213,7 @@
       el('tip').textContent = 'Probe ' + 'AB'[probe] + ' selected. Tap an empty hole to move it.'
       return
     }
+    if (followReading(probe, name)) return
     trial = -1
     pair[probe] = name
     newPair()
@@ -254,6 +262,7 @@
         field.value = pair[i]
         return
       }
+      if (followReading(i, field.value)) return
       next[i] = field.value
       ask(next)
     })
