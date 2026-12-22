@@ -119,8 +119,8 @@ code{color:var(--gold);overflow-wrap:anywhere}
 </section>
 <section class="box" id="download">
 <p class="tag">Circuit Quest · Bug Hunt</p>
-<h2>Fight the bugs behind the code.</h2>
-<p>Hundredpress Hydra counts every loop. In our app, you battle circuit bugs by spotting faults and building circuits.</p>
+<h2 id="nextTitle">Fight the bugs behind the code.</h2>
+<p id="nextCopy">Hundredpress Hydra counts every loop. In our app, you battle circuit bugs by spotting faults and building circuits.</p>
 <div class="stores">
 <a class="store primary" href="https://apps.apple.com/app/apple-store/id6819515995?pt=128392373&amp;ct=cq_hold100&amp;mt=8">App Store ↗</a>
 <a class="store" href="https://play.google.com/store/apps/details?id=com.blackravenai.circuitquest&amp;referrer=utm_source%3Dcircuitquest%26utm_medium%3Dweb%26utm_campaign%3Dcq_hold100">Google Play ↗</a>
@@ -211,6 +211,18 @@ function replay(ms,demo){
  el('slow').textContent=count(ms,100);el('fast').textContent=n;
  el('lesson').textContent='Hydra gives you a point every time the loop sees the button down. Fix it so the score changes only when the button goes from up to down.';
 }
+// Only offer the next hunt after a test of the fix, never mid-press.
+// Move the original store panel without taking focus or changing the score.
+const nextTitle=el('nextTitle'), nextCopy=el('nextCopy');
+const startTitle=nextTitle.textContent, startCopy=nextCopy.textContent;
+let tested=false;
+function showNext(done){
+ if(tested===done)return;
+ tested=done;
+ nextTitle.textContent=done?'One press, one point.':startTitle;
+ nextCopy.textContent=done?'You fixed the counter. Can you spot a fault in a circuit? Pick your next battle in the Circuit Quest app.':startCopy;
+ (done?arena:el('lab')).after(el('download'));
+}
 function finish(key){
  if(owner!==key)return;
  // Quantize the demo to tenths of a millisecond, for a repeatable replay.
@@ -218,6 +230,7 @@ function finish(key){
  release();
  if(fixed){
    live.textContent=total+' '+plural(total)+' from '+total+(total===1?' press.':' presses.')+' Bug fixed!';
+   showNext(true);
    return;
  }
  if(ms>9990){paint('---');live.textContent='Over 999 points. Try a shorter hold.';return;}
@@ -250,7 +263,7 @@ window.addEventListener('blur',abandon);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)abandon()});
 function sample(){
  abandon();wipe();hidePicture();
- if(fixed){total++;paint(total);live.textContent=total+' '+plural(total)+'. The one-second test added just one.';return;}
+ if(fixed){total++;paint(total);live.textContent=total+' '+plural(total)+'. The one-second test added just one.';showNext(true);return;}
  arena.classList.remove('hit');paint(100);
  live.textContent='Example only · One second scored 100. See why below.';
  replay(1000,true);
@@ -259,6 +272,7 @@ function sample(){
 pad.onclick=e=>{if(e.detail===0&&owner===null)sample()};
 el('sample').onclick=sample;
 function setFix(on){
+ showNext(false);
  abandon();wipe();hidePicture();fixed=on;el('card').hidden=on||best===null;total=0;
  arena.classList.toggle('fixed',on);arena.classList.remove('hit');paint(0);
  el('mode').textContent=on?'Counter fixed':'Hydra vs. you';
@@ -338,11 +352,14 @@ el('card').onclick=async()=>{
     if(run===pictureRun)el('report').textContent='Couldn’t make the image. You can still share the challenge link.';
   }finally{if(run===pictureRun)el('card').disabled=false}
 };
-// A fixed label distinguishes the QR route. Never put scores into store URLs.
-if(location.search==='?via=card'&&target!==null){
-  for(const a of document.querySelectorAll('#download a.store')){
-    a.href=a.href.replace('cq_hold100','cq_hold_card');
-  }
+// Only the fixed campaign codes below may reach a store. Scores, entered
+// query strings and referring pages stay out of the destination URLs.
+const label=location.search==='?via=card'&&target!==null?'cq_hold_card':
+ location.search==='?via=youtube'?'cq_hold_yt':null;
+if(label){
+ for(const a of document.querySelectorAll('#download a.store')){
+   a.href=a.href.replace('cq_hold100',label);
+ }
 }
 
 invite();arena.hidden=false;
