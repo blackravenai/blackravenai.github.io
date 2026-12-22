@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0d0c22">
+<meta name="color-scheme" content="dark">
+<title>Four lights at midnight · A binary puzzle | Circuit Quest</title>
+<meta name="description" content="Four LEDs show 15. Add one. How many lights stay on? Test a four-bit counter and try the same sequence on a virtual breadboard.">
+<link rel="canonical" href="https://www.blackravenai.com/apps/circuit-quest/warm-ups/midnight.html">
+<link rel="icon" href="../assets/icon.png">
+<meta property="og:title" content="Four lights at midnight">
+<meta property="og:description" content="One more tick. How many of the four lights will be on?">
+<meta property="og:url" content="https://www.blackravenai.com/apps/circuit-quest/warm-ups/midnight.html">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://www.blackravenai.com/apps/circuit-quest/resistor-challenge/circuit-quest-pixel-wordmark.png">
+<style>
+@font-face{font-family:Inter;src:url(/assets/fonts/inter-medium-latin.woff2) format("woff2");font-display:swap}
+:root{--base:#0d0c22;--card:#1d193c;--edge:#554d79;--gold:#ffd15e;--mint:#82f6cc;--muted:#c8c2e6;--ice:#fff6e0}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{background:radial-gradient(ellipse at 48% 8%,#292352 0,transparent 43rem),var(--base);color:var(--ice);margin:0 auto;font:1rem/1.5 Inter,system-ui,sans-serif;max-width:600px;padding:0 16px 26px}
+header,footer,.row,.meter{display:flex;align-items:center;gap:10px;justify-content:space-between}
+header{padding:19px 1px}header img{width:116px;height:auto;display:block}
+footer{margin-top:20px;padding-top:14px;border-top:1px solid var(--edge);flex-wrap:wrap}
+footer,header,.fine,small{color:var(--muted);font-size:.84rem}
+a{color:var(--mint);text-underline-offset:4px}
+h1,h2{line-height:1.08;letter-spacing:-.05em;margin:7px 0 12px;text-wrap:balance}
+h1{font:900 clamp(1.87rem,7.2vw,2.7rem)/1.06 system-ui,sans-serif;letter-spacing:-.055em}
+h2{font-size:1.45rem}
+p{margin:9px 0}
+.tag,.meter{color:var(--mint);font:700 .8rem/1.3 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.085em}
+.tag{margin:0 0 6px}
+.box{border-radius:22px;border:1px solid var(--edge);background:var(--card);margin:16px 0 0;padding:clamp(12px,4.7vw,23px)}
+.sky{display:block;width:100%;height:auto;max-height:125px;object-fit:cover;object-position:50% 65%;border-radius:13px}
+.meter{color:var(--gold);margin:16px 2px 10px}
+.meter span+span{color:var(--muted);letter-spacing:.02em}
+#panel{display:flex;align-items:stretch;justify-content:space-evenly;gap:6px;background:#0c0b23;border-radius:12px;padding:12px 3px;border:1px solid #433b68}
+.bit{display:grid;justify-items:center;gap:7px;flex:1;font:700 .95rem/1 ui-monospace,monospace;color:#bcb5d8}
+.bit i{position:relative;background:#312e51;width:28px;height:29px;border-radius:12px 12px 4px 4px;box-shadow:inset 0 0 0 2px #787198;margin:3px auto 9px}
+.bit i:before{content:"";position:absolute;left:6px;top:5px;width:5px;height:10px;background:#fff8;border-radius:3px}
+.bit i:after{content:"";position:absolute;left:7px;top:29px;width:9px;height:7px;border-left:3px solid #b3abc9;border-right:3px solid #b3abc9}
+.bit.on i{background:var(--gold);box-shadow:inset 0 -5px #ff963e,0 0 24px #ffb13a75}
+.bit.on{color:var(--gold)}
+.bit.extra.on i{background:var(--mint);box-shadow:inset 0 -5px #39cda4,0 0 25px #49fccc88}
+.bit.extra.on{color:var(--mint)}
+.bit b{font-size:1.22rem}
+.bit small{font-weight:500;line-height:1.2;font-size:.74rem}
+.question{font-size:1.15rem;line-height:1.26;font-weight:700;margin:14px 0 12px}
+.row{align-items:stretch;gap:8px;margin-top:11px}
+.row>*{flex:1;min-width:0}
+button,.action{border:1px solid #8575ae;color:var(--ice);background:#322855;padding:11px 7px;border-radius:12px;text-align:center;font:700 .96rem/1.3 system-ui,sans-serif;cursor:pointer;min-height:46px;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.choices button{font-size:1.3rem;color:var(--gold)}
+.primary{background:var(--gold);color:var(--base);border-color:var(--gold)}
+button:hover,.action:hover{border-color:var(--mint)}
+:focus-visible{outline:3px solid var(--mint);outline-offset:3px}
+#result{font-size:1.12rem;line-height:1.28;color:var(--mint);font-weight:700;margin-top:14px}
+#detail{margin-bottom:11px}
+summary{cursor:pointer;color:var(--mint);padding:6px 0}
+textarea{width:100%;background:var(--base);padding:8px;color:var(--ice);border:1px solid var(--edge)}
+#manual{word-break:break-all}
+ol{padding-left:1.2em}li{margin:6px 0}
+</style>
+</head>
+<body>
+<header><a href="../"><img alt="Circuit Quest" src="../resistor-challenge/circuit-quest-pixel-wordmark.png" width="583" height="163"></a><a href="./">More puzzles ↗</a></header>
+<main>
+<p class="tag">Binary challenge</p>
+<h1>Four lights at midnight</h1>
+<p>Each lit LED adds its value to the count. The counter has room for just four lights.</p>
+<section class="box" aria-label="Four-bit counter">
+<img class="sky" alt="A snowy cabin at night" src="lights-for-you/snow.svg" width="960" height="276">
+<div class="meter"><span id="count">Count · 15</span><span id="stage">Before +1</span></div>
+<div id="panel" role="img" aria-label="Lights 8, 4, 2 and 1 are on"></div>
+<div id="pick" hidden>
+<p class="question" id="prompt" tabindex="-1">Add one. How many of the four LEDs will be on?</p>
+<div class="row choices" role="group" aria-labelledby="prompt">
+<button data-n="0">0</button><button data-n="1">1</button><button data-n="2">2</button><button data-n="3">3</button><button data-n="4">4</button>
+</div>
+</div>
+<p id="result" role="status" aria-live="polite"></p>
+<div id="answer" hidden>
+<p id="detail"></p>
+<div class="row"><button id="carry">Show fifth LED</button><button class="primary" id="next">Next round →</button></div>
+<div class="row"><button id="share">Challenge a friend</button><button id="again">Replay</button></div>
+<p id="feedback" class="fine" role="status"></p>
+</div>
+<noscript>8 + 4 + 2 + 1 = 15. The next number, 16, is 10000 in binary. Only the last four bits fit, so all four lights go out.</noscript>
+</section>
+<section id="build" class="box" hidden>
+<p class="tag">Try the circuit</p>
+<h2>Catch the fifth light.</h2>
+<p>Run the counter in Circuit Quest. Watch 13, 14, 15 and 16 go by, then double the speed in the code.</p>
+<div class="row"><a class="action primary" href="https://apps.apple.com/app/apple-store/id6819515995?pt=128392373&amp;ct=cq_midnight_led&amp;mt=8">App Store ↗</a><a class="action primary" href="https://play.google.com/store/apps/details?id=com.blackravenai.circuitquest&amp;referrer=utm_source%3Dcircuitquest%26utm_medium%3Dweb%26utm_campaign%3Dcq_midnight_led">Google Play ↗</a></div>
+<p class="fine">Free to start with optional purchases. Store links carry a campaign label.</p>
+<div class="row"><button id="copy">Copy project</button><a class="action" href="Midnight-Counter.ohm.json" download>Save file ↓</a></div>
+<textarea id="manual" aria-label="Copy this project or puzzle link" rows="3" readonly hidden></textarea>
+<p class="fine" id="saved" role="status"></p>
+<details><summary>How to open the project</summary>
+<ol><li>In Circuit Quest, open <strong>Bench → Import</strong> (Workbench on wider screens). Paste the project or choose the saved file.</li><li>Choose <strong>Add to your builds → Open designer → Test → My code → Run simulation</strong>.</li><li>The leftmost light is worth 16. Change <code>STEP_MS</code> from 1000 to 500 and run it again. Can you call out the next pattern?</li></ol></details>
+</section>
+<footer><span>Circuit Quest · BlackRaven AI LLC</span><a href="lights-for-you/">Send a hidden note →</a></footer>
+</main>
+<script type="application/json" id="project">{"format":"ohm.build","version":1,"catalogVersion":1,"build":{"name":"Midnight Counter","summary":"Read the lights from left to right as 16, 8, 4, 2 and 1. In Test, run My code. Watch the carry at 16. Change STEP_MS to 500 to double the speed.","difficulty":"starter","icon":"bulb","accent":"flux","supplyVoltage":5,"simProgram":"none","placements":[{"ref":"UNO","partId":"arduino-uno","slot":{"surface":"free","col":0},"position":[0,0,0]},{"ref":"BB","partId":"breadboard-half","slot":{"surface":"free","col":0},"position":[0,0,0]},{"ref":"R1","partId":"resistor","slot":{"surface":"breadboard","col":4,"row":"e"},"position":[-11.5,0,0],"value":330},{"ref":"LED1","partId":"led-red","slot":{"surface":"breadboard","col":6,"row":"e"},"position":[-9.5,0,0]},{"ref":"R2","partId":"resistor","slot":{"surface":"breadboard","col":9,"row":"e"},"position":[-6.5,0,0],"value":330},{"ref":"LED2","partId":"led-yellow","slot":{"surface":"breadboard","col":11,"row":"e"},"position":[-4.5,0,0]},{"ref":"R3","partId":"resistor","slot":{"surface":"breadboard","col":14,"row":"e"},"position":[-1.5,0,0],"value":330},{"ref":"LED3","partId":"led-green","slot":{"surface":"breadboard","col":16,"row":"e"},"position":[0.5,0,0]},{"ref":"R4","partId":"resistor","slot":{"surface":"breadboard","col":19,"row":"e"},"position":[3.5,0,0],"value":330},{"ref":"LED4","partId":"led-yellow","slot":{"surface":"breadboard","col":21,"row":"e"},"position":[5.5,0,0]},{"ref":"R5","partId":"resistor","slot":{"surface":"breadboard","col":24,"row":"e"},"position":[8.5,0,0],"value":330},{"ref":"LED5","partId":"led-red","slot":{"surface":"breadboard","col":26,"row":"e"},"position":[10.5,0,0]}],"connections":[{"from":{"p":0,"pin":"D2"},"to":{"p":2,"pin":"a"},"kind":"wire","color":"#5ac8fa"},{"from":{"p":2,"pin":"b"},"to":{"p":3,"pin":"anode"},"kind":"wire","color":"#ffc93c"},{"from":{"p":3,"pin":"cathode"},"to":{"p":0,"pin":"GND"},"kind":"wire","color":"#2b3446"},{"from":{"p":0,"pin":"D3"},"to":{"p":4,"pin":"a"},"kind":"wire","color":"#5ac8fa"},{"from":{"p":4,"pin":"b"},"to":{"p":5,"pin":"anode"},"kind":"wire","color":"#ffc93c"},{"from":{"p":5,"pin":"cathode"},"to":{"p":0,"pin":"GND2"},"kind":"wire","color":"#2b3446"},{"from":{"p":0,"pin":"D4"},"to":{"p":6,"pin":"a"},"kind":"wire","color":"#5ac8fa"},{"from":{"p":6,"pin":"b"},"to":{"p":7,"pin":"anode"},"kind":"wire","color":"#ffc93c"},{"from":{"p":7,"pin":"cathode"},"to":{"p":0,"pin":"GND3"},"kind":"wire","color":"#2b3446"},{"from":{"p":0,"pin":"D5"},"to":{"p":8,"pin":"a"},"kind":"wire","color":"#5ac8fa"},{"from":{"p":8,"pin":"b"},"to":{"p":9,"pin":"anode"},"kind":"wire","color":"#ffc93c"},{"from":{"p":9,"pin":"cathode"},"to":{"p":0,"pin":"GND"},"kind":"wire","color":"#2b3446"},{"from":{"p":0,"pin":"D6"},"to":{"p":10,"pin":"a"},"kind":"wire","color":"#5ac8fa"},{"from":{"p":10,"pin":"b"},"to":{"p":11,"pin":"anode"},"kind":"wire","color":"#ffc93c"},{"from":{"p":11,"pin":"cathode"},"to":{"p":0,"pin":"GND2"},"kind":"wire","color":"#2b3446"}],"code":"// Midnight Counter | Circuit Quest\n// Five places from left to right: 16, 8, 4, 2, 1\nconst int STEP_MS = 1000;\nint count = 13;\nvoid setup() {\n  pinMode(2, OUTPUT);\n  pinMode(3, OUTPUT);\n  pinMode(4, OUTPUT);\n  pinMode(5, OUTPUT);\n  pinMode(6, OUTPUT);\n}\nvoid loop() {\n  digitalWrite(2, (count / 16) % 2);\n  digitalWrite(3, (count / 8) % 2);\n  digitalWrite(4, (count / 4) % 2);\n  digitalWrite(5, (count / 2) % 2);\n  digitalWrite(6, count % 2);\n  delay(STEP_MS);\n  count = count + 1;\n  if (count > 17) count = 13;\n}","tags":["led","binary","counter"],"estMinutes":3}}</script>
+<script>
+(()=>{
+ const el=id=>document.getElementById(id);
+ const starts=[15,7,11,14,3,8,5,12,1,6,9,10,0,4,2,13];
+ const parse=()=>/^#start=(?:[0-9]|1[0-5])$/.test(location.hash)?Number(location.hash.slice(7)):15;
+ let start=parse(),full=false;
+ const bits=n=>n.toString(2).padStart(4,'0');
+ const link=()=>document.querySelector('link[rel=canonical]').href+'#start='+start;
+ function draw(value,extra){
+  const weights=extra?[16,8,4,2,1]:[8,4,2,1];
+  const on=w=>Boolean(value&w);
+  const shown=extra?value:value%16;
+  el('count').textContent='Count · '+shown;
+  el('panel').setAttribute('aria-label',weights.map(w=>w+(on(w)?' on':' off')).join(', '));
+  el('panel').innerHTML=weights.map(w=>'<div class="bit'+(on(w)?' on':'')+(w===16?' extra':'')+'"><small>×'+w+'</small><i></i><b>'+(on(w)?1:0)+'</b></div>').join('');
+ }
+ function reset(focus){
+  full=false;
+  draw(start,false);el('pick').hidden=false;el('answer').hidden=true;
+  el('stage').textContent='Before +1';el('result').textContent='';el('feedback').textContent='';
+  el('manual').hidden=true;el('saved').textContent='';
+  if(focus)el('prompt').focus({preventScroll:true});
+ }
+ function choose(n){
+  const value=start+1,low=value%16,pattern=bits(low);
+  const lit=pattern.split('1').length-1;
+  el('pick').hidden=true;el('answer').hidden=false;el('build').hidden=false;
+  el('stage').textContent='After +1';draw(value,false);
+  el('result').textContent=(n===lit?'You got it! ':'You picked '+n+'. ')+(lit===0?'All four go dark.':lit===1?'One LED lights up.':lit+' LEDs light up.');
+  el('detail').textContent=value===16?'15 + 1 is 10000 in binary. Only the last four digits fit, so the counter wraps to 0000. Where did the 1 go?':bits(start)+' + 1 gives '+pattern+'. Start at the right. Flip every trailing 1 to 0, then flip the first 0 to 1.';
+  el('carry').textContent='Show fifth LED';el('carry').setAttribute('aria-pressed','false');
+ }
+ document.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>choose(Number(b.dataset.n)));
+ el('carry').onclick=()=>{
+  full=!full;draw(start+1,full);
+  el('carry').textContent=full?'Hide fifth LED':'Show fifth LED';el('carry').setAttribute('aria-pressed',String(full));
+  el('stage').textContent=full?'Five bits':'After +1';
+  if(start===15)el('detail').textContent=full?'There it is. The extra LED holds the carry. It’s worth 16 all by itself.':'The four original lights read 0000. The fifth place is just out of view.';
+ };
+ function move(n){
+  start=n;try{history.replaceState(null,'','#start='+n)}catch{}reset(true);
+ }
+ el('next').onclick=()=>move(starts[(starts.indexOf(start)+1)%starts.length]);
+ el('again').onclick=()=>move(start);
+ async function copy(text,where,message){
+  const area=el('manual');
+  try{await navigator.clipboard.writeText(text);area.hidden=true;el(where).textContent=message}
+  catch{area.value=text;area.hidden=false;area.focus();area.select();el(where).textContent='Copy the selected text.'}
+ }
+ el('copy').onclick=()=>copy(el('project').textContent.trim(),'saved','Copied. Paste into Import in Circuit Quest.');
+ el('share').onclick=async()=>{
+  if(navigator.share){try{await navigator.share({title:'Four lights at midnight',text:'A four-bit counter shows '+start+'. Add one. How many lights will be on?',url:link()});return}catch(e){if(e.name==='AbortError')return}}
+  await copy(link(),'feedback','Puzzle link copied. Your friend starts before the answer.');
+ };
+ window.addEventListener('hashchange',()=>{start=parse();reset(false)});
+ reset(false);
+})();
+</script>
+</body>
+</html>
