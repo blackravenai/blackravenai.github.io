@@ -6,9 +6,17 @@
     <description>Short electronics puzzles for maker clubs, classrooms and curious beginners. Predict a result, test it in your browser and compare notes. No hardware needed. Made by BlackRaven AI LLC.</description>
     <language>en-us</language>
     <copyright>BlackRaven AI LLC</copyright>
-    <lastBuildDate>Tue, 22 Dec 2026 07:05:46 GMT</lastBuildDate>
+    <lastBuildDate>Tue, 22 Dec 2026 11:05:36 GMT</lastBuildDate>
     <atom:link rel="self" type="application/rss+xml" href="https://www.blackravenai.com/apps/circuit-quest/challenges.xml"/>
     <atom:link rel="hub" href="https://pubsubhubbub.appspot.com/"/>
+    <item>
+      <title>One press. Can you hit 100?</title>
+      <link>https://www.blackravenai.com/apps/circuit-quest/warm-ups/hold-for-100.html</link>
+      <guid isPermaLink="true">https://www.blackravenai.com/apps/circuit-quest/warm-ups/hold-for-100.html</guid>
+      <pubDate>Tue, 22 Dec 2026 11:05:36 GMT</pubDate>
+      <category>Programming</category>
+      <description>Give a friend one try to stop the hidden counter at 100. Compare the same press at two loop speeds. Then patch the scorekeeper so one press counts once. An untimed example is included.</description>
+    </item>
     <item>
       <title>Four lights at midnight. What comes after 1111?</title>
       <link>https://www.blackravenai.com/apps/circuit-quest/warm-ups/midnight.html</link>

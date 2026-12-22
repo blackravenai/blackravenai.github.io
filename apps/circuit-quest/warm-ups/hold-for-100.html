@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hold for 100 · One-button timing game | Circuit Quest</title>
+<meta name="description" content="Can you score exactly 100 with one press? The numbers disappear halfway. Challenge a friend, then catch the scoring bug in a free Circuit Quest browser game.">
+<meta name="theme-color" content="#100d21">
+<meta name="color-scheme" content="dark">
+<link rel="canonical" href="https://www.blackravenai.com/apps/circuit-quest/warm-ups/hold-for-100.html">
+<meta property="og:title" content="One press. Can you land on 100?">
+<meta property="og:description" content="The score vanishes at 50. Hold your nerve, then let go. A Circuit Quest challenge.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.blackravenai.com/apps/circuit-quest/warm-ups/hold-for-100.html">
+<meta property="og:image" content="https://www.blackravenai.com/apps/circuit-quest/warm-ups/hold-for-100.png">
+<meta property="og:image:alt" content="Circuit Quest. One press. Can you hit 100? Hundredpress Hydra guards the counter.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/icon.png">
+<link rel="preload" as="font" type="font/woff2" href="../assets/pixelify.woff2" crossorigin>
+<style>
+@font-face{font-family:Pixel;src:url(../assets/pixelify.woff2) format('woff2');font-display:swap}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+:root{--gold:#ffcf54;--ice:#62eee2;--pale:#c7beda;--line:#463961;--pink:#ff8195}
+body{margin:0 auto;padding:0 16px 32px;max-width:548px;color:#f8f4ff;background:radial-gradient(ellipse at 50% 0,#261845,transparent 37rem),#100d21;font:16px/1.46 system-ui,sans-serif}
+header,.flex,.stores,.line{display:flex;align-items:center;justify-content:space-between;gap:10px}
+header{height:70px;font-size:.89rem}
+header img{width:126px;display:block;height:auto;image-rendering:pixelated}
+a{color:var(--ice);text-underline-offset:.2em}
+h1,h2,#score,.face{font-family:Pixel,monospace;font-weight:500}
+h1{font-size:clamp(1.69rem,8.4vw,2.85rem);line-height:1;margin:0 0 8px}
+h2{font-size:1.6rem;line-height:1.12;margin:0 0 .5rem}
+em{color:var(--gold);font-style:normal}
+p{margin:0 0 10px;color:var(--pale)}
+strong{color:#fff}
+#arena{padding:clamp(13px,4vw,22px);border:1px solid #684991;background:linear-gradient(145deg,#30234d,#221836 52%);border-radius:22px;box-shadow:inset 0 2px #59407b,0 6px #080619;margin:19px 0 23px}
+.tag,.rail{font:700 .73rem/1.35 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.08em}
+.tag{color:var(--ice)}
+.rail{color:#cfc6ed;flex-wrap:wrap}
+.rail b{color:var(--gold)}
+.screen{border-radius:13px;overflow:hidden;display:flex;position:relative;justify-content:space-evenly;align-items:center;isolation:isolate;border:2px solid #0d0720;box-shadow:0 2px #554172;margin:13px 0 0;background:#110d25;min-height:132px}
+.screen:before{content:'';position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at 20% 80%,#704bc752,transparent 54%),linear-gradient(90deg,#65579626 1px,transparent 1px),linear-gradient(#65579626 1px,transparent 1px);background-size:auto,19px 19px,19px 19px}
+.hydra{width:clamp(58px,20vw,100px);filter:drop-shadow(0 0 10px #af74ff48)}
+#score{font-size:clamp(4.1rem,17vw,6.8rem);color:var(--gold);line-height:1;text-shadow:0 4px #815131,0 0 24px #ffbc3340;min-width:3.4ch;text-align:center}
+#score.long{font-size:clamp(2rem,11vw,4rem)}
+.hit #score{color:var(--ice);text-shadow:0 4px #16787b,0 0 20px #00ddb657}
+#status{min-height:3.2em;display:grid;place-items:center;text-align:center;margin:5px 0 3px;font-size:.95rem;color:#eeeafa}
+button,a.store{font:650 .96rem/1.3 system-ui,sans-serif;color:#f7f2ff;cursor:pointer;background:#352950;border:1px solid #68588d;border-radius:12px;padding:12px 14px;min-height:46px;text-decoration:none;text-align:center;touch-action:manipulation}
+button:hover,a.store:hover{border-color:#fff}
+:focus-visible{outline:3px solid #fff;outline-offset:4px}
+#hold{width:100%;padding:0;border:0;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;border-radius:17px;background:#8d314d;margin:1px 0 5px;box-shadow:0 4px #0b061a}
+.face{display:block;background:#ff708b;color:#260e22;font-size:clamp(1.5rem,5vw,2rem);border-radius:17px;padding:14px 8px;transform:translateY(-7px);box-shadow:inset 0 3px #ffafba;pointer-events:none}
+.down .face{transform:translateY(0);background:#ffb0bd}
+.hit .face,.fixed .face,.store.primary{color:#0e1d25;background:var(--ice);box-shadow:inset 0 2px #a8fff3}
+.hit #hold,.fixed #hold{background:#137477}
+@media(prefers-reduced-motion:no-preference){.down .hydra{animation:twitch .24s steps(2) infinite alternate}@keyframes twitch{to{transform:translateY(-5px) rotate(4deg)}}}
+.line{margin-top:10px}
+.line>*{flex:1}
+#sample,#again{background:transparent;border-color:transparent;color:#e6d6ff;font-size:.89rem;text-decoration:underline;text-underline-offset:4px}
+#share{background:var(--gold);color:#241535;border:0}
+#rival{color:var(--gold);font-weight:650}
+#report{overflow-wrap:anywhere;color:var(--ice);margin:8px 0 0}
+textarea{width:100%;background:#161028;color:white;font:inherit}
+.box{margin:16px 0;padding:18px;background:#1e1932;border:1px solid var(--line);border-radius:16px}
+#fix{text-align:center;background:var(--ice);border:0;color:#0c2528;width:100%}
+table{width:100%;text-align:left;border-collapse:collapse;margin:4px 0 13px}
+th,td{padding:7px 3px;border-bottom:1px solid var(--line);font-weight:550}
+td{text-align:right;color:var(--gold)}
+tr:last-child td{color:var(--ice)}
+.stores a{flex:1}
+.small,footer{font-size:.85rem;color:var(--pale)}
+footer{margin-top:22px}
+summary{color:var(--ice);cursor:pointer;padding:8px 0}
+code{color:var(--gold);overflow-wrap:anywhere}
+@media(max-width:359px){body{padding:0 11px 30px}.box{padding:13px}.screen{min-height:108px}button,a.store{padding:11px 7px}.rail{font-size:.65rem}}
+</style>
+</head>
+<body>
+<header><a href="../"><img src="../resistor-challenge/circuit-quest-pixel-wordmark.png" alt="Circuit Quest" width="583" height="163"></a><a href="./">More puzzles →</a></header>
+<main>
+<h1>One press. <em>100 points.</em></h1>
+<p id="rules">The score vanishes at 50. Hold the button and let go at <strong>exactly 100</strong>.</p>
+<p id="rival" hidden></p>
+<section id="arena" aria-label="Hold for 100 timing game" hidden>
+<div class="flex rail"><b id="mode">Hydra vs. you</b><span id="best">Best · —</span></div>
+<div class="screen">
+<svg class="hydra" viewBox="0 0 16 15" shape-rendering="crispEdges" role="img" aria-label="Hundredpress Hydra"><path fill="#0a0515" d="M0 0h1v1h-1zM1 0h1v1h-1zM2 0h1v1h-1zM3 0h1v1h-1zM6 0h1v1h-1zM7 0h1v1h-1zM8 0h1v1h-1zM9 0h1v1h-1zM12 0h1v1h-1zM13 0h1v1h-1zM14 0h1v1h-1zM15 0h1v1h-1zM0 1h1v1h-1zM3 1h1v1h-1zM6 1h1v1h-1zM9 1h1v1h-1zM12 1h1v1h-1zM15 1h1v1h-1zM0 2h1v1h-1zM3 2h1v1h-1zM6 2h1v1h-1zM9 2h1v1h-1zM12 2h1v1h-1zM15 2h1v1h-1zM0 3h1v1h-1zM3 3h1v1h-1zM6 3h1v1h-1zM9 3h1v1h-1zM12 3h1v1h-1zM15 3h1v1h-1zM1 4h1v1h-1zM3 4h1v1h-1zM7 4h1v1h-1zM9 4h1v1h-1zM12 4h1v1h-1zM14 4h1v1h-1zM2 5h1v1h-1zM4 5h1v1h-1zM7 5h1v1h-1zM9 5h1v1h-1zM11 5h1v1h-1zM13 5h1v1h-1zM3 6h1v1h-1zM5 6h1v1h-1zM7 6h1v1h-1zM9 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM2 7h1v1h-1zM3 7h1v1h-1zM4 7h1v1h-1zM5 7h1v1h-1zM6 7h1v1h-1zM7 7h1v1h-1zM8 7h1v1h-1zM9 7h1v1h-1zM10 7h1v1h-1zM11 7h1v1h-1zM12 7h1v1h-1zM13 7h1v1h-1zM1 8h1v1h-1zM14 8h1v1h-1zM1 9h1v1h-1zM3 9h1v1h-1zM4 9h1v1h-1zM11 9h1v1h-1zM12 9h1v1h-1zM14 9h1v1h-1zM1 10h1v1h-1zM3 10h1v1h-1zM12 10h1v1h-1zM14 10h1v1h-1zM1 11h1v1h-1zM14 11h1v1h-1zM1 12h1v1h-1zM2 12h1v1h-1zM3 12h1v1h-1zM4 12h1v1h-1zM5 12h1v1h-1zM6 12h1v1h-1zM7 12h1v1h-1zM8 12h1v1h-1zM9 12h1v1h-1zM10 12h1v1h-1zM11 12h1v1h-1zM12 12h1v1h-1zM13 12h1v1h-1zM14 12h1v1h-1zM2 13h1v1h-1zM12 13h1v1h-1zM2 14h1v1h-1zM12 14h1v1h-1z"/><path fill="#ffffff" d="M1 1h1v1h-1zM7 1h1v1h-1zM13 1h1v1h-1z"/><path fill="#5be37d" d="M2 1h1v1h-1zM1 2h1v1h-1zM2 2h1v1h-1z"/><path fill="#ff5d73" d="M8 1h1v1h-1zM7 2h1v1h-1zM8 2h1v1h-1z"/><path fill="#5ac8fa" d="M14 1h1v1h-1zM13 2h1v1h-1zM14 2h1v1h-1z"/><path fill="#2a9c4b" d="M1 3h1v1h-1zM2 3h1v1h-1z"/><path fill="#b8314a" d="M7 3h1v1h-1zM8 3h1v1h-1z"/><path fill="#2b6fb8" d="M13 3h1v1h-1zM14 3h1v1h-1z"/><path fill="#7d8197" d="M2 4h1v1h-1zM8 4h1v1h-1zM13 4h1v1h-1zM3 5h1v1h-1zM8 5h1v1h-1zM12 5h1v1h-1zM4 6h1v1h-1zM8 6h1v1h-1zM11 6h1v1h-1zM3 13h1v1h-1zM13 13h1v1h-1zM3 14h1v1h-1zM13 14h1v1h-1z"/><path fill="#4a4e63" d="M2 8h1v1h-1zM3 8h1v1h-1zM4 8h1v1h-1zM5 8h1v1h-1zM6 8h1v1h-1zM7 8h1v1h-1zM8 8h1v1h-1zM9 8h1v1h-1zM10 8h1v1h-1zM11 8h1v1h-1zM12 8h1v1h-1zM13 8h1v1h-1zM2 9h1v1h-1zM5 9h1v1h-1zM6 9h1v1h-1zM7 9h1v1h-1zM8 9h1v1h-1zM9 9h1v1h-1zM10 9h1v1h-1zM13 9h1v1h-1zM2 10h1v1h-1zM4 10h1v1h-1zM5 10h1v1h-1zM6 10h1v1h-1zM7 10h1v1h-1zM8 10h1v1h-1zM9 10h1v1h-1zM10 10h1v1h-1zM11 10h1v1h-1zM13 10h1v1h-1zM2 11h1v1h-1zM3 11h1v1h-1zM4 11h1v1h-1zM5 11h1v1h-1zM6 11h1v1h-1zM7 11h1v1h-1zM8 11h1v1h-1zM9 11h1v1h-1zM10 11h1v1h-1zM11 11h1v1h-1zM12 11h1v1h-1zM13 11h1v1h-1z"/></svg>
+<span id="score" aria-hidden="true">000</span>
+</div>
+<p id="status" role="status">One point every 10 ms. Ready?</p>
+<button type="button" id="hold" aria-describedby="rules" aria-label="Hold and release to score"><span id="face" class="face">HOLD ME</span></button>
+<div class="line"><button id="sample" type="button">Try without timing</button><button id="again" type="button" hidden>Play for 100</button><button id="share" type="button">Challenge a friend</button></div>
+<p class="small" role="status" id="report"></p>
+<textarea hidden readonly rows="4" aria-label="Challenge to copy" id="manual"></textarea>
+</section>
+<noscript><section class="box"><h2>Play on paper</h2><p>One button stays down for a second. A loop checks it every 10 ms, starting at 0 ms and stopping just before release. How many points does it award?</p><details><summary>Reveal the score</summary>100. It checked the same press 100 times. A fair game counts only the change from up to down.</details></section></noscript>
+<section class="box" id="lab" hidden>
+<p class="tag" id="replay">Same hold · Three counters</p>
+<h2 id="reason">What counted as a press?</h2>
+<table aria-label="Scores from the same single hold"><tbody>
+<tr><th scope="row">Check every 100 ms</th><td id="slow"></td></tr>
+<tr><th scope="row">Check every 10 ms</th><td id="fast"></td></tr>
+<tr><th scope="row">Only count new presses</th><td>1</td></tr>
+</tbody></table>
+<p id="lesson">Hydra gives you a point every time the loop sees the button down. Fix it so the score changes only when the button goes from up to down.</p>
+<button type="button" id="fix">Fix the counter →</button>
+</section>
+<section class="box" id="download">
+<p class="tag">Circuit Quest · Bug Hunt</p>
+<h2>Fight the bugs behind the code.</h2>
+<p>Hundredpress Hydra counts every loop. In our app, you battle circuit bugs by spotting faults and building circuits.</p>
+<div class="stores">
+<a class="store primary" href="https://apps.apple.com/app/apple-store/id6819515995?pt=128392373&amp;ct=cq_hold100&amp;mt=8">App Store ↗</a>
+<a class="store" href="https://play.google.com/store/apps/details?id=com.blackravenai.circuitquest&amp;referrer=utm_source%3Dcircuitquest%26utm_medium%3Dweb%26utm_campaign%3Dcq_hold100">Google Play ↗</a>
+</div>
+<p class="small" style="margin:12px 0 0">Bug Hunt is free. Plus is optional. This timing game is a separate browser challenge.</p>
+</section>
+<details><summary>How the counter works</summary>
+<p>The simulated loop awards a point as soon as you press, then every 10 ms while held. A one-second hold scores 100 because the last check is at 990 ms. Your device may affect timing.</p>
+<p>To count presses, remember the previous state. If <code>down &amp;&amp; !wasDown</code>, add one. Then update <code>wasDown</code>. This demo assumes a clean signal. A physical switch may bounce, so debounce it first.</p>
+<a href="../haunted-button/three-taps/">Try the switch bounce puzzle →</a></details>
+<details id="challenge"><summary>Code your own scorekeeper</summary>
+<p>In JavaScript, try <code>const replay = [0,1,1,1,0,1,1,0]</code>. Each 1 means down. Start with the button up. Write a function that scores only new presses.</p>
+<p>Before you check, test an empty array and a hundred 1s in a row. What should each score?</p>
+<details><summary>Compare your fix</summary>
+<pre style="overflow:auto;font-size:.88rem"><code>function score(replay) {
+  let points = 0, last = 0;
+  for (const down of replay) {
+    if (down &amp;&amp; !last) points++;
+    last = down;
+  }
+  return points;
+}</code></pre>
+<p>The replay scores 2. An empty list scores 0. A hundred 1s score just 1. Your game can now count taps without rewarding a long hold.</p></details></details>
+<details><summary>Play with a class or keyboard</summary><p>Hold Space or Enter on the button. Or choose “Try without timing” to compare one second on three counters. Ask the class what happens if the loop runs ten times faster. Test the fix with one long hold, then three taps.</p></details>
+<footer>By BlackRaven AI LLC · <a href="../">Circuit Quest</a><br>Best score stays on this page. Challenge links can include your closest score. Store links use a campaign label.</footer>
+</main>
+<script>
+'use strict';
+(()=>{
+const el=id=>document.getElementById(id);
+const arena=el('arena'),pad=el('hold'),live=el('status'),rules=el('rules');
+const url=document.querySelector('link[rel=canonical]').href;
+const initial=rules.textContent;
+const match=location.hash.match(/^#beat-([1-9][0-9]{0,2})$/);
+const target=match?Number(match[1]):null;
+let started=0,owner=null,frame=0,best=null,fixed=false,total=0,version=0;
+const gap=n=>Math.abs(n-100);
+const plural=n=>n===1?'point':'points';
+// The first check is at t=0. No checks at or after release.
+const count=(ms,step)=>Math.max(1,Math.ceil(ms/step));
+function paint(n){
+ const text=String(n).padStart(3,'0');
+ if(el('score').textContent!==text)el('score').textContent=text;
+ el('score').classList.toggle('long',text.length>3);
+}
+function invite(){
+ if(target===null)return;
+ el('rival').hidden=false;
+ const base='Challenge score · '+target+'. ';
+ el('rival').textContent=base+(best===null?(target===100?'Can you match it?':'Can you get closer?'):gap(best)<gap(target)?'You beat it!':gap(best)===gap(target)?'You tied!':'Keep going!');
+}
+function wipe(){
+ version++;el('manual').hidden=true;el('report').textContent='';
+}
+function release(){
+ cancelAnimationFrame(frame);
+ owner=null;arena.classList.remove('down');
+ el('face').textContent=fixed?'PRESS TO TEST':'HOLD ME';
+}
+function abandon(){
+ if(owner===null)return;
+ release();paint(fixed?total:0);
+ live.textContent='Interrupted. Try again.';
+}
+function draw(){
+ if(owner===null||fixed)return;
+ const n=count(performance.now()-started,10);
+ paint(n>50?'???':n);
+ if(n<=50)frame=requestAnimationFrame(draw);
+}
+function begin(key){
+ if(owner!==null)return;
+ wipe();owner=key;started=performance.now();
+ arena.classList.remove('hit');arena.classList.add('down');
+ el('face').textContent=fixed?'HELD':'LET GO AT 100';
+ if(fixed){
+   total++;paint(total);
+   live.textContent=total+' '+plural(total)+'. Still holding? No bonus points.';
+ }else{
+   live.textContent='Counting…';draw();
+ }
+}
+function replay(ms,demo){
+ const n=count(ms,10);
+ el('lab').hidden=false;el('fix').hidden=false;
+ el('replay').textContent=(demo?'Example':'Your hold')+' · '+Number(ms.toFixed(1))+' ms';
+ el('reason').textContent='One hold. Three scores.';
+ el('slow').textContent=count(ms,100);el('fast').textContent=n;
+ el('lesson').textContent='Hydra gives you a point every time the loop sees the button down. Fix it so the score changes only when the button goes from up to down.';
+}
+function finish(key){
+ if(owner!==key)return;
+ // Quantize the demo to tenths of a millisecond, for a repeatable replay.
+ const ms=Math.max(.1,Math.round((performance.now()-started)*10)/10);
+ release();
+ if(fixed){
+   live.textContent=total+' '+plural(total)+' from '+total+(total===1?' press.':' presses.')+' Bug fixed!';
+   return;
+ }
+ if(ms>9990){paint('---');live.textContent='Over 999 points. Try a shorter hold.';return;}
+ const n=count(ms,10),diff=gap(n);
+ if(best===null||diff<gap(best))best=n;
+ el('best').textContent='Best · '+best;
+ paint(n);arena.classList.toggle('hit',!diff);
+ el('face').textContent='HOLD AGAIN';
+ live.textContent=diff?n+' '+plural(n)+' · '+diff+' '+(n>100?'over. Release sooner.':'short. Hold longer.'):'100 points! Right on the mark.';
+ el('share').textContent=best===100?'Share my 100':'Beat my score';
+ replay(ms,false);invite();
+}
+pad.onpointerdown=e=>{
+ if(e.button!==0||!e.isPrimary||owner!==null)return;
+ e.preventDefault();pad.focus({preventScroll:true});
+ try{pad.setPointerCapture(e.pointerId)}catch{return}
+ begin(e.pointerId);
+};
+pad.onpointerup=e=>finish(e.pointerId);
+pad.onpointercancel=pad.onlostpointercapture=e=>{if(owner===e.pointerId)abandon()};
+pad.oncontextmenu=e=>e.preventDefault();
+pad.onkeydown=e=>{
+ if(e.key==='Escape'){abandon();return;}
+ if(e.key!==' '&&e.key!=='Enter')return;
+ e.preventDefault();if(!e.repeat)begin(e.key);
+};
+pad.onkeyup=e=>finish(e.key);
+pad.onblur=abandon;
+window.addEventListener('blur',abandon);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)abandon()});
+function sample(){
+ abandon();wipe();
+ if(fixed){total++;paint(total);live.textContent=total+' '+plural(total)+'. The one-second test added just one.';return;}
+ arena.classList.remove('hit');paint(100);
+ live.textContent='Example only · One second scored 100. See why below.';
+ replay(1000,true);
+ el('lab').scrollIntoView({block:'nearest'});
+}
+pad.onclick=e=>{if(e.detail===0&&owner===null)sample()};
+el('sample').onclick=sample;
+function setFix(on){
+ abandon();wipe();fixed=on;total=0;
+ arena.classList.toggle('fixed',on);arena.classList.remove('hit');paint(0);
+ el('mode').textContent=on?'Counter fixed':'Hydra vs. you';
+ rules.textContent=on?'Try one long hold. Now try three taps. Each new press should add just one.':initial;
+ pad.setAttribute('aria-label',on?'Press to test the fixed counter':'Hold and release to score');
+ el('face').textContent=on?'PRESS TO TEST':'HOLD ME';
+ live.textContent=on?'One point per new press. Try it.':'One point every 10 ms. Ready?';
+ el('again').hidden=!on;el('sample').textContent=on?'Test 1 second':'Try without timing';
+ el('share').hidden=on;el('lab').hidden=!on;el('fix').hidden=on;
+ el('lesson').textContent='The fixed counter remembers whether you were already pressing. It waits for a release before another press can score.';
+ el('rival').hidden=on||target===null;
+ pad.focus({preventScroll:true});arena.scrollIntoView({block:'center'});
+}
+el('fix').onclick=()=>setFix(true);
+el('again').onclick=()=>setFix(false);
+el('share').onclick=async()=>{
+ if(owner!==null)return;
+ wipe();const token=version;
+ const link=url+(best===null?'':'#beat-'+best);
+ const text=(best===null?'One press. Can you hit 100?':best===100?'I hit 100! Can you match it?':'I got '+best+'. Can you get closer to 100?')+' The score disappears at 50. Play Hold for 100 by Circuit Quest.';
+ if(navigator.share){
+   try{await navigator.share({title:'Hold for 100',text,url:link});return}
+   catch(e){if(e.name==='AbortError'||token!==version)return;}
+ }
+ const full=text+' '+link;
+ try{await navigator.clipboard.writeText(full);if(token===version)el('report').textContent='Challenge copied.'}
+ catch{
+  if(token!==version)return;
+  const field=el('manual');field.value=full;field.hidden=false;field.select();
+  el('report').textContent='Copy your challenge below.';
+ }
+};
+invite();arena.hidden=false;
+})();
+
+</script>
+</body></html>
