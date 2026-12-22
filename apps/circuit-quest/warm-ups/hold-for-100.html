@@ -73,6 +73,12 @@ footer{margin-top:22px}
 summary{color:var(--ice);cursor:pointer;padding:8px 0}
 code{color:var(--gold);overflow-wrap:anywhere}
 @media(max-width:359px){body{padding:0 11px 30px}.box{padding:13px}.screen{min-height:108px}button,a.store{padding:11px 7px}.rail{font-size:.65rem}}
+
+#card{width:100%;border:1px dashed #8567af;margin-top:12px;color:var(--ice);background:#18132b}
+#picture{display:block;margin:12px auto;width:min(100%,245px,29vh);height:auto;border-radius:13px}
+#resultCard{text-align:center}
+#resultCard .line{justify-content:center;flex-wrap:wrap}
+#savePicture{border:0;background:var(--ice);color:#101525}
 </style>
 </head>
 <body>
@@ -90,7 +96,13 @@ code{color:var(--gold);overflow-wrap:anywhere}
 <p id="status" role="status">One point every 10 ms. Ready?</p>
 <button type="button" id="hold" aria-describedby="rules" aria-label="Hold and release to score"><span id="face" class="face">HOLD ME</span></button>
 <div class="line"><button id="sample" type="button">Try without timing</button><button id="again" type="button" hidden>Play for 100</button><button id="share" type="button">Challenge a friend</button></div>
+<button hidden type="button" id="card" aria-controls="resultCard" aria-expanded="false">Make a scorecard</button>
 <p class="small" role="status" id="report"></p>
+<section id="resultCard" aria-label="Your challenge image" hidden>
+<img id="picture" width="1080" height="1920" alt="">
+<p class="small">Scan the code to play against this score.</p>
+<div class="line"><a id="savePicture" class="store" download>Save PNG ↓</a><button id="sendPicture" type="button" hidden>Share image</button></div>
+</section>
 <textarea hidden readonly rows="4" aria-label="Challenge to copy" id="manual"></textarea>
 </section>
 <noscript><section class="box"><h2>Play on paper</h2><p>One button stays down for a second. A loop checks it every 10 ms, starting at 0 ms and stopping just before release. How many points does it award?</p><details><summary>Reveal the score</summary>100. It checked the same press 100 times. A fair game counts only the change from up to down.</details></section></noscript>
@@ -133,7 +145,7 @@ code{color:var(--gold);overflow-wrap:anywhere}
 }</code></pre>
 <p>The replay scores 2. An empty list scores 0. A hundred 1s score just 1. Your game can now count taps without rewarding a long hold.</p></details></details>
 <details><summary>Play with a class or keyboard</summary><p>Hold Space or Enter on the button. Or choose “Try without timing” to compare one second on three counters. Ask the class what happens if the loop runs ten times faster. Test the fix with one long hold, then three taps.</p></details>
-<footer>By BlackRaven AI LLC · <a href="../">Circuit Quest</a><br>Best score stays on this page. Challenge links can include your closest score. Store links use a campaign label.</footer>
+<footer>By BlackRaven AI LLC · <a href="../">Circuit Quest</a><br>Best score stays on this page. Your image is made on this device. Challenge links and QR codes can include your closest score. Store links use a campaign label.</footer>
 </main>
 <script>
 'use strict';
@@ -181,7 +193,7 @@ function draw(){
 }
 function begin(key){
  if(owner!==null)return;
- wipe();owner=key;started=performance.now();
+ wipe();hidePicture();owner=key;started=performance.now();
  arena.classList.remove('hit');arena.classList.add('down');
  el('face').textContent=fixed?'HELD':'LET GO AT 100';
  if(fixed){
@@ -211,7 +223,7 @@ function finish(key){
  if(ms>9990){paint('---');live.textContent='Over 999 points. Try a shorter hold.';return;}
  const n=count(ms,10),diff=gap(n);
  if(best===null||diff<gap(best))best=n;
- el('best').textContent='Best · '+best;
+ el('card').hidden=false;el('best').textContent='Best · '+best;
  paint(n);arena.classList.toggle('hit',!diff);
  el('face').textContent='HOLD AGAIN';
  live.textContent=diff?n+' '+plural(n)+' · '+diff+' '+(n>100?'over. Release sooner.':'short. Hold longer.'):'100 points! Right on the mark.';
@@ -237,7 +249,7 @@ pad.onblur=abandon;
 window.addEventListener('blur',abandon);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)abandon()});
 function sample(){
- abandon();wipe();
+ abandon();wipe();hidePicture();
  if(fixed){total++;paint(total);live.textContent=total+' '+plural(total)+'. The one-second test added just one.';return;}
  arena.classList.remove('hit');paint(100);
  live.textContent='Example only · One second scored 100. See why below.';
@@ -247,7 +259,7 @@ function sample(){
 pad.onclick=e=>{if(e.detail===0&&owner===null)sample()};
 el('sample').onclick=sample;
 function setFix(on){
- abandon();wipe();fixed=on;total=0;
+ abandon();wipe();hidePicture();fixed=on;el('card').hidden=on||best===null;total=0;
  arena.classList.toggle('fixed',on);arena.classList.remove('hit');paint(0);
  el('mode').textContent=on?'Counter fixed':'Hydra vs. you';
  rules.textContent=on?'Try one long hold. Now try three taps. Each new press should add just one.':initial;
@@ -279,6 +291,60 @@ el('share').onclick=async()=>{
   el('report').textContent='Copy your challenge below.';
  }
 };
+// A scorecard is only available from an actual timed hold. A sample never counts.
+let pictureUrl='',pictureRun=0;
+function hidePicture(){
+  pictureRun++;
+  el('resultCard').hidden=true;
+  el('picture').removeAttribute('src');
+  el('savePicture').removeAttribute('href');
+  el('sendPicture').onclick=null;
+  el('card').disabled=false;
+  el('card').setAttribute('aria-expanded','false');
+  if(pictureUrl){URL.revokeObjectURL(pictureUrl);pictureUrl=''}
+}
+el('card').onclick=async()=>{
+  if(best===null||fixed||owner!==null)return;
+  if(!el('resultCard').hidden){hidePicture();return}
+  const score=best,run=++pictureRun;
+  el('card').disabled=true;
+  el('report').textContent='Making your scorecard…';
+  try{
+    const renderer=await import('./hold-card-v1.js');
+    if(run!==pictureRun)return;
+    const blob=await renderer.make(score,url);
+    if(run!==pictureRun)return;
+    const name='Circuit-Quest-Hold-'+score+'.png';
+    pictureUrl=URL.createObjectURL(blob);
+    const save=el('savePicture'),picture=el('picture'),send=el('sendPicture');
+    picture.alt='Hold for 100. My best score was '+score+'. Scan to play this challenge.';
+    picture.src=pictureUrl;save.href=pictureUrl;save.download=name;
+    send.hidden=true;
+    if(window.File&&navigator.canShare&&navigator.share){
+      const files=[new File([blob],name,{type:'image/png'})];
+      if(navigator.canShare({files})){
+        send.hidden=false;
+        send.onclick=async()=>{
+          try{await navigator.share({files})}
+          catch(e){if(e.name!=='AbortError'&&run===pictureRun)el('report').textContent='Save the image to share it instead.'}
+        };
+      }
+    }
+    el('resultCard').hidden=false;
+    el('card').setAttribute('aria-expanded','true');
+    el('report').textContent='Share your best score of '+score+' with a friend.';
+    el('resultCard').scrollIntoView({block:'nearest'});
+  }catch{
+    if(run===pictureRun)el('report').textContent='Couldn’t make the image. You can still share the challenge link.';
+  }finally{if(run===pictureRun)el('card').disabled=false}
+};
+// A fixed label distinguishes the QR route. Never put scores into store URLs.
+if(location.search==='?via=card'&&target!==null){
+  for(const a of document.querySelectorAll('#download a.store')){
+    a.href=a.href.replace('cq_hold100','cq_hold_card');
+  }
+}
+
 invite();arena.hidden=false;
 })();
 
