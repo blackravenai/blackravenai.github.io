@@ -2,6 +2,14 @@
   "use strict";
   const game=window.cardLab, el=id=>document.getElementById(id);
   const base=document.querySelector('link[rel=canonical]').href;
+  // Keep printed tags separate from ordinary puzzle shares. Never pass the greeting to a store.
+  if (new URLSearchParams(location.search).get('via') === 'tag') {
+    document.querySelectorAll('.stores a').forEach(link => {
+      link.href = link.href.replace('cq_light_note', 'cq_light_tags');
+      const image = link.querySelector('img');
+      if (image) image.src = 'tags-' + image.getAttribute('src');
+    });
+  }
   const note=el('note'), switches=[...el('pad').children], lamps=[...el('row').children];
   const start=el('headline').innerHTML, rule=el('rule').textContent;
   let level, greeting, board, moves, fileUrl="", serial="";
