@@ -38,6 +38,28 @@
 #quant .q-lamp strong{display:block}
 #quant .q-lamp:first-child{--lamp:var(--gold)}
 #quant .q-lamp:last-child{--lamp:var(--green)}
+
+#test{scroll-margin-top:12px}
+#test .kicker{margin:0}
+#test h2{margin:6px 0 10px}
+#test p{margin:10px 0}
+#test .spec{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#test .spec>div{padding:12px 2px;background:var(--bg);border-radius:12px;text-align:center;border:1px solid var(--line)}
+#test .spec b,#test .spec code{display:block}
+#test .spec code{font-size:clamp(.84rem,3.8vw,1.12rem)}
+#test .spec b{font-size:.82rem;letter-spacing:.04em;color:var(--soft)}
+#test .spec span{display:block;line-height:1.4;margin-bottom:7px}
+#test .spec span:before{content:"";display:block;margin:11px auto 4px;width:20px;height:20px;border-radius:50%;background:#2d2941;border:2px solid #726b89}
+#test .spec [data-on]:before{background:var(--lamp);border-color:var(--lamp);box-shadow:0 0 16px -1px var(--lamp)}
+#test .spec>div:first-child{--lamp:var(--gold)}
+#test .spec>div:last-child{--lamp:var(--green)}
+#test .probe button{font-size:1.14rem;min-height:48px}
+#test #verdict{line-height:1.4;min-height:2.8em;color:var(--green)}
+#test #solution{margin-top:15px;border-top:1px dashed var(--line);padding-top:10px}
+#test #solution h3{margin:3px 0;font-size:1.15rem}
+#test .outline{background:var(--bg);color:var(--paper);border-color:var(--line)}
+#test .fine{line-height:1.5}
+#test .fine a{text-decoration:underline}
 </style>
 </head>
 <body>
@@ -46,6 +68,7 @@
 <article>
 <p class="kicker">Engineering notes · <time datetime="2026-12-20">20 Dec 2026</time></p>
 <h1>Why 75% reads 767</h1>
+<p><a href="#test" id="jump-probe" hidden>Find the bug in one move ↓</a></p>
 <p>The green LED should go dark when the reading hits <strong>768</strong>. Turn the virtual knob three quarters of the way. The light stays on. Move one more step and watch the number jump.</p>
 
 <div class="lab" id="quant">
@@ -64,6 +87,69 @@
 </output>
 <p class="fine">Circuit Quest 1.2.0 · One Light at a Time · <code>MIRROR = 0</code></p>
 </div>
+<div id="test" class="lab" hidden>
+<p class="kicker">The missing test · 1 of 1,024</p>
+<h2>101 tests. Zero failures. One bug.</h2>
+<p>Every position on the slider makes these two versions agree. Each controls one LED. Both need at least 256 to light up. They differ by one character at the upper limit.</p>
+<div class="spec">
+<div><b>LEFT · A</b><span id="a-state">Ready</span><code>dial &lt; 768</code></div>
+<div><b>RIGHT · B</b><span id="b-state">Ready</span><code>dial &lt;= 768</code></div>
+</div>
+<p><strong>Which reading will split the lights?</strong></p>
+<div class="row probe" role="group" aria-label="Test a reading directly">
+<button type="button" aria-pressed="false" data-probe="767">767</button>
+<button type="button" aria-pressed="false" data-probe="768">768</button>
+<button type="button" aria-pressed="false" data-probe="769">769</button>
+</div>
+<p role="status" id="verdict" aria-live="polite">Pick one number to test both versions.</p>
+<div id="solution" hidden>
+<h3>Make the bug light up in 3D</h3>
+<p>This Circuit Quest project puts A and B on the same board. Can you make the left light come on without the right?</p>
+<div class="row"><a class="btn" href="https://apps.apple.com/app/apple-store/id6819515995?pt=128392373&amp;ct=cq_cutoff_lab&amp;mt=8">App Store ↗</a><a class="btn" href="https://play.google.com/store/apps/details?id=com.blackravenai.circuitquest&amp;referrer=utm_source%3Dcircuitquest%26utm_medium%3Dweb%26utm_campaign%3Dcq_cutoff_lab">Google Play ↗</a></div>
+<p class="fine">Free to start with optional purchases. Store links include a campaign label.</p>
+<div class="row"><button id="copy-test" type="button">Copy project</button><a class="btn outline" href="The-Missing-Test.ohm.json" download>Save file ↓</a></div>
+<textarea id="manual" rows="3" aria-label="Project text" readonly hidden></textarea>
+<p class="fine" role="status" id="copied"></p>
+<p class="fine">In Circuit Quest, open <strong>Bench</strong> (Workbench on wide screens) → <strong>Import</strong>. Paste or choose the file. Select <strong>Add to your builds → Open designer → Test → My code → Run simulation</strong>.</p>
+<p class="fine">Change the number in <code>int dial = 768;</code> to 767 or 769 and run again. The knob is bypassed for these tests.</p>
+<details><summary>Can the left LED ever win alone?</summary><p>No. Every value that lights A also lights B. Try swapping the two comparison signs to reverse the effect at 768.</p></details>
+</div>
+</div>
+<script type="application/json" id="test-build">{"format":"ohm.build","version":1,"catalogVersion":1,"build":{"name":"The Missing Test","summary":"Compare two LED rules with just one character changed. Test readings 767, 768 and 769. Edit the dial value in My code to run each case.","difficulty":"starter","icon":"bulb","accent":"flux","supplyVoltage":5,"simProgram":"none","placements":[{"ref":"UNO","partId":"arduino-uno","slot":{"surface":"free","col":0},"position":[0,0,0]},{"ref":"BB","partId":"breadboard-half","slot":{"surface":"free","col":0},"position":[0,0,0]},{"ref":"POT1","partId":"potentiometer-10k","slot":{"surface":"breadboard","col":5,"row":"e"},"position":[-10.5,0,0]},{"ref":"R1","partId":"resistor","slot":{"surface":"breadboard","col":11,"row":"e"},"position":[-4.5,0,0],"value":330},{"ref":"LEFT","partId":"led-yellow","slot":{"surface":"breadboard","col":14,"row":"e"},"position":[-1.5,0,0]},{"ref":"R2","partId":"resistor","slot":{"surface":"breadboard","col":20,"row":"e"},"position":[4.5,0,0],"value":330},{"ref":"RIGHT","partId":"led-green","slot":{"surface":"breadboard","col":23,"row":"e"},"position":[7.5,0,0]}],"connections":[{"from":{"p":2,"pin":"t1"},"to":{"p":0,"pin":"5V"},"kind":"wire","color":"#ff6677"},{"from":{"p":2,"pin":"t2"},"to":{"p":0,"pin":"GND"},"kind":"wire","color":"#2b3446"},{"from":{"p":2,"pin":"wiper"},"to":{"p":0,"pin":"A0"},"kind":"wire","color":"#5ac8fa"},{"from":{"p":0,"pin":"D2"},"to":{"p":3,"pin":"a"},"kind":"wire","color":"#5ac8fa"},{"from":{"p":3,"pin":"b"},"to":{"p":4,"pin":"anode"},"kind":"wire","color":"#ffc93c"},{"from":{"p":4,"pin":"cathode"},"to":{"p":0,"pin":"GND2"},"kind":"wire","color":"#2b3446"},{"from":{"p":0,"pin":"D3"},"to":{"p":5,"pin":"a"},"kind":"wire","color":"#5ac8fa"},{"from":{"p":5,"pin":"b"},"to":{"p":6,"pin":"anode"},"kind":"wire","color":"#ffc93c"},{"from":{"p":6,"pin":"cathode"},"to":{"p":0,"pin":"GND3"},"kind":"wire","color":"#2b3446"}],"code":"// The Missing Test | Circuit Quest\n// Compare D2 (left) and D3 (right). Try 767, 768 and 769.\n// To try the simulated knob use analogRead(A0) instead of 768.\nvoid setup() {\n  pinMode(2, OUTPUT);\n  pinMode(3, OUTPUT);\n}\nvoid loop() {\n  int dial = 768;\n  int leftOn = dial >= 256 && dial \u003c 768;\n  int rightOn = dial >= 256 && dial \u003c= 768;\n  digitalWrite(2, leftOn);\n  digitalWrite(3, rightOn);\n}","tags":["debugging","led","boundary"],"estMinutes":3}}</script>
+<script>
+(()=>{
+ const panel=document.getElementById('test');
+ const lookup=id=>document.getElementById(id);
+ const buttons=panel.querySelectorAll('[data-probe]');
+ function show(id,on){
+  const lamp=lookup(id);
+  lamp.textContent=on?'On':'Off';
+  lamp.toggleAttribute('data-on',on);
+ }
+ buttons.forEach(button=>button.addEventListener('click',()=>{
+  const n=Number(button.dataset.probe);
+  const a=n>=256&&n<768,b=n>=256&&n<=768;
+  show('a-state',a);show('b-state',b);
+  buttons.forEach(x=>x.setAttribute('aria-pressed',String(x===button)));
+  const mismatch=a!==b;
+  lookup('verdict').textContent=mismatch?'768 splits them. A is off. B stays on because its rule includes 768.':a?'767 lights both. Both rules allow a value below 768 here.':'769 leaves both dark. Both rules reject values above 768.';
+  if(mismatch)lookup('solution').hidden=false;
+ }));
+ lookup('copy-test').addEventListener('click',async()=>{
+  const value=lookup('test-build').textContent.trim();
+  const manual=lookup('manual');
+  try{
+   await navigator.clipboard.writeText(value);
+   manual.hidden=true;
+   lookup('copied').textContent='Project copied. Paste it into Import in Circuit Quest.';
+  }catch{
+   manual.value=value;manual.hidden=false;manual.focus();manual.select();
+   lookup('copied').textContent='Copy the selected text or use Save file.';
+  }
+ });
+ panel.hidden=false;lookup('jump-probe').hidden=false;
+})();
+</script>
 <h2>Count the gaps</h2>
 <p>The virtual input has <strong>1,024 readings</strong>, numbered 0 through 1,023. That makes <strong>1,023 gaps</strong> between the endpoints. The simulator scales the knob across those gaps and rounds to the nearest integer.</p>
 <p>At 75%, <code>0.75 × 1023 = 767.25</code> rounds to 767. At 76%, <code>0.76 × 1023 = 777.48</code> rounds to 777. The slider moves in whole percentage points, so it skips every reading from 768 through 776.</p>
@@ -105,7 +191,7 @@
 </script>
 </article>
 <section>
-<h2>Try the cutoff in the sketch</h2>
+<h2>Try the original knob circuit</h2>
 <p>Use the One Light at a Time project. Leave MIRROR at 0 and try the 768 test in a copy before you change the knob.</p>
 <p><a href="../../warm-ups/gray-code/#build">Copy the project and see the import steps →</a></p>
 <p class="fine">In Circuit Quest, choose Bench → Import. Paste the project, add it to your builds, then choose Open designer → Test → My code → Run simulation.</p>
