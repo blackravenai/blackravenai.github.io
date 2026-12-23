@@ -1,3 +1,10 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<opml version="2.0"><head><title>Circuit Quest electronics warm-ups</title></head>
-<body><outline text="Circuit Quest | Electronics warm-ups" title="Circuit Quest | Electronics warm-ups" type="rss" xmlUrl="https://www.blackravenai.com/apps/circuit-quest/challenges.xml" htmlUrl="https://www.blackravenai.com/apps/circuit-quest/warm-ups/"/></body></opml>
+<?xml version='1.0' encoding='utf-8'?>
+<opml version="2.0">
+  <head>
+    <title>Circuit Quest | Club activities and engineering notes</title>
+  </head>
+  <body>
+    <outline text="Circuit Quest | Electronics warm-ups" title="Circuit Quest | Electronics warm-ups" type="rss" xmlUrl="https://www.blackravenai.com/apps/circuit-quest/challenges.xml" htmlUrl="https://www.blackravenai.com/apps/circuit-quest/warm-ups/" />
+    <outline text="Circuit Quest Engineering Notes" title="Circuit Quest Engineering Notes" type="rss" xmlUrl="https://www.blackravenai.com/apps/circuit-quest/engineering/feed.xml" htmlUrl="https://www.blackravenai.com/apps/circuit-quest/engineering/" />
+  </body>
+</opml>

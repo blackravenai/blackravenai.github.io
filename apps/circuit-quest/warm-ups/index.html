@@ -18,6 +18,26 @@
 <meta property="og:image" content="https://www.blackravenai.com/assets/social/circuit-quest.png">
 <meta property="og:image:alt" content="Circuit Quest electronics workbench">
 <meta name="twitter:card" content="summary_large_image">
+<style>
+#club{scroll-margin-top:14px;border-color:#655887;background:linear-gradient(145deg,#252044,#181630)}
+#club h2{margin-top:0}
+#club .club-controls{margin:18px 0 8px;align-items:stretch}
+#club .club-controls label{font-size:.91rem;font-weight:620;flex:1 1 188px}
+#club select,#club input{width:100%;max-width:100%;min-height:48px;border:1px solid #8078a5;border-radius:9px;display:block;margin-top:5px;padding:9px;color:var(--ink);background:#110f23;box-sizing:border-box;font:inherit}
+#clubDate:invalid{border-color:#ffa7a5}
+#club ol{padding:0;list-style:none}
+#club li{border-top:1px solid var(--line);display:grid;grid-template-columns:105px minmax(0,1fr);gap:12px;padding:15px 0}
+#club time{color:var(--gold);font:700 .92rem/1.6 ui-monospace,monospace}
+#club li a{font-weight:700}
+#club li span{display:block;color:#ded8f6;margin-top:3px}
+#club h3{margin-top:14px}
+#clubStatus{color:var(--gold);margin:.7rem 0}
+#clubPlain{white-space:pre-wrap;overflow-wrap:anywhere;user-select:text;font:1rem/1.45 system-ui,sans-serif}
+#clubNext{margin-bottom:0}#clubNext a{padding:8px 0;display:inline-block}
+@media(max-width:460px){#club li{display:block}#club time{display:block;margin-bottom:4px}#club .club-controls{gap:10px}#clubActions>*{width:100%}}
+@media print{#clubNext,#clubNote,#clubStatus,#clubPlain{display:none}#club time,#club li span{color:inherit}}
+</style>
+<link rel="alternate" type="application/rss+xml" title="Circuit Quest Engineering Notes" href="https://www.blackravenai.com/apps/circuit-quest/engineering/feed.xml">
 </head>
 <body><header><a href="../"><img src="../resistor-challenge/circuit-quest-pixel-wordmark.png" width="583" height="163" alt="Circuit Quest"></a><a href="https://www.blackravenai.com/apps/circuit-quest/challenges.xml">RSS feed ↗</a></header>
 <main>
@@ -26,7 +46,7 @@
 <h1>Electronics warm-ups</h1>
 <p class="lead">Take a guess. Show your neighbor. Try the circuit together.</p>
 <p>One question to start each day. The first card changes daily when you open the deck.</p>
-<div class="row"><a class="button hot" href="quick-round.html">Open the deck</a><a href="light-the-lab.html">Play in teams →</a><a href="#host">For hosts ↓</a></div></div>
+<div class="row"><a class="button hot" href="quick-round.html">Open the deck</a><a href="light-the-lab.html">Play in teams →</a><a href="#club">Plan four meetings ↓</a><a href="#host">For hosts ↓</a></div></div>
 <iframe title="Try today’s circuit question" id="daily" loading="eager" src="quick-round.html" style="width:100%" height="398" referrerpolicy="no-referrer"></iframe>
 </section>
 <h2 id="archive">Pick a puzzle</h2>
@@ -122,6 +142,42 @@
 <h3><a href="https://www.blackravenai.com/apps/circuit-quest/blink-test/">Both LEDs blink 24 times a minute. Which stays lit longer?</a></h3>
 <p>One LED is on for 2 s and off for half a second. Another reverses those times. Which blinks more often?</p><div class="row"><a href="quick-round.html#13">Vote first</a><a href="https://www.blackravenai.com/apps/circuit-quest/blink-test/">Test the two signals →</a></div></li>
 </ol>
+<section class="card" id="club" aria-labelledby="clubTitle">
+<span class="tag">For clubs · Four weekly openers</span>
+<h2 id="clubTitle">Who can spot the trick?</h2>
+<p>Give everyone one guess before anyone explains. Each week, let a different player choose someone to defend the other answer.</p>
+<div class="row club-controls" hidden id="clubChoose">
+<label>Choose a series<select id="clubTrack"><option value="robots">Robot detectives</option><option value="buttons">Buttons and bugs</option></select></label>
+<label>First meeting<input type="date" id="clubDate" min="2000-01-01" max="2099-12-01" required></label>
+</div>
+<div id="clubRounds">
+<div data-series="robots"><h3>Robot detectives</h3><ol>
+<li><time>Week 1</time><div><a href="https://www.blackravenai.com/apps/circuit-quest/warm-ups/one-wheel/pencil.html">Five moves, one pencil</a><span>Lay a pencil across the desk. To turn left, which end should move? Ask a partner to be the driver.</span></div></li>
+<li><time>Week 2</time><div><a href="https://www.blackravenai.com/apps/circuit-quest/warm-ups/one-wheel/race.html">The pencil race</a><span>Fix the tip and turn the pencil. If the eraser travels 12 cm, how far does the halfway dot travel?</span></div></li>
+<li><time>Week 3</time><div><a href="https://www.blackravenai.com/apps/circuit-quest/led-resistor-calculator/two-bots/third-star/">Who gets the third star?</a><span>Pip speeds up blue. Pop slows down red. Call the closer match before the stars appear.</span></div></li>
+<li><time>Week 4</time><div><a href="https://www.blackravenai.com/apps/circuit-quest/stop-on-gold/pass-the-blink/one-bad-beep.html">One Bad Beep</a><span>A robot changed one of three notes. Hold up one, two or three fingers. Check by ear or by sight.</span></div></li>
+</ol></div>
+<div data-series="buttons"><h3>Buttons and bugs</h3><ol>
+<li><time>Week 1</time><div><a href="https://www.blackravenai.com/apps/circuit-quest/haunted-button/#opposites">Opposite Lights</a><span>Release the button. Is the light red or green? Send the other version to a partner and compare the code.</span></div></li>
+<li><time>Week 2</time><div><a href="https://www.blackravenai.com/apps/circuit-quest/warm-ups/hold-for-100.html">Hold for 100</a><span>The score vanishes at 50. Try to let go at 100. How does one press score so many points?</span></div></li>
+<li><time>Week 3</time><div><a href="https://www.blackravenai.com/apps/circuit-quest/warm-ups/cookie-gate.html">Cookie Gate</a><span>A baker taps STAFF before a visitor arrives. Does the gate remember? Compare three cases with a friend.</span></div></li>
+<li><time>Week 4</time><div><a href="https://www.blackravenai.com/apps/circuit-quest/engineering/one-tap/">Two visitors, one tap</a><span>If two friends walk through together, can one tap admit both? Put a short gap in the signal and check the servo.</span></div></li>
+</ol></div>
+</div>
+<div class="row" id="clubActions" hidden>
+<a id="clubICS" class="button hot" download>Save 4 dates · ICS ↓</a>
+<button type="button" id="clubCopy">Copy the plan</button>
+</div>
+<p id="clubStatus" role="status" class="muted"></p>
+<pre id="clubPlain" tabindex="0" hidden aria-label="Select and copy this four-week plan"></pre>
+<p class="muted" id="clubNote" hidden>Preview the dates above. Import the calendar file once to add four all-day entries marked free. No invitations or alerts are included. This page prepares the file on your device.</p>
+<details id="clubNext"><summary>Try a circuit after the vote</summary>
+<p>To turn a puzzle into a build, open the activity on your phone and follow its project steps. For the robot series, start with One Bad Beep. For buttons, try Opposite Lights.</p>
+<div class="row"><a id="clubIOS" href="https://apps.apple.com/app/apple-store/id6819515995?pt=128392373&amp;ct=cq_club_four&amp;mt=8" target="_blank" rel="noopener noreferrer">Get Circuit Quest on the App Store ↗</a>
+<a id="clubPlay" href="https://play.google.com/store/apps/details?id=com.blackravenai.circuitquest&amp;referrer=utm_source%3Dcircuitquest%26utm_medium%3Dweb%26utm_campaign%3Dcq_club_four" target="_blank" rel="noopener noreferrer">Google Play ↗</a></div>
+<p class="muted">All eight activities work in a browser. The separate app is free to download and offers optional purchases.</p>
+</details>
+</section>
 <section class="card halo" id="host">
 <h2>Which motor is lying?</h2>
 <p><a href="beat-the-replay.html">Beat the Replay →</a> Lock in four predictions before each clip. Play solo or take a room vote. <a href="https://github.com/blackravenai/circuit-quest-breadboard-lab/releases/tag/v1.12.0">Get the offline game and quiz spreadsheet</a>.</p>
@@ -152,7 +208,7 @@
 <p>Copy the <a href="../challenges.xml" type="application/rss+xml">RSS feed</a> into a reader. In a <a href="https://wordpress.org/documentation/article/rss-block/">WordPress RSS block</a> or <a href="https://docs.moodle.org/en/Remote_RSS_feeds_block">Moodle RSS feeds block</a>, choose titles only to keep the answers hidden.</p>
 <textarea id="rss" readonly rows="2" aria-label="RSS feed address">https://www.blackravenai.com/apps/circuit-quest/challenges.xml</textarea>
 <p>Want to debug the code? <a href="../engineering/">Read the engineering notes</a> or follow <a href="../engineering/feed.xml">the engineering feed</a>.</p>
-<p><a href="circuit-quest.opml" download>Download the feed list (OPML)</a></p></details>
+<p><a href="circuit-quest.opml" download>Get both feeds in one OPML file ↓</a> Import it into your reader for Electronics Warm-ups and Engineering Notes. For just one series, use its individual RSS link above.</p></details>
 <p id="copy-status" role="status" class="muted"></p>
 </section></main>
 <script>
@@ -177,4 +233,89 @@ for(const box of document.querySelectorAll('textarea')){
  };
  box.after(btn);
 }
+</script>
+<script>
+(() => {
+  'use strict';
+  const byId=id=>document.getElementById(id);
+  const day=86400000, track=byId('clubTrack'), date=byId('clubDate');
+  const plans=[...byId('clubRounds').querySelectorAll('[data-series]')];
+  const download=byId('clubICS'), status=byId('clubStatus'), plain=byId('clubPlain');
+  const pad=n=>String(n).padStart(2,'0');
+  const local=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+  const stamp=ms=>new Date(ms).toISOString().slice(0,10).replaceAll('-','');
+  const utcDate=iso=>Date.parse(iso+'T00:00:00Z');
+  const showDate=new Intl.DateTimeFormat('en-US',{timeZone:'UTC',month:'short',day:'numeric',weekday:'short'});
+  const isoDate=ms=>new Date(ms).toISOString().slice(0,10);
+  const textValue=text=>text.replace(/\\/g,'\\\\').replace(/\r?\n/g,'\\n').replace(/[,;]/g,ch=>'\\'+ch);
+  const utf8=new TextEncoder();
+  function fold(line){
+    let result='',count=0;
+    for(const ch of line){
+      const n=utf8.encode(ch).length;
+      if(count+n>75){result+='\r\n ';count=1}
+      result+=ch;count+=n;
+    }
+    return result;
+  }
+  let link='',plan='',revision=0;
+  function update(){
+    revision++;
+    plain.hidden=true;plain.textContent='';status.textContent='';
+    if(link){URL.revokeObjectURL(link);link=''}
+    download.removeAttribute('href');download.hidden=true;
+    const group=plans.find(p=>p.dataset.series===track.value);
+    for(const section of plans)section.hidden=section!==group;
+    const items=[...group.querySelectorAll('li')];
+    const start=utcDate(date.value);
+    if(!date.validity.valid||!Number.isFinite(start)||isoDate(start)!==date.value||date.value<date.min||date.value>date.max){
+      byId('clubCopy').disabled=true;plan='';
+      items.forEach((li,i)=>{const el=li.querySelector('time');el.removeAttribute('datetime');el.textContent='Week '+(i+1)});
+      status.textContent='Choose the first meeting date to get all four dates.';return;
+    }
+    byId('clubCopy').disabled=false;
+    const calendar=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//BlackRaven AI LLC//Circuit Quest Club//EN','CALSCALE:GREGORIAN'];
+    const title=group.querySelector('h3').textContent;
+    const message=['Circuit Quest · '+title,'Pick an answer before you compare notes.'];
+    const created=new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d{3}Z$/,'Z');
+    items.forEach((li,i)=>{
+      const ms=start+7*day*i, a=li.querySelector('a'), text=li.querySelector('span').textContent, label=a.textContent;
+      const when=li.querySelector('time');when.dateTime=isoDate(ms);when.textContent=showDate.format(ms);
+      const url=a.href;
+      calendar.push('BEGIN:VEVENT','UID:cq-club-'+track.value+'-'+stamp(start)+'-'+(i+1)+'@blackravenai.com','DTSTAMP:'+created,
+        'DTSTART;VALUE=DATE:'+stamp(ms),'DTEND;VALUE=DATE:'+stamp(ms+day),'TRANSP:TRANSPARENT',
+        'SUMMARY:'+textValue('Circuit Quest · '+label),
+        'DESCRIPTION:'+textValue(text+'\n\n'+url+'\n\n'+title+' · Week '+(i+1)+' of 4. No app required.'),
+        'URL:'+url,'END:VEVENT');
+      message.push('',when.textContent+', '+isoDate(ms).slice(0,4)+' · '+label,text,url);
+    });
+    plan=message.join('\n');
+    calendar.push('END:VCALENDAR');
+    if(typeof URL.createObjectURL==='function'){
+      link=URL.createObjectURL(new Blob([calendar.map(fold).join('\r\n')+'\r\n'],{type:'text/calendar;charset=utf-8'}));
+      download.href=link;download.download='Circuit-Quest-'+track.value+'-'+date.value+'.ics';download.hidden=false;
+    }
+  }
+  byId('clubCopy').onclick=async()=>{
+    const token=revision;if(!plan)return;
+    try{
+      await navigator.clipboard.writeText(plan);
+      if(token!==revision)return;
+      plain.hidden=true;status.textContent='Four dates, questions and activity links copied.';
+    }catch{
+      if(token!==revision)return;
+      plain.textContent=plan;plain.hidden=false;plain.focus();
+      const selection=window.getSelection();
+      if(selection){const range=document.createRange();range.selectNodeContents(plain);selection.removeAllRanges();selection.addRange(range)}
+      status.textContent='Select and copy the plan below.';
+    }
+  };
+  const today=new Date();today.setDate(today.getDate()+(8-today.getDay())%7);
+  if(!date.value)date.value=local(today);
+  track.addEventListener('change',update);date.addEventListener('input',update);
+  date.addEventListener('change',update);
+  window.addEventListener('pageshow',e=>{if(e.persisted)update()});
+  update();
+  for(const id of ['clubChoose','clubActions','clubNote'])byId(id).hidden=false;
+})();
 </script><footer>Made by BlackRaven AI LLC, creators of Circuit Quest. The web activities are free. The separate app has optional purchases. <a href="/legal/circuit-quest/support.html">Feedback</a></footer></body></html>
