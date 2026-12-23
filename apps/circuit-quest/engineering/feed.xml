@@ -5,8 +5,17 @@
     <link>https://www.blackravenai.com/apps/circuit-quest/engineering/</link>
     <description>Interactive debugging lessons for embedded programmers. Reproduce a strange reading in your browser and test the fix, with no hardware required.</description>
     <language>en-us</language>
-    <lastBuildDate>Wed, 23 Dec 2026 05:13:52 GMT</lastBuildDate>
+    <lastBuildDate>Wed, 23 Dec 2026 21:35:43 GMT</lastBuildDate>
     <atom:link rel="self" href="https://www.blackravenai.com/apps/circuit-quest/engineering/feed.xml" type="application/rss+xml" />
+    <item>
+      <title>Why does the fourth LED flash land late?</title>
+      <link>https://www.blackravenai.com/apps/circuit-quest/engineering/late-light/</link>
+      <description>Play the 11-second Alien Beatbox clip. A loop waits 600, 600 and 800 ms between flashes, yet the last one falls behind. Trim each wait and try your answer on a virtual breadboard.</description>
+      <category>Embedded systems</category>
+      <pubDate>Wed, 23 Dec 2026 21:35:43 GMT</pubDate>
+      <guid isPermaLink="true">https://www.blackravenai.com/apps/circuit-quest/engineering/late-light/</guid>
+      <enclosure url="https://www.blackravenai.com/apps/circuit-quest/engineering/late-light/beat.mp4" type="video/mp4" length="3478827" />
+    </item>
     <item>
       <title>Two visitors. One STAFF tap. Who gets a cookie?</title>
       <link>https://www.blackravenai.com/apps/circuit-quest/engineering/one-tap/</link>

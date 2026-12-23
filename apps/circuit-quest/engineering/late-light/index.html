@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#100e20">
+<title>Why does the fourth LED flash land late? | Circuit Quest</title>
+<meta name="description" content="Watch four beats in Circuit Quest. Fix an Arduino delay() bug and see how a 150 ms flash changes the rhythm.">
+<link rel="canonical" href="https://www.blackravenai.com/apps/circuit-quest/engineering/late-light/">
+<link rel="icon" href="../../assets/icon.png">
+<link rel="alternate" href="../feed.xml" type="application/rss+xml" title="Circuit Quest Engineering Notes">
+<link rel="stylesheet" href="../notes.css">
+<meta property="og:title" content="Why does the fourth LED flash land late?">
+<meta property="og:description" content="Watch four beats in Circuit Quest. Fix an Arduino delay() bug and see how a 150 ms flash changes the rhythm.">
+<meta property="og:image" content="https://www.blackravenai.com/apps/circuit-quest/engineering/late-light/cover.jpg">
+<meta property="og:image:alt" content="The third pad lights up under the Alien Beatbox breadboard.">
+<meta property="og:type" content="video.other">
+<meta property="og:url" content="https://www.blackravenai.com/apps/circuit-quest/engineering/late-light/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="apple-itunes-app" content="app-id=6819515995, affiliate-data=pt=128392373&amp;ct=cq_late_light">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoObject","name":"Alien Beatbox Duel — Copy the four taps","description":"A Circuit Quest breadboard clip with four ascending tones, a turn for the viewer and a slower final gap on the replay.","thumbnailUrl":["https://www.blackravenai.com/apps/circuit-quest/engineering/late-light/cover.jpg"],"uploadDate":"2026-12-23T17:00:21+00:00","duration":"PT11.4S","contentUrl":"https://www.blackravenai.com/apps/circuit-quest/engineering/late-light/beat.mp4","inLanguage":"en","publisher":{"@type":"Organization","name":"BlackRaven AI LLC"},"isAccessibleForFree":true,"mainEntityOfPage":"https://www.blackravenai.com/apps/circuit-quest/engineering/late-light/"}</script>
+<style>
+body{max-width:860px}
+header{padding:17px 0}
+.hero{display:grid;grid-template-columns:minmax(215px,36%) 1fr;align-items:center;gap:clamp(18px,4vw,38px);margin:24px 0}
+video{display:block;width:100%;height:auto;aspect-ratio:9/16;background:#170d2c;border:1px solid var(--line);border-radius:18px}
+.hero .kicker,.lab h2,.hero h2{margin-top:0}
+h1{font-size:clamp(2rem,5vw,3.07rem)}
+h2{font-size:clamp(1.27rem,4vw,1.65rem)}
+pre{padding:14px 16px;margin:1em 0;font-size:.93rem}
+code{font-family:ui-monospace,monospace}
+label,output,.mono{font-variant-numeric:tabular-nums}
+#trim{accent-color:var(--green);width:100%;height:36px;cursor:pointer}
+.track{height:22px;border-radius:4px;background:repeating-linear-gradient(90deg,#362856 0 1px,transparent 1px 5%),var(--bg);position:relative}
+.track i{position:absolute;width:5.55556%;height:100%;border-radius:4px;background:var(--green)}
+#actual i{background:var(--gold)}
+.timing{display:flex;justify-content:space-between;gap:.75em;margin:12px 0 4px;color:var(--green);font-weight:650}
+.timing.second{color:var(--gold)}
+#verdict{min-height:1.5em;line-height:1.34;font-weight:bold;font-size:1.3rem;color:var(--gold)}
+#verdict.good{color:var(--green)}
+#hint{margin-bottom:0}
+details{padding:1rem 0;border-bottom:1px solid var(--line)}
+summary{color:var(--green);font-weight:650;cursor:pointer}
+summary:hover{color:var(--gold)}
+.stores .btn{gap:10px;background:var(--card);border:1px solid var(--line);color:var(--green)}
+.stores img{display:block;width:150px;height:auto;border-radius:6px}
+#file,#ino{display:inline-flex;min-height:44px;align-items:center;padding-right:1em}
+#manual{display:block}
+#how{scroll-margin-top:12px}
+@media(max-width:780px){.stores img{display:none}}
+@media(max-width:635px){
+ .hero{display:flex;flex-direction:column;gap:5px;align-items:stretch;margin:15px 0}
+ .intro{display:contents}
+ .headline{order:-1}
+ video{max-width:min(79vw,31vh);margin:.4rem auto}
+ .kicker{font-size:.72rem}
+ h1{font-size:clamp(1.8rem,7.6vw,2.4rem)}
+ .row>button{font-size:.9rem;padding:10px 4px}
+ .timing{font-size:.89rem}
+ .bar{gap:6px}
+}
+</style>
+<script defer src="../../tap-light/tap-engine.js"></script>
+<script defer src="timing.js"></script>
+</head>
+<body>
+<header><a href="../../"><img src="../../resistor-challenge/circuit-quest-pixel-wordmark.png" width="583" height="163" alt="Circuit Quest"></a><a href="../">Engineering notes</a></header>
+<main>
+<div class="hero">
+<video controls playsinline preload="metadata" width="1080" height="1920" poster="cover.jpg" aria-label="Alien Beatbox Duel. Copy four taps in 11 seconds.">
+<source src="beat.mp4" type="video/mp4">
+<track kind="captions" label="English" srclang="en" src="beat.en.vtt">
+<a href="beat.mp4">Open the clip</a>
+</video>
+<div class="intro">
+<div class="headline"><p class="kicker">Arduino timing · 11-second challenge</p>
+<h1>Why is the last flash <em>late?</em></h1></div>
+<p>Play the clip. The notes start <strong>600, 600 and 800 ms</strong> apart. The fourth one lands exactly two seconds after the first.</p>
+<p>Now copy that rhythm with an LED. Here’s what the loop does for each gap.</p>
+<pre><code>digitalWrite(LED, HIGH);
+delay(150);
+digitalWrite(LED, LOW);
+delay(gapMs);</code></pre>
+<div id="vote" hidden>
+<strong>How late does flash four start?</strong>
+<div class="row" role="group" aria-label="Predict the delay">
+<button data-answer="0">On time</button><button data-answer="150">150 ms</button><button data-answer="450">450 ms</button>
+</div>
+</div>
+<noscript><p>Flash four starts 450 ms late. Each of the three waits is preceded by 150 ms of light. Subtract 150 ms from each wait to match the clip.</p></noscript>
+</div>
+</div>
+<div class="lab" id="bench" hidden>
+<h2 id="answer" tabindex="-1"></h2>
+<p id="why"></p>
+<div class="timing">Target <span>2,000 ms</span></div><div class="track" id="target" aria-hidden="true"></div>
+<div class="timing second">Your light <span id="total"></span></div><div class="track" id="actual" aria-hidden="true"></div>
+<p id="verdict" role="status"></p>
+<div class="bar"><label for="trim">Trim each dark wait</label><output id="amount" for="trim"></output></div>
+<input id="trim" type="range" min="0" max="250" value="0" step="50">
+<p id="hint"></p>
+<details><summary>See the start times and the code</summary>
+<p>Target starts at 0, 600, 1,200 and 2,000 ms.</p>
+<p id="starts"></p>
+<pre><code id="sketch"></code></pre>
+<p>Each block is 150 ms of light. This model counts only the programmed delays. A real board also spends a little time running the instructions.</p>
+</details>
+<div class="bar"><button class="reset" id="reset">Reset waits</button><a href="#how">Try this setting in the app ↓</a></div>
+</div>
+<section id="how">
+<h2>Run it in Circuit Quest</h2>
+<p>Try the red LED on a virtual breadboard. Start with the late flash, then see if you can fix it.</p>
+<div class="row stores">
+<a id="apple" class="btn" target="_blank" rel="noopener noreferrer" href="https://apps.apple.com/app/apple-store/id6819515995?pt=128392373&amp;ct=cq_late_light&amp;mt=8"><img width="450" height="450" src="apple.png" loading="lazy" alt="">App Store ↗</a>
+<a id="android" class="btn" target="_blank" rel="noopener noreferrer" href="https://play.google.com/store/apps/details?id=com.blackravenai.circuitquest&amp;referrer=utm_source%3Dcircuitquest%26utm_medium%3Dweb%26utm_campaign%3Dcq_late_light"><img width="450" height="450" src="android.png" loading="lazy" alt="">Google Play ↗</a>
+</div>
+<div id="import" hidden>
+<p>After installing, return here. Your file uses the current trim of <b id="setting"></b>.</p>
+<button id="copy">Copy project</button> <a id="file" download="Late-Light.ohm.json">Save project ↓</a>
+<p id="message" class="fine" role="status"></p>
+<textarea hidden id="manual" rows="4" readonly aria-label="Project to copy"></textarea>
+<ol>
+<li>Open <strong>Bench → Import</strong>. On a large screen, look for <strong>Workbench</strong>.</li>
+<li>Paste or select your file. Choose <strong>Add to your builds → Open designer</strong>.</li>
+<li>Choose <strong>Test → My code → Run simulation</strong>. Change <code>TRIM_MS</code> and run it again.</li>
+</ol>
+<a id="ino" download="LateLight.ino">Save the Arduino sketch ↓</a>
+</div>
+<p class="fine">Free download with optional Plus. The silent LED project is separate from <strong>Alien Beatbox Duel</strong>. For the clip’s mission, open Hub → Missions → Echo Dunes → Alien Beatbox Duel → Try free preview.</p>
+</section>
+<details><summary>Read the clip transcript</summary>
+<p>Four rising tones light pads 1 through 4 over a virtual breadboard. The first two gaps match. The third stretches a little longer.</p>
+<p>“Your turn. Tap it on your desk.” The pads go dark. “Hear the gap? Wait a little longer for tap 4.” The four tones replay. “Five rounds. Think you can keep up?”</p>
+<p class="fine">Circuit Quest gameplay with added sound, character and timing graphics. <a href="https://www.youtube.com/shorts/0JzJm--Ue9c">Watch the original Short ↗</a></p></details>
+<footer><a href="../../warm-ups/tap-duel/?via=clips">Try the rhythm with your fingers →</a><a href="../feed.xml">More lessons via RSS</a></footer>
+</main>
+</body>
+</html>

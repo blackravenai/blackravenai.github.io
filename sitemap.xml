@@ -502,12 +502,24 @@
   </url>
   <url>
     <loc>https://www.blackravenai.com/apps/circuit-quest/warm-ups/tap-duel/</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <image:image>
       <image:loc>https://www.blackravenai.com/apps/circuit-quest/warm-ups/tap-duel/challenge.png</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://www.blackravenai.com/apps/circuit-quest/warm-ups/beat-repair/</loc>
+  </url>
+  <url>
+    <loc>https://www.blackravenai.com/apps/circuit-quest/engineering/late-light/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <video:video>
+      <video:thumbnail_loc>https://www.blackravenai.com/apps/circuit-quest/engineering/late-light/cover.jpg</video:thumbnail_loc>
+      <video:title>Alien Beatbox Duel — Copy the four taps</video:title>
+      <video:description>Four rising tones over a Circuit Quest breadboard. Copy the rhythm, then catch a timing bug that puts the fourth LED flash behind the beat.</video:description>
+      <video:content_loc>https://www.blackravenai.com/apps/circuit-quest/engineering/late-light/beat.mp4</video:content_loc>
+      <video:duration>11</video:duration>
+      <video:publication_date>2026-12-23T17:00:21+00:00</video:publication_date>
+    </video:video>
   </url>
 </urlset>
