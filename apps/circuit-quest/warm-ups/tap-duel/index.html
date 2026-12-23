@@ -10,6 +10,7 @@
 <link rel="canonical" href="https://www.blackravenai.com/apps/circuit-quest/warm-ups/tap-duel/">
 <link rel="icon" href="../../assets/icon.png">
 <link rel="stylesheet" href="duel.css?v=echo1">
+<link rel="stylesheet" href="../../assets/carry.css">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Who rushes tap four?">
 <meta property="og:description" content="Think you’ve got better timing? Play the same four notes on one phone. Closest rhythm wins.">
@@ -17,7 +18,8 @@
 <meta property="og:image" content="https://www.blackravenai.com/apps/circuit-quest/warm-ups/tap-duel/cover.png">
 <meta property="og:image:alt" content="An alien wearing headphones asks who rushes tap four. One phone. Two players.">
 <meta name="twitter:card" content="summary_large_image">
-<script defer src="duel.js?v=25a5bf0f65"></script>
+<script defer src="../../assets/carry.js"></script>
+<script defer src="duel.js?v=race1"></script>
 </head>
 <body>
 <main>
@@ -54,6 +56,12 @@
 <div id="echo" hidden>
 <div id="lines" aria-hidden="true"></div>
 <button id="compare" type="button">▶ Hear the original, then your taps</button>
+<p><strong><a id="raceLink">Race my taps in Circuit Quest →</a></strong></p>
+<p class="small">Green plays the original. Red plays your taps. Import two virtual LEDs and watch the finish in slow motion.</p>
+<div class="cq-carry" id="cq-carry" hidden>
+<a class="cq-code" aria-label="Open your race on a phone" target="_blank" rel="noopener noreferrer"></a>
+<div><strong>Take your race to your phone</strong><span>Scan to open your build.</span><b></b></div>
+</div>
 <details id="pianoRoll"><summary>Take your taps into a music editor</summary>
 <p id="arrival"></p>
 <button id="saveMidi" type="button">Save both takes · MIDI ↓</button>

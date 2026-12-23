@@ -195,6 +195,11 @@
     set('compare','▶ Hear the original, then your taps');
     if(replay)set('theirGaps','Their gaps · '+replay.join(' / ')+' ms');
     $('lines').replaceChildren();$('echo').hidden=true;
+    $('raceLink').removeAttribute('href');
+    const carry=$('cq-carry');
+    carry.hidden=true;carry.querySelector('a').removeAttribute('href');
+    carry.querySelector('a').replaceChildren();carry.querySelector('b').textContent='';
+    carry.parentElement.classList.remove('cq-handoff');
     state='ready';player=n;
     set('player',shortRound?'Your turn':'Player '+n);
     set('pad','▶ Play beat');
@@ -285,6 +290,9 @@
     if(shortRound){
       const actual=scores[0].actual;
       chart(actual);$('echo').hidden=false;
+      const race='race='+actual.join('-');
+      $('raceLink').href='../../phone/#'+race;
+      if(typeof window.cqCarry==='function')window.cqCarry(race,actual.join(' · ')+' ms');
       const drift=timeline(actual)[3]-offsets[3];
       const where=drift===0?'landed on time':Math.abs(drift)+' ms '+(drift<0?'early':'late');
       set('arrival',drift===0?'Tap four landed on time relative to tap one.':'From tap one, your fourth note landed '+where+'.');

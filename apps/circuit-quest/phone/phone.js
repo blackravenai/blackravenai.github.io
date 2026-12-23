@@ -3,8 +3,56 @@
   const el=id=>document.getElementById(id);
   const text=(id,value)=>{el(id).textContent=value};
   let rev=0;
+  function beatRace(gaps){
+    // Reuse the two independent resistor/LED branches of the sprint board.
+    const file=JSON.parse(el('sprint').textContent), b=file.build;
+    const button=b.placements.findIndex(x=>x.ref==='BTN1');
+    if(button<0)throw Error('Missing sprint board');
+    b.placements.splice(button,1);
+    b.connections=b.connections.filter(c=>c.from.p!==button&&c.to.p!==button);
+    for(const wire of b.connections){
+      for(const end of [wire.from,wire.to])if(end.p>button)end.p--;
+    }
+    // Merge both timelines. Simultaneous edges share a delay.
+    const edges=[];
+    function flash(pin,time){
+      edges.push([time,pin,'HIGH'],[time+80,pin,'LOW']);
+    }
+    for(const t of [0,600,1200,2000])flash('GREEN',t);
+    let finish=0;
+    flash('RED',finish);
+    for(const gap of gaps){finish+=gap;flash('RED',finish)}
+    const sketch=[
+      '// Beat Race. Green is the original. Red is your take.',
+      '// Your gaps in ms: '+gaps.join(', '),
+      'const int GREEN = 9;', 'const int RED = 10;', 'const int SLOW = 4;',
+      'void setup() {','  pinMode(GREEN, OUTPUT);','  pinMode(RED, OUTPUT);','}',
+      'void loop() {','  while (true) {','    delay(500);'
+    ];
+    let at=0;
+    for(const [t,pin,level] of edges.sort((a,b)=>a[0]-b[0])){
+      if(t>at)sketch.push('    delay('+(t-at)+' * SLOW);');
+      sketch.push('    digitalWrite('+pin+', '+level+');');
+      at=t;
+    }
+    sketch.push('    delay(1500);','  }','}');
+    const delta=finish-2000;
+    const result=delta===0?'Both finish together. Did they split up in the middle?':
+      'At the original speed, your last tap landed '+Math.abs(delta)+' ms '+(delta<0?'early.':'late.');
+    const goal='Green LED1 plays the original. Red LED2 plays your taps. Both start together at quarter speed. '+result;
+    Object.assign(b,{name:'Beat Race',icon:'bulb',accent:'flux',summary:goal,
+      tags:['led','rhythm'],estMinutes:3,code:sketch.join('\n')});
+    return {project:file,title:b.name,name:'Beat-Race-'+gaps.join('-'),goal,
+      label:'Your three gaps · milliseconds',cells:gaps,campaign:'cq_beat_race',
+      task:'Close flashes can look simultaneous. Change SLOW from 4 to 6 and run again. On beat two, which light comes on first?',
+      back:'../warm-ups/tap-duel/#echo='+gaps.join('-'),backText:'Play against your own take →'};
+  }
   function details(hash) {
     let m;
+    if((m=/^#race=([1-9]\d{2,3})-([1-9]\d{2,3})-([1-9]\d{2,3})$/.exec(hash))){
+      const gaps=m.slice(1).map(Number);
+      return gaps.every(n=>n>=125&&n<=1800)?beatRace(gaps):null;
+    }
     if((m=/^#tune=([1-6]{6})$/.exec(hash))){
       const sequence=m[1];
       return {
@@ -69,6 +117,7 @@
     try{d=details(location.hash)}
     catch{text('error','The project could not load. Check your connection and reload this tab.');return}
     if(!d)return;
+    if(d.campaign)for(const {node,base} of stores)node.href=base.replace('cq_build_phone',d.campaign);
     const raw=JSON.stringify(d.project,null,2);
     text('subhead',d.label);text('title',d.title);text('goal',d.goal);text('try',d.task);
     for(const num of d.cells){
