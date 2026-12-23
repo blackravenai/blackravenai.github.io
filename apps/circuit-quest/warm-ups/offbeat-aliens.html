@@ -162,7 +162,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 </div>
 <div id="feedback" hidden>
 <div role="status"><b id="result"></b><p id="lesson"></p></div>
-<button id="next" class="main">Next round →</button></div>
+<button id="next" class="main">Next round →</button>
+<p id="encore" hidden>Now you’re the alien. <a href="https://www.blackravenai.com/apps/circuit-quest/warm-ups/tap-duel/">Tap four notes and pass the phone →</a></p></div>
 </section>
 <div class="twin"><button id="share">Send these rounds</button><button id="copy">Copy game link</button></div>
 <input readonly hidden id="manual" aria-label="Game link to copy">
@@ -263,7 +264,7 @@ function charts(on){
 }
 function start(){
  stop();$('play').dataset.busy='0';answered=ready=false;
- picks.forEach(b=>{b.disabled=true;b.className='pick'});$('feedback').hidden=true;charts(false);stop();
+ picks.forEach(b=>{b.disabled=true;b.className='pick'});$('feedback').hidden=true;$('encore').hidden=true;charts(false);stop();
  $('round').textContent='ROUND '+(round+1)+' / 3';$('score').textContent=score+' correct';
  $('copyMsg').textContent='Same three rounds for a friend. No microphone or account.';$('manual').hidden=true;
 }
@@ -274,7 +275,7 @@ picks.forEach((b,i)=>b.onclick=()=>{
  b.classList.add('chosen');picks[k].classList.add('win');allow();
  $('result').textContent=(yes?'Caught! ':names[i]+' held the beat. ')+names[k]+' came in '+early[round]+' ms early.';
  $('lesson').textContent='The last gap was '+g[k][2]+' ms. The other two waited '+beats[round][2]+' ms.'+(round===2?' You got '+score+' of 3.':'');
- $('score').textContent=score+' correct';$('feedback').hidden=false;
+ $('score').textContent=score+' correct';$('feedback').hidden=false;$('encore').hidden=round!==2;
  $('next').textContent=round===2?'Play a new set ↻':'Next round →';charts(true);
  $('next').focus({preventScroll:true});$('feedback').scrollIntoView({block:'nearest'});
 });

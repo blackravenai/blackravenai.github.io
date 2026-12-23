@@ -185,7 +185,7 @@
   </url>
   <url>
     <loc>https://www.blackravenai.com/apps/circuit-quest/tap-light/</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-22</lastmod>
   </url>
   <url>
     <loc>https://www.blackravenai.com/apps/circuit-quest/bug-match/</loc>
@@ -347,6 +347,7 @@
   </url>
   <url>
     <loc>https://www.blackravenai.com/apps/circuit-quest/warm-ups/hold-for-100.html</loc>
+    <lastmod>2026-12-22</lastmod>
     <image:image>
       <image:loc>https://www.blackravenai.com/apps/circuit-quest/warm-ups/hold-for-100.png</image:loc>
     </image:image>
@@ -432,7 +433,7 @@
   </url>
   <url>
     <loc>https://www.blackravenai.com/apps/circuit-quest/warm-ups/offbeat-aliens.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <image:image>
       <image:loc>https://www.blackravenai.com/apps/circuit-quest/warm-ups/Offbeat-Aliens.png</image:loc>
     </image:image>
@@ -464,5 +465,12 @@
       <video:duration>7</video:duration>
       <video:publication_date>2026-12-18T04:11:12Z</video:publication_date>
     </video:video>
+  </url>
+  <url>
+    <loc>https://www.blackravenai.com/apps/circuit-quest/warm-ups/tap-duel/</loc>
+    <lastmod>2026-12-22</lastmod>
+    <image:image>
+      <image:loc>https://www.blackravenai.com/apps/circuit-quest/warm-ups/tap-duel/challenge.png</image:loc>
+    </image:image>
   </url>
 </urlset>

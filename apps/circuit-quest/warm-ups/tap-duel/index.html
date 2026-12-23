@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Who rushes tap four? A two-player rhythm game | Circuit Quest</title>
+<meta name="theme-color" content="#130e28">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="Four notes. One sneaky pause. Copy the rhythm, then pass the phone before you peek. Play solo or challenge a friend for free, even with the sound off.">
+<link rel="canonical" href="https://www.blackravenai.com/apps/circuit-quest/warm-ups/tap-duel/">
+<link rel="icon" href="../../assets/icon.png">
+<link rel="stylesheet" href="duel.css">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Who rushes tap four?">
+<meta property="og:description" content="Think you’ve got better timing? Play the same four notes on one phone. Closest rhythm wins.">
+<meta property="og:url" content="https://www.blackravenai.com/apps/circuit-quest/warm-ups/tap-duel/">
+<meta property="og:image" content="https://www.blackravenai.com/apps/circuit-quest/warm-ups/tap-duel/cover.png">
+<meta property="og:image:alt" content="An alien wearing headphones asks who rushes tap four. One phone. Two players.">
+<meta name="twitter:card" content="summary_large_image">
+<script defer src="duel.js"></script>
+</head>
+<body>
+<main>
+<header><a href="../../"><img src="../../resistor-challenge/circuit-quest-pixel-wordmark.png" width="583" height="163" alt="Circuit Quest"></a><a href="#mission">App mission ↓</a></header>
+<div class="mast"><h1>Who rushes<br><em>tap four?</em></h1><img src="bo.png" width="288" height="192" alt=""></div>
+<p>Copy four beats. Pass the phone before you peek. Closest rhythm wins.</p>
+<noscript><p>JavaScript runs the timing game. <a href="../Offbeat-Aliens.png">Try a silent rhythm puzzle instead →</a></p></noscript>
+<div id="game" hidden>
+<p id="dare" hidden></p>
+<section class="panel" id="stage" aria-label="Play the rhythm">
+<div class="split"><b id="player">Player 1</b><label><input type="checkbox" id="audio" checked> Sound</label></div>
+<div class="lights" aria-hidden="true"><i>1</i><i>2</i><i>3</i><i>4</i></div>
+<p role="status" id="cue">Listen or watch the lights. Then tap it back.</p>
+<button id="pad" type="button" class="gold" aria-describedby="cue">▶ Play beat</button>
+<div class="pair"><button id="listen" type="button" disabled>Replay beat</button><button id="reset" type="button">Start over</button></div>
+<p class="small">Tap the pad or press Space while it’s focused. Take your time on tap one. Only the three gaps count.</p>
+</section>
+<section class="panel" id="swap" hidden>
+<p class="tag">Player 1 · Score hidden</p>
+<h2>Pass the phone.</h2>
+<p>Player 2 gets the same beat. No peeking.</p>
+<button class="gold" id="pass">I’m player 2 →</button>
+<button id="solo">Playing solo? Show my score</button>
+</section>
+<section class="panel" id="result" hidden aria-labelledby="winner">
+<p class="tag">The reveal</p>
+<h2 id="winner" tabindex="-1"></h2>
+<div id="scores"></div>
+<p class="small" id="definition">Lower wins. Each score is the average miss across three gaps in milliseconds, rounded to the nearest millisecond.</p>
+<div class="pair"><button id="challenge" class="mint">Send a challenge</button><button id="again">Rematch ↻</button></div>
+<p id="sent" role="status" class="small"></p>
+<input id="url" aria-label="Challenge link" readonly hidden>
+<a id="invite" href="#mission">Ready for five rounds? Try the mission ↓</a>
+</section>
+<p class="small">Free web game · No microphone, account or leaderboard. Shared score links carry one number. Device timing can vary.</p>
+</div>
+<section class="panel" id="mission" aria-labelledby="what">
+<p class="tag">Inside Circuit Quest</p>
+<h2 id="what">Now wire up the beat.</h2>
+<p>In <strong>Alien Beatbox Duel</strong>, a buzzer plays four notes. Wait for the high chirp. Tap the virtual button to copy the gaps. The timing gets tighter over five rounds.</p>
+<div class="pair stores">
+<a id="ios" href="https://apps.apple.com/app/apple-store/id6819515995?pt=128392373&amp;ct=cq_tap_duel&amp;mt=8" rel="noreferrer"><img src="ios.png" width="150" height="150" alt="">App Store ↗</a>
+<a id="play" href="https://play.google.com/store/apps/details?id=com.blackravenai.circuitquest&amp;referrer=utm_source%3Dcircuitquest%26utm_medium%3Dweb%26utm_campaign%3Dcq_tap_duel" rel="noreferrer"><img src="play.png" width="150" height="150" alt="">Google Play ↗</a>
+</div>
+<p>Open <strong>Hub → Missions → Echo Dunes → Alien Beatbox Duel → Try free preview</strong>.</p>
+<p class="small">The preview doesn’t save progress or award XP. Plus unlocks the full mission collection. One featured mission rotates in for free. This web challenge is a separate game.</p>
+</section>
+<details><summary>Why does tap four feel late?</summary>
+<p>The first two gaps last 600 ms each. The last one stretches to 800 ms. Keep a steady beat and your fourth tap lands 200 ms early.</p>
+<p>A circuit can check the same thing by saving the time at each press. Subtract one reading from the next. If you pressed at 1,200 and 1,930 ms, you waited 730 ms. That’s 70 ms short.</p>
+<a href="../../tap-light/#beat=600-600-800">Make an LED play this exact rhythm →</a></details>
+<details><summary>Play with a club or a class</summary>
+<p>Pair up with one phone. Player 2 looks away until the first score is hidden. Switch who goes first for the rematch. Which gap changed the most?</p>
+<a download="Circuit-Quest-Tap-Duel.png" href="challenge.png">Save the challenge poster with a QR code ↓</a></details>
+<footer><a href="../offbeat-aliens.html">Catch an alien rushing the beat →</a><p>Made by BlackRaven AI LLC for Circuit Quest.</p></footer>
+</main>
+</body>
+</html>
