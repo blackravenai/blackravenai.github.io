@@ -1,0 +1,8 @@
+#puzzle-send{display:flex;align-items:center;gap:.25rem 1rem;flex-wrap:wrap;margin:.65rem 0;font:600 .94rem/1.4 system-ui,sans-serif}
+#puzzle-send button,#puzzle-send a{display:inline-flex;align-items:center;flex:none;min-height:44px;padding:.4rem 0;border:0;background:transparent;box-shadow:none;border-radius:0;font:inherit;text-decoration:underline;text-underline-offset:.22em;color:#8feadd;cursor:pointer}
+#puzzle-send [hidden]{display:none!important}
+#puzzle-send input{background:#19122a;color:#f9f2ff;border:1px solid #9381ca;font:inherit;padding:.65rem;width:100%;min-width:0}
+#puzzle-send [role=status]{color:#ffdb81}
+#puzzle-send [role=status]:empty{display:none}
+#puzzle-send :focus-visible{outline:3px solid #ffcf63;outline-offset:3px}
+@media print{#puzzle-send{display:none}}
