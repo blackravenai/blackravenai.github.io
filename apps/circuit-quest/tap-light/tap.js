@@ -22,6 +22,7 @@
   function assign(ms, label) {
     rhythm = ms.slice();
     project = window.TapCode.build(rhythm);
+    window.cqCarry?.("taps="+rhythm.join("-"),rhythm.join(" · ")+" ms");
     const {code} = project.build;
     show("using", label);
     show("numbers", rhythm.join(" · ") + " ms");

@@ -22,7 +22,9 @@
 <meta property="og:image:alt" content="Tap Light. A four-pulse signal lights up a red pixel LED.">
 <meta name="twitter:card" content="summary_large_image">
 <script defer src="tap-engine.js"></script>
-<script defer src="tap.js"></script>
+<link rel="stylesheet" href="../assets/carry.css">
+<script defer src="../assets/carry.js"></script>
+<script defer src="tap.js?v=71dbbe74e7"></script>
 </head>
 <body>
 <main>
@@ -60,6 +62,7 @@
 <p id="math"></p>
 </div>
 <p><strong>Tap Light is a free build.</strong> No kit, subscription or sign-in needed. Before you leave, save the file or copy the beat link. After installing, return here to copy the build.</p>
+<div class="cq-carry" id="cq-carry" hidden><a class="cq-code" aria-label="Open the project link" target="_blank" rel="noopener noreferrer"></a><div><strong>Keep the beat on your phone</strong><span>Scan with your phone. Take these exact project timings into Circuit Quest.</span><b></b></div></div>
 <div class="project" hidden>
 <div class="actions"><button id="copyProject">Copy build</button><a download="TapLight.ohm.json" id="downloadProject">Save build file</a></div>
 <button class="subtle" id="link">Copy beat link</button>
@@ -69,7 +72,7 @@
 <a href="https://play.google.com/store/apps/details?id=com.blackravenai.circuitquest&amp;referrer=utm_source%3Dcircuitquest%26utm_medium%3Dweb%26utm_campaign%3Dcq_tap_light" target="_blank" rel="noopener noreferrer"><img src="play.png" width="183" height="183" alt="" loading="lazy"><span>Google Play ↗<small>Android</small></span></a>
 </div>
 <p class="fine desk">QR codes open the stores. To move your beat to a phone, send the beat link and open it there.</p>
-<ol><li>In Circuit Quest, open <b>Workbench → Import</b>. Paste the copied build or choose the saved <b>TapLight.ohm.json</b> file.</li>
+<ol><li>In Circuit Quest, open <strong>Bench → Import</strong> (Workbench in the sidebar). Paste the copied build or choose the saved <b>TapLight.ohm.json</b> file.</li>
 <li>Tap <b>Add to your builds → Open designer</b>. In <b>Test</b>, select <b>My code</b> and tap <b>Run simulation</b>.</li>
 <li>Watch LED1. Can you change just the last gap? Edit the third numbered <code>tap()</code> in the loop. Run it again.</li></ol>
 <details><summary>Can I write my own Arduino code?</summary><p>Yes. Workbench supports a subset of Arduino sketches. If a sketch is unsupported, check for a fallback notice before trusting the simulation. The web game above previews timing. It doesn’t compile code.</p>

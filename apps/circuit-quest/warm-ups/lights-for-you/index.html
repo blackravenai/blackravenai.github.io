@@ -20,7 +20,9 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="card.css">
 <script defer src="lights.js"></script>
-<script defer src="card.js?v=be7d4d6641"></script>
+<link rel="stylesheet" href="../../assets/carry.css">
+<script defer src="../../assets/carry.js"></script>
+<script defer src="card.js?v=cba68fbb18"></script>
 </head>
 <body>
 <header>
@@ -58,6 +60,7 @@
 <h2>Run the fix in 3D.</h2>
 <p id="solve"></p>
 <p>Save this puzzle as a Circuit Quest project. Change one number to run the lights twice as fast.</p>
+<div class="cq-carry" id="cq-carry" hidden><a class="cq-code" aria-label="Open the project link" target="_blank" rel="noopener noreferrer"></a><div><strong>Keep your five lights</strong><span>Scan with your phone. Open this puzzle’s LED project with its shortest solution. The greeting stays here.</span><b></b></div></div>
 <div class="actions stores">
 <a class="button" href="https://apps.apple.com/app/apple-store/id6819515995?pt=128392373&amp;ct=cq_light_note&amp;mt=8"><img src="ios.png" width="175" height="175" alt="">App Store ↗</a>
 <a class="button" href="https://play.google.com/store/apps/details?id=com.blackravenai.circuitquest&amp;referrer=utm_source%3Dcircuitquest%26utm_medium%3Dweb%26utm_campaign%3Dcq_light_note"><img src="play.png" width="175" height="175" alt="">Google Play ↗</a>
@@ -70,7 +73,7 @@
 <textarea rows="3" aria-label="Project text for manual copy" id="manual" readonly hidden></textarea>
 <p id="fileStatus" role="status"></p>
 <ol>
-<li>In Circuit Quest, open <strong>Workbench → Import</strong>. Paste the project or choose the saved file.</li>
+<li>In Circuit Quest, open <strong>Bench → Import</strong> (Workbench in the sidebar). Paste the project or choose the saved file.</li>
 <li>Tap <strong>Add to your builds → Open designer → Test → My code → Run simulation</strong>.</li>
 <li>Watch LEDs 1 to 5. Change <code>STEP_MS</code> from 1000 to 500 and run again. Does the order change?</li>
 </ol>

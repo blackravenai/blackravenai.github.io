@@ -121,7 +121,7 @@
       await navigator.clipboard.writeText(text);
       if(ticket!==revision)return;
       $('feedback').hidden=false;
-      $('status').textContent=text===project?'Project copied. Paste it in Workbench → Import.':'Puzzle link copied.';
+      $('status').textContent=text===project?'Project copied. Paste it in Bench → Import (Workbench in the sidebar).':'Puzzle link copied.';
       toast=setTimeout(closeNote,3500);
     } catch {
       if(ticket!==revision)return;
@@ -135,6 +135,7 @@
   function files() {
     const obj=window.jingleBuild(riff);
     project=JSON.stringify(obj,null,2);
+    window.cqCarry?.('tune='+riff,'Tune A · '+[...riff].map(note).join(' '));
     $('program').textContent=obj.build.code;
     $('fileStatus').textContent='';
     const jobs = [

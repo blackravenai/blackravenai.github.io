@@ -68,6 +68,12 @@ th,td{padding:7px 3px;border-bottom:1px solid var(--line);font-weight:550}
 td{text-align:right;color:var(--gold)}
 tr:last-child td{color:var(--ice)}
 .stores a{flex:1}
+.stores img,.store-scan{display:none}
+@media screen and (min-width:640px){
+ #download .stores a{display:flex;align-items:center;flex-direction:column;justify-content:flex-end;gap:9px;min-width:0}
+ #download .stores img{display:block;max-width:100%;height:auto;border-radius:4px;image-rendering:pixelated}
+ .store-scan{display:block;font-size:.9rem}
+}
 .small,footer{font-size:.85rem;color:var(--pale)}
 footer{margin-top:22px}
 summary{color:var(--ice);cursor:pointer;padding:8px 0}
@@ -121,9 +127,10 @@ code{color:var(--gold);overflow-wrap:anywhere}
 <p class="tag">Circuit Quest · Bug Hunt</p>
 <h2 id="nextTitle">Fight the bugs behind the code.</h2>
 <p id="nextCopy">Hundredpress Hydra counts every loop. In our app, you battle circuit bugs by spotting faults and building circuits.</p>
+<p class="store-scan">Scan a store code with your phone to get Circuit Quest.</p>
 <div class="stores">
-<a class="store primary" href="https://apps.apple.com/app/apple-store/id6819515995?pt=128392373&amp;ct=cq_hold100&amp;mt=8">App Store ↗</a>
-<a class="store" href="https://play.google.com/store/apps/details?id=com.blackravenai.circuitquest&amp;referrer=utm_source%3Dcircuitquest%26utm_medium%3Dweb%26utm_campaign%3Dcq_hold100">Google Play ↗</a>
+<a class="store primary" href="https://apps.apple.com/app/apple-store/id6819515995?pt=128392373&amp;ct=cq_hold100&amp;mt=8"><img alt="" width="168" height="168" loading="lazy" data-system="ios" src="hold-scan/hold100-ios.png">App Store ↗</a>
+<a class="store" href="https://play.google.com/store/apps/details?id=com.blackravenai.circuitquest&amp;referrer=utm_source%3Dcircuitquest%26utm_medium%3Dweb%26utm_campaign%3Dcq_hold100"><img alt="" width="168" height="168" loading="lazy" data-system="play" src="hold-scan/hold100-play.png">Google Play ↗</a>
 </div>
 <p class="small" style="margin:12px 0 0">Bug Hunt is free. Plus is optional. This timing game is a separate browser challenge.</p>
 </section>
@@ -146,7 +153,7 @@ code{color:var(--gold);overflow-wrap:anywhere}
 }</code></pre>
 <p>The replay scores 2. An empty list scores 0. A hundred 1s score just 1. Your game can now count taps without rewarding a long hold.</p></details></details>
 <details><summary>Play with a class or keyboard</summary><p>Hold Space or Enter on the button. Or choose “Try without timing” to compare one second on three counters. Ask the class what happens if the loop runs ten times faster. Test the fix with one long hold, then three taps.</p></details>
-<footer>By BlackRaven AI LLC · <a href="../">Circuit Quest</a><br>Best score stays on this page. Your image is made on this device. Challenge links and QR codes can include your closest score. Store links use a campaign label.</footer>
+<footer>By BlackRaven AI LLC · <a href="../">Circuit Quest</a><br>Best score stays on this page. Your image is made on this device. Challenge links and scorecard QR codes can include your closest score. Store links use a campaign label.</footer>
 </main>
 <script>
 'use strict';
@@ -360,6 +367,8 @@ const label=location.search==='?via=card'&&target!==null?'cq_hold_card':
 if(label){
  for(const a of document.querySelectorAll('#download a.store')){
    a.href=a.href.replace('cq_hold100',label);
+   const img=a.querySelector('img[data-system]');
+   if(img)img.src='hold-scan/'+label.slice(3)+'-'+img.dataset.system+'.png';
  }
 }
 

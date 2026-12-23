@@ -1,0 +1,436 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#120f26">
+<meta name="color-scheme" content="dark">
+<title>Open your build on your phone | Circuit Quest</title>
+<link rel="icon" href="../assets/icon.png">
+<link rel="stylesheet" href="phone.css">
+<script defer src="../pocket-jingle/build.js"></script>
+<script defer src="../tap-light/tap-engine.js"></script>
+<script defer src="../warm-ups/lights-for-you/lights.js"></script>
+<script defer src="phone.js"></script>
+</head>
+<body>
+<main>
+<header><a href="../"><img alt="Circuit Quest" src="../resistor-challenge/circuit-quest-pixel-wordmark.png" width="583" height="163"></a><a href="../warm-ups/">More puzzles ↗</a></header>
+<section id="empty">
+<h1>Looking for your build?</h1>
+<p id="error">Open your puzzle on the other screen and scan its project code. This page needs JavaScript to prepare the file.</p>
+<a href="../pocket-jingle/">Make a six-note tune →</a>
+</section>
+<section id="ready" hidden>
+<p class="label">Your circuit is ready</p>
+<h1 id="title"></h1>
+<div class="panel">
+<p id="subhead"></p>
+<div id="pulses"></div>
+<p id="goal"></p>
+</div>
+<h2><span>1</span> Get Circuit Quest</h2>
+<p>Already installed? Skip to step 2. Otherwise, install the app and come back to this tab.</p>
+<div class="buttons">
+<a id="apple" href="https://apps.apple.com/app/apple-store/id6819515995?pt=128392373&amp;ct=cq_build_phone&amp;mt=8" target="_blank" rel="noopener noreferrer">App Store ↗</a>
+<a id="android" href="https://play.google.com/store/apps/details?id=com.blackravenai.circuitquest&amp;referrer=utm_source%3Dcircuitquest%26utm_medium%3Dweb%26utm_campaign%3Dcq_build_phone" target="_blank" rel="noopener noreferrer">Google Play ↗</a>
+</div>
+<p class="small">Free download · Optional Plus · Store links use a campaign label.</p>
+<h2><span>2</span> Take your build</h2>
+<div class="buttons">
+<button id="copy" type="button">Copy project</button><a id="file" download>Save file ↓</a>
+</div>
+<p id="status" role="status"></p>
+<textarea id="manual" hidden readonly aria-label="Project text to copy" rows="4"></textarea>
+<h2><span>3</span> Run it in the app</h2>
+<ol>
+<li>After setup, tap <b>Bench</b> at the bottom or <b>Workbench</b> in the sidebar. Choose <b>Import</b>.</li>
+<li>Paste the project or choose your saved <b>.ohm.json</b> file. Tap <b>Add to your builds</b>.</li>
+<li>Choose <b>Open designer → Test → My code → Run simulation</b>.</li>
+</ol>
+<div class="panel"><strong>One thing to try</strong><p id="try"></p></div>
+<a id="back">Play the original puzzle →</a>
+<p class="small">The link recreates the project on this device. Anyone with the link can open the same build. No greeting, account information or score is included.</p>
+</section>
+<footer>Made by BlackRaven AI LLC for Circuit Quest.</footer>
+</main>
+<script id="counter" type="application/json">{
+  "format": "ohm.build",
+  "version": 1,
+  "catalogVersion": 1,
+  "build": {
+    "name": "Midnight Counter",
+    "summary": "Read the lights from left to right as 16, 8, 4, 2 and 1. In Test, run My code. Watch the carry at 16. Change STEP_MS to 500 to double the speed.",
+    "difficulty": "starter",
+    "icon": "bulb",
+    "accent": "flux",
+    "supplyVoltage": 5,
+    "simProgram": "none",
+    "placements": [
+      {
+        "ref": "UNO",
+        "partId": "arduino-uno",
+        "slot": {
+          "surface": "free",
+          "col": 0
+        },
+        "position": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "ref": "BB",
+        "partId": "breadboard-half",
+        "slot": {
+          "surface": "free",
+          "col": 0
+        },
+        "position": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "ref": "R1",
+        "partId": "resistor",
+        "slot": {
+          "surface": "breadboard",
+          "col": 4,
+          "row": "e"
+        },
+        "position": [
+          -11.5,
+          0,
+          0
+        ],
+        "value": 330
+      },
+      {
+        "ref": "LED1",
+        "partId": "led-red",
+        "slot": {
+          "surface": "breadboard",
+          "col": 6,
+          "row": "e"
+        },
+        "position": [
+          -9.5,
+          0,
+          0
+        ]
+      },
+      {
+        "ref": "R2",
+        "partId": "resistor",
+        "slot": {
+          "surface": "breadboard",
+          "col": 9,
+          "row": "e"
+        },
+        "position": [
+          -6.5,
+          0,
+          0
+        ],
+        "value": 330
+      },
+      {
+        "ref": "LED2",
+        "partId": "led-yellow",
+        "slot": {
+          "surface": "breadboard",
+          "col": 11,
+          "row": "e"
+        },
+        "position": [
+          -4.5,
+          0,
+          0
+        ]
+      },
+      {
+        "ref": "R3",
+        "partId": "resistor",
+        "slot": {
+          "surface": "breadboard",
+          "col": 14,
+          "row": "e"
+        },
+        "position": [
+          -1.5,
+          0,
+          0
+        ],
+        "value": 330
+      },
+      {
+        "ref": "LED3",
+        "partId": "led-green",
+        "slot": {
+          "surface": "breadboard",
+          "col": 16,
+          "row": "e"
+        },
+        "position": [
+          0.5,
+          0,
+          0
+        ]
+      },
+      {
+        "ref": "R4",
+        "partId": "resistor",
+        "slot": {
+          "surface": "breadboard",
+          "col": 19,
+          "row": "e"
+        },
+        "position": [
+          3.5,
+          0,
+          0
+        ],
+        "value": 330
+      },
+      {
+        "ref": "LED4",
+        "partId": "led-yellow",
+        "slot": {
+          "surface": "breadboard",
+          "col": 21,
+          "row": "e"
+        },
+        "position": [
+          5.5,
+          0,
+          0
+        ]
+      },
+      {
+        "ref": "R5",
+        "partId": "resistor",
+        "slot": {
+          "surface": "breadboard",
+          "col": 24,
+          "row": "e"
+        },
+        "position": [
+          8.5,
+          0,
+          0
+        ],
+        "value": 330
+      },
+      {
+        "ref": "LED5",
+        "partId": "led-red",
+        "slot": {
+          "surface": "breadboard",
+          "col": 26,
+          "row": "e"
+        },
+        "position": [
+          10.5,
+          0,
+          0
+        ]
+      }
+    ],
+    "connections": [
+      {
+        "from": {
+          "p": 0,
+          "pin": "D2"
+        },
+        "to": {
+          "p": 2,
+          "pin": "a"
+        },
+        "kind": "wire",
+        "color": "#5ac8fa"
+      },
+      {
+        "from": {
+          "p": 2,
+          "pin": "b"
+        },
+        "to": {
+          "p": 3,
+          "pin": "anode"
+        },
+        "kind": "wire",
+        "color": "#ffc93c"
+      },
+      {
+        "from": {
+          "p": 3,
+          "pin": "cathode"
+        },
+        "to": {
+          "p": 0,
+          "pin": "GND"
+        },
+        "kind": "wire",
+        "color": "#2b3446"
+      },
+      {
+        "from": {
+          "p": 0,
+          "pin": "D3"
+        },
+        "to": {
+          "p": 4,
+          "pin": "a"
+        },
+        "kind": "wire",
+        "color": "#5ac8fa"
+      },
+      {
+        "from": {
+          "p": 4,
+          "pin": "b"
+        },
+        "to": {
+          "p": 5,
+          "pin": "anode"
+        },
+        "kind": "wire",
+        "color": "#ffc93c"
+      },
+      {
+        "from": {
+          "p": 5,
+          "pin": "cathode"
+        },
+        "to": {
+          "p": 0,
+          "pin": "GND2"
+        },
+        "kind": "wire",
+        "color": "#2b3446"
+      },
+      {
+        "from": {
+          "p": 0,
+          "pin": "D4"
+        },
+        "to": {
+          "p": 6,
+          "pin": "a"
+        },
+        "kind": "wire",
+        "color": "#5ac8fa"
+      },
+      {
+        "from": {
+          "p": 6,
+          "pin": "b"
+        },
+        "to": {
+          "p": 7,
+          "pin": "anode"
+        },
+        "kind": "wire",
+        "color": "#ffc93c"
+      },
+      {
+        "from": {
+          "p": 7,
+          "pin": "cathode"
+        },
+        "to": {
+          "p": 0,
+          "pin": "GND3"
+        },
+        "kind": "wire",
+        "color": "#2b3446"
+      },
+      {
+        "from": {
+          "p": 0,
+          "pin": "D5"
+        },
+        "to": {
+          "p": 8,
+          "pin": "a"
+        },
+        "kind": "wire",
+        "color": "#5ac8fa"
+      },
+      {
+        "from": {
+          "p": 8,
+          "pin": "b"
+        },
+        "to": {
+          "p": 9,
+          "pin": "anode"
+        },
+        "kind": "wire",
+        "color": "#ffc93c"
+      },
+      {
+        "from": {
+          "p": 9,
+          "pin": "cathode"
+        },
+        "to": {
+          "p": 0,
+          "pin": "GND"
+        },
+        "kind": "wire",
+        "color": "#2b3446"
+      },
+      {
+        "from": {
+          "p": 0,
+          "pin": "D6"
+        },
+        "to": {
+          "p": 10,
+          "pin": "a"
+        },
+        "kind": "wire",
+        "color": "#5ac8fa"
+      },
+      {
+        "from": {
+          "p": 10,
+          "pin": "b"
+        },
+        "to": {
+          "p": 11,
+          "pin": "anode"
+        },
+        "kind": "wire",
+        "color": "#ffc93c"
+      },
+      {
+        "from": {
+          "p": 11,
+          "pin": "cathode"
+        },
+        "to": {
+          "p": 0,
+          "pin": "GND2"
+        },
+        "kind": "wire",
+        "color": "#2b3446"
+      }
+    ],
+    "code": "// Midnight Counter | Circuit Quest\n// Five places from left to right: 16, 8, 4, 2, 1\nconst int STEP_MS = 1000;\nint count = 13;\nvoid setup() {\n  pinMode(2, OUTPUT);\n  pinMode(3, OUTPUT);\n  pinMode(4, OUTPUT);\n  pinMode(5, OUTPUT);\n  pinMode(6, OUTPUT);\n}\nvoid loop() {\n  digitalWrite(2, (count / 16) % 2);\n  digitalWrite(3, (count / 8) % 2);\n  digitalWrite(4, (count / 4) % 2);\n  digitalWrite(5, (count / 2) % 2);\n  digitalWrite(6, count % 2);\n  delay(STEP_MS);\n  count = count + 1;\n  if (count > 17) count = 13;\n}",
+    "tags": [
+      "led",
+      "binary",
+      "counter"
+    ],
+    "estMinutes": 3
+  }
+}</script>
+</body>
+</html>

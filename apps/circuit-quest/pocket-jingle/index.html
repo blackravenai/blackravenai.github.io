@@ -22,7 +22,9 @@
 <meta property="og:image:alt" content="Pocket Jingle. Two pixel music players and six numbered pads. Which note changed?">
 <meta name="twitter:card" content="summary_large_image">
 <script defer src="build.js"></script>
-<script defer src="jingle.js"></script>
+<link rel="stylesheet" href="../assets/carry.css">
+<script defer src="../assets/carry.js"></script>
+<script defer src="jingle.js?v=12758ccd27"></script>
 </head>
 <body>
 <main>
@@ -92,9 +94,10 @@
  <p>Hear your tune here. In Circuit Quest, watch a red LED flash and the buzzer status change with each note. The Workbench preview is silent.</p>
  <ol>
   <li>Copy the project or save the build file for tune A.</li>
-  <li>In Circuit Quest, choose <strong>Workbench → Import</strong>. Paste or select the file. Tap <strong>Add to your builds</strong>.</li>
+  <li>In Circuit Quest, choose <strong>Bench → Import</strong> (Workbench in the sidebar). Paste or select the file. Tap <strong>Add to your builds</strong>.</li>
   <li>Choose <strong>Open designer → Test → My code</strong>. Tap <strong>Run simulation</strong> and check <strong>Live output</strong>.</li>
  </ol>
+<div class="cq-carry" id="cq-carry" hidden><a class="cq-code" aria-label="Open the project link" target="_blank" rel="noopener noreferrer"></a><div><strong>Move tune A to your phone</strong><span>Scan with your phone. Get this six-note build and the app links together.</span><b></b></div></div>
  <div class="tracks"><button id="projectCopy">Copy project</button><a id="file" class="btn" hidden>Save build file</a></div>
  <p class="hint">Change <code>GAP_MS</code> from 80 to 160. Will the light stay on longer or stay dark longer?</p>
  <details><summary>Check your prediction</summary><p>It stays dark longer. The light still lasts 240 ms. Each of the six gaps grows by 80 ms, so the loop takes 480 ms more.</p></details>

@@ -29,6 +29,7 @@
   }
   function offer(){
     serial=JSON.stringify(game.project(level),null,2);
+    window.cqCarry?.('lights='+(level+1),'Light pattern '+(level+1));
     el('solve').textContent="A shortest route is "+game.solution(level).map(n=>"ABCD"[n]).join(" → ")+".";
     el('replay').hidden=false;
     try{
@@ -94,7 +95,7 @@
     try{await navigator.clipboard.writeText(text);area.hidden=true;el(status).textContent=ok}
     catch{area.value=text;area.hidden=false;area.focus();area.select();el(status).textContent="Select and copy the text above."}
   }
-  el('copyBuild').onclick=()=>copy(serial,"manual","fileStatus","Project copied. Paste it into Workbench → Import.");
+  el('copyBuild').onclick=()=>copy(serial,"manual","fileStatus","Project copied. Paste it into Bench → Import (Workbench in the sidebar).");
   el('copyLink').onclick=()=>copy(link(),"address","sent","Card link copied. Send it to a friend.");
   el('send').onclick=async()=>{
     const url=link();

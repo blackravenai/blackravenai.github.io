@@ -236,7 +236,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 <div class="grid"><button id="copy">Copy project</button><a id="save" class="btn">Save project ↓</a></div>
 <p class="small" id="msg" role="status"></p>
 <textarea id="build" hidden readonly rows="5" aria-label="Project to copy"></textarea>
-<ol><li>Open <b>Workbench → Import</b> in Circuit Quest. Paste or select the saved file.</li><li>Choose <b>Add to your builds → Open designer</b>. In <b>Test → My code</b>, run the simulation.</li><li>Tap BTN1 for the banana or BTN2 for the spoon. Each tap flips one switch. The app updates the LED immediately.</li></ol>
+<ol><li>Open <b>Bench → Import</b> (Workbench in the sidebar) in Circuit Quest. Paste or select the saved file.</li><li>Choose <b>Add to your builds → Open designer</b>. In <b>Test → My code</b>, run the simulation.</li><li>Tap BTN1 for the banana or BTN2 for the spoon. Each tap flips one switch. The app updates the LED immediately.</li></ol>
 <a id="transferBack" hidden>Play the web puzzle →</a>
 </div>
 </section>
@@ -366,7 +366,7 @@ async function copy(project){
  const r=rev,box=el(project?'build':'manual'),status=el(project?'msg':'copied');
  const text=project?models[labels[target]]:'Can you prove the rule in two tests? Banana vs. Spoon\n'+link();
  box.hidden=true;
- try{await navigator.clipboard.writeText(text);if(r===rev)status.textContent=project?'Copied. Paste into Workbench → Import.':'Challenge copied.'}
+ try{await navigator.clipboard.writeText(text);if(r===rev)status.textContent=project?'Copied. Paste into Bench → Import (Workbench in the sidebar).':'Challenge copied.'}
  catch{if(r===rev){box.value=text;box.hidden=false;box.focus();box.select();status.textContent='Select the text to copy.'}}
 }
 el('copy').onclick=()=>(won||transfer)&&copy(true);el('challenge').onclick=()=>won&&copy(false);

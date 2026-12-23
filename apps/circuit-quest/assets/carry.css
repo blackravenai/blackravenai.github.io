@@ -1,0 +1,12 @@
+.cq-carry{display:none}
+@media screen and (min-width:640px){
+ .cq-carry:not([hidden]){display:grid;gap:1.1rem;grid-template-columns:auto 1fr;align-items:center;padding:.9rem;border-radius:14px;border:1px solid #645189;background:#211939;color:#fff8e9;margin:1rem 0;text-align:left}
+ .cq-carry .cq-code{display:block;padding:0;box-shadow:none;background:none;border:none;border-radius:5px;overflow:hidden}
+ .cq-carry .cq-code svg{width:100%;height:auto;max-width:180px;display:block}
+ .cq-carry b,.cq-carry span,.cq-carry strong{display:block}
+ .cq-carry strong{color:#85f0d1;font:700 1.05rem/1.23 system-ui,sans-serif}
+ .cq-carry span{font:500 .93rem/1.4 system-ui,sans-serif;margin:.55em 0;color:#f1ebfc}
+ .cq-carry b{color:#ffdc77;font:700 .88rem/1.4 system-ui,sans-serif;overflow-wrap:anywhere}
+ .cq-handoff #stores img,.cq-handoff .stores img,.cq-handoff .desk{display:none!important}
+}
+@media screen and (min-width:640px) and (max-width:760px){.cq-carry .cq-code svg{max-width:156px}}
