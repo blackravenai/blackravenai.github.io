@@ -211,7 +211,7 @@
       note.textContent="Select all and copy the text below.";
     }
   }
-  by("copy").onclick=()=>copy(project.build,"manualBuild","clip","Copied. In Circuit Quest, open Workbench → Import.");
+  by("copy").onclick=()=>copy(project.build,"manualBuild","clip","Copied. In Circuit Quest, open Bench → Import (Workbench in the sidebar).");
   by("share").onclick=()=>copy(mystery?roundURL():base+"#run="+bits,"manual","note","Link copied. Your partner gets the same three lights.");
   by("again").onclick=()=>{
     const options=Object.keys(patterns).filter(key=>key!==bits);

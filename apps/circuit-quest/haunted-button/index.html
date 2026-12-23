@@ -154,6 +154,19 @@ footer{padding:23px 0 34px;flex-wrap:wrap}
 #opposites textarea{width:100%;font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px}
 #pairNote:empty{display:none}
 #opposites code{white-space:normal;overflow-wrap:anywhere}
+#opposites{scroll-margin-top:16px}
+#opposites [hidden]{display:none!important}
+#opposites .pairLine,#opposites .pairPass{background:var(--panel);border-radius:12px;padding:14px;font-size:.92rem}
+#opposites .pairLine code{color:var(--mint);font-size:1.03em}
+#pairVote button[aria-pressed="true"]{border-color:var(--gold);box-shadow:0 0 0 2px var(--gold)}
+#opposites .pairPass{display:flex;align-items:center;gap:17px;margin:14px 0;border:1px solid var(--line);overflow-wrap:anywhere}
+#pairQR{image-rendering:pixelated;width:174px;max-width:100%;height:auto;flex-shrink:0}
+#pairReveal:not(:empty){font-weight:700;color:var(--mint)}#pairSent:empty,#pairReveal:empty{display:none}
+#opposites #pairLink{min-height:0;display:inline}
+#opposites .pairStores{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#opposites .pairStores a{border:1px solid var(--mint);border-radius:11px;padding:8px 4px;text-align:center;justify-content:center;text-decoration:none;color:var(--mint);font-weight:700}
+@media(max-width:580px){#pairQR,.scanPair{display:none}#opposites .pairPass{display:block}#pairVote button{padding:10px 7px;font-size:.9rem}#pairVote{gap:7px}}
+@media print{#pairQR{display:block}#pairSend,#pairSwap,.pairStores{display:none!important}}
 </style>
 </head>
 <body>
@@ -239,22 +252,42 @@ footer{padding:23px 0 34px;flex-wrap:wrap}
 <p class="route"><strong>Hub → Open bench → Missions.</strong> In Search builds, enter <strong>Button-Controlled Light</strong>. Open it and choose <strong>Try it</strong> or <strong>Try it again</strong>.</p>
 <p class="route">Under Inputs, hold BTN1. What happens to LED1 when you let go?</p>
 <details id="opposites">
-<summary>Bonus · Can you swap two lights with one word?</summary>
-<p>Button B now controls two LEDs. You hold the button and one lights up. You let go and the other takes over. Which color do you think stays on?</p>
+<summary>Bonus · Which light stays on when you let go?</summary>
+<p class="tag" id="pairEdition">Opposite Lights · Original</p>
+<p>One switch. Two lights. Pressing BTN1 pulls pin 2 LOW. Releasing it sends the pin HIGH. Make a call before you run the circuit.</p>
+<div class="pairLine"><code id="pairLogic">pressed = digitalRead(2) == LOW</code><br>Green when true · Red when false</div>
+<div id="pairVote" class="actions" hidden>
+<button type="button" id="pairRed" aria-pressed="false">Red stays on</button>
+<button type="button" id="pairGreen" aria-pressed="false">Green stays on</button>
+</div>
+<p id="pairReveal" role="status"></p>
+<details id="pairKey"><summary>Check the logic</summary>
+<p id="pairWhy">Let go and pin 2 reads HIGH. It doesn’t match LOW, so red stays on. Press BTN1 and green takes over.</p>
+<p>Change just <code id="pairWord">LOW</code> to <code id="pairOtherWord">HIGH</code> on the <code>bool pressed</code> line, then run it again. Which color stays on now?</p>
+</details>
+<div class="pairPass">
+<img id="pairQR" src="opposite-original.png" width="174" height="174" decoding="async" loading="lazy" alt="Scan to take the original project to your phone">
+<div><strong>Take this circuit with you</strong>
+<p class="small"><span class="scanPair">Scan the code, or use a link. </span>Open <a id="pairLink" href="https://www.blackravenai.com/apps/circuit-quest/haunted-button/#opposites">this project link</a> on your phone. It keeps your version and hides your guess.</p>
+<button id="pairSend" type="button" hidden>Send a friend the remix</button>
+<p id="pairSent" role="status" class="small"></p>
+<textarea id="pairInvite" hidden readonly rows="3" aria-label="Copy the challenge link"></textarea>
+</div></div>
+<p><b>Have Circuit Quest?</b> Skip to Copy project. Otherwise install it and come back to this tab.</p>
+<div class="pairStores"><a id="pairIOS" href="https://apps.apple.com/app/apple-store/id6819515995?pt=128392373&amp;ct=cq_opposite&amp;mt=8" target="_blank" rel="noopener noreferrer">App Store ↗</a><a id="pairPlay" href="https://play.google.com/store/apps/details?id=com.blackravenai.circuitquest&amp;referrer=utm_source%3Dcircuitquest%26utm_medium%3Dweb%26utm_campaign%3Dcq_opposite" target="_blank" rel="noopener noreferrer">Google Play ↗</a></div>
+<p class="small">Free download · Optional in-app purchases</p>
 <div class="actions">
 <button type="button" id="pairCopy" hidden>Copy project</button>
-<a href="Opposite-Lights.ohm.json" download="Opposite-Lights.ohm.json">Save project file ↓</a>
+<a id="pairSave" href="Opposite-Lights.ohm.json" download="Opposite-Lights.ohm.json">Save project file ↓</a>
 </div>
 <p class="small" role="status" id="pairNote"></p>
 <textarea id="pairText" hidden readonly rows="4" aria-label="Project text for manual copy"></textarea>
 <ol>
-<li>In Circuit Quest, open <strong>Workbench → Import</strong>. Paste the project or select the saved file.</li>
+<li>In Circuit Quest, open <strong>Bench → Import</strong> (the sidebar calls it <strong>Workbench</strong>). Paste the project or select the saved file.</li>
 <li>Choose <strong>Add to your builds → Open designer → Test → My code → Run simulation</strong>.</li>
 <li>Under <strong>Inputs</strong>, hold BTN1 and release it. Watch LED1 and LED2.</li>
 </ol>
-<details><summary>Check your guess and swap them</summary>
-<p>Red stays on when you let go. Pressing B pulls D2 LOW and lights green. In the line with <code>bool pressed</code>, change <code>== LOW</code> to <code>== HIGH</code>. Run it again. Now which color stays on?</p>
-</details>
+<a id="pairSwap" href="#opposites-remix" hidden>Try the one-word remix →</a>
 </details>
 <p class="small">Optional Plus subscription. <a href="../#plus">Compare features by device</a>.</p>
 </section>
@@ -565,19 +598,91 @@ if (window.self === window.top && !location.search && !location.hash) {
     }
   } catch {}
 }
-el("pairCopy").hidden=false;
-el("pairCopy").onclick=async()=>{
-  const box=el("pairText"), msg=el("pairNote");
-  const text=el("pairedProject").textContent.trim();
-  box.hidden=true;
-  try {
-    await navigator.clipboard.writeText(text);
-    msg.textContent="Project copied. Paste it into Workbench → Import.";
-  } catch {
-    box.hidden=false; box.value=text; box.focus(); box.select();
-    msg.textContent="Copy the selected text or save the project file.";
+(() => {
+  const base = document.querySelector('link[rel=canonical]').href;
+  const original = el('pairedProject').textContent.trim();
+  const keys = ['#opposites','#opposites-remix'];
+  let remix = false, generation = 0;
+  function clearPair(){
+    generation++;
+    for(const id of ['pairReveal','pairSent','pairNote']) el(id).textContent='';
+    for(const id of ['pairText','pairInvite']){ el(id).hidden=true;el(id).value=''; }
+    for(const id of ['pairRed','pairGreen']) el(id).setAttribute('aria-pressed','false');
+    el('pairKey').open=false;
   }
-};
+  function selectVersion(next){
+    clearPair();
+    remix=next;
+    const word=remix?'HIGH':'LOW',other=remix?'LOW':'HIGH';
+    const filename=remix?'Opposite-Lights-remix.ohm.json':'Opposite-Lights.ohm.json';
+    el('pairSave').href=filename;
+    el('pairSave').download=filename;
+    el('pairQR').src=remix?'opposite-remix.png':'opposite-original.png';
+    el('pairQR').alt='Scan to take the '+(remix?'remix':'original project')+' to your phone';
+    el('pairEdition').textContent='Opposite Lights · '+(remix?'Remix':'Original');
+    el('pairLink').href=base+keys[Number(remix)];
+    el('pairSwap').href=keys[Number(!remix)];
+    el('pairSwap').textContent=remix?'Try the original →':'Try the one-word remix →';
+    el('pairSend').textContent=remix?'Send a friend the original':'Send a friend the remix';
+    el('pairLogic').textContent='pressed = digitalRead(2) == '+word;
+    el('pairWord').textContent=word;el('pairOtherWord').textContent=other;
+    el('pairWhy').textContent=remix?'Let go and pin 2 reads HIGH. That matches HIGH, so green stays on. Press BTN1 and red takes over.':'Let go and pin 2 reads HIGH. It doesn’t match LOW, so red stays on. Press BTN1 and green takes over.';
+  }
+  function openPair(){
+    if(!keys.includes(location.hash))return;
+    selectVersion(location.hash===keys[1]);
+    el('opposites').open=true;
+    el('opposites').scrollIntoView({block:'start'});
+  }
+  for(const id of ['pairVote','pairSwap','pairSend','pairCopy'])el(id).hidden=false;
+  for(const id of ['pairRed','pairGreen']){
+    el(id).onclick=()=>{
+      const correct=(id==='pairGreen')===remix;
+      for(const choice of ['pairRed','pairGreen'])el(choice).setAttribute('aria-pressed',String(choice===id));
+      el('pairReveal').textContent=(correct?'You got it! ':'Try the other color. ')+(remix?'Green stays on.':'Red stays on.');
+    };
+  }
+  el('pairCopy').onclick=async()=>{
+    const ticket=generation,box=el('pairText'),msg=el('pairNote');
+    const text=remix?original.replace('digitalRead(BUTTON) == LOW','digitalRead(BUTTON) == HIGH'):original;
+    box.hidden=true;
+    try{
+      await navigator.clipboard.writeText(text);
+      if(ticket===generation)msg.textContent='Project copied. In Circuit Quest, tap Bench → Import (Workbench in the sidebar).';
+    }catch{
+      if(ticket!==generation)return;
+      box.hidden=false;box.value=text;box.focus();box.select();
+      msg.textContent='Copy the selected text or save the project file.';
+    }
+  };
+  el('pairSend').onclick=async()=>{
+    const ticket=generation, target=base+keys[Number(!remix)];
+    const question='Your circuit and mine differ by one word. When you let go of BTN1, which light stays on?';
+    const note=el('pairSent'),box=el('pairInvite');
+    note.textContent='';box.hidden=true;
+    if(navigator.share){
+      try{await navigator.share({title:'Opposite Lights · Circuit Quest',text:question,url:target});return}
+      catch(e){if(e.name==='AbortError'||ticket!==generation)return}
+    }
+    const text=question+' '+target;
+    try{await navigator.clipboard.writeText(text);if(ticket===generation)note.textContent='Challenge copied. Your friend gets the other circuit without your answer.'}
+    catch{
+      if(ticket!==generation)return;
+      box.value=text;box.hidden=false;box.focus();box.select();note.textContent='Copy this invitation for a friend.';
+    }
+  };
+  window.addEventListener('hashchange',()=>{
+    if(keys.includes(location.hash))openPair();
+    else if(remix)selectVersion(false);
+  });
+  el('reset').addEventListener('click',()=>{
+    if(keys.includes(location.hash)){
+      try{history.replaceState(history.state,'',location.pathname+location.search)}catch{}
+    }
+    selectVersion(false);
+  });
+  openPair();
+})();
 const seen=new Set();
 function trace(fixed){
   el('scope').classList.toggle('fixed',fixed);

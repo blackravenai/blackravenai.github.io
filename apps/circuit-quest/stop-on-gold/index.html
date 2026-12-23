@@ -298,7 +298,7 @@ details p{max-width:360px;margin:0 auto 5px}
 <p id="sharedNote" role="status"></p>
 <textarea id="sharedText" hidden rows="4" readonly aria-label="Select and copy the shared project"></textarea>
 <ol>
-<li>Copy the build or save the file. In Circuit Quest, open <strong>Workbench → Import</strong>.</li>
+<li>Copy the build or save the file. In Circuit Quest, open <strong>Bench → Import</strong> (the sidebar calls it <strong>Workbench</strong>).</li>
 <li>Paste or choose the file. Tap <strong>Add to your builds</strong>.</li>
 <li>In <strong>Open designer → Test → My code</strong>, tap <strong>Run simulation</strong>.</li>
 </ol>
@@ -379,7 +379,7 @@ details p{max-width:360px;margin:0 auto 5px}
 <p id="buildNote" role="status"></p>
 <textarea id="buildText" hidden rows="4" readonly aria-label="Select and copy your project"></textarea>
 <ol>
-<li>Save the file or copy the build. In Circuit Quest, open <strong>Workbench → Import</strong>.</li>
+<li>Save the file or copy the build. In Circuit Quest, open <strong>Bench → Import</strong> (the sidebar calls it <strong>Workbench</strong>).</li>
 <li>Choose the file or paste the build. Tap <strong>Add to your builds</strong>.</li>
 <li>Choose <strong>Open designer → Test → My code</strong> and tap <strong>Run simulation</strong>.</li>
 </ol>
@@ -700,7 +700,7 @@ function projectPanel(file,copy,note,field,prefix){
     $(field).hidden=true;
     try{
       await navigator.clipboard.writeText(text);
-      if(request===revision)$(note).textContent="Copied. Open Workbench → Import to paste it.";
+      if(request===revision)$(note).textContent="Copied. Open Bench → Import (Workbench in the sidebar) to paste it.";
     }catch{
       if(request!==revision)return;
       $(field).value=text;

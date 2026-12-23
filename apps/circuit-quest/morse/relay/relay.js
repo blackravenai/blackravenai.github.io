@@ -245,12 +245,12 @@
     get("projectManual").hidden=true;
     try {
       await navigator.clipboard.writeText(data);
-      if(id===version)write("projectStatus","Build copied. Paste it in Workbench → Import.");
+      if(id===version)write("projectStatus","Build copied. Paste it in Bench → Import (Workbench in the sidebar).");
     } catch {
       if(id!==version)return;
       const box=get("projectManual");
       box.value=data;box.hidden=false;box.focus();box.select();
-      write("projectStatus","Copy the selected build below. Paste it in Workbench → Import.");
+      write("projectStatus","Copy the selected build below. Paste it in Bench → Import (Workbench in the sidebar).");
     } finally {
       if(id===version)btn.disabled=false;
     }

@@ -1,0 +1,219 @@
+{
+  "format": "ohm.build",
+  "version": 1,
+  "catalogVersion": 1,
+  "build": {
+    "name": "Opposite Lights",
+    "summary": "Hold BTN1 and then release it. Can you swap the lights by changing one word in the code?",
+    "difficulty": "starter",
+    "icon": "button",
+    "accent": "signal",
+    "supplyVoltage": 5,
+    "simProgram": "none",
+    "placements": [
+      {
+        "ref": "UNO",
+        "partId": "arduino-uno",
+        "slot": {
+          "surface": "free",
+          "col": 0
+        },
+        "position": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "ref": "BB",
+        "partId": "breadboard-half",
+        "slot": {
+          "surface": "free",
+          "col": 0
+        },
+        "position": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "ref": "BTN1",
+        "partId": "pushbutton",
+        "slot": {
+          "surface": "breadboard",
+          "col": 6,
+          "row": "e"
+        },
+        "position": [
+          -9.5,
+          0,
+          0
+        ]
+      },
+      {
+        "ref": "R1",
+        "partId": "resistor",
+        "slot": {
+          "surface": "breadboard",
+          "col": 12,
+          "row": "e"
+        },
+        "position": [
+          -3.5,
+          0,
+          0
+        ],
+        "value": 330
+      },
+      {
+        "ref": "LED1",
+        "partId": "led-green",
+        "slot": {
+          "surface": "breadboard",
+          "col": 14,
+          "row": "e"
+        },
+        "position": [
+          -1.5,
+          0,
+          0
+        ]
+      },
+      {
+        "ref": "R2",
+        "partId": "resistor",
+        "slot": {
+          "surface": "breadboard",
+          "col": 19,
+          "row": "e"
+        },
+        "position": [
+          3.5,
+          0,
+          0
+        ],
+        "value": 330
+      },
+      {
+        "ref": "LED2",
+        "partId": "led-red",
+        "slot": {
+          "surface": "breadboard",
+          "col": 21,
+          "row": "e"
+        },
+        "position": [
+          5.5,
+          0,
+          0
+        ]
+      }
+    ],
+    "connections": [
+      {
+        "from": {
+          "p": 0,
+          "pin": "D2"
+        },
+        "to": {
+          "p": 2,
+          "pin": "a"
+        },
+        "color": "#5ac8fa",
+        "kind": "wire"
+      },
+      {
+        "from": {
+          "p": 2,
+          "pin": "b"
+        },
+        "to": {
+          "p": 0,
+          "pin": "GND"
+        },
+        "color": "#2b3446",
+        "kind": "wire"
+      },
+      {
+        "from": {
+          "p": 0,
+          "pin": "D9"
+        },
+        "to": {
+          "p": 3,
+          "pin": "a"
+        },
+        "color": "#5ac8fa",
+        "kind": "wire"
+      },
+      {
+        "from": {
+          "p": 3,
+          "pin": "b"
+        },
+        "to": {
+          "p": 4,
+          "pin": "anode"
+        },
+        "color": "#5be37d",
+        "kind": "wire"
+      },
+      {
+        "from": {
+          "p": 4,
+          "pin": "cathode"
+        },
+        "to": {
+          "p": 0,
+          "pin": "GND2"
+        },
+        "color": "#2b3446",
+        "kind": "wire"
+      },
+      {
+        "from": {
+          "p": 0,
+          "pin": "D10"
+        },
+        "to": {
+          "p": 5,
+          "pin": "a"
+        },
+        "color": "#5ac8fa",
+        "kind": "wire"
+      },
+      {
+        "from": {
+          "p": 5,
+          "pin": "b"
+        },
+        "to": {
+          "p": 6,
+          "pin": "anode"
+        },
+        "color": "#ff6578",
+        "kind": "wire"
+      },
+      {
+        "from": {
+          "p": 6,
+          "pin": "cathode"
+        },
+        "to": {
+          "p": 0,
+          "pin": "GND3"
+        },
+        "color": "#2b3446",
+        "kind": "wire"
+      }
+    ],
+    "code": "// Opposite Lights | Circuit Quest\n// What happens if LOW on the pressed line becomes HIGH?\nconst int BUTTON = 2;\nconst int GREEN = 9;\nconst int RED = 10;\n\nvoid setup() {\n  pinMode(BUTTON, INPUT_PULLUP);\n  pinMode(GREEN, OUTPUT);\n  pinMode(RED, OUTPUT);\n}\n\nvoid loop() {\n  bool pressed = digitalRead(BUTTON) == HIGH;\n  digitalWrite(GREEN, pressed ? HIGH : LOW);\n  digitalWrite(RED, pressed ? LOW : HIGH);\n}\n",
+    "tags": [
+      "button",
+      "led",
+      "input"
+    ],
+    "estMinutes": 2
+  }
+}

@@ -20,7 +20,7 @@
 <meta property="og:url" content="https://www.blackravenai.com/apps/circuit-quest/stop-on-gold/pass-the-blink/">
 <link rel="stylesheet" href="blink.css">
 <script src="patterns.js" defer></script>
-<script src="blink.js?v=4" defer></script>
+<script src="blink.js?v=1ef54be9a" defer></script>
 <style>
 #missing-line{margin-top:32px;scroll-margin-top:12px;overflow-wrap:anywhere}
 #mlAnswers{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin:14px 0}
@@ -84,7 +84,7 @@
 <p><b>Green is 1. Red is 0.</b> Import this pattern as a two-LED project in Circuit Quest.</p>
 <div class="actions"><button class="strong" id="copy">Copy project</button><a id="save" class="button">Save file</a></div>
 <p role="status" id="clip"></p><textarea id="manualBuild" aria-label="Copy project text" rows="4" readonly hidden></textarea>
-<ol><li>Open <b>Workbench → Import</b>. Paste or select the file.</li><li>Tap <b>Add to your builds → Open designer</b>.</li><li>In <b>Test → My code</b>, tap <b>Run simulation</b>.</li></ol>
+<ol><li>Open <b>Bench → Import</b> (the sidebar calls it <b>Workbench</b>). Paste or select the file.</li><li>Tap <b>Add to your builds → Open designer</b>.</li><li>In <b>Test → My code</b>, tap <b>Run simulation</b>.</li></ol>
 <div class="actions"><a class="button mint" href="https://apps.apple.com/app/apple-store/id6819515995?pt=128392373&amp;ct=cq_pass_blink&amp;mt=8" rel="noreferrer">App Store ↗</a><a class="button mint" href="https://play.google.com/store/apps/details?id=com.blackravenai.circuitquest&amp;referrer=utm_source%3Dcircuitquest%26utm_medium%3Dweb%26utm_campaign%3Dcq_pass_blink" rel="noreferrer">Google Play ↗</a></div>
 <p class="small">Free project · Optional in-app purchases</p>
 <div class="transfer"><img id="qr" width="180" height="180" alt="Open this pattern on a phone"><p>Scan to move this puzzle to your phone. Open <b>Color</b> and copy the project there.</p></div>
@@ -142,7 +142,7 @@
 <p>Same bug, two colors. Green is 1 and red is 0.</p>
 <div class="actions"><button id="mlCopy" class="strong">Copy project</button><a class="button" id="mlSave">Save file</a></div>
 <p class="small" id="mlCopyNote" role="status"></p><textarea id="mlText" aria-label="Project text" rows="4" readonly hidden></textarea>
-<ol><li>Open <b>Workbench → Import</b>. Paste the project or select the file.</li><li>Tap <b>Add to your builds → Open designer</b>. In <b>Test → My code</b>, tap <b>Run simulation</b>.</li><li>Stop the run. Change <code>CLEAR_LIGHTS</code> from <b>0</b> to <b>1</b>. Run again. What color comes last?</li></ol>
+<ol><li>Open <b>Bench → Import</b> (the sidebar calls it <b>Workbench</b>). Paste the project or select the file.</li><li>Tap <b>Add to your builds → Open designer</b>. In <b>Test → My code</b>, tap <b>Run simulation</b>.</li><li>Stop the run. Change <code>CLEAR_LIGHTS</code> from <b>0</b> to <b>1</b>. Run again. What color comes last?</li></ol>
 <div class="actions"><a class="button mint" href="https://apps.apple.com/app/apple-store/id6819515995?pt=128392373&amp;ct=cq_missing_line&amp;mt=8" rel="noreferrer">App Store ↗</a><a class="button mint" href="https://play.google.com/store/apps/details?id=com.blackravenai.circuitquest&amp;referrer=utm_source%3Dcircuitquest%26utm_medium%3Dweb%26utm_campaign%3Dcq_missing_line" rel="noreferrer">Google Play ↗</a></div>
 <p class="small">Free project · Optional in-app purchases</p>
 </div></details>
@@ -257,7 +257,7 @@
       by(status).textContent="Select all and copy the text below.";
     }
   }
-  by("Copy").onclick=()=>copy(samples[selected].build,"Text","CopyNote","Copied "+selected+". Open Workbench → Import.");
+  by("Copy").onclick=()=>copy(samples[selected].build,"Text","CopyNote","Copied "+selected+". Open Bench → Import (Workbench in the sidebar).");
   by("Share").onclick=()=>copy(base+"#missing-line","Url","ShareNote","Copied. Your friend starts at the first pair with the answer hidden.");
   load(false);
 })();

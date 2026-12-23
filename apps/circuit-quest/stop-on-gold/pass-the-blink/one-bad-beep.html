@@ -103,7 +103,7 @@ textarea,input{font:1rem monospace;background:#100d22;color:var(--paper);width:1
  <p id="feedback" class="tip" role="status"></p>
  <textarea id="fallback" aria-label="Build contents" hidden readonly></textarea>
  <ol>
-  <li>In Circuit Quest, open <strong>Workbench → Import</strong>. Paste or choose your file.</li>
+  <li>In Circuit Quest, open <strong>Bench → Import</strong> (the sidebar calls it <strong>Workbench</strong>). Paste or choose your file.</li>
   <li>Choose <strong>Add to your builds → Open designer</strong>.</li>
   <li>In <strong>Test → My code</strong>, choose <strong>Run simulation</strong>. Watch the colors. Each position lasts one second.</li>
  </ol>
@@ -228,7 +228,7 @@ textarea,input{font:1rem monospace;background:#100d22;color:var(--paper);width:1
  };
  $('copy').onclick=async()=>{
    const ticket=revision;
-   try{await navigator.clipboard.writeText(current.build);if(ticket===revision)$('feedback').textContent='Copied. Paste into Workbench → Import.'}
+   try{await navigator.clipboard.writeText(current.build);if(ticket===revision)$('feedback').textContent='Copied. Paste into Bench → Import (Workbench in the sidebar).'}
    catch{if(ticket!==revision)return;$('fallback').hidden=false;$('fallback').value=current.build;$('fallback').select();$('feedback').textContent='Select and copy the project text.'}
  };
  $('share').onclick=async()=>{

@@ -180,7 +180,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 <div class="row"><button id="copyProject">Copy build</button><a id="saveProject" class="btn">Save build ↓</a></div>
 <p id="buildStatus" class="note" role="status"></p>
 <textarea id="manualBuild" aria-label="Project to copy" rows="5" hidden readonly></textarea>
-<ol><li>In Circuit Quest open <b>Workbench → Import</b>. Paste the build or select the saved file.</li><li>Choose <b>Add to your builds → Open designer</b>.</li><li>In <b>Test → My code</b>, tap <b>Run simulation</b>. Read three lights, then wait for the long pause.</li></ol>
+<ol><li>In Circuit Quest open <b>Bench → Import</b> (the sidebar calls it <b>Workbench</b>). Paste the build or select the saved file.</li><li>Choose <b>Add to your builds → Open designer</b>.</li><li>In <b>Test → My code</b>, tap <b>Run simulation</b>. Read three lights, then wait for the long pause.</li></ol>
 </div>
 </section>
 <section class="box" id="send" hidden>
@@ -266,7 +266,7 @@ async function copy(value,project){
  manual.hidden=true;
  try{
   await navigator.clipboard.writeText(value);
-  if(attempt===(project?turn:edit))status.textContent=project?"Build copied. Paste it in Workbench → Import.":"Order link copied.";
+  if(attempt===(project?turn:edit))status.textContent=project?"Build copied. Paste it in Bench → Import (Workbench in the sidebar).":"Order link copied.";
  }catch{
   if(attempt!==(project?turn:edit))return;
   manual.hidden=false;manual.value=value;manual.focus();manual.select();status.textContent="Select and copy the text below.";

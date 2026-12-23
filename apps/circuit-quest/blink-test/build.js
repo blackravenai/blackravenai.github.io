@@ -16,13 +16,13 @@
       if (file.format !== 'ohm.build' || file.version !== 1 || file.build?.name !== 'Twin Blinks' || !file.build.code) throw Error();
       try {
         await navigator.clipboard.writeText(text);
-        status.textContent = 'Copied. Paste in Workbench → Import.';
+        status.textContent = 'Copied. Paste in Bench → Import (Workbench in the sidebar).';
       } catch {
         manual.value = text;
         manual.hidden = false;
         manual.focus();
         manual.select();
-        status.textContent = 'Copy the selected text, then paste it in Workbench → Import.';
+        status.textContent = 'Copy the selected text, then paste it in Bench → Import (Workbench in the sidebar).';
       }
     } catch {
       status.textContent = 'Couldn’t load the build. Retry or use Save build file.';

@@ -304,13 +304,13 @@
       if (token !== revision) return;
       try {
         await navigator.clipboard.writeText(data);
-        if (token === revision) notice.textContent = 'Build copied. Paste it in Workbench → Import.';
+        if (token === revision) notice.textContent = 'Build copied. Paste it in Bench → Import (Workbench in the sidebar).';
       } catch {
         if (token !== revision) return;
         manual.value = data;
         manual.hidden = false;
         manual.select();
-        notice.textContent = 'Copy the selected text, then paste it in Workbench → Import.';
+        notice.textContent = 'Copy the selected text, then paste it in Bench → Import (Workbench in the sidebar).';
       }
     } catch {
       if (token === revision) notice.textContent = 'Couldn’t load the build. Try Save build file or check your connection.';
