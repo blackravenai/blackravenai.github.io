@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Who gets the third star? | Circuit Quest LED challenge</title>
+<meta name="description" content="Pip and Pop both fix a pair of LEDs. Vote for the closer match, then find the third solution. A 15-second electronics puzzle for two players or an entire room.">
+<link rel="canonical" href="https://www.blackravenai.com/apps/circuit-quest/led-resistor-calculator/two-bots/third-star/">
+<meta property="og:title" content="Pip or Pop? Both pass. Who gets the third star?">
+<meta property="og:description" content="Two robots. One resistor swap each. Call the winner before the stars drop.">
+<meta property="og:image" content="https://www.blackravenai.com/apps/circuit-quest/led-resistor-calculator/two-bots/third-star/cover.jpg">
+<meta property="og:url" content="https://www.blackravenai.com/apps/circuit-quest/led-resistor-calculator/two-bots/third-star/">
+<meta property="og:type" content="video.other">
+<meta name="theme-color" content="#0b1022">
+<style>
+@font-face{font-family:Pixel;src:url(../../../assets/pixelify.woff2)}
+*{box-sizing:border-box}
+body{background:radial-gradient(75% 55% at 20% 20%,#1e2350,#0b1022);color:#f2f6ff;font:1.06rem/1.46 system-ui,sans-serif;margin:auto;padding:16px clamp(14px,4vw,55px);max-width:1080px}
+a{color:#7eebef;text-underline-offset:4px}a:hover{color:#ffe178}
+header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{margin-bottom:16px}header img{width:160px;height:auto;image-rendering:pixelated;display:block}
+main{display:grid;grid-template-columns:minmax(200px,36%) 1fr;gap:clamp(18px,4vw,50px);align-items:start}
+video{display:block;width:100%;height:auto;background:#090d21;border:1px solid #36536d;border-radius:16px;aspect-ratio:9/16}
+h1,h2{font:normal clamp(2.25rem,5.4vw,4.05rem)/1 Pixel,system-ui,sans-serif;margin:0 0 .23em;color:#ffdf62;text-wrap:balance}
+h2{font-size:2rem}
+p{margin:.72em 0}.small,small,footer{font-size:.91rem;color:#c2cde6}
+button,.store{font:700 1rem/1.28 system-ui,sans-serif;color:#101427;border:0;padding:14px 10px;border-radius:11px;text-align:center;cursor:pointer;background:#6bf2de;min-height:48px;flex:1;text-decoration:none}
+.store:hover,button:hover{background:#fff1b2;color:#101427}
+button span{display:block;font-weight:500;font-size:.9rem}
+#pop{background:#c6afff}button[aria-pressed=true]{outline:3px solid #ffdf62;outline-offset:3px}
+.sub{background:#212947;color:#eff2ff;border:1px solid #526283;font-weight:600}
+:focus-visible{outline:3px solid #ffdf62;outline-offset:5px}
+#vote,.choice,.row{margin:14px 0}#vote,.choice{display:flex;gap:14px}
+#key,details{border:1px solid #374367;border-radius:13px;padding:14px;margin-top:12px;background:#131a32}
+#result{margin:0;color:#8afde9;font-weight:800}#key h2{margin-top:.55em}
+summary{cursor:pointer;font-weight:650}figure{margin:0;flex:1;text-align:center}figure img{max-width:100%;width:172px;display:block;margin:auto;image-rendering:pixelated}
+footer{padding:14px 0}input{width:100%;background:#080d20;color:#eff4ff;border:1px solid #6bf2de;padding:10px}
+[hidden]{display:none!important}strong{color:#ffe586}
+@media(max-width:670px){main{display:flex;flex-direction:column;gap:14px}section{width:100%}video{height:min(41svh,380px);width:auto;max-width:100%;margin:auto}header{font-size:.87rem;margin-bottom:10px}header img{width:122px}body{font-size:1rem}h1{font-size:2.28rem}#vote{margin-bottom:6px}}
+</style>
+</head>
+<body>
+<header><a href="../../../"><img src="../../../resistor-challenge/circuit-quest-pixel-wordmark.png" width="583" height="163" alt="Circuit Quest"></a><a href="../">← Two Bots</a></header>
+<main>
+<video aria-label="Pip and Pop compete to match two LED currents. An illustrated challenge from Even glow." poster="cover.jpg" playsinline controls preload="metadata" width="1080" height="1920" src="third-star.mp4"><track kind="captions" src="third-star.vtt" srclang="en" label="English"><a href="third-star.mp4">Open the clip</a></video>
+<section>
+<h1>Who gets the third star?</h1>
+<p>Both bots light up red and blue LEDs. Each swaps one resistor. <strong>Whose currents are closer?</strong></p>
+<div id="vote" hidden>
+<button id="pip" aria-pressed="false">1 · Pip<span>9.09 &amp; 8.18 mA</span></button>
+<button id="pop" aria-pressed="false">2 · Pop<span>5.36 &amp; 5.45 mA</span></button>
+</div>
+<p role="status" class="small" id="cue"></p>
+<div id="key" hidden>
+<p id="result" role="status"></p>
+<p>Pip speeds up blue. Pop slows down red. That brings Pop’s currents within <strong>0.1 mA</strong> of each other. Pip’s are 0.9 mA apart. Both pass, but only Pop clears the 0.5 mA bonus.</p>
+<h2>There’s one more fix.</h2>
+<p>Keep blue at 330 Ω. Can you get exactly two stars by changing red? Open <b>Playground → Puzzle Bench → The budget → Even glow</b> in Circuit Quest.</p>
+<div class="choice"><a class="store" id="ios" href="https://apps.apple.com/app/apple-store/id6819515995?pt=128392373&amp;ct=cq_third_star&amp;mt=8">App Store ↗</a><a class="store" id="play" href="https://play.google.com/store/apps/details?id=com.blackravenai.circuitquest&amp;referrer=utm_source%3Dcircuitquest%26utm_medium%3Dweb%26utm_campaign%3Dcq_third_star">Google Play ↗</a></div>
+<small>Free download with optional in-app purchases.</small>
+<details><summary>Playing on another screen?</summary><div class="choice"><figure><img src="ios.png" alt="App Store QR code"><figcaption>App Store</figcaption></figure><figure><img src="play.png" alt="Google Play QR code"><figcaption>Google Play</figcaption></figure></div></details>
+</div>
+<div class="row" id="actions" hidden><button class="sub" id="share">Challenge a friend</button><button class="sub" id="again">Reset</button></div>
+<div role="status" class="small" id="shared"></div>
+<input aria-label="Challenge link" id="link" readonly hidden>
+<details><summary>Try the math · No video needed</summary>
+<p>Use a 5 V supply. Each LED starts with its own 330 Ω resistor. Red drops 2 V. Blue drops 3.2 V. Pip changes blue to 220 Ω. Pop changes red to 560 Ω.</p>
+<p>Red current is 3,000 divided by red ohms. Blue current is 1,800 divided by blue ohms. Compare the difference in milliamps before rounding. The puzzle scores current, which is only one factor in perceived brightness.</p>
+</details>
+<details id="teacher"><summary>Run a group vote · Answer key</summary>
+<p>Play this illustrated version of Circuit Quest’s <i>Even glow</i>. Hold up one finger for Pip or two for Pop. Ask which robot fixed the mismatch by making one light draw less current.</p>
+<p>Both LEDs must light and be within 1 mA. Finish in two moves or fewer for one extra star. Get within 0.5 mA for another. Our one-swap rule adds a challenge.</p>
+<p><b>Pop</b> earns three stars. Pip gets two. The third solution uses <strong>470 Ω on red and 330 Ω on blue</strong>. At 6.38 and 5.45 mA the gap is about 0.93 mA, enough for two stars in one move.</p>
+<p><a href="third-star.mp4" download>Save the 15s clip</a> · <a href="third-star.vtt" download>English captions</a> · <a href="https://github.com/blackravenai/circuit-quest-breadboard-lab/tree/main/two-bots">Teacher notebook</a></p>
+</details>
+</section>
+</main>
+<footer><span>Made by BlackRaven AI LLC for Circuit Quest</span><a href="../../../warm-ups/">More challenges →</a></footer>
+<script>
+const el=id=>document.getElementById(id),video=document.querySelector('video'),address=document.querySelector('link[rel="canonical"]').href;
+let picked=false,waiting=false;
+const start='The clip pauses for your vote. You can also choose without playing.';
+el('vote').hidden=el('actions').hidden=false;el('cue').textContent=start;
+video.addEventListener('timeupdate',()=>{
+ if(!picked&&!waiting&&video.currentTime>=5.3&&video.currentTime<7.5){waiting=true;video.pause();el('cue').textContent='Pick a bot or press play again to see the answer.'}
+ if(!picked&&video.currentTime>=7.5){el('cue').textContent='Pick a bot to try the next puzzle.'}
+});
+for(const id of ['pip','pop'])el(id).onclick=()=>{
+ if(picked)return;
+ picked=true;el(id).setAttribute('aria-pressed','true');el('pip').disabled=el('pop').disabled=true;
+ el('key').hidden=false;el('cue').textContent='';
+ el('result').textContent=id==='pop'?'You called it! Pop gets ★★★.':'Pip gets ★★. Pop gets ★★★.';
+ if(waiting&&video.paused&&video.currentTime<7.5){video.currentTime=7.5;video.play().catch(()=>{});}
+};
+el('again').onclick=()=>{
+ picked=waiting=false;video.pause();video.currentTime=0;
+ for(const id of ['pip','pop']){el(id).disabled=false;el(id).setAttribute('aria-pressed','false')}
+ el('cue').textContent=start;el('key').hidden=el('link').hidden=true;
+ el('result').textContent=el('shared').textContent='';
+ for(const d of document.querySelectorAll('details'))d.open=false;
+ video.scrollIntoView({block:'center'});
+};
+el('share').onclick=async()=>{
+ try{
+  if(navigator.share){await navigator.share({title:'Who gets the third star?',text:'Pip or Pop? You have one resistor swap.',url:address});return}
+  await navigator.clipboard.writeText(address);el('shared').textContent='Challenge link copied. Your answer stays here.';
+ }catch(e){if(e.name==='AbortError')return;el('link').value=address;el('link').hidden=false;el('link').select();el('shared').textContent='Copy this link to send the puzzle.'}
+};
+</script>
+</body>
+</html>

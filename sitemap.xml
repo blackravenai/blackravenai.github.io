@@ -223,8 +223,20 @@
     <lastmod>2026-12-17</lastmod>
   </url>
   <url>
+    <loc>https://www.blackravenai.com/apps/circuit-quest/led-resistor-calculator/two-bots/third-star/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <video:video>
+      <video:thumbnail_loc>https://www.blackravenai.com/apps/circuit-quest/led-resistor-calculator/two-bots/third-star/cover.jpg</video:thumbnail_loc>
+      <video:title>Who gets the third star? | Circuit Quest</video:title>
+      <video:description>Pick a robot before the reveal. Both light two LEDs, but only one gets the three-star match. Try a third fix in Even glow.</video:description>
+      <video:content_loc>https://www.blackravenai.com/apps/circuit-quest/led-resistor-calculator/two-bots/third-star/third-star.mp4</video:content_loc>
+      <video:duration>15</video:duration>
+      <video:publication_date>2026-12-23T04:17:16+00:00</video:publication_date>
+    </video:video>
+  </url>
+  <url>
     <loc>https://www.blackravenai.com/apps/circuit-quest/led-resistor-calculator/two-bots/</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <image:image>
       <image:loc>https://www.blackravenai.com/apps/circuit-quest/led-resistor-calculator/two-bots/vote.png</image:loc>
     </image:image>

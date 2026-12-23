@@ -100,6 +100,7 @@ footer{margin-top:20px;color:var(--soft)}.print{display:none}
 </div>
 <p role="status" aria-atomic="true" id="answer"></p>
 <button id="next" hidden></button>
+<p id="rematch" hidden><a href="third-star/">Who gets the third star? →</a> Try a new 15-second LED puzzle.</p>
 </section>
 <noscript><p>Choose 220, 330 or 430 Ω. Try a 2.1 V LED drop and exact resistors, then repeat with a 1.9–2.3 V drop and ±5% resistance. Open the answer below.</p></noscript>
 <details>
@@ -207,6 +208,7 @@ footer{margin-top:20px;color:var(--soft)}.print{display:none}
    by("answer").textContent=n===4 ? "Pip’s upper limit is about 272 Ω. Pop’s lower limit is about 363 Ω. No single value can guarantee both." : "";
    by("picks").hidden=n===4;
    by("next").hidden=n!==4;
+   by("rematch").hidden=n!==4;
    by("next").textContent=n===4 ? "Watch a real Bug Hunt turn ↓" : "";
    buttons.forEach((b,j)=>{
      b.hidden=n===1 && j===2;
