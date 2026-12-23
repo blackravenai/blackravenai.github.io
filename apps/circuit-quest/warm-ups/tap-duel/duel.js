@@ -9,6 +9,8 @@
   const pad=$('pad');
   let state, player, times, scores, target, ctx, playId=0, timers=[], voices=[], shareId=0;
   const fromClip=location.protocol==='https:'&&location.search==='?via=clips';
+  const source=location.protocol==='https:'?(location.search==='?via=feed'?'feed':location.search==='?via=music'?'music':''):'';
+  const labels={clip:'cq_clip_duel',echo:'cq_duel_echo',feed:'cq_midi_feed',music:'cq_midi_jingle'};
   const initialTitle=$('headline').innerHTML,initialIntro=$('intro').textContent;
   const stores=['ios','play'].map(id=>({id,el:$(id),href:$(id).href}));
   let replay=null,shortRound=false,preview=null,schedule=[];
@@ -17,16 +19,69 @@
     const parts=/^#echo=([1-9]\d{2,3})-([1-9]\d{2,3})-([1-9]\d{2,3})$/.exec(location.hash);
     const gapsIn=parts?parts.slice(1).map(Number):[];
     replay=gapsIn.length===3&&gapsIn.every(v=>v>=125&&v<=1800)?gapsIn:null;
-    shortRound=Boolean(replay||fromClip);
+    shortRound=Boolean(replay||fromClip||source);
     $('headline').innerHTML=replay?'Beat their<br><em>four taps.</em>':fromClip?'Copy this<br><em>beat.</em>':initialTitle;
     set('intro',replay?'Try to get closer to the original than the player who sent you this rhythm.':fromClip?'Same four notes as the Alien Beatbox clip. Watch the lights, then tap them back. You’ll hear how close you got.':initialIntro);
+    if(source&&!replay){
+      $('headline').innerHTML='Can you land<br><em>tap four?</em>';
+      set('intro','Tap the beat back. Save both takes in one MIDI file and see exactly where your rhythm changed.');
+    }
     $('mode').hidden=!shortRound;
-    const routeName=location.protocol!=='https:'?'':replay?'echo':fromClip?'clip':'';
+    const routeName=location.protocol!=='https:'?'':replay?'echo':fromClip?'clip':source;
     for(const {id,el,href} of stores){
-      el.href=routeName?href.replace('cq_tap_duel',routeName==='clip'?'cq_clip_duel':'cq_duel_echo'):href;
+      el.href=routeName?href.replace('cq_tap_duel',labels[routeName]):href;
       el.querySelector('img').src=(routeName?routeName+'-':'')+id+'.png';
     }
   }
+  // 100 BPM, 600 ticks per quarter. One tick is one millisecond.
+  // Format 0 places both phrases in a single editable instrument track.
+  function midiTake(actual) {
+    const bytes=[], keys=[64,69,73,76];
+    function variable(n){
+      const seq=[n&127];
+      for(n>>=7;n;n>>=7)seq.unshift((n&127)|128);
+      return seq;
+    }
+    function text(type,label){
+      const letters=Array.from(label,ch=>ch.charCodeAt(0));
+      bytes.push(0,255,type,...variable(letters.length),...letters);
+    }
+    text(3,'Circuit Quest - four taps');
+    bytes.push(0,255,81,3,9,39,192,0,255,88,4,4,2,24,8,0,192,12);
+    let last=0;
+    for(const [start,pattern] of [[0,offsets],[2400,timeline(actual)]]){
+      for(const [i,offset] of pattern.entries()){
+        const at=start+offset;
+        bytes.push(...variable(at-last),144,keys[i],i===0?98:85,100,128,keys[i],0);
+        last=at+100;
+      }
+    }
+    const bars=Math.max(2,Math.ceil(last/2400));
+    bytes.push(...variable(2400*bars-last),255,47,0);
+    return new Uint8Array([77,84,104,100,0,0,0,6,0,0,0,1,2,88,77,84,114,107,
+      0,0,bytes.length>>8,bytes.length&255,...bytes]);
+  }
+  $('saveMidi').onclick=()=>{
+    if(state!=='end'||!shortRound||scores.length!==1)return;
+    stopPreview();
+    const gaps=scores[0].actual;
+    const link=document.createElement('a');
+    let url;
+    try {
+      const data=midiTake(gaps);
+      url=URL.createObjectURL(new Blob([data],{type:'audio/midi'}));
+      link.href=url;link.download='Circuit-Quest-'+gaps.join('-')+'.mid';
+      document.body.append(link);
+      link.click();
+      set('midiNote','Open the .mid file at 100 BPM with automatic timing correction off.');
+    } catch {
+      set('midiNote','File export unavailable. Enter these gaps by hand in milliseconds · '+gaps.join(' / '));
+    } finally {
+      link.remove();
+      if(url)setTimeout(()=>URL.revokeObjectURL(url),60000);
+    }
+  };
+
   function stopPreview(){
     if(!preview)return;
     quiet();schedule.forEach(clearTimeout);schedule=[];
@@ -134,6 +189,7 @@
   }
   function start(n,focus,feedback){
     stopPreview();clear();shareId++;
+    set('midiNote','');$('pianoRoll').open=false;
     $('incoming').hidden=!replay;
     set('theirBeat','▶ Hear their taps');
     set('compare','▶ Hear the original, then your taps');
@@ -227,7 +283,12 @@
     set('definition','Target · 600 / 600 / 800 ms. Lower wins. Your score is the average absolute miss across all three gaps, rounded to the nearest millisecond.');
     set('challenge',scores.length===2?'Send best score':'Send my score');
     if(shortRound){
-      chart(scores[0].actual);$('echo').hidden=false;
+      const actual=scores[0].actual;
+      chart(actual);$('echo').hidden=false;
+      const drift=timeline(actual)[3]-offsets[3];
+      const where=drift===0?'landed on time':Math.abs(drift)+' ms '+(drift<0?'early':'late');
+      set('arrival',drift===0?'Tap four landed on time relative to tap one.':'From tap one, your fourth note landed '+where+'.');
+      $('pianoRoll').open=Boolean(source&&!replay);
       $('compare').hidden=!$('audio').checked;
       set('challenge',replay?'Reply with my taps':'Send my replay');
       $('challenge').setAttribute('aria-describedby','echoHint');

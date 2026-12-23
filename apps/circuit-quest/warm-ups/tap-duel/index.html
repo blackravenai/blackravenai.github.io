@@ -17,13 +17,14 @@
 <meta property="og:image" content="https://www.blackravenai.com/apps/circuit-quest/warm-ups/tap-duel/cover.png">
 <meta property="og:image:alt" content="An alien wearing headphones asks who rushes tap four. One phone. Two players.">
 <meta name="twitter:card" content="summary_large_image">
-<script defer src="duel.js?v=echo1"></script>
+<script defer src="duel.js?v=25a5bf0f65"></script>
 </head>
 <body>
 <main>
 <header><a href="../../"><img src="../../resistor-challenge/circuit-quest-pixel-wordmark.png" width="583" height="163" alt="Circuit Quest"></a><a href="#mission">App mission ↓</a></header>
 <div class="mast"><h1 id="headline">Who rushes<br><em>tap four?</em></h1><img src="bo.png" width="288" height="192" alt=""></div>
 <p id="intro">Copy four beats. Pass the phone before you peek. Closest rhythm wins.</p>
+<p class="small"><a id="originalClip" href="https://www.youtube.com/shorts/0JzJm--Ue9c" target="_blank" rel="noopener noreferrer">Watch the original 11-second Short ↗</a></p>
 <noscript><p>JavaScript runs the timing game. <a href="../Offbeat-Aliens.png">Try a silent rhythm puzzle instead →</a></p></noscript>
 <div id="game" hidden>
 <p id="dare" hidden></p>
@@ -53,6 +54,12 @@
 <div id="echo" hidden>
 <div id="lines" aria-hidden="true"></div>
 <button id="compare" type="button">▶ Hear the original, then your taps</button>
+<details id="pianoRoll"><summary>Take your taps into a music editor</summary>
+<p id="arrival"></p>
+<button id="saveMidi" type="button">Save both takes · MIDI ↓</button>
+<p id="midiNote" role="status" class="small"></p>
+<p class="small">Import at 100 BPM with timing correction off. The original starts at bar 1. Your take starts at bar 2. The file keeps the gaps in milliseconds and uses the nearest MIDI notes.</p>
+<p class="small">Zoom in on the last two notes. A good last gap can still land late if the first two gaps ran long. Can you fix it by moving just one note?</p></details>
 <p class="small" id="echoHint">Send a replay link with your three time gaps. The other player can hear your rhythm and try to beat it.</p>
 </div>
 <p id="sent" role="status" class="small"></p>
