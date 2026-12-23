@@ -13,7 +13,7 @@
 <script defer src="../pocket-jingle/build.js"></script>
 <script defer src="../tap-light/tap-engine.js"></script>
 <script defer src="../warm-ups/lights-for-you/lights.js"></script>
-<script defer src="phone.js"></script>
+<script defer src="phone.js?v=hydra1"></script>
 </head>
 <body>
 <main>
@@ -22,6 +22,7 @@
 <h1>Looking for your build?</h1>
 <p id="error">Open your puzzle on the other screen and scan its project code. This page needs JavaScript to prepare the file.</p>
 <a href="../pocket-jingle/">Make a six-note tune →</a>
+<a href="#hydra">Race the button bug →</a>
 </section>
 <section id="ready" hidden>
 <p class="label">Your circuit is ready</p>
@@ -56,6 +57,225 @@
 </section>
 <footer>Made by BlackRaven AI LLC for Circuit Quest.</footer>
 </main>
+<script id="sprint" type="application/json">{
+  "format": "ohm.build",
+  "version": 1,
+  "catalogVersion": 1,
+  "build": {
+    "name": "Hydra Sprint",
+    "summary": "Under Inputs, press BTN1 three times before Hydra scores 100. Green wins for you. Red wins for Hydra. Try holding the button, then restart and make three short presses.",
+    "difficulty": "starter",
+    "icon": "button",
+    "accent": "signal",
+    "supplyVoltage": 5,
+    "simProgram": "none",
+    "placements": [
+      {
+        "ref": "UNO",
+        "partId": "arduino-uno",
+        "slot": {
+          "surface": "free",
+          "col": 0
+        },
+        "position": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "ref": "BB",
+        "partId": "breadboard-half",
+        "slot": {
+          "surface": "free",
+          "col": 0
+        },
+        "position": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "ref": "BTN1",
+        "partId": "pushbutton",
+        "slot": {
+          "surface": "breadboard",
+          "col": 6,
+          "row": "e"
+        },
+        "position": [
+          -9.5,
+          0,
+          0
+        ]
+      },
+      {
+        "ref": "R1",
+        "partId": "resistor",
+        "slot": {
+          "surface": "breadboard",
+          "col": 12,
+          "row": "e"
+        },
+        "position": [
+          -3.5,
+          0,
+          0
+        ],
+        "value": 330
+      },
+      {
+        "ref": "LED1",
+        "partId": "led-green",
+        "slot": {
+          "surface": "breadboard",
+          "col": 14,
+          "row": "e"
+        },
+        "position": [
+          -1.5,
+          0,
+          0
+        ]
+      },
+      {
+        "ref": "R2",
+        "partId": "resistor",
+        "slot": {
+          "surface": "breadboard",
+          "col": 19,
+          "row": "e"
+        },
+        "position": [
+          3.5,
+          0,
+          0
+        ],
+        "value": 330
+      },
+      {
+        "ref": "LED2",
+        "partId": "led-red",
+        "slot": {
+          "surface": "breadboard",
+          "col": 21,
+          "row": "e"
+        },
+        "position": [
+          5.5,
+          0,
+          0
+        ]
+      }
+    ],
+    "connections": [
+      {
+        "from": {
+          "p": 0,
+          "pin": "D2"
+        },
+        "to": {
+          "p": 2,
+          "pin": "a"
+        },
+        "color": "#5ac8fa",
+        "kind": "wire"
+      },
+      {
+        "from": {
+          "p": 2,
+          "pin": "b"
+        },
+        "to": {
+          "p": 0,
+          "pin": "GND"
+        },
+        "color": "#2b3446",
+        "kind": "wire"
+      },
+      {
+        "from": {
+          "p": 0,
+          "pin": "D9"
+        },
+        "to": {
+          "p": 3,
+          "pin": "a"
+        },
+        "color": "#5ac8fa",
+        "kind": "wire"
+      },
+      {
+        "from": {
+          "p": 3,
+          "pin": "b"
+        },
+        "to": {
+          "p": 4,
+          "pin": "anode"
+        },
+        "color": "#5be37d",
+        "kind": "wire"
+      },
+      {
+        "from": {
+          "p": 4,
+          "pin": "cathode"
+        },
+        "to": {
+          "p": 0,
+          "pin": "GND2"
+        },
+        "color": "#2b3446",
+        "kind": "wire"
+      },
+      {
+        "from": {
+          "p": 0,
+          "pin": "D10"
+        },
+        "to": {
+          "p": 5,
+          "pin": "a"
+        },
+        "color": "#5ac8fa",
+        "kind": "wire"
+      },
+      {
+        "from": {
+          "p": 5,
+          "pin": "b"
+        },
+        "to": {
+          "p": 6,
+          "pin": "anode"
+        },
+        "color": "#ff6578",
+        "kind": "wire"
+      },
+      {
+        "from": {
+          "p": 6,
+          "pin": "cathode"
+        },
+        "to": {
+          "p": 0,
+          "pin": "GND3"
+        },
+        "color": "#2b3446",
+        "kind": "wire"
+      }
+    ],
+    "code": "// Hydra Sprint | Circuit Quest\n// Race the bug. Score three presses before 100 held samples.\n// Try a 50-sample sprint. Restart with the circular arrow.\nconst int BUTTON = 2;\nconst int GREEN = 9;\nconst int RED = 10;\nconst int LIMIT = 100;\nint hydra = 0;\nint taps = 0;\nbool wasDown = false;\n\nvoid setup() {\n  pinMode(BUTTON, INPUT_PULLUP);\n  pinMode(GREEN, OUTPUT);\n  pinMode(RED, OUTPUT);\n  digitalWrite(GREEN, LOW);\n  digitalWrite(RED, LOW);\n}\n\nvoid loop() {\n  while (true) {\n    bool down = digitalRead(BUTTON) == LOW;\n    if (taps \u003c 3 && hydra \u003c LIMIT) {\n      if (down) {\n        hydra = hydra + 1;\n        if (!wasDown && hydra \u003c LIMIT) {\n          taps = taps + 1;\n        }\n      }\n      wasDown = down;\n      digitalWrite(GREEN, taps == 3 ? HIGH : LOW);\n      digitalWrite(RED, hydra == LIMIT ? HIGH : LOW);\n    }\n    delay(10);\n  }\n}\n",
+    "tags": [
+      "button",
+      "led",
+      "game"
+    ],
+    "estMinutes": 2
+  }
+}</script>
 <script id="counter" type="application/json">{
   "format": "ohm.build",
   "version": 1,

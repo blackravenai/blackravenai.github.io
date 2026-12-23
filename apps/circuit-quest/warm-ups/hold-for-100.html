@@ -17,6 +17,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../assets/icon.png">
 <link rel="preload" as="font" type="font/woff2" href="../assets/pixelify.woff2" crossorigin>
+<link rel="stylesheet" href="../assets/carry.css">
 <style>
 @font-face{font-family:Pixel;src:url(../assets/pixelify.woff2) format('woff2');font-display:swap}
 *{box-sizing:border-box}
@@ -85,6 +86,17 @@ code{color:var(--gold);overflow-wrap:anywhere}
 #resultCard{text-align:center}
 #resultCard .line{justify-content:center;flex-wrap:wrap}
 #savePicture{border:0;background:var(--ice);color:#101525}
+#getRace{display:block;text-align:center;background:var(--gold);color:#21132f;padding:12px 9px;border-radius:11px;font:750 1rem/1.4 system-ui,sans-serif;text-decoration:none;margin:12px 0}
+#getRace:hover{text-decoration:underline}
+#storeToggle{display:none}
+#download .race-guide{margin:7px 0 14px}
+#download .race-guide p{margin:.35em 0}
+@media screen and (min-width:640px){
+ #storeToggle{display:block;margin:8px auto;background:none;color:var(--ice);font-size:.9rem;border-color:transparent;text-decoration:underline;text-underline-offset:3px}
+ #download.cq-handoff .store-scan{display:none}
+ #download .cq-carry{grid-template-columns:minmax(108px,147px) 1fr;gap:12px;padding:12px}
+ #download .cq-code svg{display:block;width:100%;height:auto}
+}
 </style>
 <link rel="alternate" type="application/rss+xml" title="Circuit Quest | Electronics warm-ups" href="https://www.blackravenai.com/apps/circuit-quest/challenges.xml">
 </head>
@@ -125,15 +137,23 @@ code{color:var(--gold);overflow-wrap:anywhere}
 <button type="button" id="fix">Fix the counter →</button>
 </section>
 <section class="box" id="download">
-<p class="tag">Circuit Quest · Bug Hunt</p>
-<h2 id="nextTitle">Fight the bugs behind the code.</h2>
-<p id="nextCopy">Hundredpress Hydra counts every loop. In our app, you battle circuit bugs by spotting faults and building circuits.</p>
+<p class="tag">Circuit Quest · Hydra Sprint</p>
+<h2 id="nextTitle">Three taps before 100.</h2>
+<p id="nextCopy">You get a point for each new press. Hydra gets a point every 10 ms you hold the button. Can you light green before Hydra lights red?</p>
+<a id="getRace" href="../phone/#hydra">Get the free race project →</a>
+<div class="cq-carry" id="cq-carry" hidden><a class="cq-code" aria-label="Open Hydra Sprint on this device"></a><div><strong>Play on your phone</strong><span>Scan for the project, app links and import steps.</span><b></b></div></div>
+<button type="button" id="storeToggle" hidden>Show direct store codes</button>
+<details class="race-guide"><summary>How to run the race</summary>
+<p>Open the project link above, then copy or save the build. In Circuit Quest, go to <strong>Bench → Import</strong> (Workbench in the sidebar). Paste it or pick the file.</p>
+<p>Choose <strong>Add to your builds → Open designer → Test → My code → Run simulation</strong>.</p>
+<p>Under Inputs, tap <strong>BTN1</strong> three times. Let go fully between taps. Hydra keeps its points between presses and wins ties. Tap the circular arrow to race again.</p>
+</details>
 <p class="store-scan">Scan a store code with your phone to get Circuit Quest.</p>
 <div class="stores">
 <a class="store primary" href="https://apps.apple.com/app/apple-store/id6819515995?pt=128392373&amp;ct=cq_hold100&amp;mt=8"><img alt="" width="168" height="168" loading="lazy" data-system="ios" src="hold-scan/hold100-ios.png">App Store ↗</a>
 <a class="store" href="https://play.google.com/store/apps/details?id=com.blackravenai.circuitquest&amp;referrer=utm_source%3Dcircuitquest%26utm_medium%3Dweb%26utm_campaign%3Dcq_hold100"><img alt="" width="168" height="168" loading="lazy" data-system="play" src="hold-scan/hold100-play.png">Google Play ↗</a>
 </div>
-<p class="small" style="margin:12px 0 0">Bug Hunt is free. Plus is optional. This timing game is a separate browser challenge.</p>
+<p class="small" style="margin:12px 0 0">The race is a project you import into Circuit Quest. The app is free to start. Plus is optional.</p>
 </section>
 <p class="small">One hold down. Ready for four taps? <a href="tap-duel/">Take turns on the same phone →</a></p>
 <details><summary>How the counter works</summary>
@@ -220,7 +240,7 @@ function replay(ms,demo){
  el('slow').textContent=count(ms,100);el('fast').textContent=n;
  el('lesson').textContent='Hydra gives you a point every time the loop sees the button down. Fix it so the score changes only when the button goes from up to down.';
 }
-// Only offer the next hunt after a test of the fix, never mid-press.
+// Move the project into view only after the corrected counter is tested.
 // Move the original store panel without taking focus or changing the score.
 const nextTitle=el('nextTitle'), nextCopy=el('nextCopy');
 const startTitle=nextTitle.textContent, startCopy=nextCopy.textContent;
@@ -228,8 +248,8 @@ let tested=false;
 function showNext(done){
  if(tested===done)return;
  tested=done;
- nextTitle.textContent=done?'One press, one point.':startTitle;
- nextCopy.textContent=done?'You fixed the counter. Can you spot a fault in a circuit? Pick your next battle in the Circuit Quest app.':startCopy;
+ nextTitle.textContent=done?'You fixed it. Now race it.':startTitle;
+ nextCopy.textContent=done?'Your counter needs three taps. Hydra still counts every 10 ms the button is down. Can you finish before it reaches 100?':startCopy;
  (done?arena:el('lab')).after(el('download'));
 }
 function finish(key){
@@ -376,5 +396,20 @@ if(label){
 invite();arena.hidden=false;
 })();
 
+</script>
+<script src="../assets/carry.js"></script>
+<script>
+window.cqCarry?.('hydra','Hydra Sprint · 3 vs. 100');
+(() => {
+ const panel=document.getElementById('download'), code=document.getElementById('cq-carry');
+ const swap=document.getElementById('storeToggle');
+ if(code.hidden)return;
+ swap.hidden=false;
+ swap.onclick=()=>{
+   code.hidden=!code.hidden;
+   panel.classList.toggle('cq-handoff',!code.hidden);
+   swap.textContent=code.hidden?'Show race project code':'Show direct store codes';
+ };
+})();
 </script>
 </body></html>

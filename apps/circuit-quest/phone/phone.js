@@ -38,6 +38,13 @@
         back:'../warm-ups/lights-for-you/#card='+(index+1)+'.1',backText:'Play this light pattern again →'
       };
     }
+    if(hash==='#hydra')return {
+      project:JSON.parse(el('sprint').textContent),title:'Hydra Sprint',name:'Hydra-Sprint',
+      label:'Three presses vs. 100 points',cells:['1','2','3'],
+      goal:'Tap BTN1 three times under Inputs. Green LED1 means you win. Red LED2 means Hydra got to 100 first.',
+      task:'Hold BTN1 until red wins. Tap the circular arrow to restart, then make three short presses with a clear release between them. Can you still win if you change LIMIT from 100 to 50?',
+      back:'../warm-ups/hold-for-100.html',backText:'Play Hold for 100 in your browser →'
+    };
     if(hash==='#midnight')return {
       project:JSON.parse(el('counter').textContent),title:'Midnight Counter',name:'Midnight-Counter',
       label:'Five lights · watch the count',cells:['13','14','15','16','17'],
@@ -47,7 +54,11 @@
     };
     return null;
   }
+  const stores=['apple','android'].map(id=>({node:el(id),base:el(id).href}));
   function render(){
+    for(const {node,base} of stores){
+      node.href=location.hash==='#hydra'?base.replace('cq_build_phone','cq_hydra_build'):base;
+    }
     const ticket=++rev;
     el('ready').hidden=true;el('empty').hidden=false;
     el('manual').hidden=true;el('manual').value='';el('copy').onclick=null;
@@ -62,7 +73,7 @@
     text('subhead',d.label);text('title',d.title);text('goal',d.goal);text('try',d.task);
     for(const num of d.cells){
       const chip=document.createElement('span');chip.textContent=num;
-      if(num==='On'||num==='16')chip.className='hot';
+      if(num==='On'||num==='16'||(d.name==='Hydra-Sprint'&&num==='3'))chip.className='hot';
       el('pulses').append(chip);
     }
     el('back').href=d.back;text('back',d.backText||'Play this beat again →');
