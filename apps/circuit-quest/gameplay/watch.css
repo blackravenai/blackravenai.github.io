@@ -100,3 +100,15 @@ nav a{min-width:0;display:grid;place-content:center;min-height:48px}
 .presets{margin-bottom:10px}
 .presets button{flex:1 1 102px}
 #swap-link{display:inline-block;margin-bottom:14px}
+
+#side{margin-top:1.3rem;padding:1rem;background:var(--card);border:1px solid var(--line);border-radius:14px}
+#side #counter{font-weight:650;color:var(--sky);font-size:.86rem;letter-spacing:.06em}
+#side #ask{margin:.42rem 0 .05rem;font-size:clamp(1.65rem,4vw,2.1rem)}
+#side:not([hidden])+#vote button{padding:.7rem .24rem;min-height:50px;overflow-wrap:anywhere}
+#side:not([hidden])+#vote button:disabled{cursor:default;color:var(--mist);opacity:.8}
+#side:not([hidden])+#vote button[aria-pressed=true]{color:var(--gold);opacity:1}
+.quest-controls{margin-top:.9rem;display:flex;gap:.6rem;flex-wrap:wrap}
+.quest-controls:empty,#side-status:empty{display:none}
+.quest-controls button{font:600 .98rem/1.25 Inter,system-ui,sans-serif;flex:1 1 8.5rem;border-radius:.72rem;background:var(--gold);color:var(--ink);border:1px solid var(--gold);min-height:46px;padding:.7rem}
+.quest-controls #rewatch,.quest-controls #advance:has(+ #side-share:not([hidden])){color:var(--sky);border-color:var(--line);background:var(--card)}
+#side-url{width:100%;background:var(--card);color:inherit;border:1px solid var(--line);font:inherit;padding:.7rem}

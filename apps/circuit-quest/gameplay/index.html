@@ -12,7 +12,7 @@
   <link rel="canonical" href="https://www.blackravenai.com/apps/circuit-quest/gameplay/">
   <link rel="icon" href="../assets/icon.png">
   <link rel="preload" href="../assets/pixelify.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="watch.css?v=05d54ba5ff">
+  <link rel="stylesheet" href="watch.css?v=d2c27158d9">
   <meta property="og:type" content="video.other">
   <meta property="og:site_name" content="Circuit Quest">
   <meta property="og:url" content="https://www.blackravenai.com/apps/circuit-quest/gameplay/">
@@ -48,7 +48,7 @@
     ]
   }
   </script>
-  <script src="watch.js?v=8bd426b7d1" defer></script>
+  <script src="watch.js?v=025b68598e" defer></script>
 </head>
 <body>
   <header>
@@ -77,12 +77,23 @@
       <p id="help" role="status"></p>
     </div>
     <div class="options">
+      <div id="side" hidden>
+        <div id="counter"></div>
+        <h2 id="ask" tabindex="-1"></h2>
+      </div>
       <div id="vote" role="group" aria-label="Which uses the higher resistance?" hidden>
         <button type="button" value="battle">Bug battle</button>
         <button type="button" value="blink">LED build</button>
         <button type="button" value="tie">Same value</button>
       </div>
       <p id="verdict" role="status" aria-atomic="true"></p>
+      <div id="side-actions" class="quest-controls" hidden>
+        <button id="rewatch" type="button" hidden>Replay clue</button>
+        <button id="advance" type="button" hidden>Next clue →</button>
+        <button id="side-share" type="button" hidden>Challenge a friend ↗</button>
+      </div>
+      <p id="side-status" role="status"></p>
+      <textarea id="side-url" rows="4" readonly aria-label="Challenge message" hidden></textarea>
       <details id="swap-lab" hidden>
         <summary>Bonus round · How low can you go?</summary>
         <p>Find the <strong>smallest resistor</strong> that keeps the yellow LED between <strong>5 and 8 mA</strong>. Move in 5 Ω steps.</p>
@@ -128,7 +139,7 @@
       <details>
         <summary>Read the play-by-play and answer</summary>
         <p><b>0:00–0:10</b> Spark Kid battles Flipwick. The player picks <strong>390 Ω</strong> for a yellow LED, orients the long leg toward the resistor and closes the loop. The hit at 0:08 deals 40 damage.</p>
-        <p><b>0:10–0:20</b> The quest map leads to a different circuit. The build guide puts a <strong>220 Ω</strong> resistor in e9 and e12. The simulator runs the blinking LED on a virtual breadboard.</p>
+        <p><b>0:10–0:20</b> The quest map reads “Blink a light.” The build guide puts a <strong>220 Ω</strong> resistor in e9 and e12. The simulator runs the blinking LED on a virtual breadboard.</p>
         <p><b>0:20–0:30</b> A silver chest reveals Wire Whip. Its blue bonus line reads +4% damage and +12% Overload per hit. The larger listed percentage is Overload. Rewards vary by hunt. The Circuit Quest logo and an App Store invitation close the video.</p>
         <p><strong>The battle wins by 170 Ω.</strong> The two scenes have different goals. The battle aims for 5–8 mA. With 5 V and a 2.1 V LED drop, 390 Ω gives about 7.4 mA. Using 220 Ω in that same battle would give about 13.2 mA and miss the target.</p>
         <a href="../resistor-challenge/?try=attack">Try all three picks in your browser →</a>
