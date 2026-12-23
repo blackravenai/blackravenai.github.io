@@ -10,7 +10,7 @@
   let state, player, times, scores, target, ctx, playId=0, timers=[], voices=[], shareId=0;
   const fromClip=location.protocol==='https:'&&location.search==='?via=clips';
   const source=location.protocol==='https:'?(location.search==='?via=feed'?'feed':location.search==='?via=music'?'music':''):'';
-  const labels={clip:'cq_clip_duel',echo:'cq_duel_echo',feed:'cq_midi_feed',music:'cq_midi_jingle'};
+  const labels={clip:'cq_clip_duel',echo:'cq_duel_echo',feed:'cq_midi_feed',music:'cq_midi_jingle',jump:'cq_jump_share',demo:'cq_jump_demo'};
   const initialTitle=$('headline').innerHTML,initialIntro=$('intro').textContent;
   const stores=['ios','play'].map(id=>({id,el:$(id),href:$(id).href}));
   let replay=null,shortRound=false,preview=null,schedule=[];
@@ -19,6 +19,11 @@
     const parts=/^#echo=([1-9]\d{2,3})-([1-9]\d{2,3})-([1-9]\d{2,3})$/.exec(location.hash);
     const gapsIn=parts?parts.slice(1).map(Number):[];
     replay=gapsIn.length===3&&gapsIn.every(v=>v>=125&&v<=1800)?gapsIn:null;
+    const demo=location.search==='?via=demo'&&!location.hash;
+    const fromGif=location.search==='?via=jump'&&replay;
+    if(demo)replay=[600,600,600];
+    $('example').hidden=!demo;$('example').open=false;
+    $('exampleGif').removeAttribute('src');
     shortRound=Boolean(replay||fromClip||source);
     $('headline').innerHTML=replay?'Beat their<br><em>four taps.</em>':fromClip?'Copy this<br><em>beat.</em>':initialTitle;
     set('intro',replay?'Try to get closer to the original than the player who sent you this rhythm.':fromClip?'Same four notes as the Alien Beatbox clip. Watch the lights, then tap them back. You’ll hear how close you got.':initialIntro);
@@ -27,12 +32,20 @@
       set('intro','Tap the beat back. Save both takes in one MIDI file and see exactly where your rhythm changed.');
     }
     $('mode').hidden=!shortRound;
-    const routeName=location.protocol!=='https:'?'':replay?'echo':fromClip?'clip':source;
+    if(demo||fromGif){
+      $('headline').innerHTML=demo?'Beat the<br><em>robot.</em>':'Your turn<br><em>to jump.</em>';
+      set('intro',demo?'The bot kept a perfect beat and still missed. Play the original. Tap it back. Can you get under 67 ms?':'Copy the green alien’s rhythm. Each tap moves your bot one hop. The smaller the average miss, the better.');
+    }
+    const routeName=location.protocol!=='https:'?'':demo?'demo':fromGif?'jump':replay?'echo':fromClip?'clip':source;
     for(const {id,el,href} of stores){
       el.href=routeName?href.replace('cq_tap_duel',labels[routeName]):href;
       el.querySelector('img').src=(routeName?routeName+'-':'')+id+'.png';
     }
   }
+  $('example').ontoggle=()=>{
+    if($('example').open)$('exampleGif').src='four-jumps.gif';
+    else $('exampleGif').removeAttribute('src');
+  };
   // 100 BPM, 600 ticks per quarter. One tick is one millisecond.
   // Format 0 places both phrases in a single editable instrument track.
   function midiTake(actual) {
@@ -193,7 +206,8 @@
     $('incoming').hidden=!replay;
     set('theirBeat','▶ Hear their taps');
     set('compare','▶ Hear the original, then your taps');
-    if(replay)set('theirGaps','Their gaps · '+replay.join(' / ')+' ms');
+    $('jump').removeAttribute('data-gaps');$('jump').dispatchEvent(new Event('clearjump'));
+    if(replay)set('theirGaps',($('example').hidden?'Their gaps · ':'Bot gaps · ')+replay.join(' / ')+' ms');
     $('lines').replaceChildren();$('echo').hidden=true;
     $('raceLink').removeAttribute('href');
     const carry=$('cq-carry');
@@ -290,6 +304,7 @@
     if(shortRound){
       const actual=scores[0].actual;
       chart(actual);$('echo').hidden=false;
+      $('jump').dataset.gaps=actual.join('-');
       const race='race='+actual.join('-');
       $('raceLink').href='../../phone/#'+race;
       if(typeof window.cqCarry==='function')window.cqCarry(race,actual.join(' · ')+' ms');
@@ -327,7 +342,7 @@
   });
   window.addEventListener('hashchange',e=>{
     const was=new URL(e.oldURL).hash;
-    if([was,location.hash].some(h=>/^#(miss|echo)=/.test(h)))init(true);
+    if(location.search==='?via=demo'||[was,location.hash].some(h=>/^#(miss|echo)=/.test(h)))init(true);
   });
   $('challenge').onclick=async()=>{
     if(state!=='end')return;

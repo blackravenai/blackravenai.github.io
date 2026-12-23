@@ -9,7 +9,7 @@
 <meta name="description" content="Four notes. One sneaky pause. Copy the rhythm, then pass the phone before you peek. Play solo or challenge a friend for free, even with the sound off.">
 <link rel="canonical" href="https://www.blackravenai.com/apps/circuit-quest/warm-ups/tap-duel/">
 <link rel="icon" href="../../assets/icon.png">
-<link rel="stylesheet" href="duel.css?v=echo1">
+<link rel="stylesheet" href="duel.css?v=jump1">
 <link rel="stylesheet" href="../../assets/carry.css">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Who rushes tap four?">
@@ -19,13 +19,18 @@
 <meta property="og:image:alt" content="An alien wearing headphones asks who rushes tap four. One phone. Two players.">
 <meta name="twitter:card" content="summary_large_image">
 <script defer src="../../assets/carry.js"></script>
-<script defer src="duel.js?v=race1"></script>
+<script defer src="duel.js?v=jump1"></script>
+<script type="module" src="jump.js"></script>
 </head>
 <body>
 <main>
 <header><a href="../../"><img src="../../resistor-challenge/circuit-quest-pixel-wordmark.png" width="583" height="163" alt="Circuit Quest"></a><a href="#mission">App mission ↓</a></header>
 <div class="mast"><h1 id="headline">Who rushes<br><em>tap four?</em></h1><img src="bo.png" width="288" height="192" alt=""></div>
 <p id="intro">Copy four beats. Pass the phone before you peek. Closest rhythm wins.</p>
+<details id="example" hidden><summary>Watch the bot’s four jumps</summary>
+<p class="small">The pink bot jumps every 600 ms. The green alien waits a little longer on the last jump. Can you get closer?</p>
+<img id="exampleGif" class="jumpPic" width="540" height="960" alt="The pink bot lands 200 ms early on the fourth tap. Its average miss is 67 ms.">
+</details>
 <p class="small"><a id="originalClip" href="https://www.youtube.com/shorts/0JzJm--Ue9c" target="_blank" rel="noopener noreferrer">Watch the original 11-second Short ↗</a></p>
 <noscript><p>JavaScript runs the timing game. <a href="../Offbeat-Aliens.png">Try a silent rhythm puzzle instead →</a></p></noscript>
 <div id="game" hidden>
@@ -54,6 +59,16 @@
 <p class="small" id="definition">Lower wins. Each score is the average miss across three gaps in milliseconds, rounded to the nearest millisecond.</p>
 <div class="pair"><button id="challenge" class="mint">Send a challenge</button><button id="again">Rematch ↻</button></div>
 <div id="echo" hidden>
+<div id="jump" hidden>
+<button id="makeJump" type="button" aria-controls="jumpCard" aria-expanded="false">Turn my taps into a GIF</button>
+<p class="small" id="jumpStatus" role="status"></p>
+<section id="jumpCard" hidden aria-label="Your four jumps">
+<div class="jumpActions"><a id="saveJump" download="Circuit-Quest-Four-Jumps.gif">Save GIF ↓</a><button type="button" id="sendJump" hidden>Share GIF</button></div>
+<img id="jumpPic" class="jumpPic" width="540" height="960" alt="" hidden>
+<p class="small">The robot jumps on your taps. A friend can scan the code to race your timing. The picture rounds to frames. Your score uses all three gaps in milliseconds.</p>
+<a id="jumpLink">Open this challenge →</a>
+</section>
+</div>
 <div id="lines" aria-hidden="true"></div>
 <button id="compare" type="button">▶ Hear the original, then your taps</button>
 <p><strong><a id="raceLink">Race my taps in Circuit Quest →</a></strong></p>

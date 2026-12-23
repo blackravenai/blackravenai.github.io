@@ -64,3 +64,10 @@ footer{padding:1.2em 0}
 #lines .pulse-row[data-playing]{font-weight:800;text-decoration:underline}
 #echoHint,#theirGaps{margin:.7rem 0 0}
 #mode{text-align:center}
+#jump{margin:.3rem 0 1.35rem}
+#jumpStatus:empty{display:none}
+.jumpActions{display:flex;align-items:center;justify-content:center;gap:1.2rem;margin:1rem 0}
+.jumpActions button{width:auto;padding-inline:1em}
+.jumpActions a{font-weight:700;min-height:44px;display:grid;place-items:center}
+.jumpPic{width:min(100%,284px);margin:.75em auto;border-radius:10px;border:1px solid var(--rule);image-rendering:auto}
+#example{margin-top:0}
