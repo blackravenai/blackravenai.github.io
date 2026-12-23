@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#100e20">
+<title>Two visitors. One STAFF tap. Who gets a cookie? | Circuit Quest</title>
+<meta name="description" content="Can a motion sensor tell two people apart? Read the signal, move the clock and watch the real Snack Guardian simulation in Circuit Quest.">
+<link rel="canonical" href="https://www.blackravenai.com/apps/circuit-quest/engineering/one-tap/">
+<link rel="icon" href="../../assets/icon.png">
+<link rel="alternate" href="../feed.xml" type="application/rss+xml" title="Circuit Quest Engineering Notes">
+<link rel="stylesheet" href="../notes.css">
+<meta property="og:title" content="Two visitors. One tap. Does the second person get a cookie?">
+<meta property="og:description" content="Pick a winner. Put a 200 ms gap in the signal. See what changes.">
+<meta property="og:url" content="https://www.blackravenai.com/apps/circuit-quest/engineering/one-tap/">
+<meta property="og:image" content="https://www.blackravenai.com/apps/circuit-quest/engineering/one-tap/cover.jpg">
+<meta property="og:image:alt" content="The Snack Guardian servo reads 90 degrees. The motion sensor is on and STAFF is off.">
+<meta property="og:type" content="article">
+<meta name="apple-itunes-app" content="app-id=6819515995, affiliate-data=pt=128392373&amp;ct=cq_cookie_trace">
+<style>
+#vote h2,#experiment h2,#try h2,section h2{margin-top:.25em}
+.row button{min-height:52px}.row .btn{text-align:center;display:grid;align-content:center;text-decoration:none}
+#verdict{font-size:1.14rem;color:var(--green);font-weight:700}#experiment{margin-top:18px}
+#scope{width:100%;display:block;margin:14px 0 1px;background:#100e20;border-radius:11px}
+#clock{width:100%;accent-color:var(--gold);height:31px;margin:0}
+#at{color:var(--gold);font-variant-numeric:tabular-nums}#reading{min-height:3.4em;margin:.4em 0}
+#word{font-size:1.15rem}#word[data-shut=true]{color:#ffab9e}#word[data-shut=false]{color:var(--green)}
+details summary{cursor:pointer;color:var(--green);font-weight:600;padding:8px 0}
+video{display:block;width:100%;max-width:600px;height:auto;border-radius:12px;margin:15px auto 5px;background:#1e1436}
+#screen img{width:180px;max-width:100%;height:auto;image-rendering:pixelated}
+figure{text-align:center;margin:0}#prompt{font-size:.91rem;margin:.5em 0 0}#manual[hidden]{display:none}
+#try{scroll-margin-top:16px}
+@media(max-width:370px){.row button,.btn{font-size:.87rem;padding:6px}#reading{min-height:5em}}
+@media print{video,.controls,button,#screen,footer,#capture{display:none}details>*{display:block}}
+</style>
+</head>
+<body>
+<header><a href="../../"><img src="../../resistor-challenge/circuit-quest-pixel-wordmark.png" width="583" height="163" alt="Circuit Quest"></a><a href="../">Engineering notes</a></header>
+<main>
+<p class="kicker">Digital logic · Snack Guardian</p>
+<h1>Two visitors.<br><em>One STAFF tap.</em></h1>
+<p class="lede">A baker lets a friend through the cookie gate. A second friend follows so closely that the motion sensor stays on the whole time.</p>
+<div class="lab" id="vote">
+<h2>Does the second friend get a cookie?</h2>
+<p>The baker already let go of STAFF. The second friend waits for two seconds.</p>
+<div id="voting" hidden><div class="row"><button id="yes">Yes, still open</button><button id="no">No, it shuts</button></div><p class="fine">Make a call, then change one signal to test it.</p></div>
+<noscript><p>Yes. The controller reads one continuous visit, so the gate stays open. If the sensor goes low between friends, it forgets the pass and closes one second into the next visit.</p></noscript>
+<div id="verdict" role="status"></div>
+<div id="experiment" hidden>
+<h2>Try the gap</h2>
+<p id="why">A STAFF tap sets a pass. A single reading with no motion clears it. Change what the controller sees between friends.</p>
+<div class="row" role="group" aria-label="Signal between friends"><button id="steady" aria-pressed="true">Always on</button><button id="gap" aria-pressed="false">Off for 0.2 s</button></div>
+<svg id="scope" viewBox="0 0 400 218" role="img" aria-labelledby="chart">
+<title id="chart">Motion, STAFF button, pass and gate states over time</title>
+<g fill="#c6bddc" font-size="14" font-family="system-ui,sans-serif"><text x="12" y="34">Motion</text><text x="12" y="77">STAFF</text><text x="12" y="120">Pass</text><text x="12" y="163">Shut</text><text x="77" y="204">0 s</text><text x="150" y="204">1 s</text><text x="224" y="204">2 s</text><text x="298" y="204">3 s</text><text x="369" y="204">4 s</text></g>
+<path d="M85 10V181 M159 10V181 M233 10V181 M307 10V181" fill="none" stroke="#514962" stroke-dasharray="4 5"/>
+<g fill="none" stroke-width="3.5" stroke-linejoin="round"><path id="pir" stroke="#78d9ff"/><path id="staff" stroke="#ffdc73"/><path id="pass" stroke="#76f7c4"/><path id="shut" stroke="#ff9a92"/></g>
+<path id="cursor" d="M0 8V182" fill="none" stroke="#fff4e6" stroke-width="2"/>
+</svg>
+<div class="bar"><label for="clock">Drag through time</label><output id="at" for="clock">4.00 s</output></div>
+<input type="range" id="clock" min="0" max="4000" step="10" value="4000" aria-describedby="reading">
+<div id="reading" aria-live="polite"><b id="word"></b><br><span id="detail"></span></div>
+<p class="fine">A high line means on. The last line goes high when the gate shuts. The baker presses STAFF at 1.20 s and releases it at 1.40 s.</p>
+<div class="row"><button id="edge">Jump to the key moment</button><button id="reset">New player</button></div>
+</div>
+</div>
+<div class="controls"><button id="share" hidden>Challenge a friend</button><p id="prompt" role="status"></p><input id="manual" readonly hidden aria-label="Copy this challenge link"></div>
+<section id="capture">
+<p class="kicker">13 seconds · Real iOS simulation</p>
+<h2>Watch the button, then the arm</h2>
+<p>The gate is shut at 90°. STAFF turns on, then off. Watch the number on the blue servo while PIR1, the motion sensor, stays on.</p>
+<video id="clip" src="replay.mp4" width="600" height="364" controls playsinline preload="none" poster="cover.jpg" aria-label="Snack Guardian replay with the servo above the live inputs"><track kind="captions" label="English" srclang="en" src="replay.vtt"><a href="replay.mp4">Open the video</a></video>
+<p class="fine">Two synchronized crops of one silent Circuit Quest recording. The trace above models two friends with a shorter button press.</p>
+<details><summary>Read the replay</summary>
+<p>At first the red light is on and the gate reads 90°. At about 2.6 seconds the baker presses STAFF. The light goes out and the servo moves to 0°. At about 8.8 seconds STAFF goes off. PIR1 stays on and the servo stays at 0° through the last frame.</p>
+<p><a href="replay.mp4" download>Save the clip</a> · <a href="replay.vtt" download>English captions</a></p></details>
+</section>
+<section id="try">
+<p class="kicker">Your turn</p>
+<h2>Can you turn the light red with the gate still open?</h2>
+<p>Open <strong>Hub → Missions → Mad science → Snack Guardian</strong> in Circuit Quest. Choose <strong>Try free preview</strong> if offered. Start the simulation with STAFF off.</p>
+<div class="row"><a class="btn" id="ios" href="https://apps.apple.com/app/apple-store/id6819515995?pt=128392373&amp;ct=cq_cookie_trace&amp;mt=8">App Store ↗</a><a class="btn" id="play" href="https://play.google.com/store/apps/details?id=com.blackravenai.circuitquest&amp;referrer=utm_source%3Dcircuitquest%26utm_medium%3Dweb%26utm_campaign%3Dcq_cookie_trace">Google Play ↗</a></div>
+<p class="fine">The preview runs without a purchase or trial. Preview progress isn’t saved. The app offers optional in-app purchases.</p>
+<details id="screen"><summary>Scan to try it on your phone</summary><div class="row"><figure><img src="ios.png" width="180" height="180" loading="lazy" alt="Circuit Quest App Store code"><figcaption>App Store</figcaption></figure><figure><img src="play.png" width="180" height="180" loading="lazy" alt="Circuit Quest Google Play code"><figcaption>Google Play</figcaption></figure></div></details>
+<details><summary>Try this sequence</summary><p>Turn PIR1 off to clear the pass. Turn it on again. The warning lights immediately. Leave it on for a full second to see the gate shut. Repeat and clear PIR1 before the second is up to leave the gate open.</p></details>
+</section>
+<section>
+<h2>What counts as a visit?</h2>
+<p>A motion sensor gives the controller one bit. A long visit and two back-to-back visits can produce exactly the same stream of ones. The software can only separate the visits if it sees the input go low.</p>
+<details><summary>Inspect the logic</summary>
+<pre><code>if motion is off
+    forget the pass and the arrival time
+otherwise
+    start the timer on the first reading
+    remember a pass if STAFF is pressed
+
+warn = motion and no pass
+shut = warn and elapsed ≥ 1 second</code></pre>
+<p>The sketch checks every 10 ms in this model. With the short gap, the first visitor’s pass clears at 2.00 s. The second arrival at 2.20 s starts a fresh timer. Compare 3.19 s with 3.20 s. The red light stays on, but the servo goes from 0° to 90°.</p>
+<p>The slider shows simulated input levels. A physical motion sensor can keep its output high after motion stops.</p>
+</details>
+<p><a href="../../warm-ups/cookie-gate.html">Play three rounds of Cookie Gate with a friend →</a></p>
+</section>
+</main>
+<footer><span>By BlackRaven AI LLC, makers of Circuit Quest.</span><a href="../feed.xml">RSS</a></footer>
+<script>
+(()=>{
+const el=id=>document.getElementById(id),url=document.querySelector('link[rel=canonical]').href;
+let gap=0,samples=[];
+function simulate(off){
+ let start=null,pass=false;const rows=[];
+ for(let t=0;t<=4000;t+=10){
+  const pir=t<2000||t>=2000+off,staff=t>=1200&&t<1400;
+  if(!pir){pass=false;start=null}
+  else{if(start===null)start=t;if(staff)pass=true}
+  const warn=pir&&!pass,shut=warn&&t-start>=1000;
+  rows.push({t,pir,staff,pass,warn,shut});
+ }
+ return rows;
+}
+function render(){
+ const t=Number(el('clock').value),s=samples[t/10];
+ el('at').textContent=(t/1000).toFixed(2)+' s';
+ el('cursor').setAttribute('transform','translate('+(85+t*.074).toFixed(2)+')');
+ el('word').textContent=s.shut?'Gate shut · 90°':'Gate open · 0°';
+ el('word').dataset.shut=String(s.shut);
+ el('detail').textContent='Motion '+(s.pir?'on':'off')+' · STAFF '+(s.staff?'on':'off')+' · '+(s.pass?'Pass held':'No pass')+' · '+(s.warn?'Red light on':'Light off');
+ el('clock').setAttribute('aria-valuetext',el('at').textContent+' · '+el('word').textContent+' · '+el('detail').textContent);
+}
+function setGap(off){
+ gap=off;samples=simulate(off);
+ el('gap').setAttribute('aria-pressed',String(!!off));el('steady').setAttribute('aria-pressed',String(!off));
+ el('why').textContent=off?'The sensor drops at 2.00 s. The pass clears. When motion returns at 2.20 s the one-second timer starts again.':'The controller keeps seeing motion. It remembers the first pass even after STAFF turns off. Add a short gap to see what clears it.';
+ el('chart').textContent=off?'Motion clears at 2 seconds, erasing the pass. The gate shuts at 3.2 seconds.':'Motion stays on. One tap at 1.2 seconds holds the gate open.';
+ ['pir','staff','pass','shut'].forEach((key,i)=>{
+  const y=v=>42+i*43-(v?23:0);let path='M85 '+y(samples[0][key]);
+  for(let j=1;j<samples.length;j++)if(samples[j-1][key]!==samples[j][key])path+='H'+(85+samples[j].t*.074).toFixed(2)+'V'+y(samples[j][key]);
+  el(key).setAttribute('d',path+'H381');
+ });
+ el('clock').value='4000';render();
+}
+el('clock').oninput=render;el('gap').onclick=()=>setGap(200);el('steady').onclick=()=>setGap(0);
+el('edge').onclick=()=>{el('clock').value=gap?'3200':'1400';render();el('clock').focus()};
+el('voting').hidden=false;
+for(const vote of ['yes','no'])el(vote).onclick=()=>{
+ el('voting').hidden=true;el('experiment').hidden=false;setGap(0);
+ el('verdict').textContent=(vote==='yes'?'You called it. ':'The second friend gets through. ')+'Two people, one continuous visit. The gate stays open.';
+ el('steady').focus({preventScroll:true});
+};
+el('reset').onclick=()=>{el('experiment').hidden=true;el('voting').hidden=false;el('verdict').textContent='';el('yes').focus()};
+el('share').hidden=false;el('share').onclick=async()=>{
+ el('manual').hidden=true;el('prompt').textContent='';
+ try{
+  if(navigator.share){await navigator.share({title:'Two visitors. One tap.',text:'Would the second friend get a cookie?',url});return}
+  await navigator.clipboard.writeText(url);el('prompt').textContent='Copied a fresh puzzle without your answer.';
+ }catch(e){if(e.name==='AbortError')return;el('manual').hidden=false;el('manual').value=url;el('manual').select();el('prompt').textContent='Copy the link to share a fresh puzzle.'}
+};
+})();
+</script>
+</body>
+</html>

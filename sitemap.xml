@@ -66,7 +66,7 @@
   </url>
   <url>
     <loc>https://www.blackravenai.com/apps/circuit-quest/</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <image:image>
       <image:loc>https://www.blackravenai.com/apps/circuit-quest/assets/simulation.webp</image:loc>
     </image:image>
@@ -405,10 +405,22 @@
   </url>
   <url>
     <loc>https://www.blackravenai.com/apps/circuit-quest/engineering/</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <image:image>
       <image:loc>https://www.blackravenai.com/apps/circuit-quest/engineering/split.png</image:loc>
     </image:image>
+  </url>
+  <url>
+    <loc>https://www.blackravenai.com/apps/circuit-quest/engineering/one-tap/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <video:video>
+      <video:thumbnail_loc>https://www.blackravenai.com/apps/circuit-quest/engineering/one-tap/cover.jpg</video:thumbnail_loc>
+      <video:title>Why the cookie gate stays open | Circuit Quest</video:title>
+      <video:description>Watch the STAFF button turn off while the servo stays at zero degrees. Change the motion signal to find what clears the pass.</video:description>
+      <video:content_loc>https://www.blackravenai.com/apps/circuit-quest/engineering/one-tap/replay.mp4</video:content_loc>
+      <video:duration>13</video:duration>
+      <video:publication_date>2026-12-23T05:13:52+00:00</video:publication_date>
+    </video:video>
   </url>
   <url>
     <loc>https://www.blackravenai.com/apps/circuit-quest/engineering/split-read/</loc>
@@ -433,7 +445,7 @@
   </url>
   <url>
     <loc>https://www.blackravenai.com/apps/circuit-quest/warm-ups/cookie-gate.html</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <image:image>
       <image:loc>https://www.blackravenai.com/apps/circuit-quest/warm-ups/Who-Gets-a-Cookie.png</image:loc>
     </image:image>
