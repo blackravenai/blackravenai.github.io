@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#110d22">
+<meta name="color-scheme" content="dark">
+<title>Why a red LED won’t light | Circuit Quest Repair Shop</title>
+<meta name="description" content="The meter reads 0.0 mA. Watch one move bring the light back without changing the resistor. What jumps on the meter?">
+<link rel="canonical" href="https://www.blackravenai.com/apps/circuit-quest/repair-shop/">
+<link rel="icon" href="../assets/icon.png">
+<link rel="stylesheet" href="../assets/led-film.css?v=f05918313">
+<meta property="og:type" content="video.other">
+<meta property="og:title" content="Why a red LED won’t light | Circuit Quest Repair Shop">
+<meta property="og:description" content="The meter reads 0.0 mA. Watch one move bring the light back without changing the resistor. What jumps on the meter?">
+<meta property="og:image" content="https://www.blackravenai.com/apps/circuit-quest/repair-shop/it-never-lit.jpg">
+<meta property="og:url" content="https://www.blackravenai.com/apps/circuit-quest/repair-shop/">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "VideoObject",
+  "name": "Why a red LED won’t light | Circuit Quest Repair Shop",
+  "description": "The meter reads 0.0 mA. Watch one move bring the light back without changing the resistor. What jumps on the meter?",
+  "url": "https://www.blackravenai.com/apps/circuit-quest/repair-shop/",
+  "contentUrl": "https://www.blackravenai.com/apps/circuit-quest/repair-shop/it-never-lit.mp4",
+  "thumbnailUrl": "https://www.blackravenai.com/apps/circuit-quest/repair-shop/it-never-lit.jpg",
+  "duration": "PT7S",
+  "uploadDate": "2026-12-18T04:11:12Z",
+  "isAccessibleForFree": true,
+  "inLanguage": "en",
+  "creator": {
+    "@type": "Organization",
+    "name": "BlackRaven AI LLC",
+    "url": "https://www.blackravenai.com/"
+  },
+  "hasPart": [
+    {
+      "@type": "Clip",
+      "name": "Read the meter",
+      "startOffset": 0,
+      "endOffset": 3.2,
+      "url": "https://www.blackravenai.com/apps/circuit-quest/repair-shop/?t=0"
+    },
+    {
+      "@type": "Clip",
+      "name": "Watch the single change",
+      "startOffset": 3.2,
+      "endOffset": 4.5,
+      "url": "https://www.blackravenai.com/apps/circuit-quest/repair-shop/?t=3.2"
+    },
+    {
+      "@type": "Clip",
+      "name": "Check the new current",
+      "startOffset": 4.5,
+      "endOffset": 7,
+      "url": "https://www.blackravenai.com/apps/circuit-quest/repair-shop/?t=4.5"
+    }
+  ]
+}</script>
+<script defer src="../assets/led-film.js?v=6acde7ab3"></script>
+</head>
+<body>
+<main>
+<header><a href="../"><img width="583" height="163" alt="Circuit Quest" src="../resistor-challenge/circuit-quest-pixel-wordmark.png"></a>
+<a href="#build">Try it in the app ↓</a></header>
+<div class="layout">
+ <section>
+  <p class="kicker">Repair Shop · 7 seconds</p>
+  <h1>Power on. <em>LED off.</em></h1>
+  <p>The meter reads 0.0 mA. Watch one move bring the light back without changing the resistor. What jumps on the meter?</p>
+ </section>
+ <div class="movie">
+  <video id="film" width="1080" height="1920" controls playsinline preload="metadata" data-duration="7" data-invite="Can you spot what changed before the LED came on?" poster="it-never-lit.jpg" aria-label="Why a red LED won’t light | Circuit Quest Repair Shop" aria-describedby="filminfo">
+   <source src="it-never-lit.mp4" type="video/mp4">
+   <track kind="captions" src="it-never-lit.en.vtt" srclang="en" label="English">
+   <a href="it-never-lit.mp4">Open video</a>
+  </video>
+  <div class="cue"><button id="restart" hidden>↻ Replay</button><button id="share" hidden>Share moment</button></div>
+  <p id="share-note" role="status"></p>
+  <input id="manual" aria-label="Moment link to copy" readonly hidden>
+  <p class="tag" id="filminfo">iOS simulation · Silent · <a href="it-never-lit.mp4">MP4</a></p>
+ </div>
+ <section aria-labelledby="steps">
+  <p class="kicker" id="steps">Pause on a step</p>
+  <nav aria-label="Video chapters"><a href="?t=0" data-start="0"><time datetime="PT0S">0:00</time> Read the meter</a><a href="?t=3.2" data-start="3.2"><time datetime="PT3.2S">0:03.2</time> Watch the single change</a><a href="?t=4.5" data-start="4.5"><time datetime="PT4.5S">0:04.5</time> Check the new current</a></nav>
+  <details id="words"><summary>Read the clip</summary><p>The simulated circuit has a 5 V supply and a 330 Ω resistor. The LED is dark and the current reads 0.0 mA. The player turns the LED around. It lights up, the current reaches 9.1 mA and the game awards three stars. The resistor never moves.</p></details>
+ </section>
+ <section class="panel" aria-labelledby="question">
+  <p class="kicker">Your turn</p>
+  <h2 id="question">How close can you get to 12 mA?</h2>
+  <p>Keep the repaired LED facing the right way. In this simulation the supply is 5 V and the LED drops 2 V. Which resistor gives the highest current without going over 12 mA?</p>
+  <div id="choices" class="choices" role="group" aria-labelledby="question" hidden>
+   <button value="220" aria-pressed="false">220 Ω</button>
+   <button value="330" aria-pressed="false">330 Ω</button>
+   <button value="470" aria-pressed="false">470 Ω</button>
+  </div>
+  <div id="meter" aria-hidden="true"><span id="level"></span></div>
+  <p class="tag">0–16 mA · The white line marks the game’s 12 mA target.</p>
+  <noscript>330 Ω gives 9.1 mA. The other choices give 13.6 mA and 6.4 mA.</noscript>
+  <div id="answer" role="status" aria-atomic="true"></div>
+ </section>
+ <section class="panel" id="build" aria-labelledby="activity">
+  <p class="kicker">Circuit Quest</p>
+  <h2 id="activity">Solve the next case.</h2>
+  <p>In Circuit Quest, open <strong>Hub → Playground → Repair Shop</strong>. Try <strong>It never lit</strong>, then tackle <strong>A flash, then nothing</strong>. Would the same fix work twice?</p>
+  <div class="stores">
+   <a class="store" href="https://apps.apple.com/app/apple-store/id6819515995?pt=128392373&amp;ct=cq_fix_replay&amp;mt=8" rel="noreferrer"><img alt="" width="160" height="160" src="film-ios.png" loading="lazy"><span>App Store ↗<small>iPhone &amp; iPad</small></span></a>
+   <a class="store" href="https://play.google.com/store/apps/details?id=com.blackravenai.circuitquest&amp;referrer=utm_source%3Dcircuitquest%26utm_medium%3Dweb%26utm_campaign%3Dcq_fix_replay" rel="noreferrer"><img alt="" width="160" height="160" src="film-play.png" loading="lazy"><span>Google Play ↗<small>Android</small></span></a>
+  </div>
+  <p class="tag">Free download · Optional Plus · The app may show ads. Store links include a campaign label.</p>
+ </section>
+</div>
+<footer><a href="https://www.blackravenai.com/apps/circuit-quest/breadboard-basics/blink/">Can you move both LED legs? Watch the 15-second build →</a><a href="one-move.html">Try the two-vote repair quiz</a></footer>
+</main>
+</body>
+</html>

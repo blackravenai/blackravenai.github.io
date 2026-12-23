@@ -82,7 +82,7 @@
   </url>
   <url>
     <loc>https://www.blackravenai.com/apps/circuit-quest/repair-shop/one-move.html</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-22</lastmod>
   </url>
   <url>
     <loc>https://www.blackravenai.com/apps/circuit-quest/gameplay/</loc>
@@ -101,7 +101,7 @@
   </url>
   <url>
     <loc>https://www.blackravenai.com/apps/circuit-quest/breadboard-basics/</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <image:image>
       <image:loc>https://www.blackravenai.com/apps/circuit-quest/breadboard-basics/assets/01-empty-breadboard.png</image:loc>
     </image:image>
@@ -440,5 +440,29 @@
   <url>
     <loc>https://www.blackravenai.com/apps/circuit-quest/stop-on-gold/pass-the-blink/one-bad-beep.html</loc>
     <lastmod>2026-12-22</lastmod>
+  </url>
+  <url>
+    <loc>https://www.blackravenai.com/apps/circuit-quest/breadboard-basics/blink/</loc>
+    <lastmod>2026-12-22</lastmod>
+    <video:video>
+      <video:thumbnail_loc>https://www.blackravenai.com/apps/circuit-quest/breadboard-basics/blink/cover.jpg</video:thumbnail_loc>
+      <video:title>How to wire a blinking LED on a breadboard | Circuit Quest</video:title>
+      <video:description>Watch a 220 Ω resistor and a red LED meet on a virtual breadboard. Can you move both legs and still make it blink?</video:description>
+      <video:content_loc>https://www.blackravenai.com/apps/circuit-quest/breadboard-basics/blink/workbench.mp4</video:content_loc>
+      <video:duration>15</video:duration>
+      <video:publication_date>2026-12-18T00:30:26+00:00</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://www.blackravenai.com/apps/circuit-quest/repair-shop/</loc>
+    <lastmod>2026-12-22</lastmod>
+    <video:video>
+      <video:thumbnail_loc>https://www.blackravenai.com/apps/circuit-quest/repair-shop/it-never-lit.jpg</video:thumbnail_loc>
+      <video:title>Why a red LED won’t light | Circuit Quest Repair Shop</video:title>
+      <video:description>The meter reads 0.0 mA. Watch one move bring the light back without changing the resistor. What jumps on the meter?</video:description>
+      <video:content_loc>https://www.blackravenai.com/apps/circuit-quest/repair-shop/it-never-lit.mp4</video:content_loc>
+      <video:duration>7</video:duration>
+      <video:publication_date>2026-12-18T04:11:12Z</video:publication_date>
+    </video:video>
   </url>
 </urlset>
