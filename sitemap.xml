@@ -507,4 +507,7 @@
       <image:loc>https://www.blackravenai.com/apps/circuit-quest/warm-ups/tap-duel/challenge.png</image:loc>
     </image:image>
   </url>
+  <url>
+    <loc>https://www.blackravenai.com/apps/circuit-quest/warm-ups/beat-repair/</loc>
+  </url>
 </urlset>
