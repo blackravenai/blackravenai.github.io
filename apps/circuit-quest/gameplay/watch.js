@@ -61,6 +61,7 @@
     });
     movie.addEventListener('playing',()=>{help.textContent=''});
     function show(focus) {
+      const meterRound=byId('meter-round');if(meterRound)meterRound.hidden=true;
       const q=rounds[index];
       byId('side-actions').hidden=true;
       answered=false;
@@ -75,6 +76,7 @@
       if(focus)ask.focus();
     }
     function result(){
+      const meterRound=byId('meter-round');if(meterRound)meterRound.hidden=false;
       vote.hidden=review.hidden=true;
       byId('counter').textContent='SIDE QUEST COMPLETE';
       ask.textContent=points+' / 3  ·  '+['Try a second look','You caught one','One clue slipped by','You caught all three'][points];

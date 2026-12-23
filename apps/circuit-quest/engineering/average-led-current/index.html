@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0d091b">
+<title>Average LED current and duty cycle | Circuit Quest</title>
+<meta name="description" content="Compare two frames from a simulated LED. Change the on-time to halve its average current while keeping one blink per second.">
+<link rel="canonical" href="https://www.blackravenai.com/apps/circuit-quest/engineering/average-led-current/">
+<link rel="alternate" type="application/rss+xml" href="../feed.xml" title="Circuit Quest Engineering Notes">
+<link rel="icon" href="../../assets/icon.png">
+<link rel="stylesheet" href="blink.css">
+<link rel="preload" href="../../assets/pixelify.woff2" as="font" type="font/woff2" crossorigin>
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Circuit Quest">
+<meta property="og:title" content="The meter skips 6.8 mA. Can it still be the average?">
+<meta property="og:description" content="Compare two frames from a simulated LED. Change the on-time to halve its average current while keeping one blink per second.">
+<meta property="og:url" content="https://www.blackravenai.com/apps/circuit-quest/engineering/average-led-current/">
+<meta property="og:image" content="https://www.blackravenai.com/apps/circuit-quest/engineering/average-led-current/on.jpg">
+<meta property="og:image:alt" content="A simulated breadboard and the lit red LED in Circuit Quest, reading 13.6 mA">
+<meta name="twitter:card" content="summary">
+<script defer src="blink.js"></script>
+</head>
+<body>
+<header><a href="../../"><img alt="Circuit Quest" width="583" height="163" src="../../resistor-challenge/circuit-quest-pixel-wordmark.png"></a><a href="../">Engineering notes ↗</a></header>
+<main>
+<article>
+<div class="lead">
+<div class="prompt">
+<p class="tag">01 / Read the meter</p>
+<h1>It never says <em>6.8 mA.</em></h1>
+<p>Half a second on. Half a second off. The meter only shows two numbers.</p>
+<h2 id="ask">Could the LED still average 6.8 mA?</h2>
+<div id="vote" role="group" aria-labelledby="ask" hidden>
+<button value="yes" type="button">Yes</button><button value="no" type="button">No</button></div>
+<p id="feedback" role="status"></p>
+</div>
+<figure>
+<div class="stills">
+<div><img alt="Circuit Quest LED off. Its simulated meter reads zero." width="720" height="926" src="off.jpg"><b>0 mA</b></div>
+<div><img alt="The same LED lit. The simulated meter reads 13.6 milliamps." width="720" height="926" src="on.jpg"><b>13.6 mA</b></div>
+</div>
+<figcaption>Two frames from Circuit Quest · Blink a Light</figcaption>
+</figure>
+</div>
+<noscript><p>Yes. The LED draws 13.6 mA for half of each second and zero for the rest. The average is about 6.8 mA. Give it 250 ms on and 750 ms off to halve that average. Turn on JavaScript to play.</p></noscript>
+<section id="lab" hidden aria-labelledby="task">
+<p class="tag">02 / Keep one blink per second</p>
+<h2 id="task" tabindex="-1" aria-describedby="feedback">Can you halve the average?</h2>
+<p>Change the time the LED spends on. The rest of each second belongs to the dark.</p>
+<div class="meters"><div>Target<strong id="target">3.4 mA</strong></div><div>Your average<strong id="avg">6.8 mA</strong></div></div>
+<div class="trace" aria-hidden="true"><div id="fill"></div></div>
+<div class="row"><label for="duty" id="onTime">500 ms on</label><span id="offTime">500 ms off</span></div>
+<div class="control"><button type="button" id="down" aria-label="Shorten on-time by 50 milliseconds">−</button><input id="duty" type="range" min="5" max="95" step="5" value="50" aria-label="LED on-time in percent"><button type="button" id="up" aria-label="Lengthen on-time by 50 milliseconds">+</button></div>
+<p id="math">13.6 mA × 50% ≈ 6.8 mA</p>
+<p id="hint" role="status" aria-atomic="true"></p>
+<div class="actions">
+<button type="button" id="again">Another target</button><button type="button" id="send">Challenge a friend ↗</button>
+</div>
+<p id="status" role="status"></p><textarea rows="3" readonly hidden aria-label="Challenge link to copy" id="manual"></textarea>
+</section>
+<section class="install">
+<p class="tag">In Circuit Quest</p>
+<h2>Make the red LED blink.</h2>
+<p>Open <strong>Blink a Light</strong> and run the virtual circuit. Watch the LED and its meter change together. No parts to buy.</p>
+<div class="stores"><a id="apple" href="https://apps.apple.com/app/apple-store/id6819515995?pt=128392373&amp;ct=cq_led_average&amp;mt=8">App Store ↗<small>iPhone &amp; iPad</small></a><a id="android" href="https://play.google.com/store/apps/details?id=com.blackravenai.circuitquest&amp;referrer=utm_source%3Dcircuitquest%26utm_medium%3Dweb%26utm_campaign%3Dcq_led_average">Google Play ↗<small>Android</small></a></div>
+<p class="caption">Free preview · Optional Plus subscription</p>
+<details><summary>Scan with your phone</summary>
+<div class="codes"><a id="qr-apple" href="https://apps.apple.com/app/apple-store/id6819515995?pt=128392373&amp;ct=cq_led_average&amp;mt=8"><img src="base-apple.png" width="150" height="150" alt="App Store QR">App Store</a><a id="qr-android" href="https://play.google.com/store/apps/details?id=com.blackravenai.circuitquest&amp;referrer=utm_source%3Dcircuitquest%26utm_medium%3Dweb%26utm_campaign%3Dcq_led_average"><img src="base-android.png" width="150" height="150" alt="Google Play QR">Google Play</a></div></details>
+</section>
+<details class="why"><summary>How do you calculate average LED current?</summary>
+<p>The <strong>duty cycle</strong> is the fraction of the full cycle spent on. When the off current is zero, multiply the on current by that fraction.</p>
+<p>Here the meter rounds the simulated reading. We use 13.6 mA × 500 ms ÷ 1,000 ms ≈ 6.8 mA. Set the on-time to 250 ms and it becomes about 3.4 mA. The on current stays the same.</p>
+<p>The slider models the LED branch on this page. The board draws its own current. Battery life and safe component ratings require more information.</p>
+</details>
+<div class="print"><h2>One more round</h2><p>Get to 10.2 mA. Keep one blink per second. What are the two times?</p><img src="challenge.png" alt="Open the 10.2 mA challenge" width="144" height="144"><p>https://www.blackravenai.com/apps/circuit-quest/engineering/average-led-current/?goal=nova</p></div>
+<div class="links"><a href="../../gameplay/?via=sidequest">Find three clues in a gameplay clip →</a><a href="../../led-resistor-calculator/">Explore resistor values →</a><button id="print" type="button" hidden>Print the two puzzles</button></div>
+</article>
+</main>
+<footer>Made by BlackRaven AI LLC, creators of Circuit Quest. <a href="../feed.xml">RSS</a></footer>
+</body>
+</html>

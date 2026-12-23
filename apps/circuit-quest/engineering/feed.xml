@@ -5,8 +5,16 @@
     <link>https://www.blackravenai.com/apps/circuit-quest/engineering/</link>
     <description>Interactive debugging lessons for embedded programmers. Reproduce a strange reading in your browser and test the fix, with no hardware required.</description>
     <language>en-us</language>
-    <lastBuildDate>Wed, 23 Dec 2026 21:35:43 GMT</lastBuildDate>
+    <lastBuildDate>Wed, 23 Dec 2026 23:43:17 GMT</lastBuildDate>
     <atom:link rel="self" href="https://www.blackravenai.com/apps/circuit-quest/engineering/feed.xml" type="application/rss+xml" />
+    <item>
+      <title>The meter skips 6.8 mA. Can it still be the average?</title>
+      <link>https://www.blackravenai.com/apps/circuit-quest/engineering/average-led-current/</link>
+      <description>See the two readings in Circuit Quest. Keep one blink per second and cut the average LED current in half. Then pass a fresh target to a friend.</description>
+      <category>Electronics</category>
+      <pubDate>Wed, 23 Dec 2026 23:43:17 GMT</pubDate>
+      <guid isPermaLink="true">https://www.blackravenai.com/apps/circuit-quest/engineering/average-led-current/</guid>
+    </item>
     <item>
       <title>Why does the fourth LED flash land late?</title>
       <link>https://www.blackravenai.com/apps/circuit-quest/engineering/late-light/</link>
