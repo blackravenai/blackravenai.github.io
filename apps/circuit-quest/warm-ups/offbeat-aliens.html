@@ -194,6 +194,9 @@ const page='https://www.blackravenai.com/apps/circuit-quest/warm-ups/offbeat-ali
 const seeded=()=>Math.floor(Math.random()*65536);
 let seed=/^#[0-9a-f]{4}$/.test(location.hash)?parseInt(location.hash.slice(1),16):seeded();
 let game,round=0,score=0,watched=0,answered=false,ready=false,ctx,source,serial=0,timers=[];
+if(location.protocol==='https:' && location.search==='?via=clips'){
+ for(const link of [$('ios'),$('android')])link.href=link.href.replace('cq_offbeat_aliens','cq_clip_aliens');
+}
 $('cardHint').hidden=new URLSearchParams(location.search).get('via')!=='card';
 function prepare(){
  let x=seed;
