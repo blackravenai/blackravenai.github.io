@@ -522,4 +522,16 @@
       <video:publication_date>2026-12-23T17:00:21+00:00</video:publication_date>
     </video:video>
   </url>
+  <url>
+    <loc>https://www.blackravenai.com/apps/circuit-quest/warm-ups/tap-duel/pencil/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <video:video>
+      <video:thumbnail_loc>https://www.blackravenai.com/apps/circuit-quest/warm-ups/tap-duel/pencil/cover.jpg</video:thumbnail_loc>
+      <video:title>Pencil vs. Alien</video:title>
+      <video:description>Copy a virtual breadboard with a pencil. Two four-note calls, two quiet windows and a timing guide for your reply.</video:description>
+      <video:content_loc>https://www.blackravenai.com/apps/circuit-quest/warm-ups/tap-duel/pencil/pencil-vs-alien.mp4</video:content_loc>
+      <video:duration>13</video:duration>
+      <video:publication_date>2026-12-23T22:40:39Z</video:publication_date>
+    </video:video>
+  </url>
 </urlset>
