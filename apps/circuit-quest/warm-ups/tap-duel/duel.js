@@ -8,6 +8,89 @@
   const set=(id,text)=>{$(id).textContent=text};
   const pad=$('pad');
   let state, player, times, scores, target, ctx, playId=0, timers=[], voices=[], shareId=0;
+  const fromClip=location.protocol==='https:'&&location.search==='?via=clips';
+  const initialTitle=$('headline').innerHTML,initialIntro=$('intro').textContent;
+  const stores=['ios','play'].map(id=>({id,el:$(id),href:$(id).href}));
+  let replay=null,shortRound=false,preview=null,schedule=[];
+  function timeline(g){return [0,g[0],g[0]+g[1],g[0]+g[1]+g[2]]}
+  function route(){
+    const parts=/^#echo=([1-9]\d{2,3})-([1-9]\d{2,3})-([1-9]\d{2,3})$/.exec(location.hash);
+    const gapsIn=parts?parts.slice(1).map(Number):[];
+    replay=gapsIn.length===3&&gapsIn.every(v=>v>=125&&v<=1800)?gapsIn:null;
+    shortRound=Boolean(replay||fromClip);
+    $('headline').innerHTML=replay?'Beat their<br><em>four taps.</em>':fromClip?'Copy this<br><em>beat.</em>':initialTitle;
+    set('intro',replay?'Try to get closer to the original than the player who sent you this rhythm.':fromClip?'Same four notes as the Alien Beatbox clip. Watch the lights, then tap them back. You’ll hear how close you got.':initialIntro);
+    $('mode').hidden=!shortRound;
+    const routeName=location.protocol!=='https:'?'':replay?'echo':fromClip?'clip':'';
+    for(const {id,el,href} of stores){
+      el.href=routeName?href.replace('cq_tap_duel',routeName==='clip'?'cq_clip_duel':'cq_duel_echo'):href;
+      el.querySelector('img').src=(routeName?routeName+'-':'')+id+'.png';
+    }
+  }
+  function stopPreview(){
+    if(!preview)return;
+    quiet();schedule.forEach(clearTimeout);schedule=[];
+    for(const row of $('lines').children)row.removeAttribute('data-playing');
+    set('theirBeat','▶ Hear their taps');
+    set('compare','▶ Hear the original, then your taps');
+    preview=null;
+  }
+  async function audition(kind){
+    if(kind==='theirBeat'?(!replay||state!=='ready'):(!shortRound||state!=='end'||!scores.length))return;
+    if(!$('audio').checked){
+      set(kind,kind==='theirBeat'?'Sound off · see the gaps below':'Sound off · compare the two rows');
+      return;
+    }
+    const same=preview&&preview.kind===kind;
+    stopPreview();if(same)return;
+    const token=preview={kind};set(kind,'■ Stop');
+    const sets=kind==='compare'?[offsets,timeline(scores[0].actual)]:[timeline(replay)];
+    try{
+      const sound=ctx||(ctx=new (window.AudioContext||window.webkitAudioContext)());
+      if(sound.state!=='running')await Promise.race([sound.resume(),new Promise(resolve=>setTimeout(resolve,900))]);
+      if(token!==preview)return;
+      if(sound.state!=='running')throw new Error();
+      const at=sound.currentTime;let lead=90;
+      for(const [n,times] of sets.entries()){
+        const start=lead;
+        schedule.push(setTimeout(()=>{
+          if(token!==preview)return;
+          set(kind,'■ '+(kind==='theirBeat'?'Their taps':n?'Your taps':'Original'));
+          for(const [i,row] of Array.from($('lines').children).entries())row.toggleAttribute('data-playing',i===n)
+        },start));
+        times.forEach((time,i)=>note(sound,at+(start+time)/1000,i));
+        lead+=times[3]+670;
+      }
+      schedule.push(setTimeout(()=>{if(preview===token)stopPreview()},lead-360));
+    }catch{
+      if(token!==preview)return;
+      stopPreview();set(kind,'No audio · compare the gaps');
+    }
+  }
+  function chart(actual){
+    const box=$('lines');box.replaceChildren();
+    const times=timeline(actual),length=Math.max(offsets[3],times[3]);
+    for(const [label,marks] of [['Original',offsets],['You',times]]){
+      const row=document.createElement('div');row.className='pulse-row';row.textContent=label;
+      const track=document.createElement('div');track.className='pulse-track';
+      for(const t of marks){
+        const tick=document.createElement('i');tick.style.left=(t*100/length)+'%';track.append(tick)
+      }
+      row.append(track);box.append(row)
+    }
+  }
+  $('theirBeat').onclick=()=>audition('theirBeat');
+  $('compare').onclick=()=>audition('compare');
+  window.addEventListener('pagehide',stopPreview);
+  function note(audio,t,i){
+        const o=audio.createOscillator(),g=audio.createGain();
+        o.frequency.value=pitches[i];
+        g.gain.setValueAtTime(.0001,t);
+        g.gain.exponentialRampToValueAtTime(.14,t+.007);
+        g.gain.exponentialRampToValueAtTime(.0001,t+.125);
+        o.connect(g);g.connect(audio.destination);o.start(t);o.stop(t+.14);
+        voices.push(o);
+  }
   function mark(i) {
     lights.forEach((l,n)=>l.className=n<i?'done':n===i?'lit':'');
     timers.push(setTimeout(()=>lights[i].className='done',155));
@@ -39,15 +122,7 @@
         if(audio.state!=='running')throw new Error('unavailable');
       }
       const t0=audio.currentTime+.15;
-      offsets.forEach((offset,i)=>{
-        const t=t0+offset/1000,o=audio.createOscillator(),g=audio.createGain();
-        o.frequency.value=pitches[i];
-        g.gain.setValueAtTime(.0001,t);
-        g.gain.exponentialRampToValueAtTime(.14,t+.007);
-        g.gain.exponentialRampToValueAtTime(.0001,t+.125);
-        o.connect(g);g.connect(audio.destination);o.start(t);o.stop(t+.14);
-        voices.push(o);
-      });
+      offsets.forEach((offset,i)=>note(audio,t0+offset/1000,i));
     }catch{if(id===playId)soundOff()}
   }
   function panel(id,focus){
@@ -58,9 +133,14 @@
     }
   }
   function start(n,focus,feedback){
-    clear();shareId++;
+    stopPreview();clear();shareId++;
+    $('incoming').hidden=!replay;
+    set('theirBeat','▶ Hear their taps');
+    set('compare','▶ Hear the original, then your taps');
+    if(replay)set('theirGaps','Their gaps · '+replay.join(' / ')+' ms');
+    $('lines').replaceChildren();$('echo').hidden=true;
     state='ready';player=n;
-    set('player','Player '+n);
+    set('player',shortRound?'Your turn':'Player '+n);
     set('pad','▶ Play beat');
     set('cue',feedback||'Listen or watch the lights. Then tap it back.');
     $('listen').disabled=true;
@@ -69,8 +149,9 @@
     panel('stage',focus?'pad':null);
   }
   function init(focus){
+    route();
     const m=/^#miss=(0|[1-9]\d{0,3})$/.exec(location.hash);
-    target=m&&+m[1]<=1133?+m[1]:null;
+    target=replay?score(timeline(replay)).avg:m&&+m[1]<=1133?+m[1]:null;
     $('dare').hidden=target===null;
     set('dare',target===null?'':'Shared score · '+target+' ms average miss. '+(target===0?'Can you match it?':'Can you get closer?'));
     scores=[];$('scores').replaceChildren();set('winner','');
@@ -78,7 +159,7 @@
   }
   async function play(){
     if(!['ready','go','tapping'].includes(state))return;
-    clear();state='playing';
+    stopPreview();$('incoming').hidden=true;clear();state='playing';
     pad.setAttribute('aria-disabled','true');
     $('listen').disabled=true;
     $('audio').disabled=true;
@@ -121,7 +202,7 @@
       return;
     }
     scores.push(score(times));clear();
-    if(player===1&&target===null){state='pass';panel('swap','pass')}
+    if(player===1&&target===null&&!shortRound){state='pass';panel('swap','pass')}
     else reveal();
   }
   function reveal(){
@@ -145,12 +226,22 @@
     });
     set('definition','Target · 600 / 600 / 800 ms. Lower wins. Your score is the average absolute miss across all three gaps, rounded to the nearest millisecond.');
     set('challenge',scores.length===2?'Send best score':'Send my score');
+    if(shortRound){
+      chart(scores[0].actual);$('echo').hidden=false;
+      $('compare').hidden=!$('audio').checked;
+      set('challenge',replay?'Reply with my taps':'Send my replay');
+      $('challenge').setAttribute('aria-describedby','echoHint');
+    }else $('challenge').removeAttribute('aria-describedby');
     panel('result','winner');
   }
   $('pass').onclick=()=>{if(state==='pass')start(2,true)};
   $('solo').onclick=()=>{if(state==='pass')reveal()};
   $('listen').onclick=play;
-  $('audio').onchange=()=>{if(!$('audio').checked)quiet()};
+  $('audio').onchange=()=>{
+    if(!$('audio').checked){stopPreview();quiet()}
+    set('theirBeat','▶ Hear their taps');
+    set('compare','▶ Hear the original, then your taps');
+  };
   $('reset').onclick=()=>init(true);
   $('again').onclick=()=>init(true);
   pad.addEventListener('pointerdown',e=>{
@@ -162,30 +253,32 @@
   };
   pad.onclick=e=>{if(state==='ready'||e.detail===0||!window.PointerEvent)tap()};
   document.addEventListener('visibilitychange',()=>{
+    if(document.hidden)stopPreview();
     if(document.hidden&&['playing','tapping','go'].includes(state))start(player,false,'Paused. Play the beat again.');
   });
   window.addEventListener('hashchange',e=>{
     const was=new URL(e.oldURL).hash;
-    if(location.hash.startsWith('#miss=')||(!location.hash&&was.startsWith('#miss=')))init(true);
+    if([was,location.hash].some(h=>/^#(miss|echo)=/.test(h)))init(true);
   });
   $('challenge').onclick=async()=>{
     if(state!=='end')return;
     const miss=Math.min(...scores.map(s=>s.avg));
-    const url=base+'#miss='+miss,run=++shareId;
+    stopPreview();
+    const url=base+(shortRound?'#echo='+scores[0].actual.join('-'):'#miss='+miss),run=++shareId;
     set('sent','');$('url').hidden=true;
-    const text=(scores.length===2?'Our best':'My')+' average miss was '+miss+' ms. Can you '+(miss===0?'match':'beat')+' it?';
+    const text=shortRound?'Four taps. I missed by '+miss+' ms on average. Listen to my replay and see if you can '+(miss===0?'match':'beat')+' it.':(scores.length===2?'Our best':'My')+' average miss was '+miss+' ms. Can you '+(miss===0?'match':'beat')+' it?';
     if(navigator.share){
-      try{await navigator.share({title:'Who rushes tap four?',text,url});return}
+      try{await navigator.share({title:shortRound?'Can you beat my four taps?':'Who rushes tap four?',text,url});return}
       catch(e){if(e.name==='AbortError')return}
     }
     if(shareId!==run)return;
     try{
       await navigator.clipboard.writeText(url);
-      if(shareId===run)set('sent','Challenge link copied · '+miss+' ms.');
+      if(shareId===run)set('sent',(shortRound?'Replay':'Challenge')+' link copied · '+miss+' ms.');
     }catch{
       if(shareId!==run)return;
       $('url').hidden=false;$('url').value=url;$('url').select();
-      set('sent','Copy this link to send the score.');
+      set('sent',shortRound?'Copy this link to send your rhythm.':'Copy this link to send the score.');
     }
   };
   $('mission').tabIndex=-1;

@@ -9,7 +9,7 @@
 <meta name="description" content="Four notes. One sneaky pause. Copy the rhythm, then pass the phone before you peek. Play solo or challenge a friend for free, even with the sound off.">
 <link rel="canonical" href="https://www.blackravenai.com/apps/circuit-quest/warm-ups/tap-duel/">
 <link rel="icon" href="../../assets/icon.png">
-<link rel="stylesheet" href="duel.css">
+<link rel="stylesheet" href="duel.css?v=echo1">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Who rushes tap four?">
 <meta property="og:description" content="Think you’ve got better timing? Play the same four notes on one phone. Closest rhythm wins.">
@@ -17,16 +17,18 @@
 <meta property="og:image" content="https://www.blackravenai.com/apps/circuit-quest/warm-ups/tap-duel/cover.png">
 <meta property="og:image:alt" content="An alien wearing headphones asks who rushes tap four. One phone. Two players.">
 <meta name="twitter:card" content="summary_large_image">
-<script defer src="duel.js"></script>
+<script defer src="duel.js?v=echo1"></script>
 </head>
 <body>
 <main>
 <header><a href="../../"><img src="../../resistor-challenge/circuit-quest-pixel-wordmark.png" width="583" height="163" alt="Circuit Quest"></a><a href="#mission">App mission ↓</a></header>
-<div class="mast"><h1>Who rushes<br><em>tap four?</em></h1><img src="bo.png" width="288" height="192" alt=""></div>
-<p>Copy four beats. Pass the phone before you peek. Closest rhythm wins.</p>
+<div class="mast"><h1 id="headline">Who rushes<br><em>tap four?</em></h1><img src="bo.png" width="288" height="192" alt=""></div>
+<p id="intro">Copy four beats. Pass the phone before you peek. Closest rhythm wins.</p>
 <noscript><p>JavaScript runs the timing game. <a href="../Offbeat-Aliens.png">Try a silent rhythm puzzle instead →</a></p></noscript>
 <div id="game" hidden>
 <p id="dare" hidden></p>
+<div id="incoming" hidden><button id="theirBeat" type="button">▶ Hear their taps</button>
+<p class="small" id="theirGaps"></p></div>
 <section class="panel" id="stage" aria-label="Play the rhythm">
 <div class="split"><b id="player">Player 1</b><label><input type="checkbox" id="audio" checked> Sound</label></div>
 <div class="lights" aria-hidden="true"><i>1</i><i>2</i><i>3</i><i>4</i></div>
@@ -48,11 +50,17 @@
 <div id="scores"></div>
 <p class="small" id="definition">Lower wins. Each score is the average miss across three gaps in milliseconds, rounded to the nearest millisecond.</p>
 <div class="pair"><button id="challenge" class="mint">Send a challenge</button><button id="again">Rematch ↻</button></div>
+<div id="echo" hidden>
+<div id="lines" aria-hidden="true"></div>
+<button id="compare" type="button">▶ Hear the original, then your taps</button>
+<p class="small" id="echoHint">Send a replay link with your three time gaps. The other player can hear your rhythm and try to beat it.</p>
+</div>
 <p id="sent" role="status" class="small"></p>
 <input id="url" aria-label="Challenge link" readonly hidden>
 <a id="invite" href="#mission">Ready for five rounds? Try the mission ↓</a>
 </section>
-<p class="small">Free web game · No microphone, account or leaderboard. Shared score links carry one number. Device timing can vary.</p>
+<p id="mode" hidden><a href="./">Two players? Pass the phone →</a></p>
+<p class="small">Free web game · No microphone, account or leaderboard. Score links include one number. Replay links include three rounded time gaps. Device timing can vary.</p>
 </div>
 <section class="panel" id="mission" aria-labelledby="what">
 <p class="tag">Inside Circuit Quest</p>

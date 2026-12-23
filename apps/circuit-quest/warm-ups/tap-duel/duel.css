@@ -45,7 +45,7 @@ button:active:not(:disabled){transform:translateY(3px);box-shadow:none}
 .entry p{margin:.4em 0 0}
 #invite{display:block;margin-top:.9em;font-weight:700}
 .stores a{text-decoration:none;gap:.68em;flex-direction:column}
-.stores img{width:118px;border-radius:5px}
+.stores img{width:150px;height:auto;border-radius:5px}
 #sent:empty{display:none}
 summary{cursor:pointer;font-weight:720;padding:.75em 0}
 details,footer{border-top:1px solid var(--rule);margin-top:1em}
@@ -53,3 +53,14 @@ footer{padding:1.2em 0}
 @media(max-width:690px){.stores img{display:none}}
 @media(max-height:685px){header{padding-bottom:.55rem}.panel{margin:.65em 0;padding:.75em}#pad{min-height:74px}.lights i{height:44px}.mast img{width:23%}h1{font-size:2rem}#cue{margin:.38em 0}}
 @media(max-width:360px){button,.stores a{font-size:.88rem}.lights{gap:.45em}.total{font-size:1.28rem}}
+
+#incoming{margin:0 0 1rem}
+#lines{margin:.4rem .4rem 1rem;display:grid;gap:.65rem;font-size:.9rem}
+#lines .pulse-row{display:grid;grid-template-columns:4.9rem 1fr;align-items:center;gap:.5rem}
+#lines .pulse-track{height:3px;background:var(--rule);position:relative}
+#lines .pulse-track i{position:absolute;background:currentColor;top:-5px;width:7px;height:13px;border-radius:2px;transform:translateX(-50%)}
+#lines .pulse-row:first-child{color:var(--gold)}
+#lines .pulse-row:last-child{color:var(--mint)}
+#lines .pulse-row[data-playing]{font-weight:800;text-decoration:underline}
+#echoHint,#theirGaps{margin:.7rem 0 0}
+#mode{text-align:center}
