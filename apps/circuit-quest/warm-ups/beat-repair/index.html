@@ -149,6 +149,12 @@ FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
 OTHER DEALINGS IN THE FONT SOFTWARE.
 
 */
+#compare summary{color:var(--gold)}
+#compare p{margin-top:.7rem}
+#compare .track{height:.52rem;border-radius:4px;background:var(--mint);margin:.2rem 0 .6rem}
+#compare .clipped{background:linear-gradient(to right,#4a3c65 33.333%,var(--gold) 33.333%)}
+#comparisonResult{color:var(--gold);font-weight:650}
+#compare button[aria-pressed=true]{border-color:var(--gold);color:var(--gold)}
 </style></head>
 <body><main>
 <header><a href="https://www.blackravenai.com/apps/circuit-quest/"><img alt="Circuit Quest" width="583" height="163" src="data:image/png;base64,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"></a><a href="#club">Get the WAVs ↓</a></header>
@@ -188,6 +194,21 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 <p>Hub → Missions → Echo Dunes → Alien Beatbox Duel → <strong>Try free preview</strong></p>
 <small>The preview has no saved progress or XP. Full mission access requires Plus outside free rotation. The web editor above is a separate, free activity.</small>
 </aside>
+<details id="compare" hidden>
+<summary>Which edit chopped off the note?</summary>
+<p>Two cuts of the same four notes. Listen for the last pluck. One edit erased the first 45 milliseconds of it.</p>
+<div class="split"><button type="button" id="listenA">▶ Play A</button><button type="button" id="listenB">▶ Play B</button></div>
+<div role="status" class="dim" id="comparisonStatus"></div>
+<div class="split" role="group" aria-label="Which edit lost the start?"><button type="button" id="guessA" aria-pressed="false">A lost it</button><button type="button" id="guessB" aria-pressed="false">B lost it</button></div>
+<div id="comparisonResult" role="status"></div>
+<details id="why"><summary>See the timing and answer</summary>
+<p class="label">LAST NOTE · SAME 135 MS WINDOW</p>
+<strong>A</strong> · 135 ms intact<div class="track" aria-hidden="true"></div>
+<strong>B</strong> · 45 ms missing, 90 ms left<div class="track clipped" aria-hidden="true"></div>
+<p>We shifted a 135 ms note right by 90 ms. In B, we pasted the new note and then cleared its old spot. The two spots overlap by 45 ms, so we erased the attack.</p>
+<p>To keep that pluck, save a copy, clear the old spot, then paste. That’s A.</p></details>
+<div class="row"><a href="#desk">Fix all three takes ↓</a><a href="#app">Tap along in Circuit Quest ↗</a></div>
+</details>
 <details id="club"><summary>Run a listening station · Free WAV kit</summary><p><a href="https://www.blackravenai.com/apps/circuit-quest/warm-ups/#assign-mix">Share this question with a class →</a></p>
 <p>Play each take twice. Everyone points to the alien they would edit. Let a new person move the note each round.</p>
 <p><a href="https://github.com/blackravenai/circuit-quest-breadboard-lab/releases/download/v1.14.0/Fix-the-Fourth-Note.zip">Download all three takes, clean mixes and printable ballot (ZIP) ↓</a></p>
@@ -206,9 +227,9 @@ function track(g){return [0,g[0],g[0]+g[1],g[0]+g[1]+g[2]]}
 function patterns(edited){
  return takes[r].map((gap,k)=>[gap[0],gap[1],gap[2]+(edited&&selected===k?lag:0)])
 }
-function samples(edit){
- const pcm=new Float32Array(rate*slot*3);
- patterns(edit).forEach((g,i)=>track(g).forEach((time,j)=>{
+function samples(edit,parts=patterns(edit)){
+ const pcm=new Float32Array(rate*slot*parts.length);
+ parts.forEach((g,i)=>track(g).forEach((time,j)=>{
    const start=Math.round((slot*i+0.18+time/1000)*rate),hz=[330,440,550,660][j];
    for(let n=0;n<rate*.135;n++){
      const t=n/rate,env=Math.min(1,t*200,(.135-t)*52)*Math.exp(-12*t);
@@ -216,6 +237,15 @@ function samples(edit){
    }
  }));
  return pcm;
+}
+function comparison(which){
+ const gaps=takes[2][0],pcm=samples(false,[gaps]);
+ const begin=(180+track(gaps)[3])*rate/1000,end=begin+135*rate/1000;
+ const note=pcm.slice(begin,end),target=begin+(800-gaps[2])*rate/1000;
+ if(which==='A')pcm.fill(0,begin,end);
+ pcm.set(note,target);
+ if(which==='B')pcm.fill(0,begin,end);
+ return pcm
 }
 function wave(edit){
  const pcm=samples(edit),a=new ArrayBuffer(44+2*pcm.length),v=new DataView(a);
@@ -230,10 +260,13 @@ function stop(){
  serial++;timers.forEach(clearTimeout);timers=[];
  if(node){node.onended=null;try{node.stop()}catch{}node.disconnect();node=null}
  who.forEach(b=>b.classList.remove('sounding'));
- $('original').textContent='▶ Play Pip, Oz and Bo';$('mix').textContent='▶ Hear my edit';handler=null
+ $('original').textContent='▶ Play Pip, Oz and Bo';$('mix').textContent='▶ Hear my edit';
+ for(const letter of ['A','B'])$('listen'+letter).textContent='▶ Play '+letter;
+ handler=null
 }
-async function play(edit){
- const id=edit?'mix':'original',old=handler;stop();$('note').textContent='';
+async function play(edit,clip=''){
+ const id=clip?'listen'+clip:(edit?'mix':'original'),old=handler;stop();
+ const status=$(clip?'comparisonStatus':'note');status.textContent='';
  if(old===id)return;
  handler=id;const ticket=serial;$(id).textContent='■ Stop';
  try{
@@ -241,16 +274,16 @@ async function play(edit){
   if(ctx.state!=='running')await ctx.resume();
   if(serial!==ticket)return;
   if(ctx.state!=='running')throw Error();
-  const pcm=samples(edit),buf=ctx.createBuffer(1,pcm.length,rate);
+  const pcm=clip?comparison(clip):samples(edit),buf=ctx.createBuffer(1,pcm.length,rate);
   buf.getChannelData(0).set(pcm);
   node=ctx.createBufferSource();node.buffer=buf;node.connect(ctx.destination);
   node.onended=()=>{if(ticket===serial)stop()};
   node.start(ctx.currentTime+.045);
-  who.forEach((b,i)=>timers.push(setTimeout(()=>{
+  if(!clip)who.forEach((b,i)=>timers.push(setTimeout(()=>{
    if(ticket===serial)who.forEach((x,k)=>x.classList.toggle('sounding',i===k))
   },45+i*slot*1000)))
  }catch(e){
-  if(ticket===serial){stop();$('note').textContent='Sound unavailable. Use Show timing to compare the three gaps.'}
+  if(ticket===serial){stop();status.textContent=clip?'Sound unavailable. Open the timing and answer below.':'Sound unavailable. Use Show timing to compare the three gaps.'}
  }
 }
 function lanes(){
@@ -332,6 +365,23 @@ $('invite').onclick=async()=>{
  try{await navigator.clipboard.writeText(address);$('sent').textContent='Challenge link copied.'}
  catch{$('manual').hidden=false;$('manual').value=address;$('manual').select();$('sent').textContent='Copy this link to send a fresh round.'}
 };
+for(const letter of ['A','B']){
+ $('listen'+letter).onclick=()=>play(false,letter);
+ $('guess'+letter).onclick=()=>{
+  stop();
+  for(const x of ['A','B'])$('guess'+x).setAttribute('aria-pressed',String(x===letter));
+  $('comparisonResult').textContent=letter==='B'?'You heard it. B lost the first 45 ms.':'A kept the whole note. B lost the first 45 ms.';
+  $('why').open=true
+ }
+}
+$('compare').hidden=false;
+$('compare').addEventListener('toggle',()=>{
+ if(!$('compare').open&&handler&&handler.startsWith('listen'))stop()
+});
+if(location.protocol==='https:'&&location.search==='?via=python'){
+ $('desk').before($('compare'));$('compare').open=true;
+ for(const link of [$('ios'),$('android')])link.href=link.href.replace('cq_beat_repair','cq_beat_python');
+}
 if(location.protocol==='https:'&&location.search==='?via=class')for(const link of [$('ios'),$('android')])link.href=link.href.replace('cq_beat_repair','cq_class_mix');
 if(location.protocol==='file:'||location.search==='?via=station'){
  for(const link of [$('ios'),$('android')])link.href=link.href.replace('cq_beat_repair','cq_beat_station')
