@@ -10,7 +10,7 @@
 <meta name="description" content="Can you spot the one note that changed? Make a six-note melody, challenge a friend and save a WAV, MIDI or Arduino tone() sketch. Free, with a silent mode.">
 <link rel="canonical" href="https://www.blackravenai.com/apps/circuit-quest/pocket-jingle/">
 <link rel="icon" href="../assets/icon.png">
-<link rel="stylesheet" href="jingle.css">
+<link rel="stylesheet" href="jingle.css?v=f8e10c37cc">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Circuit Quest">
 <meta property="og:title" content="Six notes. One imposter.">
@@ -24,7 +24,7 @@
 <script defer src="build.js"></script>
 <link rel="stylesheet" href="../assets/carry.css">
 <script defer src="../assets/carry.js"></script>
-<script defer src="jingle.js?v=12758ccd27"></script>
+<script defer src="jingle.js?v=81da787308"></script>
 <link rel="stylesheet" href="../assets/puzzle-send.css">
 <script defer src="../assets/puzzle-send.js"></script>
 </head>
@@ -35,10 +35,31 @@
  <div class="kicker">Pocket Jingle</div>
  <h1>Six notes. <em>One imposter.</em></h1>
  <p>Play both tunes. Which note changed in B?</p>
+ <a id="meetBug" href="?via=click">Why does a passive buzzer only click? →</a>
 </div>
+<section id="beetle" class="box" hidden aria-label="Clickbeetle’s buzzer challenge">
+ <img src="beetle.png" width="80" height="75" alt="Clickbeetle, a pixel bug with a buzzer shell">
+ <p>A passive buzzer sits on output pin 8. Tap a line to hear what it does.</p>
+ <div class="buzz" role="group" aria-label="Choose the line that makes a note">
+  <button type="button" id="high"><code>digitalWrite(8, HIGH);</code></button>
+  <button type="button" id="tone"><code>tone(8, 440);</code></button>
+ </div>
+ <p id="hearing" aria-live="polite" aria-atomic="true">Sound off? Each tap shows the answer, too.</p>
+ <div id="solo" hidden>
+  <a class="btn gold" href="#studio">Write Clickbeetle a six-note solo ↓</a>
+  <p>Hear it here, then <a href="#take">turn your tune into blinking lights</a> in Circuit Quest. The Workbench preview is silent.</p>
+  <details><summary>Where do I find Clickbeetle?</summary>
+   <p>Finish a quest in World 6, Capstone builds. Open <strong>Bug Hunt → Hunt</strong> and look in World 7, Sound &amp; music.</p>
+  </details>
+  <p id="bugStores"></p>
+  <small>Free download with optional purchases. Store links carry a campaign label.</small>
+ </div>
+ <small>Short audio examples from our One Click video.</small>
+</section>
 <noscript>Turn on JavaScript to play and compose. <a href="teacher.zip" download>Download the offline listening activity</a> to play the recordings with your class.</noscript>
 <p id="notice" role="status" hidden></p>
 <section id="player" class="box" aria-label="Listening puzzle">
+ <h2 id="nextPuzzle" hidden>Now find the note that changed in B.</h2>
  <div class="tracks">
   <button id="playA" class="play" type="button"><span class="playicon" aria-hidden="true"></span> Play A</button>
   <button id="playB" class="play" type="button"><span class="playicon" aria-hidden="true"></span> Play B</button>

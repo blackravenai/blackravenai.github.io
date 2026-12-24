@@ -7,6 +7,8 @@
   const rate = 24000, beat = 7680, hold = 5760;
   const note = n => names[Number(n)-1];
   const digits = '123456';
+  const fromClick=new URLSearchParams(location.search).get('via')==='click';
+  let excerpt;
   const tape = [...document.querySelectorAll('.tape span')];
   const votes = [...$('votes').querySelectorAll('button')];
   let riff = '135642', altered = 3, swap = '3', slot = 0;
@@ -61,6 +63,7 @@
   }
   function stop() {
     sequence++;
+    if(excerpt){excerpt.pause();excerpt=null;}
     if(active) {
       active.onended=null;
       try {active.stop();} catch {}
@@ -212,7 +215,7 @@
       riff=parsed[1]; altered=Number(parsed[2])-1; swap=parsed[3];
       $('notice').hidden=true;
     }else{
-      riff='135642'; altered=3; swap='3';
+      riff=fromClick?'534625':'135642'; altered=3; swap='3';
       $('notice').hidden=!hash || ['#player','#studio','#send','#take','#export','#teach'].includes(hash);
       $('notice').textContent=$('notice').hidden?'':'That link is incomplete. Try the starter puzzle instead.';
     }
@@ -268,5 +271,41 @@
   });
   document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();});
   window.addEventListener('pagehide',stop);
+  if(fromClick){
+    document.title='Why does a passive buzzer only click? · Circuit Quest';
+    document.querySelector('.intro .kicker').textContent='Bug Hunt · Clickbeetle';
+    document.querySelector('.intro h1').innerHTML='One click. <em>No song.</em>';
+    document.querySelector('.intro p').textContent='Which line makes the buzzer sing?';
+    $('meetBug').hidden=true;
+    $('beetle').hidden=$('nextPuzzle').hidden=false;
+    for(const link of $('stores').querySelectorAll('a')){
+      link.href=link.href.replace('cq_pocket_riff','cq_click_tone');
+      const img=link.querySelector('img');
+      img.src='beetle-'+img.getAttribute('src');
+      const quick=document.createElement('a');
+      quick.href=link.href;
+      quick.textContent=link.textContent.trim()+' ↗';
+      $('bugStores').appendChild(quick);
+    }
+    function playBug(note){
+      stop();
+      const ticket=sequence;
+      $('high').setAttribute('aria-pressed',String(!note));
+      $('tone').setAttribute('aria-pressed',String(note));
+      $('hearing').textContent=note
+        ? 'A4! The signal cycles 440 times a second. That keeps the buzzer vibrating.'
+        : 'Click. Then silence. A steady HIGH gives the buzzer one push. Try a signal that keeps changing.';
+      if(note)$('solo').hidden=false;
+      function silent(){
+        if(ticket===sequence)$('hearing').textContent+=' Audio unavailable on this device.';
+      }
+      try{
+        excerpt=new Audio(note?'a4.wav':'chirp.wav');
+        excerpt.play()?.catch(silent);
+      }catch{silent();}
+    }
+    $('high').onclick=()=>playBug(false);
+    $('tone').onclick=()=>playBug(true);
+  }
   load();
 })();

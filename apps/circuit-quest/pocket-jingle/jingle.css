@@ -21,6 +21,15 @@ p{margin:10px 0 16px}
 p:last-child{margin-bottom:0}
 .box{border:2px solid var(--border);padding:clamp(14px,4.5vw,28px);background:#201a39;border-radius:18px;box-shadow:0 6px 0 var(--ink),inset 0 2px #3d315f;margin:18px 0}
 #player{padding-bottom:12px;border-color:#6a5b97}
+#beetle>img{float:right;margin:0 0 12px 14px;padding:5px;background:#b4acfc;border-radius:15px;image-rendering:pixelated}
+#beetle>p:first-of-type{margin-top:0;min-height:75px}
+.buzz{clear:both;display:grid;gap:10px}
+.buzz button{padding:14px 6px}
+.buzz code{font-size:clamp(.88rem,4.1vw,1.1rem)}
+#hearing{border-inline-start:4px solid var(--cyan);padding:5px 12px;margin:18px 0}
+#bugStores{display:flex;gap:8px 22px;flex-wrap:wrap;margin:10px 0 0}
+#bugStores a{display:inline-flex;align-items:center;min-height:44px;font-weight:750}
+#beetle small{display:block;margin-top:8px;color:var(--muted)}
 button,select,.btn,#stores a{appearance:none;padding:10px 8px;font:700 1rem/1.18 system-ui,sans-serif;min-width:0;min-height:45px;background:#392f5c;color:var(--paper);border:2px solid #7667a0;border-radius:10px;cursor:pointer;box-shadow:0 4px 0 var(--ink);touch-action:manipulation}
 .btn,#stores a{display:flex;align-items:center;justify-content:center;text-align:center;text-decoration:none}
 select{appearance:auto;width:100%;display:block;margin-top:6px;background:#16112d;padding:8px}
