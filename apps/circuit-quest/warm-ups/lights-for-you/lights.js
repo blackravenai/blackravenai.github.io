@@ -10,7 +10,13 @@
   }
   const initial = index => solution(index).reduce(toggle, all);
   const lit = row => row.every(Boolean);
-  function project(index) {
+  // A shortest route uses each required switch exactly once.
+  function project(index, order) {
+    const canonical = solution(index);
+    const sequence = order === undefined ? canonical : Array.from(order, letter => "ABCD".indexOf(letter));
+    if (sequence.length !== canonical.length || [...sequence].sort().join() !== canonical.join()) {
+      throw new Error("This sequence does not solve the puzzle in the fewest moves");
+    }
     const pins = [2, 3, 4, 5, 6];
     const colors = ["red", "yellow", "green", "yellow", "red"];
     function part(ref, partId, col) {
@@ -43,7 +49,7 @@
       code.push("  delay(STEP_MS);");
     }
     frame("Start");
-    for (const i of solution(index)) {
+    for (const i of sequence) {
       row = toggle(row,i);
       frame("Switch "+"ABCD"[i]);
     }

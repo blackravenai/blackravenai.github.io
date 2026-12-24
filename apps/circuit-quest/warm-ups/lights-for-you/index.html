@@ -19,14 +19,14 @@
 <meta property="og:image:alt" content="Five hanging bulbs over a snowy cabin. Only the second bulb shines.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="card.css">
-<script defer src="lights.js"></script>
+<script defer src="lights.js?v=6a9cbc5b63"></script>
 <link rel="stylesheet" href="../../assets/carry.css">
 <script defer src="../../assets/carry.js"></script>
-<script defer src="card.js?v=cba68fbb18"></script>
+<script defer src="card.js?v=4a8697a5f8"></script>
 <link rel="alternate" type="application/rss+xml" title="Circuit Quest | Electronics warm-ups" href="https://www.blackravenai.com/apps/circuit-quest/challenges.xml">
 </head>
 <body>
-<header>
+<header id="card=1.2">
 <a href="../../"><img src="../../resistor-challenge/circuit-quest-pixel-wordmark.png" width="583" height="163" alt="Circuit Quest"></a>
 <a href="#write">Send a card ↓</a>
 </header>
@@ -50,18 +50,19 @@
 <noscript>On paper start with only light 2 on. Try A, B and D in order. What changes?</noscript>
 <img class="snow" src="snow.svg" width="960" height="276" alt="A warm window in a cabin beneath the moon.">
 </section>
+<button id="skip" class="main" style="margin:12px 0;width:100%" aria-controls="replay" hidden>Replay in Circuit Quest ↓</button>
 <div class="tools">
 <button id="hint">Hint</button>
 <button id="reset">Reset</button>
 <button id="next">New puzzle</button>
 </div>
 <p role="status" id="help"></p>
-<section class="box" id="replay" hidden>
+<section class="box" id="replay" tabindex="-1" hidden>
 <p class="tag">Your five LEDs</p>
-<h2>Run the fix in 3D.</h2>
+<h2 id="buildTitle">Run the fix in 3D.</h2>
 <p id="solve"></p>
 <p>Save this puzzle as a Circuit Quest project. Change one number to run the lights twice as fast.</p>
-<div class="cq-carry" id="cq-carry" hidden><a class="cq-code" aria-label="Open the project link" target="_blank" rel="noopener noreferrer"></a><div><strong>Keep your five lights</strong><span>Scan with your phone. Open this puzzle’s LED project with its shortest solution. The greeting stays here.</span><b></b></div></div>
+<div class="cq-carry" id="cq-carry" hidden><a class="cq-code" aria-label="Open the project link" target="_blank" rel="noopener noreferrer"></a><div><strong>Keep your five lights</strong><span>Scan to keep this switch order on your phone. Only the puzzle and switches travel with the project.</span><b></b></div></div>
 <div class="actions stores">
 <a class="button" href="https://apps.apple.com/app/apple-store/id6819515995?pt=128392373&amp;ct=cq_light_note&amp;mt=8"><img src="ios.png" width="175" height="175" alt="">App Store ↗</a>
 <a class="button" href="https://play.google.com/store/apps/details?id=com.blackravenai.circuitquest&amp;referrer=utm_source%3Dcircuitquest%26utm_medium%3Dweb%26utm_campaign%3Dcq_light_note"><img src="play.png" width="175" height="175" alt="">Google Play ↗</a>
@@ -78,7 +79,7 @@
 <li>Tap <strong>Add to your builds → Open designer → Test → My code → Run simulation</strong>.</li>
 <li>Watch LEDs 1 to 5. Change <code>STEP_MS</code> from 1000 to 500 and run again. Does the order change?</li>
 </ol>
-<p class="fine">Free to start with optional in-app purchases. These links carry a campaign label. The app replays the LEDs. The greeting stays on the web.</p>
+<p class="fine">Free to start with optional in-app purchases. These links carry a campaign label. The app replays the LEDs. To reopen a greeting, use the original card link.</p>
 </section>
 <section class="box" id="write">
 <p class="tag">Pass it on</p>

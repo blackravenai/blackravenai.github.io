@@ -12,7 +12,7 @@
   }
   const note=el('note'), switches=[...el('pad').children], lamps=[...el('row').children];
   const start=el('headline').innerHTML, rule=el('rule').textContent;
-  let level, greeting, board, moves, fileUrl="", serial="";
+  let level, greeting, board, moves, order, fileUrl="", serial="";
   function clean() {
     if(fileUrl) URL.revokeObjectURL(fileUrl);
     fileUrl="";
@@ -21,6 +21,8 @@
     el('manual').hidden=true;
     el('fileStatus').textContent="";
     el('replay').hidden=true;
+    el('skip').hidden=true;
+    serial="";
   }
   function noteChange(){
     el('address').hidden=true;
@@ -28,9 +30,16 @@
     el('cardName').textContent="Puzzle "+(level+1)+" of "+game.count+" · "+game.solution(level).length+" moves at best. Use New puzzle to change it.";
   }
   function offer(){
-    serial=JSON.stringify(game.project(level),null,2);
-    window.cqCarry?.('lights='+(level+1),'Light pattern '+(level+1));
-    el('solve').textContent="A shortest route is "+game.solution(level).map(n=>"ABCD"[n]).join(" → ")+".";
+    const solution=game.solution(level);
+    const personal=moves===solution.length;
+    const replay=personal?order:solution.map(n=>"ABCD"[n]).join("");
+    const path=replay.split("").join(" → ");
+    serial=JSON.stringify(game.project(level,replay),null,2);
+    window.cqCarry?.("lights="+(level+1)+(personal?"."+order:""),"Puzzle "+(level+1)+" · "+path);
+    el("buildTitle").textContent=personal?"Replay your moves in 3D.":"See a shorter fix in 3D.";
+    el("solve").textContent=personal?"Your switches, in order · "+path:"You used "+moves+" moves. The project shows a "+solution.length+"-move fix · "+path;
+    el("skip").hidden=false;
+    el("skip").textContent=personal?"Run my switch order in Circuit Quest ↓":"Run the shorter fix in Circuit Quest ↓";
     el('replay').hidden=false;
     try{
       fileUrl=URL.createObjectURL(new Blob([serial],{type:"application/json"}));
@@ -48,8 +57,8 @@
     lamps.forEach((lamp,i)=>lamp.classList.toggle('on',!!board[i]));
     const lit=board.map((value,i)=>value?i+1:0).filter(Boolean);
     if(won){
-      el('tag').textContent="Your note";
-      el('headline').textContent=note.options[greeting].text;
+      el('tag').textContent=greeting===null?"Pattern complete":"Your note";
+      el('headline').textContent=greeting===null?"All five glow!":note.options[greeting].text;
       el('rule').textContent=moves===min?"Perfect. You found a shortest route!":"You did it. Can you do it in "+min+" moves?";
       el('progress').textContent="All five lit in "+moves+" moves.";
       offer();
@@ -57,30 +66,40 @@
       if(el('headline').getBoundingClientRect().top<0)el('headline').scrollIntoView({block:"start"});
     }else{
       el('tag').textContent="Lights for You";
-      el('headline').innerHTML=start;
-      el('rule').textContent=rule;
+      if(greeting===null) el('headline').textContent="Can you light all five?";
+      else el('headline').innerHTML=start;
+      el('rule').textContent=greeting===null?"Each switch flips two bulbs. Try a different order.":rule;
       el('progress').textContent="Lit · "+lit.join(", ")+"   /   "+moves+" "+(moves===1?"move":"moves")+" · Best "+min;
     }
   }
   function reset(){
-    clean();board=game.initial(level);moves=0;draw();noteChange();
+    clean();board=game.initial(level);moves=0;order="";draw();noteChange();
   }
   function load(){
     const match=/^#card=([1-9]|10|11)\.([1-8])$/.exec(location.hash);
-    level=match?Number(match[1])-1:0;
-    greeting=match?Number(match[2])-1:0;
+    // Phone transfers carry a pattern, never the sender’s greeting.
+    const pattern=/^#pattern=(1[01]|[1-9])$/.exec(location.hash);
+    level=pattern?Number(pattern[1])-1:match?Number(match[1])-1:0;
+    greeting=pattern?null:match?Number(match[2])-1:0;
     note.selectedIndex=1;
     reset();
   }
   switches.forEach((btn,i)=>btn.onclick=()=>{
     if(game.lit(board))return;
-    board=game.toggle(board,i);moves++;draw();
+    board=game.toggle(board,i);moves++;
+    if(moves<=4)order+="ABCD"[i];
+    draw();
   });
+  el('skip').onclick=()=>{
+    el('replay').focus({preventScroll:true});
+    el('replay').scrollIntoView({block:"start"});
+  };
   el('reset').onclick=reset;
   el('next').onclick=()=>{
     level=(level+1)%game.count;
-    greeting=note.selectedIndex;
-    try{history.replaceState(null,"","#card="+(level+1)+"."+(greeting+1));}catch{}
+    if(greeting!==null)greeting=note.selectedIndex;
+    const route=greeting===null?"#pattern="+(level+1):"#card="+(level+1)+"."+(greeting+1);
+    try{history.replaceState(null,"",route);}catch{}
     reset();
   };
   el('hint').onclick=()=>{
@@ -110,6 +129,6 @@
     el("write").scrollIntoView({block:"start"});note.focus({preventScroll:true});
   };
   note.onchange=noteChange;
-  window.addEventListener("hashchange",()=>{if(location.hash.startsWith("#card=")||!location.hash)load()});
+  window.addEventListener("hashchange",()=>{if(location.hash.startsWith("#card=")||location.hash.startsWith("#pattern=")||!location.hash)load()});
   load();
 })();

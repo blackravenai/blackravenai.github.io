@@ -76,14 +76,15 @@
         back:'../tap-light/#beat='+ms.join('-')
       };
     }
-    if((m=/^#lights=(1[01]|[1-9])$/.exec(hash))){
+    if((m=/^#lights=(1[01]|[1-9])(?:[.]([ABCD]{2,4}))?$/.exec(hash))){
       const index=Number(m[1])-1, board=window.cardLab.initial(index);
       return {
-        project:window.cardLab.project(index),title:'Lights for You',name:'Lights-for-You-'+(index+1),
+        campaign:m[2]?'cq_light_replay':undefined,
+        project:window.cardLab.project(index,m[2]),title:'Lights for You',name:'Lights-for-You-'+(index+1),
         label:'Puzzle '+(index+1)+' · starting lights',cells:board.map(n=>n?'On':'Off'),
-        goal:'Watch the five LEDs replay a shortest solution, one move at a time.',
+        goal:m[2]?'Watch the five LEDs replay your switches in order · '+m[2].split('').join(' → '):'Watch the five LEDs replay a shortest solution, one move at a time.',
         task:'Change STEP_MS from 1000 to 500 and run it again. Look for what stays the same when the lights speed up.',
-        back:'../warm-ups/lights-for-you/#card='+(index+1)+'.1',backText:'Play this light pattern again →'
+        back:'../warm-ups/lights-for-you/#pattern='+(index+1),backText:'Replay just the puzzle →'
       };
     }
     if(hash==='#hydra')return {
