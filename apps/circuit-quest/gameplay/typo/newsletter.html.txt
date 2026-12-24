@@ -1,0 +1,8 @@
+<div style="max-width:520px;padding:20px;background-color:#17132e;color:#fff7ed;font:17px/1.5 Arial,sans-serif;border-radius:16px;">
+  <strong style="color:#ffe177;font-size:22px;">Spot the typo &middot; Circuit Quest</strong>
+  <p>One line in these Bug Hunt notes is wrong. Which one? Pick a line and check the Silver Relic Chest replay in seven seconds.</p>
+  <a href="https://www.blackravenai.com/apps/circuit-quest/gameplay/typo/#rarity" style="display:block;padding:11px 0;color:#94f5ef;">A &middot; Rare</a>
+  <a href="https://www.blackravenai.com/apps/circuit-quest/gameplay/typo/#damage" style="display:block;padding:11px 0;color:#94f5ef;">B &middot; +12% damage</a>
+  <a href="https://www.blackravenai.com/apps/circuit-quest/gameplay/typo/#coins" style="display:block;padding:11px 0;color:#94f5ef;">C &middot; 35 coins</a>
+  <p style="font-size:14px;">Puzzle and iOS gameplay from Circuit Quest / BlackRaven AI LLC.</p>
+</div>

@@ -538,4 +538,16 @@
     <loc>https://www.blackravenai.com/apps/circuit-quest/engineering/average-led-current/</loc>
     <lastmod>2026-12-23</lastmod>
   </url>
+  <url>
+    <loc>https://www.blackravenai.com/apps/circuit-quest/gameplay/typo/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <video:video>
+      <video:thumbnail_loc>https://www.blackravenai.com/apps/circuit-quest/gameplay/typo/poster.jpg</video:thumbnail_loc>
+      <video:title>Spot the typo in the Wire Whip loot card | Circuit Quest</video:title>
+      <video:description>Three notes from one Bug Hunt chest. One is wrong. Watch seven seconds of recorded Circuit Quest gameplay and catch the typo.</video:description>
+      <video:content_loc>https://www.blackravenai.com/apps/circuit-quest/gameplay/typo/p01-actual-reward.mp4</video:content_loc>
+      <video:duration>7</video:duration>
+      <video:publication_date>2026-12-24T02:43:34+00:00</video:publication_date>
+    </video:video>
+  </url>
 </urlset>
