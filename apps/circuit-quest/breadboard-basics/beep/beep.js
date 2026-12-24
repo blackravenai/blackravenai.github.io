@@ -5,6 +5,8 @@
   if (location.search === '?via=detective') {
     for (const link of document.querySelectorAll('.stores a')) {
       link.href = link.href.replace('cq_beep_test', 'cq_beep_case')
+      const image = link.querySelector('img')
+      image.src = 'case-' + image.getAttribute('src')
     }
   }
   // Loan-kit cards carry a shared campaign label. No pair, answer or lock ID goes to a store.
@@ -118,10 +120,9 @@
       'Tap a hole to move ' + 'AB'[probe] + '. Or use arrow keys and Enter.'
     el('tip').textContent = 'Moving ' + 'AB'[probe] + '. Select the other probe to switch.'
   }
-  // Both the starter pair and the loose-leg puzzle offer three predictions.
-  // Other moves stay available for free exploration.
+  // Match the whole opening pair. Two walkthroughs start at e9 and take different paths.
   const readings = {
-    j11: {
+    'j11-e11': {
       stops: ['e11', 'g11', 'g10'],
       hints: [
         'Leave A at j11. Move B across the gap, still on 11.',
@@ -129,7 +130,7 @@
         'Only g11 shared the strip with j11. The gap blocks e11, while g10 has a different number.'
       ]
     },
-    a11: {
+    'a11-g11': {
       stops: ['g11', 'e11', 'e10'],
       hints: [
         'Keep the number 11. What happens if B crosses the gap?',
@@ -137,40 +138,81 @@
         'Only e11 shared a strip with a11. The gap separated g11, and e10 was one strip over.'
       ]
     },
-    e9: {
+    'e9-f9': {
       stops: ['f9', 'a9', 'e10'],
       hints: [
         'Now try a9. Could a hole four spaces away be connected?',
         'What if B sits right beside e9 but the number changes?',
         'Only a9 shared the strip. Both neighbors were silent. The metal underneath matters more than distance.'
       ]
+    },
+    'e9-e12': {
+      stops: ['e12', 'a9', 'f9'],
+      hints: [
+        'Those are the two holes for the resistor in Blink. Leave A at e9. Will moving B farther away to a9 make the meter beep?',
+        'Now move B to f9, right beside e9. Both holes have the number 9. Is that enough?',
+        'Only a9 beeped. It already connects to e9. Blink uses e9 and e12 so the resistor can bridge two different strips.'
+      ],
+      blink: true
+    },
+    'a9-e9': {
+      stops: ['e9', 'f9', 'a10'],
+      hints: [
+        'Move B one hole from e9 to f9. Does the strip reach across the gap?',
+        'Bring B back to the same side as A. Will the neighbor at a10 beep?',
+        'Only e9 beeped. It shares a strip with a9. The gap separates f9, and a10 sits on the next strip.'
+      ],
+      blink: true
+    },
+    'a11-e11': {
+      stops: ['e11', 'g11', 'a12'],
+      hints: [
+        'The loose leg reached the right strip. Keep 11 and cross the gap to g11. Will it still beep?',
+        'Try a12, right next to a11. Do neighbors on this side always connect?',
+        'Only e11 beeped. The gap cuts off g11. The number puts a12 on a different strip.'
+      ]
     }
   }
-  let trial = -1
+  const replay = el('see-blink')
+  const defaultLink = replay.getAttribute('href'), defaultLabel = replay.textContent
+  let trial = -1, lesson
   function refreshTrial() {
     el('trial').hidden = trial < 0
     el('compare').hidden = trial < 0 || guessing
-    el('see-blink').hidden = trial !== 2 || guessing
+    replay.hidden = trial !== 2 || guessing
+    el('trace').hidden = trial < 0
+    el('trace').replaceChildren()
     if (trial < 0) return
-    const { stops, hints } = readings[pair[0]]
+    const { stops, hints, blink } = lesson
+    replay.href = blink ? '../blink/?t=5.2&via=meter' : defaultLink
+    replay.textContent = blink ? 'See the resistor at e9 and e12 in Blink →' : defaultLabel
     el('trial').textContent = 'Reading ' + (trial + 1) + ' of 3 · A stays at ' + pair[0]
+    // Keep future readings hidden, including when sharing an unsolved pair.
+    stops.forEach((name, i) => {
+      const row = document.createElement('li')
+      const revealed = i < trial || (i === trial && !guessing)
+      const result = revealed ? (strip(pair[0]) === strip(name) ? 'Beep' : 'Silent') : '?'
+      row.textContent = i > trial ? 'Step ' + (i + 1) : name + ' · ' + result
+      if (i === trial) row.setAttribute('aria-current', 'step')
+      el('trace').append(row)
+    })
     el('compare-hint').textContent = hints[trial]
     el('compare-next').textContent = trial < stops.length - 1
       ? 'Move B to ' + stops[trial + 1] + ' and predict →' : 'Try the three readings again'
   }
   function askReading(step) {
-    ask([pair[0], readings[pair[0]].stops[step]], step)
+    ask([pair[0], lesson.stops[step]], step)
     el('yes').focus()
   }
   function followReading(which, name) {
     // Moving B to the suggested hole should ask the same question as the button.
-    if (which !== 1 || guessing || trial < 0 || readings[pair[0]].stops[trial + 1] !== name) return false
+    if (which !== 1 || guessing || trial < 0 || lesson.stops[trial + 1] !== name) return false
     askReading(trial + 1)
     return true
   }
   el('compare-next').addEventListener('click', () => {
     if (trial < 0 || guessing) return
-    askReading((trial + 1) % readings[pair[0]].stops.length)
+    askReading((trial + 1) % lesson.stops.length)
   })
   function ask(next, step = -1) {
     trial = step
@@ -297,6 +339,7 @@
     }
   })
   function readPuzzle() {
+    if (location.hash === '#more' && pair) return
     const incoming = location.hash.slice(1).split('-')
     const isText = incoming[0] === 'text'
     if (isText) incoming.shift()
@@ -304,8 +347,8 @@
     textMode.checked = valid && isText
     index = Math.max(0, examples.findIndex(x => x.join('-') === incoming.join('-')))
     const first = valid ? incoming : examples[0]
-    const guided = (valid || !location.hash) && readings[first[0]]?.stops[0] === first[1]
-    ask(first, guided ? 0 : -1)
+    lesson = (valid || !location.hash) && readings[first.join('-')]
+    ask(first, lesson ? 0 : -1)
   }
   window.addEventListener('hashchange', readPuzzle)
   readPuzzle()

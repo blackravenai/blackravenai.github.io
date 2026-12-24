@@ -9,7 +9,7 @@
 <meta name="description" content="Watch a 220 Ω resistor and a red LED meet on a virtual breadboard. Can you move both legs and still make it blink?">
 <link rel="canonical" href="https://www.blackravenai.com/apps/circuit-quest/breadboard-basics/blink/">
 <link rel="icon" href="../../assets/icon.png">
-<link rel="stylesheet" href="../../assets/led-film.css?v=f05918313">
+<link rel="stylesheet" href="../../assets/led-film.css?v=a16686527e">
 <meta property="og:type" content="video.other">
 <meta property="og:title" content="How to wire a blinking LED on a breadboard | Circuit Quest">
 <meta property="og:description" content="Watch a 220 Ω resistor and a red LED meet on a virtual breadboard. Can you move both legs and still make it blink?">
@@ -72,6 +72,7 @@
   ]
 }</script>
 <script defer src="../../assets/led-film.js?v=6acde7ab3"></script>
+<script defer src="from-meter.js?v=778fd3aadc"></script>
 </head>
 <body>
 <main>
@@ -81,7 +82,8 @@
  <section>
   <p class="kicker">Pocket Workbench · 15 seconds</p>
   <h1>Two legs. <em>Which holes?</em></h1>
-  <p>Watch a 220 Ω resistor and a red LED meet on a virtual breadboard. Can you move both legs and still make it blink?</p>
+  <p id="from-meter" hidden>On the empty board, e9 and e12 were silent. Now the 220 Ω resistor bridges them. Press play to see which LED leg shares the strip at e12.</p>
+  <p id="film-intro">Watch a 220 Ω resistor and a red LED meet on a virtual breadboard. Can you move both legs and still make it blink?</p>
  </section>
  <div class="movie">
   <video id="film" width="1080" height="1920" controls playsinline preload="metadata" data-duration="15" data-invite="Which holes could you move both LED legs to?" poster="cover.jpg" aria-label="How to wire a blinking LED on a breadboard | Circuit Quest" aria-describedby="filminfo">
@@ -126,8 +128,8 @@
   <h2 id="activity">Build your first light.</h2>
   <p>During setup, choose <strong>Or build your first light</strong>. In Blink, open <strong>Board → Ready to build</strong> and compare steps 3 and 5.</p>
   <div class="stores">
-   <a class="store" href="https://apps.apple.com/app/apple-store/id6819515995?pt=128392373&amp;ct=cq_blink_replay&amp;mt=8" rel="noreferrer"><img alt="" width="160" height="160" src="film-ios.png" loading="lazy"><span>App Store ↗<small>iPhone &amp; iPad</small></span></a>
-   <a class="store" href="https://play.google.com/store/apps/details?id=com.blackravenai.circuitquest&amp;referrer=utm_source%3Dcircuitquest%26utm_medium%3Dweb%26utm_campaign%3Dcq_blink_replay" rel="noreferrer"><img alt="" width="160" height="160" src="film-play.png" loading="lazy"><span>Google Play ↗<small>Android</small></span></a>
+   <a class="store" href="https://apps.apple.com/app/apple-store/id6819515995?pt=128392373&amp;ct=cq_blink_replay&amp;mt=8" rel="noreferrer"><img alt="" width="144" height="144" src="film-ios.png" loading="lazy"><span>App Store ↗<small>iPhone &amp; iPad</small></span></a>
+   <a class="store" href="https://play.google.com/store/apps/details?id=com.blackravenai.circuitquest&amp;referrer=utm_source%3Dcircuitquest%26utm_medium%3Dweb%26utm_campaign%3Dcq_blink_replay" rel="noreferrer"><img alt="" width="144" height="144" src="film-play.png" loading="lazy"><span>Google Play ↗<small>Android</small></span></a>
   </div>
   <p class="tag">Free download · Optional Plus · The app may show ads. Store links include a campaign label.</p>
  </section>

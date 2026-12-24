@@ -54,7 +54,8 @@ summary{color:var(--gold);font-weight:720;cursor:pointer;min-height:34px}
 .stores{align-items:stretch;gap:.6rem;margin-top:1em}
 .store{flex:1;min-width:0;padding:.72rem .3rem;gap:.82rem;color:var(--ink);background:var(--ice);border-color:transparent}
 .store+.store{background:var(--gold)}
-.store img{width:85px;height:85px;border-radius:4px;image-rendering:pixelated}
+.store img{width:144px;max-width:100%;height:auto;border-radius:4px;image-rendering:pixelated}
+@media(min-width:876px){.store{flex-direction:column;text-align:center}}
 .store small{display:block;margin-top:3px;font-size:.78rem;font-weight:570}
 footer{border-top:1px solid var(--line);padding-top:1rem;margin-top:1.7rem;flex-wrap:wrap}
 @media(max-width:875px){.store img{display:none}}

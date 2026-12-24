@@ -19,8 +19,8 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://www.blackravenai.com/apps/circuit-quest/breadboard-basics/beep/beep.png">
 <link rel="icon" href="../../assets/icon.png">
-<link rel="stylesheet" href="beep.css?v=2c71757351">
-<script src="beep.js?v=907f321e42" defer></script>
+<link rel="stylesheet" href="beep.css?v=ec6eb5d7bd">
+<script src="beep.js?v=6fa8f457f2" defer></script>
 <style>.kit-seller{margin:1.5em 0 0;font-size:.94em}.kit-seller a{display:flex;align-items:center;width:fit-content;min-height:44px;padding-block:5px}@media print{.kit-seller{display:none}}</style>
 </head>
 <body>
@@ -48,6 +48,7 @@
 </div>
 <div class="meter" aria-live="polite" aria-atomic="true">
 <p id="trial" class="eyebrow" hidden></p>
+<ol id="trace" aria-label="Probe B readings" hidden></ol>
 <div class="screen"><span id="pair">e9 + f9</span><span class="indicator" id="reading">?</span></div>
 <p id="why">The holes are neighbors. Is there metal between them?</p>
 <ul id="connections" hidden></ul>
@@ -83,7 +84,7 @@
 <details id="e9-f9"><summary>e9 + f9 · Across the gap</summary><p>Silence. A gap separates the strip at a9–e9 from the one at f9–j9.</p></details>
 <details id="a9-e9"><summary>a9 + e9 · Opposite ends</summary><p>Beep. A single metal strip links all five holes from a9 to e9.</p></details>
 <details id="e9-e10"><summary>e9 + e10 · Same letter</summary><p>Silence. The two numbers put the probes on different strips, a9–e9 and a10–e10.</p></details>
-<details id="e9-e12"><summary>Bonus · e9 + e12</summary><p>Silence. These holes belong to a9–e9 and a12–e12.</p></details>
+<details id="e9-e12"><summary>Bonus · e9 + e12</summary><p>Silence. These holes belong to a9–e9 and a12–e12. Keep A at e9. Try a9, then f9, using the first two answers above. <a href="../blink/?t=5.2&amp;via=meter">See where the resistor goes in Blink →</a></p></details>
 </noscript>
 <div id="challenge" hidden>
 <button id="copy" class="quiet">Copy this puzzle</button>
@@ -93,7 +94,7 @@
 </section>
 <section class="next" aria-labelledby="more">
 <div><p class="eyebrow">Inside Circuit Quest</p><h2 id="more">Find the path. Make it blink.</h2>
-<p>Try the Blink project on a virtual breadboard. Can you tell where the LED goes before the next step?</p>
+<p>In Circuit Quest, choose <strong>Or build your first light</strong> during setup. Open Blink’s <strong>Board → Ready to build</strong> and check the resistor holes in step 3.</p>
 </div>
 <div class="stores">
 <small class="scan">Scan with your phone to get Circuit Quest</small>
