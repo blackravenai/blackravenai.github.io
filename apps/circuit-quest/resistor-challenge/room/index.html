@@ -16,7 +16,9 @@
   <meta property="og:image:alt" content="The first Circuit Quest puzzle, with a 5 V supply, 2.1 V LED and target of 5 to 8 mA.">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="room.css">
+  <link rel="stylesheet" href="cut.css?v=b3b37f4cc1">
   <script src="room.js" defer></script>
+  <script src="cut.js?v=8d334505ab" defer></script>
 </head>
 <body>
 <main>
@@ -77,6 +79,7 @@
             <a class="primary" href="https://apps.apple.com/app/apple-store/id6819515995?pt=128392373&amp;ct=cq_voltage_switch&amp;mt=8">App Store ↗</a>
             <a class="outline" href="https://play.google.com/store/apps/details?id=com.blackravenai.circuitquest&amp;referrer=utm_source%3Dcircuitquest%26utm_medium%3Dweb%26utm_campaign%3Dcq_voltage_switch">Google Play ↗</a>
           </div>
+          <a id="cut-finish" href="#catch-the-cut">Bonus · Can you spot the edit in our 15-second Short? →</a>
           <p class="fine">Bug Hunt is free. Plus is optional. iPhone and Android may show ads after quests or builds. iPad is ad-free.</p>
         </div>
       </div>
@@ -98,6 +101,55 @@
       <p id="note" role="status"></p>
     </aside>
   </div>
+  <details id="catch-the-cut">
+    <summary id="cut-open">Bonus · Catch the cut in a 15-second Short</summary>
+    <div class="cut-body">
+      <h2 id="cut-q" tabindex="-1">One circuit or two?</h2>
+      <p class="lead">Pick a partner. One of you watches the meter when the red LED lights up. The other catches the resistor picked for the battle. Watch once, then compare numbers.</p>
+      <div class="duo">
+        <a class="primary" id="cut-watch" href="https://www.youtube.com/shorts/dieQXQ5cACk" target="_blank" rel="noopener noreferrer">Watch the Short on YouTube ↗</a>
+        <button id="cut-pass" class="outline" type="button" hidden>Challenge a friend</button>
+      </div>
+      <p class="fine">Opens in a new tab. Playing solo or somewhere without YouTube? The two frames below are all you need.</p>
+      <p id="cut-note" role="status"></p>
+      <textarea id="cut-copy" rows="4" aria-label="Challenge and link" readonly hidden></textarea>
+      <details id="cut-clues">
+        <summary>See the two frames</summary>
+        <div class="frames">
+          <figure><img src="cut-meter.jpg" loading="lazy" width="540" height="960" alt="The red LED is lit in Build mode. Its meter reads 13.6 mA."><figcaption>Meter · 13.6 mA</figcaption></figure>
+          <figure><img src="cut-resistor.jpg" loading="lazy" width="540" height="960" alt="The player selects the 390 ohm resistor with a 5 volt supply in Bug Hunt."><figcaption>Resistor · 390 Ω</figcaption></figure>
+        </div>
+      </details>
+      <p id="cut-question"><strong>Could that exact current flow through that resistor in a simple 5 V series circuit with one LED?</strong> Vote with one finger for one circuit, two for two circuits.</p>
+      <div class="duo" id="cut-vote" role="group" aria-labelledby="cut-question" hidden>
+        <button type="button" class="outline" data-guess="one">1 · Same circuit</button>
+        <button type="button" class="outline" data-guess="two">2 · Two circuits</button>
+      </div>
+      <div id="cut-result">
+        <p id="cut-verdict" role="status"></p>
+        <details id="cut-proof">
+          <summary>Check the math</summary>
+          <p><strong>Two circuits.</strong> The red LED in Build mode shows 13.6 mA. The 390 Ω resistor appears in Bug Hunt. Multiply current in amps by resistance to find the voltage the resistor alone would need.</p>
+          <p class="math">0.0136 A × 390 Ω = 5.304 V</p>
+          <p>That’s already more than 5 V, even before the LED takes its share. The Short cuts between two simulations.</p>
+          <p><a href="../../engineering/average-led-current/">The LED jumps from zero to 13.6 mA. Can it average 6.8? Try it →</a></p>
+        </details>
+      </div>
+      <div class="duo">
+        <button type="button" class="plain" id="cut-reset" hidden>Reset bonus</button>
+        <a href="./">Play all three Voltage Switch rounds →</a>
+      </div>
+      <div class="stores">
+        <h2>Try the build in Circuit Quest</h2>
+        <p>Run Blink a Light on the virtual breadboard, then take a turn in Bug Hunt.</p>
+        <div class="duo">
+          <a class="primary" href="https://apps.apple.com/app/apple-store/id6819515995?pt=128392373&amp;ct=cq_cut_room&amp;mt=8">App Store ↗</a>
+          <a class="outline" href="https://play.google.com/store/apps/details?id=com.blackravenai.circuitquest&amp;referrer=utm_source%3Dcircuitquest%26utm_medium%3Dweb%26utm_campaign%3Dcq_cut_room">Google Play ↗</a>
+        </div>
+        <p class="fine">Free download · Optional Plus subscription · Edited gameplay by BlackRaven AI LLC, creators of Circuit Quest.</p>
+      </div>
+    </div>
+  </details>
   <noscript>
     <h2 class="room-title">Which resistor fits?</h2>
     <p>For each supply, choose 220 Ω, 390 Ω or 1 kΩ. The LED drops 2.1 V and the current must be 5–8 mA. Try 5 V, then 9 V, then 3.3 V.</p>

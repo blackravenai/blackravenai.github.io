@@ -6,9 +6,18 @@
     <description>Short electronics puzzles for maker clubs, classrooms and curious beginners. Predict a result, test it in your browser and compare notes. No hardware needed. Made by BlackRaven AI LLC.</description>
     <language>en-us</language>
     <copyright>BlackRaven AI LLC</copyright>
-    <lastBuildDate>Wed, 23 Dec 2026 18:29:28 GMT</lastBuildDate>
+    <lastBuildDate>Thu, 24 Dec 2026 00:43:33 GMT</lastBuildDate>
     <atom:link rel="self" type="application/rss+xml" href="https://www.blackravenai.com/apps/circuit-quest/challenges.xml"/>
     <atom:link rel="hub" href="https://pubsubhubbub.appspot.com/"/>
+    <item>
+      <title>One circuit or two? Catch the cut in 15 seconds.</title>
+      <link>https://www.blackravenai.com/apps/circuit-quest/resistor-challenge/room/?via=feed#catch-the-cut</link>
+      <guid isPermaLink="true">https://www.blackravenai.com/apps/circuit-quest/resistor-challenge/room/?via=feed#catch-the-cut</guid>
+      <pubDate>Thu, 24 Dec 2026 00:43:33 GMT</pubDate>
+      <category>Electronics</category>
+      <category>Media literacy</category>
+      <description><![CDATA[<p>Team up. One person watches the LED meter and the other looks for a resistor. <a href="https://www.youtube.com/shorts/dieQXQ5cACk">Watch our 15-second Circuit Quest Short</a> once. Compare your numbers. Could that current flow through that resistor in a simple 5 V series circuit?</p><p><a href="https://www.blackravenai.com/apps/circuit-quest/resistor-challenge/room/?via=feed#catch-the-cut">Vote and check the math</a>. If YouTube is blocked, both frames are on the page. No app or parts required. Made by BlackRaven AI LLC, the team behind Circuit Quest.</p>]]></description>
+    </item>
     <item>
       <title>You nailed the last gap. Why did tap four still land late?</title>
       <link>https://www.blackravenai.com/apps/circuit-quest/warm-ups/tap-duel/?via=feed</link>
