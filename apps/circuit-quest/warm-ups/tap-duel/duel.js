@@ -9,8 +9,8 @@
   const pad=$('pad');
   let state, player, times, scores, target, ctx, playId=0, timers=[], voices=[], shareId=0;
   const fromClip=location.protocol==='https:'&&location.search==='?via=clips';
-  const source=location.protocol==='https:'?(location.search==='?via=feed'?'feed':location.search==='?via=music'?'music':''):'';
-  const labels={clip:'cq_clip_duel',echo:'cq_duel_echo',feed:'cq_midi_feed',music:'cq_midi_jingle',jump:'cq_jump_share',demo:'cq_jump_demo'};
+  const source=location.protocol==='https:'&&/^\?via=(feed|music|relay)$/.test(location.search)?location.search.slice(5):'';
+  const labels={clip:'cq_clip_duel',echo:'cq_duel_echo',feed:'cq_midi_feed',music:'cq_midi_jingle',jump:'cq_jump_share',demo:'cq_jump_demo',relay:'cq_relay_duel'};
   const initialTitle=$('headline').innerHTML,initialIntro=$('intro').textContent;
   const stores=['ios','play'].map(id=>({id,el:$(id),href:$(id).href}));
   let replay=null,shortRound=false,preview=null,schedule=[];
@@ -30,6 +30,10 @@
     if(source&&!replay){
       $('headline').innerHTML='Can you land<br><em>tap four?</em>';
       set('intro','Tap the beat back. Save both takes in one MIDI file and see exactly where your rhythm changed.');
+      if(source==='relay'){
+        $('headline').innerHTML='Put the pause<br><em>back in.</em>';
+        set('intro','Copy the original four taps from the Morse Relay bonus. Can you wait an extra 200 ms before tap four?');
+      }
     }
     $('mode').hidden=!shortRound;
     if(demo||fromGif){

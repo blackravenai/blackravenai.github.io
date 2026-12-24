@@ -22,9 +22,9 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://www.blackravenai.com/apps/circuit-quest/morse/relay/radio.png">
 <link rel="stylesheet" href="../morse.css?v=card1">
-<link rel="stylesheet" href="relay.css?v=2a6116bf2">
+<link rel="stylesheet" href="relay.css?v=3d777124d7">
 <script defer src="story.js?v=a65e56f35"></script>
-<script defer src="relay.js?v=4bd5c04d8"></script>
+<script defer src="relay.js?v=f40171c6de"></script>
 <style>
 #timing{height:20px;position:relative;background:#100e22;margin:1rem auto .35rem;border-radius:5px}
 #timing i{position:absolute;top:2px;bottom:2px;border-radius:4px;background:var(--ice)}
@@ -113,6 +113,27 @@
       <p class="hint" id="cardStatus" role="status"></p>
       <a id="sendReply" href="#reply">Send two letters back ↓</a>
       <a id="today" href="./" hidden>Play the daily puzzle →</a>
+      <details id="beatEdit" hidden>
+        <summary>Bonus · Can you fix an alien’s drum solo?</summary>
+        <p>Four taps. One gap runs long. Cut <strong>200 ms</strong> from one gap to make the taps land evenly. Your daily score stays put.</p>
+        <button type="button" id="beatOriginal" aria-pressed="false">▶ Play the original</button>
+        <details id="beatMap"><summary>Play with sound off</summary>
+          <p class="hint">Each step is 200 ms. The original taps start at 0, 600, 1,200 and 2,000 ms.</p>
+          <div class="beatLine" aria-hidden="true"><b>1</b><i></i><i></i><b>2</b><i></i><i></i><b>3</b><i></i><i></i><i></i><b>4</b></div>
+        </details>
+        <p class="hint" id="cutPrompt">Choose a gap to hear your edit. Each cut starts fresh.</p>
+        <div id="cutOptions" role="group" aria-labelledby="cutPrompt">
+          <button type="button" aria-pressed="false" aria-label="Cut between taps 1 and 2">1 → 2</button>
+          <button type="button" aria-pressed="false" aria-label="Cut between taps 2 and 3">2 → 3</button>
+          <button type="button" aria-pressed="false" aria-label="Cut between taps 3 and 4">3 → 4</button>
+        </div>
+        <p id="cutResult" role="status" aria-atomic="true"></p>
+        <p id="cutMuted" class="hint" role="status" hidden>Can’t hear the track? Open the sound-off guide and use the timing numbers.</p>
+        <div id="cutWin" hidden>
+          <a href="../../warm-ups/tap-duel/?via=relay">Can you tap back the uneven original? →</a>
+        </div>
+        <p class="hint"><a href="https://www.youtube.com/shorts/0JzJm--Ue9c" target="_blank" rel="noopener noreferrer">Watch our original Alien Beatbox Short ↗</a></p>
+      </details>
     </div>
     <div class="bar">
       <p><a href="../../warm-ups/four-beeps/">Four identical beeps. Can a friend hear where the letters split? →</a></p>

@@ -81,6 +81,44 @@
   }
   get("listen").onplay=()=>get("preview").pause();
   get("preview").onplay=()=>get("listen").pause();
+  // The score, puzzle links and project stay independent of the optional edit.
+  const edit=get("beatEdit"), picks=[get("beatOriginal"),...get("cutOptions").children];
+  const tracks=["listen","preview","duet"].map(get);
+  let sample=null;
+  function quietEdit(){
+    if(sample) sample.pause();
+    sample=null;
+  }
+  function playEdit(index){
+    quietEdit();
+    for(const track of tracks)track.pause();
+    picks.forEach((b,i)=>b.setAttribute("aria-pressed",String(i===index)));
+    const gaps=[600,600,800];
+    if(index)gaps[index-1]-=200;
+    get("cutResult").textContent=!index?"Original · Listen for the extra space.":
+      index===3?"In time! The last gap was 800 ms. Now every tap starts 600 ms after the last.":
+      "Your gaps are "+gaps.join(", ")+" ms. One gap got too short. Try another cut.";
+    if(index===3)get("cutWin").hidden=false;
+    get("cutMuted").hidden=true;
+    try{
+      const sound=sample=new Audio("beat-"+index+".wav");
+      const fallback=()=>{if(sound===sample)get("cutMuted").hidden=false;};
+      sound.onerror=fallback;
+      sound.play()?.catch(fallback);
+    }catch{get("cutMuted").hidden=false;}
+  }
+  picks.forEach((button,i)=>{button.onclick=()=>playEdit(i);});
+  tracks.forEach(track=>track.addEventListener("play",quietEdit));
+  edit.ontoggle=()=>{if(!edit.open)quietEdit();};
+  get("outcome").addEventListener("relayscore",()=>{edit.hidden=false;});
+  get("outcome").addEventListener("relayreset",()=>{
+    quietEdit();
+    edit.hidden=get("cutWin").hidden=get("cutMuted").hidden=true;
+    edit.open=get("beatMap").open=false;
+    get("cutResult").textContent="";
+    picks.forEach(b=>b.setAttribute("aria-pressed","false"));
+  });
+  window.addEventListener("pagehide",quietEdit);
   get("listen").onerror=()=>{get("audioHelp").textContent="Can’t play audio here? Try the dots and dashes.";};
 
   // A UTC day selects a fixed set and ordering, independent of the player or device.
@@ -496,7 +534,7 @@
     start(true);
   });
   document.addEventListener("visibilitychange",()=>{
-    if(document.hidden){get("duet").pause();get("listen").pause();get("preview").pause();}
+    if(document.hidden){quietEdit();get("duet").pause();get("listen").pause();get("preview").pause();}
     else updateDay();
   });
   setInterval(updateDay,30000);
