@@ -10,6 +10,11 @@
 #week button:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
 #week button:hover,#week button[aria-pressed=true]{background:#413262;border-color:var(--yellow);color:var(--yellow)}
 #weekAnswer{line-height:1.5;color:var(--text)}
+#weekBuild{color:var(--yellow);line-height:1.5}
+#week #weekShare{display:block;width:100%;margin:14px 0;color:var(--cyan);border-color:currentColor}
+#week #weekShare:hover{color:var(--yellow)}
+#weekSent:empty{margin:0}
+#weekCopy{display:block;width:100%;box-sizing:border-box;margin:0 0 14px;padding:8px;resize:vertical;background:#120e23;color:var(--text);border:1px solid var(--cyan);font:inherit}
 #week .mission-stores .button{flex-direction:column;gap:8px}
 #week img{display:none}
 @media(min-width:900px){

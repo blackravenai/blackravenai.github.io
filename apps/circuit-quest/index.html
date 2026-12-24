@@ -11,7 +11,7 @@
   <link rel="apple-touch-icon" href="assets/icon.png">
   <link rel="stylesheet" href="/css/site-chrome.css?v=3">
   <link rel="stylesheet" href="style.css?v=9">
-  <link rel="stylesheet" href="weekly.css?v=1">
+  <link rel="stylesheet" href="weekly.css?v=8c19c8f501">
   <link rel="preload" href="/apps/circuit-quest/assets/pixelify.woff2" as="font" type="font/woff2" crossorigin>
   <script src="/js/navigation.js?v=1" defer></script>
   <!-- Search metadata is generated from seo/pages.json. -->
@@ -41,7 +41,7 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://www.blackravenai.com/#organization","name":"BlackRaven","alternateName":"BlackRaven AI","legalName":"BlackRaven AI LLC","url":"https://www.blackravenai.com/","logo":"https://www.blackravenai.com/assets/brand/mono/tile-light.png","email":"support@blackravenai.com","slogan":"Make something matter.","description":"An independent software studio designing and developing web and mobile apps, games, and AI experiences.","contactPoint":{"@type":"ContactPoint","contactType":"customer support","email":"support@blackravenai.com","url":"https://www.blackravenai.com/contact.html"}},{"@type":"WebSite","@id":"https://www.blackravenai.com/#website","url":"https://www.blackravenai.com/","name":"BlackRaven","alternateName":"BlackRaven AI","inLanguage":"en","publisher":{"@id":"https://www.blackravenai.com/#organization"}},{"@type":"WebPage","@id":"https://www.blackravenai.com/apps/circuit-quest/#webpage","url":"https://www.blackravenai.com/apps/circuit-quest/","name":"Circuit Quest | Learn Electronics on Android, iPhone & iPad","description":"Make an LED blink, repair a circuit and learn Arduino electronics in Circuit Quest. Free core lessons and simulation for Android, iPhone and iPad. No hardware needed to start.","inLanguage":"en","isPartOf":{"@id":"https://www.blackravenai.com/#website"},"about":{"@id":"https://www.blackravenai.com/#organization"},"primaryImageOfPage":{"@type":"ImageObject","url":"https://www.blackravenai.com/assets/social/circuit-quest-play.png","width":1200,"height":630}}]}</script>
 <!-- /Search metadata -->
 <script defer src="coding-visit.js?v=d6c62a106e"></script>
-<script defer src="weekly.js?v=1"></script>
+<script defer src="weekly.js?v=fba796e792"></script>
   <style>
     .clip-picker{margin-top:.75rem;max-width:34rem}
     .clip-picker summary{cursor:pointer;color:var(--yellow);font-weight:650;min-height:44px;padding:.55rem 0}
@@ -335,10 +335,14 @@
             <button type="button" aria-pressed="false"></button>
           </div>
           <p role="status" id="weekAnswer"></p>
+          <p id="weekBuild" hidden></p>
           <div id="weekStores" class="mission-stores" hidden>
             <a class="button primary" href="https://apps.apple.com/app/apple-store/id6819515995?pt=128392373&amp;ct=cq_weekly_pick&amp;mt=8"><img width="180" height="180" loading="lazy" src="assets/weekly-ios.png" alt="">App Store</a>
             <a class="button primary" href="https://play.google.com/store/apps/details?id=com.blackravenai.circuitquest&amp;referrer=utm_source%3Dcircuitquest%26utm_medium%3Dweb%26utm_campaign%3Dcq_weekly_pick"><img width="183" height="183" loading="lazy" src="assets/weekly-play.png" alt="">Google Play</a>
           </div>
+          <button type="button" id="weekShare">Challenge a friend ↗</button>
+          <p id="weekSent" role="status"></p>
+          <textarea id="weekCopy" rows="4" aria-label="Copy the question and challenge link" readonly hidden></textarea>
           <small>Based on Circuit Quest 1.2.0 and your local date. Check <strong>Free this week</strong> in the app to confirm.</small>
           <a id="weekCalendar" hidden download></a>
         </div>
