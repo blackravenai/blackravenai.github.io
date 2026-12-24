@@ -5,8 +5,16 @@
     <link>https://www.blackravenai.com/apps/circuit-quest/engineering/</link>
     <description>Interactive debugging lessons for embedded programmers. Reproduce a strange reading in your browser and test the fix, with no hardware required.</description>
     <language>en-us</language>
-    <lastBuildDate>Wed, 23 Dec 2026 23:43:17 GMT</lastBuildDate>
+    <lastBuildDate>Thu, 24 Dec 2026 11:00:02 GMT</lastBuildDate>
     <atom:link rel="self" href="https://www.blackravenai.com/apps/circuit-quest/engineering/feed.xml" type="application/rss+xml" />
+    <item>
+      <title>One light. Two 13s. Is d13 a typo?</title>
+      <link>https://www.blackravenai.com/apps/circuit-quest/engineering/two-thirteens/</link>
+      <description>Trace a blinking LED from an Uno to a breadboard. Use the real build guide to spot the difference between D13 and d13, then move the ground wire without losing the blink.</description>
+      <category>Electronics</category>
+      <pubDate>Thu, 24 Dec 2026 11:00:02 GMT</pubDate>
+      <guid isPermaLink="true">https://www.blackravenai.com/apps/circuit-quest/engineering/two-thirteens/</guid>
+    </item>
     <item>
       <title>The meter skips 6.8 mA. Can it still be the average?</title>
       <link>https://www.blackravenai.com/apps/circuit-quest/engineering/average-led-current/</link>

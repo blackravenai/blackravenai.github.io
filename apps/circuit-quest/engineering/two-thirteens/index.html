@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#100e20">
+<title>Arduino D13 or breadboard d13? One LED, two 13s | Circuit Quest</title>
+<meta name="description" content="The Blink sketch says 13. The build guide says d13. Spot the difference, then move the ground wire without losing the blink.">
+<link rel="canonical" href="https://www.blackravenai.com/apps/circuit-quest/engineering/two-thirteens/">
+<link rel="icon" href="../../assets/icon.png">
+<link rel="alternate" type="application/rss+xml" title="Circuit Quest Engineering Notes" href="../feed.xml">
+<link rel="stylesheet" href="../notes.css">
+<meta property="og:title" content="One light. Two 13s. Which one is a hole?">
+<meta property="og:description" content="Can you trace both ends of a blinking LED circuit? Try two moves in your browser.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://www.blackravenai.com/apps/circuit-quest/engineering/two-thirteens/">
+<meta property="og:image" content="https://www.blackravenai.com/apps/circuit-quest/engineering/two-thirteens/board.jpg">
+<meta property="og:image:alt" content="The black jumper between the breadboard and Uno in the Circuit Quest build guide.">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+@font-face{font-family:Pixel;src:url('../../assets/pixelify.woff2') format('woff2');font-display:swap}
+h1{font:normal clamp(2.6rem,10vw,4.2rem)/.97 Pixel,system-ui}
+.lede{margin-bottom:0}
+#prompt{margin:0 auto 12px;text-align:center;font-size:clamp(1.13rem,5vw,1.5rem)}
+#panel{margin-top:15px}
+#panel button{min-height:55px;font:700 clamp(1.24rem,6vw,1.85rem)/1.25 ui-monospace,monospace}
+#panel button small{display:block;font:500 .83rem/1.36 system-ui;color:inherit}
+#panel .pick{display:block}
+#panel button:disabled{opacity:1;cursor:default}
+#panel button:disabled:not([aria-pressed=true]){border-style:dashed;color:var(--soft)}
+#panel .tag{display:block;color:var(--green);text-transform:uppercase;letter-spacing:.12em;font:bold .8rem/1.4 system-ui;text-align:center;margin:0 0 9px}
+#panel #again{min-height:46px;font:700 .96rem system-ui;width:100%;margin-top:12px}
+#panel p{line-height:1.46}
+#panel #feedback{margin-bottom:4px;color:var(--gold);font-weight:650}
+#panel .tag[hidden]{display:none}
+#diagram{width:100%;height:auto;display:block;max-width:490px;margin:auto}
+.pad{fill:#19122a;stroke:#9489b2;stroke-width:1.7}
+.strip{fill:#453661}
+#diagram[data-lit=yes] .strip.hot{fill:#19614c}
+#diagram[data-lit=yes] .return{stroke:var(--green);stroke-width:3}
+#diagram[data-lit=yes] .lamp{fill:#ff8384}
+#diagram[data-lit=yes] .spark{opacity:1}
+#diagram text{font:600 15px ui-monospace,monospace;fill:var(--paper)}
+#diagram .hole{fill:#151026;font-weight:750}
+figcaption{font-size:.9rem;color:var(--soft);margin:8px 0 0}
+figure{margin:1em 0}
+figure img{width:100%;height:auto;display:block;border-radius:13px}
+details{border:1px solid var(--line);margin-top:12px;border-radius:13px;padding:0 14px}
+summary{cursor:pointer;color:var(--green);padding:12px 0}
+#try h2{margin-top:0}#try p{margin-top:8px}
+#qr figure{text-align:center;margin:6px 0 14px}
+#qr img{width:175px;max-width:100%;border-radius:6px;display:block;margin:auto;image-rendering:pixelated}
+@media(max-width:374px){#qr{padding:0 6px}.btn{font-size:.88rem;padding-inline:4px}}
+#send{min-height:44px}#manual{font:inherit}
+</style>
+</head>
+<body>
+<header><a href="../../"><img width="583" height="163" alt="Circuit Quest" src="../../resistor-challenge/circuit-quest-pixel-wordmark.png"></a><a href="#try">Try it in the app ↓</a></header>
+<main>
+<p class="kicker">Blink a Light · 2 quick calls</p>
+<h1>One light.<br><em>Two 13s.</em></h1>
+<p class="lede">The code says <code>LED = 13</code>. The guide says <code>d13 → Uno GND</code>. Is that a typo?</p>
+<div class="lab" id="panel">
+<span class="tag" id="stage">01 / 02 · Spot the difference</span>
+<h2 id="prompt" tabindex="-1">Which label points to a breadboard hole?</h2>
+<svg id="diagram" viewBox="0 0 324 194" role="img" aria-labelledby="desc" hidden>
+<title id="desc">Breadboard detail. Holes c13, d13 and e13 share a strip. Hole f13 sits across the gap.</title>
+<rect x="4" y="8" width="316" height="178" rx="16" fill="#151026"/>
+<rect x="89" y="34" width="42" height="83" rx="14" class="strip"/>
+<rect x="178" y="34" width="42" height="83" rx="14" class="strip hot"/>
+<rect x="178" y="147" width="42" height="29" rx="10" class="strip"/>
+<g text-anchor="middle"><text x="110" y="27">12</text><text x="199" y="27">13</text>
+<text x="29" y="55">c</text><text x="29" y="81">d</text><text x="29" y="108">e</text><text x="29" y="168">f</text></g>
+<path d="M18 132H306" stroke="#706483" stroke-width="2" stroke-dasharray="5 5"/>
+<rect x="122" y="120" width="72" height="24" fill="#151026"/><text x="158" y="137" text-anchor="middle">GAP</text>
+<g class="pad"><circle cx="110" cy="50" r="8"/><circle cx="110" cy="76" r="8"/><circle cx="110" cy="102" r="8"/><circle cx="110" cy="162" r="8"/>
+<circle cx="199" cy="50" r="8" class="return"/><circle cx="199" cy="76" r="8" class="return"/><circle cx="199" cy="102" r="8" class="return"/><circle cx="199" cy="162" r="8"/></g>
+<path d="M46 102H110" stroke="#ffda5f" stroke-width="4"/><path d="M110 76H149M161 76L181 102H199" stroke="#eae4f3" stroke-width="4" fill="none"/>
+<circle cx="155" cy="76" r="13" class="lamp" fill="#803b52" stroke="#ffafb3" stroke-width="2"/>
+<path class="spark" opacity="0" d="M155 48V55M135 53L140 59M175 53L170 59" stroke="#ffda5f" stroke-width="3"/>
+<text x="232" y="55">c13</text><text x="232" y="81">d13</text><text x="232" y="107">e13</text><text x="232" y="167">f13</text>
+<path id="lead" d="M199 76H226" stroke="#7af4bd" stroke-width="4"/>
+</svg>
+<p id="hint" class="fine" hidden>Board detail · The short LED leg is at e13. The mint segment marks the ground connection.</p>
+<div class="row" role="group" aria-labelledby="prompt" id="picks" hidden>
+<button class="pick" type="button" value="0"><span>D13</span><small>Capital D</small></button>
+<button class="pick" type="button" value="1"><span>d13</span><small>Lowercase d</small></button>
+</div>
+<div role="status" aria-atomic="true"><p id="feedback"></p><p id="explain"></p></div>
+<button id="again" type="button" hidden>Move the wire →</button>
+<noscript><p>Lowercase d13 is a breadboard hole. The short LED leg is at e13. Move the ground jumper from d13 to c13 to keep the same connection. The gap separates f13.</p></noscript>
+</div>
+<div class="bar"><button id="send" type="button" hidden>Challenge a friend</button><a href="#frame">See the real wire ↓</a></div>
+<p id="notice" role="status" class="fine"></p><textarea id="manual" aria-label="Copy the challenge" rows="3" readonly hidden></textarea>
+<section id="try">
+<h2>Make it blink in Circuit Quest.</h2>
+<p>Choose <strong>Or build your first light</strong> during setup, or open <strong>Blink a Light</strong>. In <strong>Board → Ready to build</strong>, find the LED legs in step 5 and follow the black wire in step 6.</p>
+<div class="row"><a class="btn" id="ios" rel="noreferrer" href="https://apps.apple.com/app/apple-store/id6819515995?pt=128392373&amp;ct=cq_two13&amp;mt=8">App Store ↗</a><a class="btn" id="android" rel="noreferrer" href="https://play.google.com/store/apps/details?id=com.blackravenai.circuitquest&amp;referrer=utm_source%3Dcircuitquest%26utm_medium%3Dweb%26utm_campaign%3Dcq_two13">Google Play ↗</a></div>
+<p class="fine">Free starter build · Optional Plus · Store links carry a campaign label.</p>
+<details id="qr"><summary>Scan to open on your phone</summary><div class="row"><figure><img src="ios.png" width="450" height="450" loading="lazy" alt="App Store code"><figcaption>App Store</figcaption></figure><figure><img src="play.png" width="450" height="450" loading="lazy" alt="Google Play code"><figcaption>Google Play</figcaption></figure></div></details>
+</section>
+<section id="frame">
+<h2>Follow the black wire.</h2>
+<figure><img src="board.jpg" width="1206" height="500" alt="In the Circuit Quest guide, the black wire runs from breadboard hole d13 to the Uno’s GND socket."><figcaption>Step 6 · Circuit Quest on iOS · Detail from the build guide</figcaption></figure>
+<p><strong>Lowercase d13</strong> means row d, column 13. The wire at d13 shares a metal strip with the short leg at e13. That strip leads back to ground through the black wire.</p>
+<p><strong>Capital D13</strong> is the Uno’s digital output. It drives the LED through the 220 Ω resistor. The sketch switches that output every half second.</p>
+<details><summary>See the guide’s exact wording</summary><figure><img src="guide.jpg" width="1206" height="814" alt="Wire LED1 to GND. The black jumper runs from d13 to Uno GND." loading="lazy"></figure></details>
+<p><a href="../../breadboard-basics/blink/?t=8.2">Watch the LED legs go in →</a></p>
+</section>
+</main>
+<footer>Made by BlackRaven AI LLC, creators of Circuit Quest.<a href="../">More engineering notes →</a></footer>
+<script src="wire.js"></script>
+</body></html>
