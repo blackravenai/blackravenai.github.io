@@ -6,9 +6,18 @@
     <description>Short electronics puzzles for maker clubs, classrooms and curious beginners. Predict a result, test it in your browser and compare notes. No hardware needed. Made by BlackRaven AI LLC.</description>
     <language>en-us</language>
     <copyright>BlackRaven AI LLC</copyright>
-    <lastBuildDate>Thu, 24 Dec 2026 00:43:33 GMT</lastBuildDate>
+    <lastBuildDate>Thu, 24 Dec 2026 16:15:36 GMT</lastBuildDate>
     <atom:link rel="self" type="application/rss+xml" href="https://www.blackravenai.com/apps/circuit-quest/challenges.xml"/>
     <atom:link rel="hub" href="https://pubsubhubbub.appspot.com/"/>
+    <item>
+      <title>One press. Three guests. Which pair can’t get cookies?</title>
+      <link>https://www.blackravenai.com/apps/circuit-quest/warm-ups/cookie-gate.html#guest-list</link>
+      <guid isPermaLink="true">https://www.blackravenai.com/apps/circuit-quest/warm-ups/cookie-gate.html#guest-list</guid>
+      <pubDate>Thu, 24 Dec 2026 16:15:36 GMT</pubDate>
+      <category>Electronics</category>
+      <category>Unplugged computing</category>
+      <description><![CDATA[<p>Draw three circles in a row. Give each one a guest number. You get one unbroken pencil stroke from left to right. Each circle you cross gets a cookie. Can you pick exactly two?</p><p>Try guests 1 and 2, then 2 and 3, then 1 and 3. You can’t lift the pencil or go around a circle. Which pair is impossible?</p><p><a href="https://www.blackravenai.com/apps/circuit-quest/warm-ups/cookie-gate.html#guest-list">Check your vote at the cookie gate</a>. Swap the pencil for the STAFF button in our Snack Guardian simulation. A visit lasts two seconds and the doorway clears between guests. How many presses do you need to skip the middle guest?</p><p>Made by BlackRaven AI LLC for Circuit Quest. The browser puzzle needs no account or parts.</p>]]></description>
+    </item>
     <item>
       <title>One circuit or two? Catch the cut in 15 seconds.</title>
       <link>https://www.blackravenai.com/apps/circuit-quest/resistor-challenge/room/?via=feed#catch-the-cut</link>

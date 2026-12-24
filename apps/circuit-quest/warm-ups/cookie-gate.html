@@ -34,6 +34,16 @@ p{margin:.52em 0}b,strong,em{color:var(--gold);font-style:normal}button strong{c
 small,.small,footer{display:block;color:var(--muted);font-size:.91rem}
 .columns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .cards{margin:16px 0 12px}
+#guest-list{scroll-margin-top:12px}
+#guest-list summary{font-size:1.02rem;color:var(--gold);padding:5px 0}
+#guest-list[open] summary{border-bottom:1px dashed var(--line);padding-bottom:12px}
+.visits{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:14px 0}
+.visits button{padding:12px 3px}
+.visits button[aria-pressed=true]{background:var(--mint);color:var(--bg)}
+.visits span{background:var(--bg);padding:10px 2px;border-radius:9px;font-size:.92rem;font-weight:670;color:var(--muted);text-align:center}
+.visits span b{display:block;font:normal 1.5rem Pixel,system-ui}
+.visits span[data-open=true]{color:var(--mint);box-shadow:inset 0 0 0 1px var(--mint)}
+#guestReply:empty{display:none}
 article,.panel{border:1px solid var(--line);border-radius:16px;background:#1b1735;padding:16px}
 article{background:var(--card);padding:12px;--accent:var(--gold)}
 article+article{--accent:var(--mint)}
@@ -220,6 +230,28 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 <p>Two friends follow each other through the gate. Does one tap let both in? <a href="https://www.blackravenai.com/apps/circuit-quest/engineering/one-tap/">Test the motion signal online →</a></p>
 <a class="small" href="https://www.blackravenai.com/apps/circuit-quest/#plus">See what’s included on your device →</a>
 </section>
+<details class="panel" id="guest-list">
+<summary>One press. Three guests. Which pair can’t get cookies?</summary>
+<p>Three guests visit <strong>one at a time</strong>. Each stays two seconds. The sensor clears between guests. A guest gets a cookie if the gate is open at the end of their visit.</p>
+<p>Press <b>STAFF</b> once. Hold it as long as you like, then release. A guest who catches any part of that press gets in.</p>
+<p id="guestAsk">Which pair is impossible to admit on its own?</p>
+<div class="visits" id="guestPairs" role="group" aria-labelledby="guestAsk" hidden>
+<button type="button" aria-label="Guests 1 and 2" aria-pressed="false">1 + 2</button>
+<button type="button" aria-label="Guests 1 and 3" aria-pressed="false">1 + 3</button>
+<button type="button" aria-label="Guests 2 and 3" aria-pressed="false">2 + 3</button>
+</div>
+<div id="guestAnswer" role="status" aria-atomic="true">
+<p id="guestReply"></p>
+<div id="gateStates" class="visits" hidden></div>
+</div>
+<noscript><p>Draw the three visits in a line. Can you cover 1 and 3 with one finger without covering 2? You need two separate presses to skip the middle guest.</p></noscript>
+<div id="guestTry" hidden>
+<p><strong>Try it in Snack Guardian.</strong> Turn PIR1 on and press STAFF. Switch PIR1 off and back on. Leave STAFF pressed. What happens after two seconds?</p>
+<p><a href="#mission">Find the free mission preview in Circuit Quest ↑</a></p>
+<button type="button" id="guestAgain">Reset for the next player</button>
+</div>
+<p class="small">At the table, put three coins in a row. Use a pencil laid flat to cover the pair you picked.</p>
+</details>
 <section class="panel" id="tools">
 <h2>Challenge a friend</h2>
 <p id="intro">Send them the opening puzzle. The answers stay here.</p>
@@ -330,7 +362,41 @@ press.onclick=()=>showShot((shot+1)%3);
 el('restart').addEventListener('click',()=>showShot(0));
 showShot(0);
 press.hidden=false;
-reset(true)
+const guest=el('guest-list'),guestChoices=[...el('guestPairs').children];
+function guestLink(){
+ if(location.hash==='#guest-list'){
+  guest.open=true;
+  guest.scrollIntoView({block:'start'});
+ }
+}
+function showGuest(pick){
+ const reset=pick<0, allThree=pick===1;
+ guestChoices.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===pick)));
+ el('guestReply').textContent=reset?'':[
+  'You can do it. Press during visit 1 and release during visit 2. The gate remembers guest 2 until the doorway clears.',
+  'That’s the impossible pair. Hold from 1 through 3 and guest 2 gets a cookie too. To skip 2, release after 1 and press again for 3.',
+  'You can do it. Wait until guest 1 leaves. Press during visit 2 and release during visit 3.'
+ ][pick];
+ const states=el('gateStates');
+ states.replaceChildren();
+ states.hidden=reset;
+ el('guestTry').hidden=reset;
+ if(reset)return;
+ for(let i=0;i<3;i++){
+  const open=allThree||i===1||i===pick;
+  const cell=document.createElement('span'),label=document.createElement('b');
+  label.textContent=String(i+1);
+  cell.dataset.open=String(open);
+  cell.append(label,open?'Open':'Shut');
+  states.append(cell);
+ }
+}
+guestChoices.forEach((button,i)=>button.onclick=()=>showGuest(i));
+el('guestPairs').hidden=false;
+el('guestAgain').onclick=()=>{showGuest(-1);guestChoices[0].focus();};
+window.addEventListener('hashchange',guestLink);
+reset(true);
+guestLink();
 })();
 </script>
 </body>
