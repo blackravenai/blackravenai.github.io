@@ -51,6 +51,28 @@
 @media(max-width:570px){.lesson-card{grid-template-columns:1fr}#lessonCodeLink{justify-self:center}#lessonActions>*{width:100%}#lessonSigns{width:100%;margin-right:0}}
 @media print{.lesson-tools,#lessonAnswer,#lessonManual,#lessonMessage{display:none}#assign .lesson-card{background:transparent}#lessonQuestion{color:black}}
 
+#pause{scroll-margin-top:10px;padding-block:10px;border-color:#756696}
+#pause>summary{color:var(--gold);font-size:1.12rem}
+#pauseList{padding-bottom:14px}
+#pauseList a{display:inline-flex;min-height:44px;align-items:center}
+#pauseList [aria-current=true]{color:var(--gold);font-weight:bold}
+#pause .film-round{display:grid;grid-template-columns:minmax(0,34%) minmax(0,1fr);gap:clamp(14px,3vw,28px);align-items:start;padding-bottom:10px}
+#pause video{display:block;width:auto;height:auto;aspect-ratio:9/16;max-width:100%;max-height:65vh;margin:0 auto;border-radius:14px;background:#0c0a1b}
+#pause h2,#pauseHint{margin:0}
+#pause .row{gap:.55rem}
+#pauseOptions button{flex:1 1 auto;padding:10px}
+#pauseOptions [aria-pressed=true]{background:var(--gold);color:#110d21}
+#pauseInfo{margin:12px 0;color:var(--gold)}
+#pauseAfter{border-top:1px solid var(--line);padding:10px 0 16px}
+#pauseBuild{margin:10px 0}
+#pauseManual{background:#100e22;color:var(--ink);width:100%;padding:10px;margin-top:8px;font:inherit}
+@media(max-width:610px){
+  #pause .film-round{grid-template-columns:minmax(0,1fr)}
+  #pause video{height:min(37vh,330px);height:min(37svh,330px);width:auto}
+  #pause button,#pause a.button{padding:9px 11px}
+  #pauseFlag{margin-bottom:4px}
+}
+@media print{#pause{display:none}}
 </style>
 <link rel="alternate" type="application/rss+xml" title="Circuit Quest Engineering Notes" href="https://www.blackravenai.com/apps/circuit-quest/engineering/feed.xml">
 </head>
@@ -61,9 +83,38 @@
 <h1>Electronics warm-ups</h1>
 <p class="lead">Take a guess. Show your neighbor. Try the circuit together.</p>
 <p>One question to start each day. The first card changes daily when you open the deck.</p>
-<div class="row"><a class="button hot" href="quick-round.html">Open the deck</a><a href="light-the-lab.html">Play in teams →</a><a href="#assign">Share a class puzzle ↓</a><a href="#club">Plan four meetings ↓</a><a href="#host">For hosts ↓</a></div></div>
+<div class="row"><a class="button hot" href="quick-round.html">Open the deck</a><a id="pauseJump" href="#pause" hidden>Play the video vote ↓</a><a href="light-the-lab.html">Play in teams →</a><a href="#assign">Share a class puzzle ↓</a><a href="#club">Plan four meetings ↓</a><a href="#host">For hosts ↓</a></div></div>
 <iframe title="Try today’s circuit question" id="daily" loading="eager" src="quick-round.html" style="width:100%" height="398" referrerpolicy="no-referrer"></iframe>
 </section>
+<details class="card halo" id="pause" hidden>
+<summary>Pause &amp; predict · Vote before the reveal</summary>
+<nav id="pauseList" class="row" aria-label="Available video rounds" hidden></nav>
+<div class="film-round">
+  <video id="pauseFilm" width="1080" height="1920" playsinline controls preload="none">
+    <track id="pauseTrack" kind="captions" srclang="en" label="English">
+  </video>
+  <div>
+    <p class="tag" id="pauseFlag"></p>
+    <h2 id="pauseQuestion"></h2>
+    <details id="pauseHint"><summary>Read the clue instead</summary><p id="pauseClue"></p></details>
+    <div class="row" id="pauseOptions" role="group" aria-labelledby="pauseQuestion"></div>
+    <p id="pauseInfo" role="status" aria-atomic="true"></p>
+    <div id="pauseAfter" hidden>
+      <a id="pauseRematch"></a>
+      <p id="pauseBuild"></p>
+      <div id="pauseStores" class="row">
+        <a class="button hot" rel="noreferrer" href="https://apps.apple.com/app/apple-store/id6819515995?pt=128392373&amp;ct=cq_pause_ghost&amp;mt=8">App Store ↗</a>
+        <a class="button" rel="noreferrer" href="https://play.google.com/store/apps/details?id=com.blackravenai.circuitquest&amp;referrer=utm_source%3Dcircuitquest%26utm_medium%3Dweb%26utm_campaign%3Dcq_pause_ghost">Google Play ↗</a>
+      </div>
+      <small>Circuit Quest · Free download with optional in-app purchases</small>
+    </div>
+    <div class="row"><button id="pauseAgain" type="button">Replay</button><button id="pauseCopy" type="button">Copy round link</button></div>
+    <input id="pauseManual" aria-label="Round link" readonly hidden>
+    <small id="pauseCopyMsg" role="status"></small>
+  </div>
+</div>
+</details>
+<script defer src="pause.js?v=8deed2809f"></script>
 <h2 id="archive">Pick a puzzle</h2>
 <section class="card" aria-labelledby="hold100-title">
 <span class="tag">Arcade · One button</span>
