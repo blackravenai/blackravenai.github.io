@@ -11,6 +11,22 @@
 <link rel="icon" href="../assets/icon.png">
 <link rel="alternate" href="https://www.blackravenai.com/apps/circuit-quest/engineering/feed.xml" type="application/rss+xml" title="Circuit Quest Engineering Notes">
 <link rel="stylesheet" href="./notes.css">
+<style>
+#glitch{scroll-margin-top:12px;padding:0}
+#glitch summary{padding:14px 17px;cursor:pointer;color:var(--gold);font-weight:700}
+#glitch .round{padding:0 16px 15px}
+#glitch .claim{display:grid;grid-template-columns:2em 1fr;align-items:center;justify-items:start;text-align:left;margin:8px 0;width:100%;font-size:1rem;font-weight:500;padding:13px}
+.claim b{font:700 1.16rem ui-monospace,monospace;color:var(--green)}
+.claim[aria-pressed=true] b{color:inherit}
+#glitch .pads{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:12px 0}
+.pads i{width:clamp(15px,4vw,22px);aspect-ratio:1;background:#493d6b;border:1px solid #9287ae;border-radius:5px}
+.pads i.lit{background:var(--green);border-color:var(--green)}
+#glitch h3{margin:14px 0 0;line-height:1.25;color:var(--gold)}
+#glitch .links a{padding:9px 0;display:inline-block}
+#glitch .links{margin:0 0 5px}
+#glitch .answer{border-top:1px solid var(--line);margin-top:16px}
+#glitch input{width:100%;font:inherit;padding:10px;background:var(--bg);color:var(--paper)}
+</style>
 <meta property="og:title" content="Engineering notes">
 <meta property="og:description" content="Interactive debugging lessons for embedded programmers. Reproduce a strange reading in your browser and test the fix, with no hardware required.">
 <meta property="og:type" content="website">
@@ -30,6 +46,108 @@
 <p class="kicker">Circuit Quest · Embedded systems</p>
 <h1>Engineering notes</h1>
 <p class="lede">Start with a number that looks wrong. Change one thing and see what makes it happen. All you need is a browser.</p>
+<details id="glitch" class="lab">
+<summary>Two truths, one glitch · Play the Shorts quiz</summary>
+<div class="round">
+<p><strong>Which claim is a lie?</strong> A cookie jar, an alien and one very small holiday display. Pick the impostor.</p>
+<div class="pads" hidden>
+<button type="button" id="hear">▶ Play alien taps</button>
+<i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i>
+</div>
+<div id="claims" role="group" aria-label="Pick the false claim" hidden>
+<button class="claim" type="button" value="A" aria-pressed="false"><b>A</b>The cookie gate can stay open after you let go of STAFF.</button>
+<button class="claim" type="button" value="B" aria-pressed="false"><b>B</b>The alien leaves the same gap between all four taps.</button>
+<button class="claim" type="button" value="C" aria-pressed="false"><b>C</b>On the holiday build, D13 drives the LED and d13 goes to ground.</button>
+</div>
+<div id="verdict" role="status"></div>
+<div class="answer" hidden>
+<h3>B is the glitch.</h3>
+<p>The first two gaps last <strong>600 ms</strong> each. The last takes <strong>800 ms</strong>. Keep a steady beat and you’ll land 200 ms early.</p>
+<p class="links"><a href="../warm-ups/tap-duel/">Try the two-player beat</a> · <a href="https://www.youtube.com/shorts/0JzJm--Ue9c">Watch the alien ↗</a></p>
+<p><strong>A · The jar remembers.</strong> A STAFF tap sets a pass. As long as the sensor keeps seeing motion, the pass sticks.</p>
+<p class="links"><a href="one-tap/">Sneak a second guest in</a> · <a href="https://www.youtube.com/shorts/gFvqYj4bXTM">Watch the jar ↗</a></p>
+<p><strong>C · Two different 13s.</strong> Capital D13 is an output on the Uno. Lowercase d13 is the breadboard hole where the ground wire lands.</p>
+<p class="links"><a href="two-thirteens/">Trace the black wire</a> · <a href="https://www.youtube.com/shorts/HdGnes1kdTM">Watch the light ↗</a></p>
+<div class="row"><button id="again" type="button">Pass the phone</button><button id="invite" type="button">Copy quiz link</button></div>
+<input id="fallback" aria-label="Copy the quiz link" readonly hidden>
+<h3>Build that one-light display.</h3>
+<p>Open <strong>Blink a Light</strong> in Circuit Quest. Follow the black wire in step 6.</p>
+<div class="row"><a class="btn" rel="noreferrer" href="https://apps.apple.com/app/apple-store/id6819515995?pt=128392373&amp;ct=cq_glitch3&amp;mt=8">App Store ↗</a><a class="btn" rel="noreferrer" href="https://play.google.com/store/apps/details?id=com.blackravenai.circuitquest&amp;referrer=utm_source%3Dcircuitquest%26utm_medium%3Dweb%26utm_campaign%3Dcq_glitch3">Google Play ↗</a></div>
+</div>
+<noscript><p>A. The jar remembers a STAFF tap. B. The alien taps evenly. C. D13 drives the light and d13 leads to ground.</p><details><summary>Show the answer</summary>B is false. The gaps are 600, 600 and 800 ms. <a href="two-thirteens/">See the LED wiring.</a></details></noscript>
+</div>
+</details>
+<script id="glitch-round">
+(() => {
+  const game = document.getElementById('glitch')
+  const find = selector => game.querySelector(selector)
+  const choices = Array.from(game.querySelectorAll('.claim'))
+  const pads = Array.from(game.querySelectorAll('.pads i'))
+  const play = find('#hear'), result = find('#verdict'), answer = find('.answer')
+  const invite = find('#invite'), fallback = find('#fallback')
+  const route = () => { if (location.hash === '#glitch') game.open = true }
+  window.addEventListener('hashchange', route)
+  route()
+  let context, round = 0
+  find('#claims').hidden = false
+  find('.pads').hidden = false
+  play.onclick = () => {
+    play.disabled = true
+    const attempt = round
+    setTimeout(() => { play.disabled = false; play.textContent = '▶ Replay taps' }, 2180)
+    pads.forEach(pad => pad.classList.remove('lit'))
+    try {
+      context = context || new (window.AudioContext || window.webkitAudioContext)()
+      if (context.state === 'suspended') context.resume().catch(() => {})
+    } catch { /* The four lights also work in silence. */ }
+    const offsets = [0, 600, 1200, 2000]
+    offsets.forEach((ms, n) => {
+      setTimeout(() => { if (attempt === round) pads[n].classList.add('lit') }, ms)
+      if (!context) return
+      const tone = context.createOscillator(), level = context.createGain()
+      const time = context.currentTime + ms / 1000
+      tone.frequency.value = 330 + n * 110
+      level.gain.setValueAtTime(0, time)
+      level.gain.linearRampToValueAtTime(.085, time + .005)
+      level.gain.exponentialRampToValueAtTime(.0001, time + .14)
+      tone.connect(level).connect(context.destination)
+      tone.start(time)
+      tone.stop(time + .15)
+    })
+  }
+  choices.forEach(choice => {
+    choice.onclick = () => {
+      choices.forEach(btn => btn.setAttribute('aria-pressed', String(btn === choice)))
+      result.textContent = choice.value === 'B' ? 'You caught it! Tap four lands late.' :
+        choice.value + ' is true. The alien slipped in an extra fifth of a second.'
+      answer.hidden = false
+    }
+  })
+  invite.onclick = async () => {
+    const url = document.querySelector('link[rel=canonical]').href + '#glitch'
+    const attempt = round
+    try {
+      await navigator.clipboard.writeText(url)
+      if (attempt === round) invite.textContent = 'Link copied'
+    } catch {
+      if (attempt !== round) return
+      fallback.value = url
+      fallback.hidden = false
+      fallback.select()
+    }
+  }
+  find('#again').onclick = () => {
+    round++
+    choices.forEach(btn => btn.setAttribute('aria-pressed', 'false'))
+    result.textContent = ''
+    answer.hidden = fallback.hidden = true
+    invite.textContent = 'Copy quiz link'
+    pads.forEach(pad => pad.classList.remove('lit'))
+    game.querySelector('summary').focus()
+    game.scrollIntoView({block:'start'})
+  }
+})()
+</script>
 <a class="tile" href="https://www.blackravenai.com/apps/circuit-quest/engineering/two-thirteens/"><small>24 Dec 2026 · Breadboard wiring</small><h2>One light. Two 13s. Is d13 a typo?</h2>The sketch says 13. The black wire lands at d13. See where each one goes.<span>Find the hole →</span></a>
 <a class="tile" href="https://www.blackravenai.com/apps/circuit-quest/engineering/average-led-current/"><small>23 Dec 2026 · LED duty cycle</small><h2>The meter skips 6.8 mA. Can it still be the average?</h2>One second. Two meter readings. Can you cut the average current in half without slowing the blink?<span>Try the meter challenge →</span></a>
 <a class="tile" href="https://www.blackravenai.com/apps/circuit-quest/engineering/late-light/"><small>23 Dec 2026 · Arduino timing</small><h2>Why does the fourth LED flash land late?</h2>A loop waits exactly as long as the gap between two notes. Its LED falls behind anyway.<span>Play the clip and fix the loop →</span></a>
