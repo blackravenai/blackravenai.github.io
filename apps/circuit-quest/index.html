@@ -322,6 +322,35 @@
           </a>
         </div>
         <p class="availability">Look for Circuit Quest: Learn &amp; Build in your store.</p>
+        <p class="availability" id="send-cq"><a class="text-link" href="/cq/?friend">Send Circuit Quest to a friend ↗</a> <span role="status"></span><input type="text" hidden readonly aria-label="Link to share" style="max-width:100%;font-size:1rem;background:var(--panel);color:var(--text);padding:.5rem"></p>
+        <script>
+          (() => {
+            const holder = document.getElementById('send-cq')
+            const link = holder.querySelector('a'), status = holder.querySelector('span'), box = holder.querySelector('input')
+            link.addEventListener('click', async event => {
+              if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button !== 0) return
+              event.preventDefault()
+              const url = 'https://blackravenai.com/cq/?friend'
+              status.textContent = ''
+              box.hidden = true
+              if (navigator.share) {
+                try {
+                  await navigator.share({title:'Circuit Quest', text:'Can you copy the four taps? Watch out for the last one.', url})
+                  return
+                } catch (err) { if (err.name === 'AbortError') return }
+              }
+              try {
+                await navigator.clipboard.writeText(url)
+                status.textContent = 'Link copied.'
+              } catch {
+                box.value = url
+                box.hidden = false
+                box.select()
+                status.textContent = 'Copy this link.'
+              }
+            })
+          })()
+        </script>
       </div>
       <div class="plus-note" id="plus">
         <h3>Which mission can I build for free?</h3>

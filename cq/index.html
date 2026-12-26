@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#110e21">
+<meta name="robots" content="noindex,follow">
+<meta name="referrer" content="no-referrer">
+<title>Circuit Quest · Play the clip or get the app</title>
+<meta name="description" content="Build a circuit, hunt a bug or challenge a friend. Find Circuit Quest on the App Store and Google Play, or play a quick puzzle in your browser.">
+<link rel="icon" href="/apps/circuit-quest/assets/icon.png">
+<link rel="canonical" href="https://www.blackravenai.com/cq/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Circuit Quest · Play a pocket challenge">
+<meta property="og:description" content="Pick a circuit puzzle, challenge a friend or get the app. No hardware needed.">
+<meta property="og:image" content="https://www.blackravenai.com/assets/social/circuit-quest-play.png">
+<meta property="og:url" content="https://www.blackravenai.com/cq/">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+@font-face{font-family:Pixel;src:url(/apps/circuit-quest/assets/pixelify.woff2) format("woff2");font-display:swap}
+:root{color-scheme:dark;--bg:#110e21;--text:#fff5e7;--muted:#cbc2e0;--panel:#211c36;--rim:#4d425f;--gold:#ffda62;--mint:#78f6c8;--rose:#ff98ca}
+*{box-sizing:border-box}
+body{margin:0;min-height:100svh;display:grid;align-content:center;background:radial-gradient(ellipse at 50% 0,#382553,transparent min(75vh,630px)),var(--bg);color:var(--text);font:500 1rem/1.46 system-ui,sans-serif}
+main{margin:auto;padding:clamp(16px,4vh,42px) 0;width:min(92%,456px)}
+header{display:flex;align-items:center;justify-content:center;gap:16px;margin:0 0 18px}
+img{max-width:100%;display:block;height:auto;image-rendering:pixelated}
+header img:first-child{width:clamp(50px,15vw,68px);border-radius:23%}
+header img:last-child{width:min(62%,222px)}
+a{color:var(--mint);text-underline-offset:.18em}
+a:focus-visible,button:focus-visible{outline:3px solid var(--rose);outline-offset:4px}
+[hidden]{display:none!important}
+p{margin:.35rem 0}
+h1,h2{font:500 clamp(1.88rem,8vw,2.44rem)/1.03 Pixel,monospace;letter-spacing:-.04em;margin:.23em 0;text-wrap:balance}
+h1{text-align:center}
+h2{font-size:clamp(1.5rem,6.5vw,2rem);color:var(--gold)}
+#lead{text-align:center;color:var(--muted);margin:.68rem auto .98rem;max-width:39ch}
+.stores{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.stores a{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-weight:750;text-decoration:none;color:var(--bg);background:var(--gold);min-height:56px;padding:11px 3px;border-radius:13px;box-shadow:0 4px #b37925}
+.stores a+a{background:var(--mint);box-shadow:0 4px #2a8a75}
+.stores a:hover,.play:hover{filter:brightness(1.08)}
+.fine,footer,#status{font-size:.86rem;color:var(--muted);text-align:center}
+.fine{margin:15px 0}
+section{background:var(--panel);border:1px solid var(--rim);border-radius:18px;padding:clamp(14px,4vw,20px);margin:18px 0 9px}
+#tag{font:600 .8rem/1.5 ui-monospace,monospace;color:var(--mint);letter-spacing:.08em;text-transform:uppercase}
+#setup{margin:.5em 0 .85em}
+.play{display:flex;min-height:48px;align-items:center;justify-content:space-between;gap:5px;padding:11px 14px;text-decoration:none;font-weight:700;border:1px solid var(--rim);background:var(--bg);border-radius:11px}
+.play:after{content:'→';font-size:1.1rem}
+nav{display:flex;gap:.4rem .85rem;flex-wrap:wrap;align-items:center;justify-content:center;font-size:.92rem}
+nav a,button{padding:.75rem 0}
+button{font:inherit;color:var(--mint);background:none;border:0;cursor:pointer;text-decoration:underline;text-underline-offset:.18em}
+#manual{font:inherit;width:100%;padding:.7rem;background:var(--panel);color:var(--text);border:1px solid var(--rim)}
+footer{margin-top:13px}
+#scan{display:none}
+@media(min-width:760px){#scan{display:flex;gap:16px;align-items:center;margin:20px auto 8px;padding:12px;border:1px dashed var(--rim);border-radius:15px;font-size:.92rem;color:var(--muted)}#scan img{border-radius:7px;width:116px}#scan b{display:block;color:var(--text);margin-bottom:4px}}
+@media(max-width:350px){.stores{gap:7px}.stores a{font-size:.9rem}nav{font-size:.87rem}}
+</style>
+</head>
+<body>
+<main>
+<header><img src="/apps/circuit-quest/assets/icon.png" width="512" height="512" alt=""><img src="/apps/circuit-quest/resistor-challenge/circuit-quest-pixel-wordmark.png" width="583" height="163" alt="Circuit Quest"></header>
+<h1>Build circuits. Battle bugs.</h1>
+<p id="lead">Wire your first light and take on a circuit fault in Bug Hunt. All you need is your phone.</p>
+<div class="stores" role="group" aria-label="Get Circuit Quest">
+<a id="ios" href="https://apps.apple.com/app/apple-store/id6819515995?pt=128392373&amp;ct=cq_short_path&amp;mt=8">App Store ↗</a>
+<a id="play" href="https://play.google.com/store/apps/details?id=com.blackravenai.circuitquest&amp;referrer=utm_source%3Dcircuitquest%26utm_medium%3Dweb%26utm_campaign%3Dcq_short_path">Google Play ↗</a>
+</div>
+<p class="fine">Circuit Quest: Learn &amp; Build · Free to start<br>Optional in-app purchases</p>
+<div id="scan"><img id="qr" src="home.png" width="180" height="180" alt="Scan to open this page on your phone"><div><b>Take it to your phone</b>Scan the code or type <span id="address">blackravenai.com/cq</span></div></div>
+<section aria-labelledby="question">
+<div id="tag">Play in your browser · Alien Beatbox</div>
+<h2 id="question">Can you copy four taps?</h2>
+<p id="setup">Listen or watch the lights. Leave a little extra time before tap four.</p>
+<a class="play" id="game" href="/apps/circuit-quest/warm-ups/tap-duel/">Try the beat</a>
+</section>
+<nav aria-label="More options"><a href="/apps/circuit-quest/#clips">Find another clip</a><button type="button" hidden id="send">Challenge a friend</button></nav>
+<div id="status" role="status"></div>
+<input id="manual" type="text" aria-label="Challenge link" readonly hidden>
+<footer>Made by <a href="/apps/circuit-quest/">BlackRaven AI LLC</a></footer>
+</main>
+<script id="launch">
+(() => {
+  const by=id=>document.getElementById(id)
+  const stores={"home":{"ios":"https://apps.apple.com/app/apple-store/id6819515995?pt=128392373&ct=cq_short_path&mt=8","play":"https://play.google.com/store/apps/details?id=com.blackravenai.circuitquest&referrer=utm_source%3Dcircuitquest%26utm_medium%3Dweb%26utm_campaign%3Dcq_short_path"},"friend":{"ios":"https://apps.apple.com/app/apple-store/id6819515995?pt=128392373&ct=cq_pass_app&mt=8","play":"https://play.google.com/store/apps/details?id=com.blackravenai.circuitquest&referrer=utm_source%3Dcircuitquest%26utm_medium%3Dweb%26utm_campaign%3Dcq_pass_app"},"beep":{"ios":"https://apps.apple.com/app/apple-store/id6819515995?pt=128392373&ct=cq_tt_badbeep&mt=8","play":"https://play.google.com/store/apps/details?id=com.blackravenai.circuitquest&referrer=utm_source%3Dtiktok%26utm_medium%3Dorganic%26utm_campaign%3Dcq_tt_badbeep"},"star":{"ios":"https://apps.apple.com/app/apple-store/id6819515995?pt=128392373&ct=cq_tt_glow&mt=8","play":"https://play.google.com/store/apps/details?id=com.blackravenai.circuitquest&referrer=utm_source%3Dtiktok%26utm_medium%3Dorganic%26utm_campaign%3Dcq_tt_glow"}}
+  const cards={
+    star:['Third Star','Pip or Pop?','Two robots each change one resistor. Pick who wins the third star before the clip gives it away.','Choose a robot','led-resistor-calculator/two-bots/third-star/','Open Playground → Puzzle Bench → The budget → Even glow to try a different fix in Circuit Quest.'],
+    beep:['One Bad Beep','Which note changed?','Luna has a new signal. Listen for the wrong beep or compare the pitches on screen.','Play Luna’s round','stop-on-gold/pass-the-blink/one-bad-beep.html#luna','Turn a three-note code into blinking lights on a virtual breadboard. No parts needed.']
+  }
+  const ref=location.search.slice(1).toLowerCase()
+  const allowed=['beep','star','friend','friend-star','friend-beep']
+  const route=allowed.includes(ref)?ref:'home'
+  const kind=route.replace(/^friend-/,'')
+  const label=route.startsWith('friend')?'friend':route
+  for(const id of ['ios','play'])by(id).href=stores[label][id]
+  const card=cards[kind]
+  if(card){
+    const [tag,title,desc,button,path,lead]=card
+    by('tag').textContent='Play in your browser · '+tag
+    by('question').textContent=title
+    by('setup').textContent=desc
+    by('game').textContent=button
+    by('game').href='/apps/circuit-quest/'+path
+    by('lead').textContent=lead
+  }
+  const addr='https://blackravenai.com/cq'
+  const suffix=route==='home'?'':'?'+route
+  by('address').textContent=addr.slice(8)+suffix
+  by('qr').src=route+'.png'
+  const url=addr+'?friend'+(card?'-'+kind:'')
+  const share=by('send'),status=by('status'),manual=by('manual')
+  share.hidden=false
+  share.onclick=async()=>{
+    status.textContent=''
+    manual.hidden=true
+    if(navigator.share){
+      try{
+        await navigator.share({title:'Circuit Quest',text:by('question').textContent,url})
+        return
+      }catch(error){if(error.name==='AbortError')return}
+    }
+    try{
+      await navigator.clipboard.writeText(url)
+      status.textContent='Challenge link copied.'
+    }catch{
+      manual.value=url
+      manual.hidden=false
+      manual.select()
+      status.textContent='Copy this challenge link.'
+    }
+  }
+})()
+</script>
+</body>
+</html>
