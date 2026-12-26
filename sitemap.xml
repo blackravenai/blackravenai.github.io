@@ -197,7 +197,7 @@
   </url>
   <url>
     <loc>https://www.blackravenai.com/apps/circuit-quest/pocket-jingle/</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-26</lastmod>
   </url>
   <url>
     <loc>https://www.blackravenai.com/apps/circuit-quest/pocket-jingle/room.html</loc>
@@ -299,7 +299,7 @@
   </url>
   <url>
     <loc>https://www.blackravenai.com/apps/circuit-quest/warm-ups/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-26</lastmod>
   </url>
   <url>
     <loc>https://www.blackravenai.com/apps/circuit-quest/warm-ups/four-motors/watch/</loc>
@@ -502,7 +502,7 @@
   </url>
   <url>
     <loc>https://www.blackravenai.com/apps/circuit-quest/warm-ups/tap-duel/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <image:image>
       <image:loc>https://www.blackravenai.com/apps/circuit-quest/warm-ups/tap-duel/challenge.png</image:loc>
     </image:image>
@@ -553,5 +553,13 @@
   <url>
     <loc>https://www.blackravenai.com/apps/circuit-quest/engineering/two-thirteens/</loc>
     <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://www.blackravenai.com/apps/circuit-quest/pocket-jingle/one-pin.html</loc>
+    <lastmod>2026-12-26</lastmod>
+  </url>
+  <url>
+    <loc>https://www.blackravenai.com/apps/circuit-quest/warm-ups/tap-duel/mute/</loc>
+    <lastmod>2026-12-26</lastmod>
   </url>
 </urlset>

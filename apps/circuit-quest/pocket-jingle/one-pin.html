@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#120e24">
+<title>One pin, three notes · Can you spot the fake chord? | Circuit Quest</title>
+<meta name="description" content="One clip plays three pitches at once. The other switches every 40 milliseconds. Test your ear, slow down the trick and try the Arduino sketch.">
+<link rel="canonical" href="https://www.blackravenai.com/apps/circuit-quest/pocket-jingle/one-pin.html">
+<link rel="icon" href="../assets/icon.png">
+<link rel="alternate" type="application/rss+xml" title="Circuit Quest electronics warm-ups" href="https://www.blackravenai.com/apps/circuit-quest/challenges.xml">
+<link rel="stylesheet" href="jingle.css?v=f8e10c37cc">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Circuit Quest">
+<meta property="og:title" content="Can you spot the fake chord?">
+<meta property="og:description" content="A or B? One clip sneaks three pitches through one pin. Headphones optional.">
+<meta property="og:url" content="https://www.blackravenai.com/apps/circuit-quest/pocket-jingle/one-pin.html">
+<meta property="og:image" content="https://www.blackravenai.com/apps/circuit-quest/warm-ups/tap-duel/mute/board.jpg">
+<meta property="og:image:alt" content="The buzzer circuit in the Alien Beatbox Duel mission preview.">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+main{max-width:545px}
+.intro{margin:20px auto 12px}
+.intro p{max-width:31em}
+.box{margin:14px 0;padding:clamp(14px,4vw,22px)}
+#vote{border-color:#785ead}
+#vote .tracks button{min-height:51px}
+#vote button[aria-pressed=true]{background:var(--gold);color:var(--ink);border-color:var(--gold)}
+#feedback{border-left:3px solid var(--cyan);padding-inline-start:12px}
+#feedback strong{color:var(--gold)}
+#see{margin:4px 0 0}
+#see summary{padding:13px 0}
+#see p{font-size:.89rem;color:var(--muted)}
+#see .stripe{display:grid;grid-template-columns:repeat(9,1fr);height:11px;gap:2px;margin:3px 0}
+#see .stripe i{background:#443759;border-radius:2px}
+#see .stripe i.on{background:var(--tint);box-shadow:inset 0 -2px 0 #0003}
+.graph{display:grid;grid-template-columns:3.3rem 1fr 1fr;align-items:center;column-gap:12px;--tint:var(--cyan);font:.83rem/1.3 ui-monospace,monospace}
+.graph .stack{--tint:var(--pink)}
+#help{color:var(--muted);display:block;font-size:.86rem}
+#listen{color:var(--paper);margin:17px 0 8px;min-height:1.55em;font-weight:600}
+#listen:empty{display:none}
+#pick{font-weight:700;margin:.55em 0}
+#slow{width:100%;background:#372749;color:var(--cyan);border-color:var(--cyan)}
+pre{font:clamp(.75rem,3.15vw,.93rem)/1.49 ui-monospace,monospace;background:var(--ink);border-radius:9px;white-space:pre-wrap;overflow-wrap:anywhere;padding:12px;color:var(--cyan)}
+details{margin:16px 0 6px}
+#sendPin{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:9px;margin:16px 0 8px;font-size:.9rem}
+#sendPin button{color:var(--cyan);border:none;background:none;text-decoration:underline;box-shadow:none;padding:8px 0;font-size:.92rem}
+#manual{width:100%;font:inherit;background:var(--ink);color:var(--paper);padding:10px}
+#app{scroll-margin-top:10px}
+#app img.bot{float:right;image-rendering:pixelated;width:21%;height:auto;margin:2px 0 5px 7px}
+#app .kicker{font-size:.92rem}
+#app small{display:block;margin-top:12px;line-height:1.5;color:var(--muted)}
+#stores img{border-radius:6px}
+@media(max-width:390px){header a{font-size:.8rem}.intro p{font-size:.95rem}#see summary{font-size:.9rem}.graph{column-gap:6px}}
+</style>
+</head>
+<body>
+<main>
+<header><a href="../"><img src="../resistor-challenge/circuit-quest-pixel-wordmark.png" width="131" height="37" alt="Circuit Quest"></a><a href="#app">Get the app ↓</a></header>
+<div class="intro">
+<div class="kicker">One pin · Three notes</div>
+<h1>Spot the <em>fake chord.</em></h1>
+<p>One clip plays three notes together. The other switches pitch every 40 milliseconds.</p>
+</div>
+<section class="box" id="vote" aria-label="Listen and vote">
+<div class="tracks" id="clips" hidden>
+<button type="button" class="play" id="playA">▶ Play A</button>
+<button type="button" class="play" id="playB">▶ Play B</button>
+</div>
+<p role="status" id="listen" aria-atomic="true"></p>
+<noscript><audio controls preload="none" style="width:100%" src="one-pin.wav">Listen to the pair below.</audio>First clip A, then B.</noscript>
+<details id="see">
+<summary>Sound off? Read the note chart</summary>
+<p>Each column lasts 40 milliseconds. A colored block means that pitch is playing. Read down one column to count the notes.</p>
+<div class="graph" role="img" aria-label="First 360 milliseconds. A repeats 330, 440, 550 hertz in turn. B shows all three frequencies in every column.">
+<span>Hz</span><b>A</b><b>B</b>
+<span>550</span><div class="stripe"><i></i><i></i><i class="on"></i><i></i><i></i><i class="on"></i><i></i><i></i><i class="on"></i></div><div class="stripe stack"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div>
+<span>440</span><div class="stripe"><i></i><i class="on"></i><i></i><i></i><i class="on"></i><i></i><i></i><i class="on"></i><i></i></div><div class="stripe stack"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div>
+<span>330</span><div class="stripe"><i class="on"></i><i></i><i></i><i class="on"></i><i></i><i></i><i class="on"></i><i></i><i></i></div><div class="stripe stack"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div>
+</div>
+</details>
+<div id="poll" hidden>
+<p id="pick">Which clip plays one note at a time?</p>
+<div class="tracks" role="group" aria-labelledby="pick">
+<button type="button" id="pickA" aria-pressed="false">Clip A</button>
+<button type="button" id="pickB" aria-pressed="false">Clip B</button>
+</div>
+</div>
+<noscript><details><summary>Reveal the answer</summary><p>A switches pitch every 40 milliseconds. B plays three pitches at once.</p><a href="pin-slow.wav">Hear the slower pattern</a></details></noscript>
+<div role="status" aria-atomic="true"><p id="feedback" hidden><strong id="result"></strong> A plays the chord one note at a time. That’s an <em>arpeggio.</em> B holds 330, 440 and 550 Hz together.</p></div>
+<div id="reveal" hidden>
+<button id="slow" type="button">▶ Hear A at one-sixth speed</button>
+<p id="help">Same pitches, now 240 ms each. Count three groups of three.</p>
+<details><summary>Show the one-pin Arduino sketch</summary>
+<p>Try this timing pattern with a simulated passive buzzer on D8. Change <code>stepMs</code> from 40 to 240. Which version sounds more like a melody?</p>
+<pre><code>const int notes[] = {330, 440, 550};
+const int stepMs = 40;
+void setup() {
+  for (int i = 0; i &lt; 54; i++) {
+    tone(8, notes[i % 3]);
+    delay(stepMs);
+  }
+  noTone(8);
+}
+void loop() {}</code></pre>
+<p id="helpCode">The sketch plays 18 groups. The slow clip plays the first three. These web clips use soft sine tones. A buzzer sounds different.</p>
+</details>
+</div>
+<div id="sendPin"><button id="sharePin" type="button" hidden>Challenge a friend ↗</button><a download="Circuit-Quest-One-Pin.wav" href="one-pin.wav">Save both clips ↓</a></div>
+<div role="status" id="sent"></div>
+<input id="manual" aria-label="Copy the puzzle address" readonly hidden>
+</section>
+<section class="box" id="app">
+<img class="bot" src="../warm-ups/tap-duel/bo.png" width="288" height="192" alt="">
+<div class="kicker">Alien Beatbox Duel</div>
+<h2>Now copy the alien.</h2>
+<p>Those three pitches start a four-note challenge in Circuit Quest. Run the free preview. Press the button, wait for the high chirp and tap the rhythm back.</p>
+<p><strong>Hub → Missions → Echo Dunes → Alien Beatbox Duel → Try free preview</strong></p>
+<div id="stores">
+<a id="iosPin" href="https://apps.apple.com/app/apple-store/id6819515995?pt=128392373&amp;ct=cq_pin_chord&amp;mt=8"><img src="pin-ios.png" width="152" height="152" alt="">App Store ↗</a>
+<a id="androidPin" href="https://play.google.com/store/apps/details?id=com.blackravenai.circuitquest&amp;referrer=utm_source%3Dcircuitquest%26utm_medium%3Dweb%26utm_campaign%3Dcq_pin_chord"><img src="pin-play.png" width="152" height="152" alt="">Google Play ↗</a>
+</div>
+<small>Free to download. The preview lets you run the circuit and read its build steps. Plus unlocks the advanced mission collection for building and saving. One featured mission rotates in free.</small>
+</section>
+<p><a href="../warm-ups/tap-duel/mute/">Trace the actual buzzer wire →</a> · <a href="./#studio">Make a tune →</a></p>
+<footer>Made by BlackRaven AI LLC for <a href="../">Circuit Quest</a>. This web puzzle uses original synthesized examples. Store links include campaign labels.</footer>
+</main>
+<script>
+(() => {
+  const el=id=>document.getElementById(id)
+  const links=[el('iosPin'),el('androidPin')]
+  if(location.protocol==='https:' && location.search==='?via=feed'){
+    for(const a of links){
+      a.href=a.href.replace('cq_pin_chord','cq_pin_audio')
+      const qr=a.querySelector('img')
+      qr.src='rss-'+qr.getAttribute('src')
+    }
+  }
+  const sound=el('listen')
+  let current=null
+  function stop(){
+    if(!current)return
+    const old=current
+    current=null
+    old.audio.pause()
+    old.button.textContent=old.title
+    document.body.removeAttribute('data-playing')
+    sound.textContent=''
+  }
+  function setup(id,path,name){
+    const button=el(id)
+    const title=button.textContent
+    button.onclick=async()=>{
+      const on=current?.button===button
+      stop()
+      if(on)return
+      let take
+      const failure=()=>{
+        if(current!==take && take)return
+        stop()
+        sound.textContent='Audio unavailable. Open the note chart or save both clips below.'
+      }
+      try{
+        const audio=new Audio()
+        take={button,title,audio}
+        current=take
+        audio.onended=()=>{if(current===take)stop()}
+        audio.onerror=failure
+        button.textContent='■ Stop '+name
+        document.body.setAttribute('data-playing',name)
+        sound.textContent='Playing '+name
+        audio.src=path
+        await audio.play()
+      }catch{failure()}
+    }
+  }
+  setup('playA','pin-a.wav','A')
+  setup('playB','pin-b.wav','B')
+  setup('slow','pin-slow.wav','slow A')
+  for(const pick of ['A','B']){
+    el('pick'+pick).onclick=()=>{
+      stop()
+      for(const b of ['A','B'])el('pick'+b).setAttribute('aria-pressed',String(b===pick))
+      el('result').textContent=pick==='A'?'You caught A!':'B is the real chord.'
+      el('feedback').hidden=el('reveal').hidden=false
+    }
+  }
+  const share=el('sharePin'),manual=el('manual'),sent=el('sent')
+  const url=document.querySelector('link[rel="canonical"]').href
+  share.onclick=async()=>{
+    stop()
+    sent.textContent=''
+    manual.hidden=true
+    if(navigator.share){
+      try{
+        await navigator.share({title:'Circuit Quest · One pin, three notes',text:'Which clip fakes a chord with one note at a time? A or B?',url})
+        return
+      }catch(e){if(e.name==='AbortError')return}
+    }
+    try{
+      await navigator.clipboard.writeText(url)
+      sent.textContent='Puzzle link copied without your answer.'
+    }catch{
+      manual.value=url
+      manual.hidden=false
+      manual.select()
+      sent.textContent='Copy the link to pass the puzzle on.'
+    }
+  }
+  el('clips').hidden=el('poll').hidden=share.hidden=false
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()})
+  window.addEventListener('pagehide',stop)
+})()
+</script>
+</body>
+</html>
