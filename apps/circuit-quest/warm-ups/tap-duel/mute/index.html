@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mute the alien · A one-wire puzzle | Circuit Quest</title>
+<meta name="description" content="An alien picks midnight for a drum solo. Trace three wires on a real Circuit Quest mission screen. Can you silence the buzzer and still play by light?">
+<meta name="theme-color" content="#100d22">
+<meta name="color-scheme" content="dark">
+<link rel="canonical" href="https://www.blackravenai.com/apps/circuit-quest/warm-ups/tap-duel/mute/">
+<link rel="icon" href="../../../assets/icon.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Mute the alien · D8, D6 or D4?">
+<meta property="og:description" content="One pin has to go quiet. Keep the button and the flashing light.">
+<meta property="og:url" content="https://www.blackravenai.com/apps/circuit-quest/warm-ups/tap-duel/mute/">
+<meta property="og:image" content="https://www.blackravenai.com/apps/circuit-quest/warm-ups/tap-duel/mute/board.jpg">
+<meta property="og:image:width" content="900">
+<meta property="og:image:height" content="420">
+<meta property="og:image:alt" content="Three wires connect a virtual Arduino to the breadboard in Alien Beatbox Duel.">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+@font-face{font-family:Pixel;src:url(../../../assets/pixelify.woff2) format('woff2');font-display:swap}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+:root{--ink:#fff6e7;--muted:#ccc5e7;--mint:#89ffc4;--bg:#100d22;--line:#594772;--gold:#ffdc7b;--pink:#ffa0c4;--plum:#281d47;color-scheme:dark}
+body{font:500 1rem/1.43 system-ui,sans-serif;color:var(--ink);background:radial-gradient(ellipse at 75% 0,#37265a,transparent 31rem),var(--bg);margin:0;overflow-wrap:anywhere}
+main{width:min(94%,35rem);margin:auto;padding:14px 0 27px}
+a{color:var(--mint);text-underline-offset:.2em}
+img{display:block;height:auto;max-width:100%}
+nav,header,.buttons,.signals{display:flex;align-items:center;justify-content:space-between;gap:.56rem}
+header a{font-weight:700;font-size:.88rem}
+header img{width:clamp(110px,38vw,148px)}
+.intro{position:relative;margin:18px 0 13px}
+.intro img{position:absolute;width:22%;right:0;top:0;image-rendering:pixelated}
+.eyebrow{font:700 .75rem/1.4 system-ui,sans-serif;text-transform:uppercase;letter-spacing:.1em;color:var(--mint)}
+h1,h2{font:normal clamp(1.9rem,8vw,3.1rem)/1 Pixel,monospace;margin:.12em 0 .28em}
+h1{color:var(--gold);max-width:79%}
+h2{font-size:1.7rem}
+p{margin:.45em 0 .72em}
+figure{margin:0}
+.board{position:relative;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.board img{width:100%}
+svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{fill:var(--ink);font:700 43px ui-monospace,monospace;text-anchor:middle}
+svg path{fill:none;stroke:var(--ink);stroke-width:4;stroke-linejoin:round}
+svg rect{fill:#30284d;stroke:#9884be;stroke-width:3}
+svg .pick rect{fill:var(--gold)}
+svg .pick text{fill:var(--bg)}
+svg .pick path{stroke:var(--gold);stroke-width:7}
+svg circle{fill:none;stroke:var(--gold);stroke-width:7;filter:drop-shadow(1px 2px 3px #110519)}
+figcaption,.small,footer{font-size:.82rem;color:var(--muted)}
+figcaption{margin-top:5px}
+button,.store{cursor:pointer;color:var(--ink);background:var(--plum);border:1px solid #8873b7;border-radius:12px;min-height:48px;flex:1;min-width:0;font:700 1rem/1.24 system-ui,sans-serif;padding:.7em .32em;text-align:center;touch-action:manipulation}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+button:active{transform:translateY(2px)}
+button[aria-pressed=true]{background:var(--gold);color:var(--bg);border-color:var(--gold)}
+.buttons{margin:10px 0;align-items:stretch}
+#choices button{font:normal 1.5rem Pixel,monospace;padding:.33em 0;box-shadow:0 4px 0 #080617}
+.signals{font-size:.83rem;margin:16px 0 9px;text-align:center}
+.signals span{flex:1;min-width:0;color:var(--muted)}
+.signals b{display:block;color:var(--mint)}
+.signals .off{color:var(--pink)}
+#answer{min-height:3em;border-left:3px solid var(--line);padding-left:.75rem}
+#answer.good{border-color:var(--mint)}
+nav{font-size:.9rem;margin:8px 0}
+nav button{font:.9rem system-ui;background:none;color:var(--mint);text-decoration:underline;text-underline-offset:.22em;border:none;flex:0 0 auto;padding:.3em 0}
+#manual{width:100%;background:var(--bg);color:var(--ink);font:inherit;padding:10px}
+#app{padding:15px;border-radius:15px;border:1px solid var(--line);background:#211935;margin:15px 0;scroll-margin:10px}
+.store{text-decoration:none;display:flex;align-items:center;justify-content:center;gap:8px;flex-direction:column;color:var(--bg);background:var(--mint);border:0}
+#play{background:var(--gold)}
+.store img{display:none}
+footer{padding-top:4px}
+@media(min-width:700px){.store img{display:block;width:148px;border-radius:6px}}
+@media(max-width:362px){.intro img{width:19%}.eyebrow{font-size:.68rem}nav,.store{font-size:.84rem}.signals{font-size:.76rem}}
+</style>
+</head>
+<body>
+<main>
+<header><a href="../../../"><img src="../../../resistor-challenge/circuit-quest-pixel-wordmark.png" width="583" height="163" alt="Circuit Quest"></a><a href="#app">Get the app ↓</a></header>
+<div class="intro">
+<img src="../bo.png" alt="" width="288" height="192">
+<span class="eyebrow">Alien Beatbox Duel</span>
+<h1>Mute the alien.</h1>
+<p>It’s midnight. The alien starts a drum solo. You still want to play by light.</p>
+</div>
+<figure>
+<div class="board">
+<img src="board.jpg" width="900" height="420" alt="A purple wire leaves D8. Blue wires leave D6 and D4. At the other end, the button is on the left, the yellow light in the middle and the round black buzzer on the right.">
+<svg viewBox="0 0 900 420" aria-hidden="true">
+<g id="lead8"><path d="M66 94 L97 119 V161"/><rect x="10" y="34" width="112" height="61" rx="13"/><text x="66" y="80">D8</text></g>
+<g id="lead6"><path d="M216 94 L157 117 V160"/><rect x="160" y="34" width="112" height="61" rx="13"/><text x="216" y="80">D6</text></g>
+<g id="lead4"><path d="M366 94 L270 109 L204 132 V161"/><rect x="310" y="34" width="112" height="61" rx="13"/><text x="366" y="80">D4</text></g>
+<circle id="targetPin" cx="0" cy="0" r="44" visibility="hidden"/>
+</svg>
+</div>
+<figcaption>Alien Beatbox Duel · iOS 1.1 preview frame with pin labels. This quiz runs here on the web.</figcaption>
+</figure>
+<p id="ask"><strong>Which pin can the code skip</strong> so the button still starts the round and the LED still flashes?</p>
+<div id="choices" class="buttons" role="group" aria-labelledby="ask" hidden>
+<button type="button" aria-pressed="false" data-pin="8">D8</button>
+<button type="button" aria-pressed="false" data-pin="6">D6</button>
+<button type="button" aria-pressed="false" data-pin="4">D4</button>
+</div>
+<div id="predict" hidden>
+<div class="signals" aria-hidden="true"><span>Button<b id="hit">Ready</b></span><span>LED<b id="lamp">4 flashes</b></span><span>Buzzer<b id="buzz">Plays</b></span></div>
+<p id="answer" role="status" aria-atomic="true">Follow each wire to the breadboard. Pick one to see what changes.</p>
+</div>
+<noscript><details><summary>Reveal the pin</summary><p>D8 runs the buzzer. Leave out the tone calls but keep the timing delays. D4 reads your button and D6 flashes the light.</p></details></noscript>
+<details><summary>Give me a clue</summary><p>Left to right, the parts are a button, a yellow LED and a round black buzzer. The resistor under the blue wire helps limit the LED current.</p><p>Prefer a code clue? <code>BUTTON = 4, LED = 6, BUZZER = 8</code></p></details>
+<nav><button type="button" id="pass" hidden>Challenge a friend ↗</button><a href="../#stage">Try the four taps →</a></nav>
+<div id="note" role="status"></div>
+<input id="manual" aria-label="Copy this puzzle link" readonly hidden>
+<section id="app">
+<div class="eyebrow">Inside Circuit Quest</div>
+<h2>Try it with the lights.</h2>
+<p>In the free mission preview, run the simulation and press the button. Watch four flashes. When the light stays on, tap back the rhythm.</p>
+<p class="small"><strong>Hub → Missions → Echo Dunes → Alien Beatbox Duel → Try free preview</strong></p>
+<div class="buttons">
+<a class="store" id="ios" href="https://apps.apple.com/app/apple-store/id6819515995?pt=128392373&amp;ct=cq_mute_pin&amp;mt=8"><img width="175" height="175" alt="" src="ios.png">App Store ↗</a>
+<a class="store" id="play" href="https://play.google.com/store/apps/details?id=com.blackravenai.circuitquest&amp;referrer=utm_source%3Dcircuitquest%26utm_medium%3Dweb%26utm_campaign%3Dcq_mute_pin"><img width="175" height="175" alt="" src="play.png">Google Play ↗</a>
+</div>
+<p class="small">Free to download. The preview lets you run the circuit and read the steps. Preview progress is temporary. Plus unlocks the advanced collection for building and saving. One featured mission rotates in free.</p>
+</section>
+<footer>Made by <a href="../../../#plus">BlackRaven AI LLC for Circuit Quest</a>. Store links include campaign labels.</footer>
+</main>
+<script>
+(() => {
+  const by=id=>document.getElementById(id)
+  const choices=Array.from(by('choices').querySelectorAll('button'))
+  const cases={
+    '4':[540,348,'No start','Waiting','Waiting','D4 reads your button. Skip that input and the round never starts. Keep the button working and try a different pin.'],
+    '6':[709,325,'Ready','Dark','Plays','D6 controls the yellow light through the resistor. The tune still plays, but you lose the flashes. Try another pin.'],
+    '8':[746,320,'Ready','4 flashes','Silent','D8 is the buzzer. You got it! Skip the tone calls but keep the delays. D4 still reads your button. D6 flashes four times and then stays lit for your turn.']
+  }
+  const mark=by('targetPin')
+  function choose(pin){
+    const [x,y,a,b,c,text]=cases[pin]
+    for(const btn of choices){
+      const id=btn.dataset.pin,chosen=id===pin
+      btn.setAttribute('aria-pressed',String(chosen))
+      by('lead'+id).classList.toggle('pick',chosen)
+    }
+    mark.setAttribute('cx',x)
+    mark.setAttribute('cy',y)
+    mark.setAttribute('r',pin==='4'?42:pin==='6'?28:37)
+    mark.setAttribute('visibility','visible')
+    for(const [id,s] of [['hit',a],['lamp',b],['buzz',c]]){
+      by(id).textContent=s
+      by(id).classList.toggle('off',s==='Dark'||s==='No start'||s==='Waiting'||s==='Plays')
+    }
+    by('answer').textContent=text
+    by('answer').classList.toggle('good',pin==='8')
+  }
+  for(const b of choices)b.onclick=()=>choose(b.dataset.pin)
+  by('choices').hidden=by('predict').hidden=false
+  if(location.protocol==='https:'&&location.search==='?via=friend'){
+    for(const id of ['ios','play']){
+      const item=by(id)
+      item.href=item.href.replace('cq_mute_pin','cq_mute_pass')
+      item.querySelector('img').src='friend-'+id+'.png'
+    }
+  }
+  const url=document.querySelector('link[rel=canonical]').href+'?via=friend'
+  const note=by('note'),manual=by('manual'),pass=by('pass')
+  pass.hidden=false
+  pass.onclick=async()=>{
+    note.textContent=''
+    manual.hidden=true
+    if(navigator.share){
+      try{
+        await navigator.share({title:'Mute the alien · Circuit Quest',text:'D8, D6 or D4? Mute the alien and keep the light flashing.',url})
+        return
+      }catch(error){if(error.name==='AbortError')return}
+    }
+    try{
+      await navigator.clipboard.writeText(url)
+      note.textContent='Puzzle link copied. The answer stays here.'
+    }catch{
+      manual.value=url
+      manual.hidden=false
+      manual.select()
+      note.textContent='Copy this link to pass the puzzle on.'
+    }
+  }
+})()
+</script>
+</body>
+</html>
