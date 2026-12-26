@@ -20,14 +20,49 @@
 <meta property="og:image:alt" content="An alien wearing headphones asks who rushes tap four. One phone. Two players.">
 <meta name="twitter:card" content="summary_large_image">
 <script defer src="../../assets/carry.js"></script>
-<script defer src="duel.js?v=3a1b83e74d"></script>
+<script defer src="duel.js?v=f4cfed3250"></script>
 <script type="module" src="jump.js"></script>
+<style>
+#judge .pair{margin:.75em 0}
+#judge button[aria-pressed=true]{color:var(--bg);border-color:var(--gold);background:var(--gold)}
+#judge button span{display:block;font:600 clamp(.7rem,3.4vw,.98rem)/1.6 ui-monospace,monospace}
+#judge .tag{letter-spacing:0}
+#calls{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,11rem),1fr));gap:7px}
+#calls p{padding:10px;margin:0;background:var(--bg);border-radius:12px;font-size:.9rem}
+#ruling{margin:.8em 0 0;border-top:1px solid var(--rule);padding-top:.7em}
+#stage{scroll-margin-top:10px}
+</style>
 </head>
 <body>
 <main>
 <header><a href="../../"><img src="../../resistor-challenge/circuit-quest-pixel-wordmark.png" width="583" height="163" alt="Circuit Quest"></a><a href="#mission">App mission ↓</a></header>
 <div class="mast"><h1 id="headline">Who rushes<br><em>tap four?</em></h1><img src="bo.png" width="288" height="192" alt=""></div>
 <p id="intro">Copy four beats. Pass the phone before you peek. Closest rhythm wins.</p>
+<section class="panel" id="judge" aria-label="Predict the winner" hidden>
+<p class="tag">Target gaps · 600 / 600 / 800 ms</p>
+<p>Pick a player. The big number is their average miss. The three below are their actual gaps in milliseconds.</p>
+<div class="pair">
+<button type="button" id="chooseA" aria-pressed="false" aria-controls="ruling">A · 42 ms<span>600 / 600 / 675</span></button>
+<button type="button" id="chooseB" aria-pressed="false" aria-controls="ruling">B · 100 ms<span>700 / 500 / 900</span></button>
+</div>
+<div id="ruling" hidden>
+<strong id="opinion"></strong>
+<div class="pair" role="group" aria-label="Compare the timing rules">
+<button type="button" id="round4" aria-pressed="false">Round 4</button>
+<button type="button" id="round5" aria-pressed="true">Round 5</button>
+</div>
+<div role="status" aria-atomic="true">
+<p id="cutoff"></p>
+<div id="calls"></div>
+<p id="explain"></p>
+</div>
+<details><summary>How does the circuit decide?</summary>
+<p>After your first tap, the controller measures the time between each pair of presses. If any gap misses by more than <code>190 − 15 × round</code> milliseconds, you replay that round.</p>
+<p>We’re using example taps and the timing rule from <strong>Alien Beatbox Duel</strong> in Circuit Quest. The full mission also checks for a timeout.</p>
+</details>
+<button class="mint" id="tryBeat" type="button">Test my own taps ↓</button>
+</div>
+</section>
 <details id="example" hidden><summary>Watch the bot’s four jumps</summary>
 <p class="small">The pink bot jumps every 600 ms. The green alien waits a little longer on the last jump. Can you get closer?</p>
 <img id="exampleGif" class="jumpPic" width="540" height="960" alt="The pink bot lands 200 ms early on the fourth tap. Its average miss is 67 ms.">

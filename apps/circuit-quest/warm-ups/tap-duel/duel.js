@@ -9,8 +9,43 @@
   const pad=$('pad');
   let state, player, times, scores, target, ctx, playId=0, timers=[], voices=[], shareId=0;
   const fromClip=location.protocol==='https:'&&location.search==='?via=clips';
-  const source=location.protocol==='https:'&&/^\?via=(feed|music|relay)$/.test(location.search)?location.search.slice(5):'';
-  const labels={clip:'cq_clip_duel',echo:'cq_duel_echo',feed:'cq_midi_feed',music:'cq_midi_jingle',jump:'cq_jump_share',demo:'cq_jump_demo',relay:'cq_relay_duel'};
+  const source=location.protocol==='https:'&&/^\?via=(feed|music|relay|blink|judge)$/.test(location.search)?location.search.slice(5):'';
+  const labels={clip:'cq_clip_duel',echo:'cq_duel_echo',feed:'cq_midi_feed',music:'cq_midi_jingle',jump:'cq_jump_share',demo:'cq_jump_demo',relay:'cq_relay_duel',blink:'cq_blink_five',judge:'cq_note_five'};
+  const judging=source==='blink'||source==='judge';
+  // Use the mission's per-gap rule on web timestamps. The web duel still ranks by mean miss.
+  const limit=round=>190-15*round;
+  const misses=actual=>actual.map((value,i)=>Math.abs(value-gaps[i]));
+  function showDecision(choice,round){
+    const max=limit(round);
+    const examples=[[600,600,675],[700,500,900]];
+    const lines=examples.map((take,i)=>{
+      const errors=misses(take),ok=errors.every(ms=>ms<=max);
+      const row=document.createElement('p');
+      const name=document.createElement('strong');
+      name.textContent=(i===0?'A':'B')+(ok?' · Pass':' · Replay');
+      name.style.color=ok?'var(--mint)':'var(--pink)';
+      row.append(name,document.createElement('br'),'Misses · '+errors.join(' / ')+' ms');
+      return row;
+    });
+    $('ruling').hidden=false;
+    $('opinion').textContent=choice==='B'?'You caught it. Only B clears round five.':'A has the better average. Only B clears round five.';
+    $('calls').replaceChildren(...lines);
+    $('cutoff').textContent='Round '+round+' · Up to '+max+' ms off per gap.';
+    $('explain').textContent=round===5?'A gets two gaps exactly right, then rushes the last by 125 ms. That’s 10 ms too far. B stays inside the limit three times.':'Both clear round four. Moving to round five cuts 15 ms from the allowance for each gap.';
+    for(const id of ['A','B'])$('choose'+id).setAttribute('aria-pressed',String(choice===id));
+    for(const n of [4,5])$('round'+n).setAttribute('aria-pressed',String(n===round));
+    $('round4').onclick=()=>showDecision(choice,4);
+    $('round5').onclick=()=>showDecision(choice,5);
+  }
+  if(judging){
+    $('chooseA').onclick=()=>showDecision('A',5);
+    $('chooseB').onclick=()=>showDecision('B',5);
+    $('tryBeat').onclick=()=>{
+      if(state==='end')init(false);
+      pad.focus({preventScroll:true});
+      $('stage').scrollIntoView({block:'start'});
+    };
+  }
   const initialTitle=$('headline').innerHTML,initialIntro=$('intro').textContent;
   const stores=['ios','play'].map(id=>({id,el:$(id),href:$(id).href}));
   let replay=null,shortRound=false,preview=null,schedule=[];
@@ -25,6 +60,8 @@
     $('example').hidden=!demo;$('example').open=false;
     $('exampleGif').removeAttribute('src');
     shortRound=Boolean(replay||fromClip||source);
+    $('judge').hidden=!judging||Boolean(replay);
+    $('originalClip').parentElement.hidden=judging&&!replay;
     $('headline').innerHTML=replay?'Beat their<br><em>four taps.</em>':fromClip?'Copy this<br><em>beat.</em>':initialTitle;
     set('intro',replay?'Try to get closer to the original than the player who sent you this rhythm.':fromClip?'Same four notes as the Alien Beatbox clip. Watch the lights, then tap them back. You’ll hear how close you got.':initialIntro);
     if(source&&!replay){
@@ -33,6 +70,10 @@
       if(source==='relay'){
         $('headline').innerHTML='Put the pause<br><em>back in.</em>';
         set('intro','Copy the original four taps from the Morse Relay bonus. Can you wait an extra 200 ms before tap four?');
+      }
+      if(judging){
+        $('headline').innerHTML='Who survives<br><em>round five?</em>';
+        set('intro','Four taps. Three gaps. Two players copy the same beat. Only one passes the alien’s final timing test.');
       }
     }
     $('mode').hidden=!shortRound;
@@ -302,8 +343,20 @@
       const detail=document.createElement('p');detail.className='small';
       detail.textContent='Your gaps · '+s.actual.join(' / ')+' ms';
       card.append(line,last,detail);$('scores').append(card);
+      if(judging&&!replay){
+        const errors=misses(s.actual),worst=Math.max(...errors),index=errors.indexOf(worst);
+        const ruling=document.createElement('p'),verdict=document.createElement('strong');
+        verdict.textContent=worst<=limit(5)?'Inside all three limits!':'Try gap '+(index+1)+' again.';
+        verdict.style.color=worst<=limit(5)?'var(--mint)':'var(--pink)';
+        const advice=worst<=limit(5)?'Largest miss · '+worst+' ms.':
+          'Between taps '+(index+1)+' and '+(index+2)+', '+(s.actual[index]<gaps[index]?'wait ':'trim ')+(worst-limit(5))+' ms to reach the limit.';
+        ruling.append(verdict,document.createElement('br'),advice);
+        const next=document.createElement('a');next.href='#mission';next.textContent='Try the five-round mission →';
+        card.append(ruling,next);
+      }
     });
     set('definition','Target · 600 / 600 / 800 ms. Lower wins. Your score is the average absolute miss across all three gaps, rounded to the nearest millisecond.');
+    if(judging&&!replay)set('definition','Your score is the average miss. The round-five check tests each gap against ±115 ms. This web exercise uses your taps and a fixed beat. The app generates new rhythms.');
     set('challenge',scores.length===2?'Send best score':'Send my score');
     if(shortRound){
       const actual=scores[0].actual;

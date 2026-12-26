@@ -5,8 +5,16 @@
     <link>https://www.blackravenai.com/apps/circuit-quest/engineering/</link>
     <description>Interactive debugging lessons for embedded programmers. Reproduce a strange reading in your browser and test the fix, with no hardware required.</description>
     <language>en-us</language>
-    <lastBuildDate>Thu, 24 Dec 2026 11:00:02 GMT</lastBuildDate>
+    <lastBuildDate>Sat, 26 Dec 2026 06:27:21 GMT</lastBuildDate>
     <atom:link rel="self" href="https://www.blackravenai.com/apps/circuit-quest/engineering/feed.xml" type="application/rss+xml" />
+    <item>
+      <title>Can a better average lose a rhythm game?</title>
+      <link>https://www.blackravenai.com/apps/circuit-quest/warm-ups/tap-duel/?via=judge</link>
+      <description>Two players miss by 42 and 100 milliseconds on average. Predict who gets through round five, then put your own taps to the test. Compare a per-gap limit with the average error across all three gaps. Play with sound or just lights.</description>
+      <category>Embedded systems</category>
+      <pubDate>Sat, 26 Dec 2026 06:27:21 GMT</pubDate>
+      <guid isPermaLink="true">https://www.blackravenai.com/apps/circuit-quest/warm-ups/tap-duel/?via=judge</guid>
+    </item>
     <item>
       <title>One light. Two 13s. Is d13 a typo?</title>
       <link>https://www.blackravenai.com/apps/circuit-quest/engineering/two-thirteens/</link>
