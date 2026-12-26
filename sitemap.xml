@@ -224,7 +224,7 @@
   </url>
   <url>
     <loc>https://www.blackravenai.com/apps/circuit-quest/led-resistor-calculator/two-bots/third-star/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <video:video>
       <video:thumbnail_loc>https://www.blackravenai.com/apps/circuit-quest/led-resistor-calculator/two-bots/third-star/cover.jpg</video:thumbnail_loc>
       <video:title>Who gets the third star? | Circuit Quest</video:title>
@@ -561,5 +561,17 @@
   <url>
     <loc>https://www.blackravenai.com/apps/circuit-quest/warm-ups/tap-duel/mute/</loc>
     <lastmod>2026-12-26</lastmod>
+  </url>
+  <url>
+    <loc>https://www.blackravenai.com/apps/circuit-quest/pocket-jingle/one-click/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <video:video>
+      <video:thumbnail_loc>https://www.blackravenai.com/apps/circuit-quest/pocket-jingle/one-click/cover.jpg</video:thumbnail_loc>
+      <video:title>Why does a passive buzzer only click? | Circuit Quest</video:title>
+      <video:description>Watch Clickbeetle turn a click into an 11-note melody. Compare the last two notes and try the LED project in Circuit Quest.</video:description>
+      <video:content_loc>https://www.blackravenai.com/apps/circuit-quest/pocket-jingle/one-click/one-click.mp4</video:content_loc>
+      <video:duration>8</video:duration>
+      <video:publication_date>2026-12-26T17:00:19+00:00</video:publication_date>
+    </video:video>
   </url>
 </urlset>

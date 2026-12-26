@@ -1,0 +1,21 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:01.650
+[One click] My buzzer clicks.
+Passive buzzer + steady HIGH.
+
+00:00:01.650 --> 00:00:03.120
+It needs pulses.
+Switch the signal up and down.
+
+00:00:03.120 --> 00:00:04.920
+[A note becomes a melody]
+440 Hz. Note A4. tone(pin, 440)
+
+00:00:04.920 --> 00:00:07.270
+[Melody continues] He found his voice.
+Clickbeetle / Bug Hunt
+
+00:00:07.270 --> 00:00:08.300
+[Two notes, low A then high A]
+Circuit Quest

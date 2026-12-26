@@ -1,0 +1,359 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#100d23">
+<title>Why does a passive buzzer only click? | Circuit Quest</title>
+<meta name="description" content="Hear a click become an 11-note melody. Replay the last two notes, pick the longer one and try the LED version in Circuit Quest.">
+<link rel="canonical" href="https://www.blackravenai.com/apps/circuit-quest/pocket-jingle/one-click/">
+<link rel="icon" href="../../assets/icon.png">
+<meta property="og:title" content="One Click · Which note lasts longer?">
+<meta property="og:description" content="Listen to the last two beeps. One is higher. One lasts longer. Can you tell them apart?">
+<meta property="og:type" content="video.other">
+<meta property="og:url" content="https://www.blackravenai.com/apps/circuit-quest/pocket-jingle/one-click/">
+<meta property="og:image" content="https://www.blackravenai.com/apps/circuit-quest/pocket-jingle/one-click/cover.jpg">
+<meta property="og:image:alt" content="Clickbeetle and the passive buzzer challenge from Circuit Quest">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "VideoObject",
+  "name": "Why does a passive buzzer only click? | Circuit Quest",
+  "description": "Watch Clickbeetle turn a click into an 11-note melody. Compare the last two notes and try the LED project in Circuit Quest.",
+  "thumbnailUrl": [
+    "https://www.blackravenai.com/apps/circuit-quest/pocket-jingle/one-click/cover.jpg"
+  ],
+  "uploadDate": "2026-12-26T17:00:19+00:00",
+  "duration": "PT8.3S",
+  "contentUrl": "https://www.blackravenai.com/apps/circuit-quest/pocket-jingle/one-click/one-click.mp4",
+  "url": "https://www.blackravenai.com/apps/circuit-quest/pocket-jingle/one-click/",
+  "inLanguage": "en",
+  "publisher": {
+    "@type": "Organization",
+    "name": "BlackRaven AI LLC"
+  },
+  "sameAs": "https://www.youtube.com/shorts/1WrmmACrcGk"
+}
+</script>
+<style>
+@font-face{font-family:Pixel;src:url(../../assets/pixelify.woff2) format("woff2");font-display:swap}
+:root{color-scheme:dark;--bg:#100d23;--ink:#fff5e5;--muted:#c9c5de;--gold:#ffdc66;--aqua:#82edea;--line:#524571}
+*{box-sizing:border-box}body{margin:0 auto;padding:0 0 22px;background:radial-gradient(ellipse at 35% 12%,#292042,transparent 60%),var(--bg);color:var(--ink);font:1.04rem/1.51 system-ui,sans-serif;width:min(94%,980px);overflow-wrap:anywhere}
+a{color:var(--aqua);text-underline-offset:4px}a:hover{color:var(--gold)}[hidden]{display:none!important}
+header,footer,.bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+header,footer{padding:17px 0;font-size:.93rem}header img{width:140px;height:auto;display:block;image-rendering:pixelated}
+main{display:grid;grid-template-columns:minmax(210px,40%) minmax(0,1fr);gap:clamp(18px,4vw,44px);align-items:start}
+figure{margin:0;position:sticky;top:15px}
+video{display:block;max-width:100%;width:auto;height:min(76svh,650px);aspect-ratio:9/16;margin:auto;object-fit:contain;background:#0a081e;border-radius:18px;border:1px solid var(--line)}
+figcaption,small,footer,.muted{color:var(--muted);font-size:.9rem}figcaption{text-align:center;margin-top:10px}
+.tag{color:var(--aqua);font:700 .81rem/1.45 ui-monospace,monospace;letter-spacing:.09em;text-transform:uppercase}
+h1,h2{font:normal clamp(2rem,5vw,3.5rem)/1.01 Pixel,monospace;letter-spacing:-.04em;margin:.22em 0;text-wrap:balance}
+h2{font-size:clamp(1.75rem,4vw,2.3rem)}h1 span,h2,.response{color:var(--gold)}
+p{margin:.72rem 0}summary{cursor:pointer;padding:11px 0;min-height:45px;font-weight:650;color:var(--aqua)}
+details{margin:.35rem 0}details p{margin:.32rem 0 .9rem}
+button,.btn{font:680 .99rem/1.22 system-ui,sans-serif;cursor:pointer;text-align:center;color:var(--ink);background:#302651;border:1px solid #8575a7;min-height:47px;border-radius:11px;padding:10px}
+.btn{display:flex;justify-content:center;align-items:center;text-decoration:none}
+button:hover,.btn:hover,button[aria-pressed=true]{border-color:var(--gold);color:var(--gold)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0}
+#finish{width:100%;background:#14122e;color:var(--aqua);border-color:#5f969c}
+#answer{font-weight:700}.response:empty{margin:0}
+#bars{padding:10px 4px 0}
+.meter{display:grid;grid-template-columns:4.3rem minmax(0,1fr) 4.2rem;align-items:center;gap:6px;font:650 .88rem/1.7 ui-monospace,monospace}
+.meter b{border-radius:4px;height:12px;display:block;background:var(--aqua)}
+.meter+.meter b{background:#ff99be;width:78.5714%}
+#build{scroll-margin-top:12px;padding:clamp(14px,3vw,23px);background:#1d1937;border:1px solid var(--line);border-radius:17px;margin:20px 0 12px}
+#build h2{margin:0 0 9px}
+.stores a,.stores a:hover{background:var(--gold);color:var(--bg);border:0}
+.stores a+a,.stores a+a:hover{background:var(--aqua)}
+ol{margin:13px 0;padding-left:1.25rem}li{margin:5px 0}
+textarea,pre{background:#100d23;font:normal .9rem/1.5 ui-monospace,monospace;color:var(--ink);padding:11px;border-radius:10px;border:1px solid var(--line);width:100%;overflow:auto}
+code{color:#ffeeaa}#scan{display:flex;gap:14px;align-items:center;margin-top:15px;border-top:1px solid var(--line);padding-top:16px}#scan img{width:128px;height:auto;border-radius:8px;image-rendering:pixelated}#scan small{display:block}
+footer{border-top:1px solid var(--line);margin-top:18px}
+@media(max-width:700px){
+  main{grid-template-columns:minmax(0,1fr);gap:13px}figure{position:static}video{height:min(39vh,366px);height:min(39svh,366px)}
+  header{padding:13px 0}header img{width:118px}h1{font-size:clamp(1.75rem,7vw,2.45rem)}
+  #scan{display:none}figcaption{margin-top:5px;font-size:.83rem}button,.btn{font-size:.92rem;padding:10px 6px}
+}
+</style>
+</head>
+<body>
+<header><a href="../../"><img src="../../resistor-challenge/circuit-quest-pixel-wordmark.png" width="583" height="163" alt="Circuit Quest"></a><a href="#build">Get the build ↓</a></header>
+<main>
+<figure>
+<video id="film" controls playsinline preload="metadata" width="1080" height="1920" aria-label="One Click, an illustrated passive buzzer puzzle" poster="cover.jpg" src="one-click.mp4">
+<track kind="captions" srclang="en" label="English" src="one-click.vtt"><a href="one-click.mp4">Open the video</a>
+</video>
+<figcaption>One Click · 8.3 s · <a href="https://www.youtube.com/shorts/1WrmmACrcGk" rel="noreferrer">Watch on YouTube ↗</a></figcaption>
+</figure>
+<div>
+<div class="tag">Bug files / 03 &nbsp; · &nbsp; Clickbeetle</div>
+<h1>Why does a passive buzzer <span>only click?</span></h1>
+<p>A steady HIGH gives it one push. Switch the signal on and off 440 times a second and you get the note A4.</p>
+<p id="pick"><strong>Listen to the last two notes.</strong> The second sounds higher. Which one lasts longer?</p>
+<button type="button" id="finish" hidden>▶ Replay the last two notes</button>
+<details id="clue"><summary>Sound off? Compare the time bars</summary>
+<div id="bars" role="img" aria-label="First, 440 Hz for 420 milliseconds. Second, 880 Hz for 330 milliseconds.">
+<div class="meter">First<b></b>420 ms</div><div class="meter">Second<b></b>330 ms</div></div>
+</details>
+<div id="vote" class="row" role="group" aria-labelledby="pick" hidden><button id="first">First · lower</button><button id="second">Second · higher</button></div>
+<p class="response" role="status" aria-atomic="true" id="answer"></p>
+<noscript><details><summary>Which was longer?</summary>The first lasts 420 ms. The higher one lasts just 330 ms.</details></noscript>
+<section id="build">
+<h2>Make the melody blink.</h2>
+<p>Put the 11 notes from the video on a virtual breadboard. A red light stays on for each note. <strong>The app preview is silent.</strong> Use the video for sound.</p>
+<div class="row"><button id="copy" type="button" hidden>Copy project</button><a class="btn" href="One-Click.ohm.json" download="One-Click.ohm.json">Save project ↓</a></div>
+<p class="response" role="status" aria-atomic="true" id="copied"></p>
+<textarea id="manual" rows="4" aria-label="Project to copy" readonly hidden></textarea>
+<ol>
+<li>Open <strong>Bench → Import</strong> in Circuit Quest. Paste the project or select the saved file.</li>
+<li>Choose <strong>Add to your builds → Open designer → Test → My code</strong>. Run the simulation.</li>
+<li>Try the remix. In the last <code>playNote</code> line, change <code>330</code> to <code>700</code>. Which flash wins now?</li>
+</ol>
+<div class="row stores">
+<a class="btn" href="https://apps.apple.com/app/apple-store/id6819515995?pt=128392373&amp;ct=cq_click_11&amp;mt=8" rel="noreferrer">App Store ↗</a>
+<a class="btn" href="https://play.google.com/store/apps/details?id=com.blackravenai.circuitquest&amp;referrer=utm_source%3Dcircuitquest%26utm_medium%3Dweb%26utm_campaign%3Dcq_click_11" rel="noreferrer">Google Play ↗</a>
+</div>
+<small>Free download with optional purchases. Return here to copy your project after installing.</small>
+<div id="scan"><a href="#build"><img src="phone.png" width="270" height="270" alt="Scan to open this project on a phone"></a><div><b>Move it to your phone</b><small>Scan for the project and app links. No account needed here.</small></div></div>
+</section>
+<details><summary>See the code behind the lights</summary>
+<p>The pattern starts at 3.12 seconds in the video. It skips the opening click, rounds frequencies to whole hertz and repeats after a 1.2-second rest.</p>
+<pre><code>// Circuit Quest | One Click
+// The melody starts at 3.12 seconds in the video.
+// Try changing the last hold from 330 to 700 ms.
+const int BUZZER = 8;
+const int LIGHT = 12;
+
+void setup() {
+  pinMode(BUZZER, OUTPUT);
+  pinMode(LIGHT, OUTPUT);
+}
+
+void playNote(int hz, int holdMs, int gapMs) {
+  tone(BUZZER, hz);
+  digitalWrite(LIGHT, HIGH);
+  delay(holdMs);
+  noTone(BUZZER);
+  digitalWrite(LIGHT, LOW);
+  delay(gapMs);
+}
+
+void loop() {
+  while (true) {
+    playNote(440, 700, 200);  // 1
+    playNote(440, 170, 110);  // 2
+    playNote(554, 170, 130);  // 3
+    playNote(659, 400, 130);  // 4
+    playNote(880, 220, 130);  // 5
+    playNote(659, 300, 250);  // 6
+    playNote(554, 160, 80);  // 7
+    playNote(659, 160, 130);  // 8
+    playNote(880, 550, 160);  // 9
+    playNote(440, 420, 130);  // 10
+    playNote(880, 330, 1200);  // 11
+  }
+}
+</code></pre>
+<p><a href="https://docs.arduino.cc/language-reference/en/functions/advanced-io/tone/" rel="noreferrer">Arduino tone() reference ↗</a></p>
+</details>
+<details><summary>Read the video transcript</summary>
+<p>A passive buzzer clicks once when the signal goes HIGH and stays there. A flat line turns into pulses. Clickbeetle plays 440 Hz, the note A4. Music notes fly up as the melody climbs and drops. Two A notes an octave apart close the clip.</p>
+</details>
+<div class="bar"><a href="../?via=click">Try two lines of code →</a><a href="../wave-race.html">Race two beeps →</a></div>
+</div>
+</main>
+<footer><span>Made by BlackRaven AI LLC</span><a href="../../#clips">More video puzzles →</a></footer>
+<script type="application/json" id="project">{
+  "format": "ohm.build",
+  "version": 1,
+  "catalogVersion": 1,
+  "build": {
+    "name": "One Click | 11 flashes",
+    "summary": "Watch the red light in Test → My code. The last two notes last 420 and 330 ms. Make the final flash longer by changing 330 to 700 in the last playNote call.",
+    "difficulty": "starter",
+    "icon": "bulb",
+    "accent": "flux",
+    "supplyVoltage": 5,
+    "simProgram": "none",
+    "placements": [
+      {
+        "ref": "UNO",
+        "partId": "arduino-uno",
+        "slot": {
+          "surface": "free",
+          "col": 0
+        },
+        "position": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "ref": "BB",
+        "partId": "breadboard-half",
+        "slot": {
+          "surface": "free",
+          "col": 0
+        },
+        "position": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "ref": "R1",
+        "partId": "resistor",
+        "slot": {
+          "surface": "breadboard",
+          "col": 11,
+          "row": "e"
+        },
+        "position": [
+          -4.5,
+          0,
+          0
+        ],
+        "value": 220
+      },
+      {
+        "ref": "LED1",
+        "partId": "led-red",
+        "slot": {
+          "surface": "breadboard",
+          "col": 14,
+          "row": "e"
+        },
+        "position": [
+          -1.5,
+          0,
+          0
+        ]
+      },
+      {
+        "ref": "BUZ1",
+        "partId": "buzzer-passive",
+        "slot": {
+          "surface": "breadboard",
+          "col": 21,
+          "row": "e"
+        },
+        "position": [
+          5.5,
+          0,
+          0
+        ]
+      }
+    ],
+    "connections": [
+      {
+        "from": {
+          "p": 0,
+          "pin": "D12"
+        },
+        "to": {
+          "p": 2,
+          "pin": "a"
+        },
+        "color": "#5ac8fa",
+        "kind": "wire"
+      },
+      {
+        "from": {
+          "p": 2,
+          "pin": "b"
+        },
+        "to": {
+          "p": 3,
+          "pin": "anode"
+        },
+        "color": "#ffc93c",
+        "kind": "wire"
+      },
+      {
+        "from": {
+          "p": 3,
+          "pin": "cathode"
+        },
+        "to": {
+          "p": 0,
+          "pin": "GND"
+        },
+        "color": "#2b3446",
+        "kind": "wire"
+      },
+      {
+        "from": {
+          "p": 0,
+          "pin": "D8"
+        },
+        "to": {
+          "p": 4,
+          "pin": "a"
+        },
+        "color": "#5ac8fa",
+        "kind": "wire"
+      },
+      {
+        "from": {
+          "p": 4,
+          "pin": "b"
+        },
+        "to": {
+          "p": 0,
+          "pin": "GND2"
+        },
+        "color": "#2b3446",
+        "kind": "wire"
+      }
+    ],
+    "code": "// Circuit Quest | One Click\n// The melody starts at 3.12 seconds in the video.\n// Try changing the last hold from 330 to 700 ms.\nconst int BUZZER = 8;\nconst int LIGHT = 12;\n\nvoid setup() {\n  pinMode(BUZZER, OUTPUT);\n  pinMode(LIGHT, OUTPUT);\n}\n\nvoid playNote(int hz, int holdMs, int gapMs) {\n  tone(BUZZER, hz);\n  digitalWrite(LIGHT, HIGH);\n  delay(holdMs);\n  noTone(BUZZER);\n  digitalWrite(LIGHT, LOW);\n  delay(gapMs);\n}\n\nvoid loop() {\n  while (true) {\n    playNote(440, 700, 200);  // 1\n    playNote(440, 170, 110);  // 2\n    playNote(554, 170, 130);  // 3\n    playNote(659, 400, 130);  // 4\n    playNote(880, 220, 130);  // 5\n    playNote(659, 300, 250);  // 6\n    playNote(554, 160, 80);  // 7\n    playNote(659, 160, 130);  // 8\n    playNote(880, 550, 160);  // 9\n    playNote(440, 420, 130);  // 10\n    playNote(880, 330, 1200);  // 11\n  }\n}\n",
+    "tags": [
+      "music",
+      "buzzer",
+      "led"
+    ],
+    "estMinutes": 3
+  }
+}
+</script>
+<script>
+(() => {
+ const el=id=>document.getElementById(id),film=el('film'),buttons=[el('first'),el('second')];
+ const project=el('project').textContent;
+ const clue=()=>{el('clue').open=true;el('answer').textContent='Compare the lengths of the two bars.'};
+ el('finish').hidden=el('copy').hidden=el('vote').hidden=false;
+ film.addEventListener('error',clue);
+ if(film.error)clue();
+ el('finish').onclick=async()=>{
+  try {
+   film.currentTime=7.27;
+   await film.play();
+  } catch {clue();}
+ };
+ buttons.forEach((b,i)=>{
+  b.setAttribute('aria-pressed','false');
+  b.onclick=()=>{
+   buttons.forEach(other=>other.setAttribute('aria-pressed',String(other===b)));
+   el('answer').textContent=(i===0?'You got it! ':'The lower note wins. ')+'It lasts 420 ms. The higher note lasts 330 ms. The first holds for 90 ms longer.';
+   el('clue').open=true;
+  };
+ });
+ el('copy').onclick=async()=>{
+  el('manual').hidden=true;
+  try {
+   await navigator.clipboard.writeText(project);
+   el('copied').textContent='Copied. In Circuit Quest, open Bench → Import and paste.';
+  } catch {
+   el('manual').value=project;el('manual').hidden=false;el('manual').select();
+   el('copied').textContent='Select and copy the project text, or use Save project.';
+  }
+ };
+})();
+</script>
+</body>
+</html>
