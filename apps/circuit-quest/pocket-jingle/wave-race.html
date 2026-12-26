@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#100f23">
+<meta name="color-scheme" content="dark">
+<title>Which beep packs more waves? | Circuit Quest</title>
+<meta name="description" content="Vote on two beeps, check the wave count and try a third pitch. A free five-question activity for music, physics and electronics classes.">
+<link rel="canonical" href="https://www.blackravenai.com/apps/circuit-quest/pocket-jingle/wave-race.html">
+<meta property="og:title" content="Which beep packs more waves?">
+<meta property="og:description" content="A is longer. B is higher. Pick a winner and see how many cycles fit.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.blackravenai.com/apps/circuit-quest/pocket-jingle/wave-race.html">
+<meta property="og:image" content="https://www.blackravenai.com/apps/circuit-quest/pocket-jingle/cover.png">
+<style>
+*{box-sizing:border-box}
+:root{--ink:#fff7e9;--muted:#ccc8e6;--a:#89efff;--b:#ff9cbe;--accent:#ffdc67;--panel:#1d1937;--line:#4e466a;--dark:#100f23;color-scheme:dark}
+body{margin:0 auto;padding:0 0 26px;width:min(94%,650px);font:1.03rem/1.5 system-ui,sans-serif;background:var(--dark);color:var(--ink);overflow-wrap:anywhere}
+a{color:var(--a);text-underline-offset:4px}
+a:hover{color:var(--accent)}
+header,footer{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;font-size:.92rem;padding:16px 4px}
+header img{display:block;width:130px;height:auto;image-rendering:pixelated}
+h1,h2,p{margin:0 0 12px;text-wrap:pretty}
+h1{font-size:clamp(1.88rem,6.8vw,3rem);line-height:1.03;letter-spacing:-.045em;text-wrap:balance}
+h2{font-size:1.26rem;line-height:1.22}
+.eyebrow{font:700 .79rem/1.5 ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin-bottom:8px}
+section,details.box{margin:12px 0;padding:clamp(14px,3.7vw,24px);border:1px solid var(--line);border-radius:18px;background:var(--panel)}
+#race{background:linear-gradient(144deg,#28214a,var(--panel))}
+.grid,.pair{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.pair{grid-template-columns:repeat(2,minmax(0,1fr))}
+button,.btn,summary{font:inherit;font-weight:680;cursor:pointer;min-height:46px}
+button,.btn{padding:10px 5px;color:var(--ink);background:#332b55;border:1px solid #7e739f;border-radius:11px;line-height:1.25;box-shadow:0 3px #0e0b1f}
+.btn{display:flex;justify-content:center;align-items:center;text-align:center;text-decoration:none}
+button:hover,.btn:hover,button[aria-pressed=true]{border-color:var(--accent);color:var(--accent)}
+#notes button{border:2px solid currentColor;text-align:left;padding:12px;background:#0e0b22}
+#notes button:first-child{color:var(--a)}
+#notes button:last-child{color:var(--b)}
+#notes span{display:block;color:var(--ink);font-size:clamp(.88rem,3.4vw,1.04rem);margin-top:6px}
+#notes svg{display:block;width:100%;height:auto;margin:10px 0 5px}
+button:active{transform:translateY(2px)}
+small,.hint,footer{font-size:.89rem;color:var(--muted)}
+#prompt{margin:15px 0 9px}
+#msg:empty,#note:empty,#copyStatus:empty{display:none}
+#msg,#matchResult,#note,#copyStatus{color:var(--accent);margin:12px 0 0}
+#proof,#stores{margin-top:16px;padding-top:15px;border-top:1px solid var(--line)}
+#sums{font:650 clamp(.92rem,3.1vw,1.04rem)/1.75 ui-monospace,monospace}
+#sums span{display:block}
+#sums span:first-child{color:var(--a)}
+#sums span:last-child{color:var(--b)}
+#reboot{margin-top:14px}
+#stores a.btn{color:var(--dark);background:var(--accent)}
+#stores a.btn+a{background:var(--a)}
+details{scroll-margin-top:10px}
+summary{display:list-item;color:var(--a);padding:10px 0}
+details[open]>summary{margin-bottom:7px}
+li{padding:0 0 8px}
+ol{padding-left:1.4rem}
+textarea{font:1rem/1.4 system-ui,sans-serif;color:var(--ink);background:var(--dark);width:100%;border:1px solid #837da3;border-radius:10px;margin:12px 0;padding:10px}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+[hidden]{display:none!important}
+@media(max-width:400px){.pair,.grid{gap:7px}button,.btn{font-size:.92rem}#notes button{padding:9px}header img{width:113px}}
+</style>
+</head>
+<body>
+<header><a href="https://www.blackravenai.com/apps/circuit-quest/"><img src="data:image/png;base64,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" width="583" height="163" alt="Circuit Quest"></a><a href="#class">For teachers ↓</a></header>
+<main>
+<section id="race">
+<p class="eyebrow">Pocket Jingle &nbsp; / &nbsp; Sound test</p>
+<h1>Which beep packs more waves?</h1>
+<p>A lasts longer. B sounds higher. Which one fits more complete cycles into its beep?</p>
+<div id="notes" class="pair" role="group" aria-label="Two tones">
+<button type="button" id="a">▶ Play A
+<svg aria-hidden="true" viewBox="0 0 240 50"><path d="M0 25H240" stroke="currentColor" opacity=".35"/><polyline stroke="currentColor" stroke-width="3" stroke-linejoin="round" fill="none" points="0,25.00 1,23.12 2,21.26 3,19.44 4,17.68 5,16.00 6,14.42 7,12.96 8,11.62 9,10.44 10,9.41 11,8.56 12,7.88 13,7.39 14,7.10 15,7.00 16,7.10 17,7.39 18,7.88 19,8.56 20,9.41 21,10.44 22,11.62 23,12.96 24,14.42 25,16.00 26,17.68 27,19.44 28,21.26 29,23.12 30,25.00 31,26.88 32,28.74 33,30.56 34,32.32 35,34.00 36,35.58 37,37.04 38,38.38 39,39.56 40,40.59 41,41.44 42,42.12 43,42.61 44,42.90 45,43.00 46,42.90 47,42.61 48,42.12 49,41.44 50,40.59 51,39.56 52,38.38 53,37.04 54,35.58 55,34.00 56,32.32 57,30.56 58,28.74 59,26.88 60,25.00 61,23.12 62,21.26 63,19.44 64,17.68 65,16.00 66,14.42 67,12.96 68,11.62 69,10.44 70,9.41 71,8.56 72,7.88 73,7.39 74,7.10 75,7.00 76,7.10 77,7.39 78,7.88 79,8.56 80,9.41 81,10.44 82,11.62 83,12.96 84,14.42 85,16.00 86,17.68 87,19.44 88,21.26 89,23.12 90,25.00 91,26.88 92,28.74 93,30.56 94,32.32 95,34.00 96,35.58 97,37.04 98,38.38 99,39.56 100,40.59 101,41.44 102,42.12 103,42.61 104,42.90 105,43.00 106,42.90 107,42.61 108,42.12 109,41.44 110,40.59 111,39.56 112,38.38 113,37.04 114,35.58 115,34.00 116,32.32 117,30.56 118,28.74 119,26.88 120,25.00 121,23.12 122,21.26 123,19.44 124,17.68 125,16.00 126,14.42 127,12.96 128,11.62 129,10.44 130,9.41 131,8.56 132,7.88 133,7.39 134,7.10 135,7.00 136,7.10 137,7.39 138,7.88 139,8.56 140,9.41 141,10.44 142,11.62 143,12.96 144,14.42 145,16.00 146,17.68 147,19.44 148,21.26 149,23.12 150,25.00 151,26.88 152,28.74 153,30.56 154,32.32 155,34.00 156,35.58 157,37.04 158,38.38 159,39.56 160,40.59 161,41.44 162,42.12 163,42.61 164,42.90 165,43.00 166,42.90 167,42.61 168,42.12 169,41.44 170,40.59 171,39.56 172,38.38 173,37.04 174,35.58 175,34.00 176,32.32 177,30.56 178,28.74 179,26.88 180,25.00 181,23.12 182,21.26 183,19.44 184,17.68 185,16.00 186,14.42 187,12.96 188,11.62 189,10.44 190,9.41 191,8.56 192,7.88 193,7.39 194,7.10 195,7.00 196,7.10 197,7.39 198,7.88 199,8.56 200,9.41 201,10.44 202,11.62 203,12.96 204,14.42 205,16.00 206,17.68 207,19.44 208,21.26 209,23.12 210,25.00 211,26.88 212,28.74 213,30.56 214,32.32 215,34.00 216,35.58 217,37.04 218,38.38 219,39.56 220,40.59 221,41.44 222,42.12 223,42.61 224,42.90 225,43.00 226,42.90 227,42.61 228,42.12 229,41.44 230,40.59 231,39.56 232,38.38 233,37.04 234,35.58 235,34.00 236,32.32 237,30.56 238,28.74 239,26.88 240,25.00"/></svg>
+<span>440 Hz · 0.50 s</span></button>
+<button type="button" id="b">▶ Play B
+<svg aria-hidden="true" viewBox="0 0 240 50"><path d="M0 25H240" stroke="currentColor" opacity=".35"/><polyline stroke="currentColor" stroke-width="3" stroke-linejoin="round" fill="none" points="0,25.00 1,21.26 2,17.68 3,14.42 4,11.62 5,9.41 6,7.88 7,7.10 8,7.10 9,7.88 10,9.41 11,11.62 12,14.42 13,17.68 14,21.26 15,25.00 16,28.74 17,32.32 18,35.58 19,38.38 20,40.59 21,42.12 22,42.90 23,42.90 24,42.12 25,40.59 26,38.38 27,35.58 28,32.32 29,28.74 30,25.00 31,21.26 32,17.68 33,14.42 34,11.62 35,9.41 36,7.88 37,7.10 38,7.10 39,7.88 40,9.41 41,11.62 42,14.42 43,17.68 44,21.26 45,25.00 46,28.74 47,32.32 48,35.58 49,38.38 50,40.59 51,42.12 52,42.90 53,42.90 54,42.12 55,40.59 56,38.38 57,35.58 58,32.32 59,28.74 60,25.00 61,21.26 62,17.68 63,14.42 64,11.62 65,9.41 66,7.88 67,7.10 68,7.10 69,7.88 70,9.41 71,11.62 72,14.42 73,17.68 74,21.26 75,25.00 76,28.74 77,32.32 78,35.58 79,38.38 80,40.59 81,42.12 82,42.90 83,42.90 84,42.12 85,40.59 86,38.38 87,35.58 88,32.32 89,28.74 90,25.00 91,21.26 92,17.68 93,14.42 94,11.62 95,9.41 96,7.88 97,7.10 98,7.10 99,7.88 100,9.41 101,11.62 102,14.42 103,17.68 104,21.26 105,25.00 106,28.74 107,32.32 108,35.58 109,38.38 110,40.59 111,42.12 112,42.90 113,42.90 114,42.12 115,40.59 116,38.38 117,35.58 118,32.32 119,28.74 120,25.00 121,21.26 122,17.68 123,14.42 124,11.62 125,9.41 126,7.88 127,7.10 128,7.10 129,7.88 130,9.41 131,11.62 132,14.42 133,17.68 134,21.26 135,25.00 136,28.74 137,32.32 138,35.58 139,38.38 140,40.59 141,42.12 142,42.90 143,42.90 144,42.12 145,40.59 146,38.38 147,35.58 148,32.32 149,28.74 150,25.00 151,21.26 152,17.68 153,14.42 154,11.62 155,9.41 156,7.88 157,7.10 158,7.10 159,7.88 160,9.41 161,11.62 162,14.42 163,17.68 164,21.26 165,25.00 166,28.74 167,32.32 168,35.58 169,38.38 170,40.59 171,42.12 172,42.90 173,42.90 174,42.12 175,40.59 176,38.38 177,35.58 178,32.32 179,28.74 180,25.00 181,21.26 182,17.68 183,14.42 184,11.62 185,9.41 186,7.88 187,7.10 188,7.10 189,7.88 190,9.41 191,11.62 192,14.42 193,17.68 194,21.26 195,25.00 196,28.74 197,32.32 198,35.58 199,38.38 200,40.59 201,42.12 202,42.90 203,42.90 204,42.12 205,40.59 206,38.38 207,35.58 208,32.32 209,28.74 210,25.00 211,21.26 212,17.68 213,14.42 214,11.62 215,9.41 216,7.88 217,7.10 218,7.10 219,7.88 220,9.41 221,11.62 222,14.42 223,17.68 224,21.26 225,25.00 226,28.74 227,32.32 228,35.58 229,38.38 230,40.59 231,42.12 232,42.90 233,42.90 234,42.12 235,40.59 236,38.38 237,35.58 238,32.32 239,28.74 240,25.00"/></svg>
+<span>880 Hz · 0.25 s</span></button>
+</div>
+<small>Both traces show the same slice of time (1/110 of a second). The labels give the full times. You can play on mute.</small>
+<p id="note" role="status"></p>
+<h2 id="prompt">Count the cycles. Who wins?</h2>
+<div id="vote" class="grid" role="group" aria-labelledby="prompt" hidden>
+<button>A wins</button><button>B wins</button><button>Tie</button>
+</div>
+<p id="msg" role="status"></p>
+<div id="proof" hidden>
+<p id="sums"><span>A &nbsp;440 × 0.50 = 220 cycles</span><span>B &nbsp;880 × 0.25 = 220 cycles</span></p>
+<p>Twice the frequency for half the time. Hertz means cycles per second. Multiply by seconds to count the waves.</p>
+<h2 id="rematch">Can you make it a three-way tie?</h2>
+<p>Try a lower tone at 220 Hz. Tap a time to hear it. How long should it play to match both beeps?</p>
+<div class="grid" id="times" role="group" aria-labelledby="rematch">
+<button>0.25 s</button><button>0.50 s</button><button>1.00 s</button>
+</div>
+<p id="matchResult" role="status"></p>
+<div class="pair" id="reboot"><button id="retry">Reset votes</button><button id="share">Copy puzzle link</button></div>
+<div id="stores">
+<p><strong>Now turn six notes into six flashes.</strong> <a href="https://www.blackravenai.com/apps/circuit-quest/pocket-jingle/?via=click#studio">Write your tune</a> and copy the project. In Circuit Quest, open Bench → Import to watch it blink. The browser plays the sound. The app preview is silent.</p>
+<div class="pair"><a class="btn" rel="noreferrer" href="https://apps.apple.com/app/apple-store/id6819515995?pt=128392373&amp;ct=cq_cycle_vote&amp;mt=8">App Store ↗</a>
+<a class="btn" rel="noreferrer" href="https://play.google.com/store/apps/details?id=com.blackravenai.circuitquest&amp;referrer=utm_source%3Dcircuitquest%26utm_medium%3Dweb%26utm_campaign%3Dcq_cycle_vote">Google Play ↗</a></div>
+<small>Free download with optional in-app purchases.</small>
+</div>
+</div>
+<noscript><details><summary>Read the result</summary>They tie. Multiply cycles per second by seconds. Each beep has 220 cycles.</details></noscript>
+</section>
+<details class="box" id="class">
+<summary>Five questions for a room vote</summary>
+<p>Read a question aloud. Give everyone ten seconds to commit to a letter. Pair up and defend different answers before checking the key.</p>
+<ol id="paper"><li>What does 440 Hz tell you about a steady tone?<ol type="A"><li>It lasts 440 milliseconds</li><li>It makes 440 cycles per second</li><li>It needs 440 volts</li><li>It plays 440 different notes</li></ol></li><li>A 440 Hz tone lasts half a second. How many cycles fit?<ol type="A"><li>880</li><li>440</li><li>110</li><li>220</li></ol></li><li>You double the frequency and halve the time. What happens to the cycle count?<ol type="A"><li>It stays the same</li><li>It doubles</li><li>It halves</li><li>It falls to zero</li></ol></li><li>A third beep runs at 220 Hz. How long gives it exactly 220 cycles?<ol type="A"><li>0.25 seconds</li><li>0.50 seconds</li><li>1.00 second</li><li>2.00 seconds</li></ol></li><li>Which frequency gives a robot exactly 55 cycles in 0.10 seconds?<ol type="A"><li>55 Hz</li><li>110 Hz</li><li>550 Hz</li><li>1100 Hz</li></ol></li></ol>
+<details id="key"><summary>Teacher answer key</summary><ol><li><b>B · It makes 440 cycles per second</b> Hertz counts cycles per second. A frequency alone tells you nothing about how long the tone plays.</li><li><b>D · 220</b> Half a second gives you half of 440 cycles, or 220.</li><li><b>A · It stays the same</b> The two changes cancel. Try 440 × 0.50 and 880 × 0.25.</li><li><b>C · 1.00 second</b> It completes 220 cycles every second, so one second gives a three-way tie.</li><li><b>C · 550 Hz</b> Divide 55 by 0.10 seconds. At 550 Hz, one tenth of a second contains 55 cycles.</li></ol></details>
+<div class="settings">
+<h2>Already using Plickers?</h2>
+<p>In a new set, use Import Questions with four choices. Paste from line one. Check all five groups in the preview and mark the letters from the key before saving. <a href="https://help.plickers.com/hc/en-us/articles/4403937034779-How-to-import-questions-into-a-Set" rel="noreferrer">Import help ↗</a></p>
+<div class="pair"><button id="copy">Copy five questions</button><a class="btn" href="https://www.blackravenai.com/apps/circuit-quest/pocket-jingle/wave-race.html" download="Circuit-Quest-Five-Sound-Questions.html">Save offline ↓</a></div>
+<p id="copyStatus" role="status"></p>
+<details id="raw"><summary>Plain text for pasting</summary><textarea id="data" rows="8" readonly aria-label="Questions and four choices each">What does 440 Hz tell you about a steady tone?
+It lasts 440 milliseconds
+It makes 440 cycles per second
+It needs 440 volts
+It plays 440 different notes
+A 440 Hz tone lasts half a second. How many cycles fit?
+880
+440
+110
+220
+You double the frequency and halve the time. What happens to the cycle count?
+It stays the same
+It doubles
+It halves
+It falls to zero
+A third beep runs at 220 Hz. How long gives it exactly 220 cycles?
+0.25 seconds
+0.50 seconds
+1.00 second
+2.00 seconds
+Which frequency gives a robot exactly 55 cycles in 0.10 seconds?
+55 Hz
+110 Hz
+550 Hz
+1100 Hz</textarea></details>
+<p class="hint">The room vote also works with paper. No account needed here. Plickers is an optional third-party service. Internet access is needed to open external links.</p>
+</div>
+</details>
+</main>
+<footer><a href="https://www.blackravenai.com/apps/circuit-quest/pocket-jingle/?via=click">Why did my buzzer just click? →</a> <span>By BlackRaven AI LLC</span></footer>
+<script>
+(() => {
+ const get=id=>document.getElementById(id);
+ let ctx,playing;
+ async function play(hz,seconds) {
+   try {
+     ctx ||= new (window.AudioContext || window.webkitAudioContext)();
+     if(ctx.state==='suspended')await ctx.resume();
+     if(playing)playing.stop();
+     const source=ctx.createOscillator(), level=ctx.createGain();
+     const start=ctx.currentTime+.015, end=start+seconds;
+     source.type='sine';
+     source.frequency.value=hz;
+     level.gain.setValueAtTime(0,start);
+     level.gain.linearRampToValueAtTime(.09,start+.008);
+     level.gain.setValueAtTime(.09,end-.008);
+     level.gain.linearRampToValueAtTime(0,end);
+     source.connect(level);level.connect(ctx.destination);
+     source.onended=()=>{source.disconnect();level.disconnect();if(playing===source)playing=null;};
+     playing=source;source.start(start);source.stop(end);
+     get('note').textContent=hz+' Hz for '+seconds.toFixed(2)+(seconds===1?' second.':' seconds.');
+   } catch {get('note').textContent='Use the pitch and time labels to play silently.';}
+ }
+ get('a').onclick=()=>play(440,.50);
+ get('b').onclick=()=>play(880,.25);
+ const select=(group,b)=>{for(const el of get(group).children)el.setAttribute('aria-pressed',String(el===b));};
+ const reset=()=>{
+   get('msg').textContent=get('note').textContent=get('matchResult').textContent='';
+   get('proof').hidden=true;select('vote',null);select('times',null);
+ };
+ reset();
+ get('vote').hidden=false;
+ [...get('vote').children].forEach((btn,i)=>{
+   btn.onclick=()=>{
+     select('vote',btn);
+     get('msg').textContent=['A lasts longer. The cycle count is a tie.','B sounds higher. The cycle count is a tie.','Right! Both fit exactly 220 cycles.'][i];
+     get('proof').hidden=false;
+   };
+ });
+ [...get('times').children].forEach((btn,i)=>{
+   btn.onclick=()=>{
+     select('times',btn);
+     const seconds=[.25,.5,1][i];
+     play(220,seconds);
+     get('matchResult').textContent=220*seconds+' cycles. '+(i===2?'Three-way tie!':'Try a longer beep.');
+   };
+ });
+ get('retry').onclick=()=>{reset();get('vote').firstElementChild.focus();};
+ get('share').onclick=async()=>{
+   try{await navigator.clipboard.writeText('https://www.blackravenai.com/apps/circuit-quest/pocket-jingle/wave-race.html');get('matchResult').textContent='Puzzle link copied. Your vote stays here.';}
+   catch{get('matchResult').textContent='Play again at https://www.blackravenai.com/apps/circuit-quest/pocket-jingle/wave-race.html';}
+ };
+ get('copy').onclick=async()=>{
+   try{await navigator.clipboard.writeText(get('data').value);get('copyStatus').textContent='Five questions copied. Set the answer letters from the key.';}
+   catch{get('raw').open=true;get('data').select();get('copyStatus').textContent='Copy the selected text.';}
+ };
+ const openClass=()=>{if(location.hash==='#class'){get('class').open=true;get('class').scrollIntoView({block:'start'});}};
+ window.addEventListener('hashchange',openClass);openClass();
+})();
+</script>
+</body>
+</html>
