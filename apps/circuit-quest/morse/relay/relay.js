@@ -184,6 +184,7 @@
   const robotMode=()=>location.search==="?play=hi" && !location.hash;
   function storeGroup(receiving) {
     if (receiving) return "cq_relay_transfer";
+    if (personal && location.search==="?via=room") return "cq_relay_room";
     if (robotMode()) return "cq_relay_hi";
     // The directory might add its documented tags. Only classify a known
     // origin or a precise pair of public tags if the referrer was stripped.
@@ -383,6 +384,10 @@
     write("date",personal ? "Partner message · Two letters" : stamp+" · New puzzle at 00:00 UTC");
     write("lead",personal ? "A friend sent two letters. Can you get them in one listen?" :
       "Three signals. Two letters each. In the last round, the only clue is the pause.");
+    if(personal && location.search==="?via=room"){
+      write("date","Morse Relay · Group round");
+      write("lead","Listen here or follow the host. Tap the two letters you heard. Your answer stays on this device.");
+    }
     get("receiver").hidden=false;
     get("reply").open=false;
     get("today").hidden=!personal;
@@ -526,15 +531,107 @@
     get("reply").open=true;
     selectors[0].focus();
   };
+  // A shared signal uses the same deterministic choices as the personal link.
+  // Fetch the whole set on demand so no letters or votes reach a server.
+  const room=get("room"), grids=new Map();
+  let round, ticket=0, showingBuild=false;
+  async function roomCode(build){
+    const text=round.text, active=++ticket, img=get("roomCode");
+    showingBuild=build;
+    img.hidden=true;
+    img.removeAttribute("src");
+    img.alt=build?"Scan for the Signal Light project":"Scan for this Morse puzzle";
+    get("roomLink").href=build?ledPage(text):url+"?via=room#note="+index(text);
+    write("roomLink",build?"Open the LED project ↗":"Open the puzzle ↗");
+    write("roomPrompt",build?"Make it blink":"Scan to guess");
+    write("roomGuide",build?"Copy this signal into Circuit Quest to run it on a virtual LED.":"Play on your phone. Guesses stay on each device.");
+    write("roomSwap",build?"Show puzzle code":"Show LED project code");
+    write("roomStatus","Preparing code…");
+    const path=build?"transfer.json":"room.json";
+    try{
+      if(!grids.has(path)){
+        const req=await fetch(path,{credentials:"omit",redirect:"error",referrerPolicy:"no-referrer"});
+        if(!req.ok)throw Error("Unavailable");
+        const data=await req.json();
+        if(!Array.isArray(data)||data.length!==676)throw Error("Missing codes");
+        grids.set(path,data);
+      }
+      if(active!==ticket||!room.open)return;
+      img.src=transferQR(grids.get(path)[pairs.indexOf(text)]);
+      img.hidden=false;
+      write("roomStatus","");
+    }catch{
+      if(active===ticket && room.open)write("roomStatus","Code unavailable. Use the link below.");
+    }
+  }
+  function hint(show){
+    get("roomMarks").hidden=!show;
+    get("roomHint").setAttribute("aria-expanded",String(show));
+    write("roomHint",show?"Hide dots and dashes":"Show dots and dashes");
+  }
+  function openRoom(text){
+    if(!pairs.includes(text))return;
+    quietEdit();
+    tracks.forEach(t=>t.pause());
+    round=custom(text)[0];
+    loadSound("roomAudio","roomWave",text);
+    pattern("roomMarks",text);
+    hint(get("roomAudio").hidden);
+    const ballot=get("ballot");
+    ballot.replaceChildren();
+    round.options.forEach((pair,i)=>{
+      const card=document.createElement("div"), name=document.createElement("b"), key=document.createElement("span");
+      name.textContent=pair;
+      key.setAttribute("aria-label",say(pair));
+      const parts=marks(pair);
+      key.append(symbols(parts[0])," ");
+      const last=document.createElement("i");
+      last.style.fontStyle="normal";
+      last.textContent=symbols(parts[1]);
+      key.append(last);
+      card.append(String(i+1),name,key);
+      ballot.append(card);
+    });
+    write("roomVerdict","Vote with one, two or three fingers. Then reveal the answer.");
+    get("roomReveal").hidden=false;
+    get("roomSwap").hidden=true;
+    if(!room.open)room.showModal();
+    room.scrollTop=0;
+    roomCode(false);
+  }
+  function randomRoom(){
+    const pool=pairs.filter(pair=>pair!==round?.text);
+    openRoom(pool[Math.floor(Math.random()*pool.length)]);
+  }
+  get("roomHint").onclick=()=>hint(get("roomMarks").hidden);
+  get("roomReveal").onclick=()=>{
+    const i=round.options.indexOf(round.text);
+    get("ballot").children[i].classList.add("right");
+    write("roomVerdict","Choice "+(i+1)+" · "+round.text+". "+say(round.text)+".");
+    get("roomReveal").hidden=true;
+    get("roomSwap").hidden=false;
+    get("roomSwap").focus({preventScroll:true});
+  };
+  get("roomSwap").onclick=()=>roomCode(!showingBuild);
+  get("leaveRoom").onclick=()=>room.close();
+  room.onclose=()=>{if(!room.open){ticket++;get("roomAudio").pause();}};
+  get("roomNext").onclick=randomRoom;
+  get("hostRoom").onclick=randomRoom;
+  get("showRoom").onclick=()=>openRoom(outgoing());
   compose();
   get("reply").hidden=false;
   start(false);
+  if(typeof room.showModal==="function"){
+    get("hostRoom").hidden=get("showRoom").hidden=false;
+    if(location.search==="?play=room" && !location.hash)randomRoom();
+  }
   window.addEventListener("hashchange",()=>{
+    if(room.open)room.close();
     if(location.hash==="#rules"&&!transfer&&!personal&&get("robots").hidden){get("rules").open=true;return;}
     start(true);
   });
   document.addEventListener("visibilitychange",()=>{
-    if(document.hidden){quietEdit();get("duet").pause();get("listen").pause();get("preview").pause();}
+    if(document.hidden){get("roomAudio").pause();quietEdit();get("duet").pause();get("listen").pause();get("preview").pause();}
     else updateDay();
   });
   setInterval(updateDay,30000);
