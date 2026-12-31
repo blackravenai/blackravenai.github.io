@@ -431,5 +431,74 @@
       $('mission').scrollIntoView({block:'start'});
     };
   }
+  if ($('midiPanel')) {
+    const btn=$('midiConnect'), picker=$('midiChoice'), info=s=>set('midiStatus',s);
+    let access=null, input=null, generation=0;
+    $('midiPanel').hidden=false;
+    const fallback='Play with the on-screen pad or Space instead.';
+    function release(){
+      if(!input)return;
+      const port=input;input=null;
+      port.onmidimessage=null;
+      try{port.close().catch(()=>{});}catch{}
+    }
+    function disconnect(text){
+      generation++;
+      if(access)access.onstatechange=null;
+      access=null;release();picker.replaceChildren();$('midiPick').hidden=true;
+      btn.disabled=false;btn.textContent='Connect MIDI input';info(text);
+    }
+    function notePressed(event){
+      const data=event.data;
+      if(!input||event.target!==input||document.hidden||(state!=='go'&&state!=='tapping'))return;
+      if(data&&data.length===3&&(data[0]&240)===144&&data[2]>0)tap();
+    }
+    async function select(){
+      release();
+      const port=access?.inputs.get(picker.value);
+      if(!port){info('Choose an input to use it.');return;}
+      input=port;info('Connecting…');
+      try{
+        await port.open();
+        if(input!==port)return;
+        port.onmidimessage=notePressed;
+        info('Connected. Use Play beat, then play four notes on your turn.');
+      }catch{
+        if(input===port)disconnect('Could not open that input. '+fallback);
+      }
+    }
+    function list(){
+      if(!access)return;
+      const ports=Array.from(access.inputs.values()).filter(p=>p.state==='connected');
+      if(input&&!ports.includes(input))release();
+      picker.replaceChildren(new Option('Choose an input',''));
+      ports.forEach((p,i)=>picker.add(new Option(p.name||'Input '+(i+1),p.id)));
+      $('midiPick').hidden=!ports.length;
+      if(input)picker.value=input.id;
+      else info(ports.length?'Choose an input to use it.':'No input found. Plug one in or use the on-screen pad.');
+    }
+    picker.onchange=select;
+    if(typeof navigator.requestMIDIAccess!=='function'){
+      btn.hidden=true;info('This browser doesn’t offer Web MIDI. '+fallback);
+    }else{
+      btn.onclick=async()=>{
+        if(access){disconnect('Disconnected.');return;}
+        const id=++generation;
+        btn.disabled=true;info('Waiting for your permission…');
+        try{
+          const device=await navigator.requestMIDIAccess({sysex:false});
+          if(id!==generation)return;
+          access=device;access.onstatechange=list;
+          btn.disabled=false;btn.textContent='Disconnect MIDI';list();
+        }catch{
+          if(id===generation)disconnect('MIDI access unavailable. '+fallback);
+        }
+      };
+      const suspend=()=>{if(access||btn.disabled)disconnect('Input off. Reconnect to play again.');};
+      window.addEventListener('pagehide',suspend);
+      document.addEventListener('visibilitychange',()=>{if(document.hidden)suspend();});
+      $('midiPanel').addEventListener('toggle',()=>{if(!$('midiPanel').open)suspend();});
+    }
+  }
   init(false);$('game').hidden=false;
 })();

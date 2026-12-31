@@ -20,7 +20,7 @@
 <meta property="og:image:alt" content="An alien wearing headphones asks who rushes tap four. One phone. Two players.">
 <meta name="twitter:card" content="summary_large_image">
 <script defer src="../../assets/carry.js"></script>
-<script defer src="duel.js?v=f4cfed3250"></script>
+<script defer src="duel.js?v=ed21d60458"></script>
 <script type="module" src="jump.js"></script>
 <style>
 #judge .pair{margin:.75em 0}
@@ -70,6 +70,16 @@
 <p class="small"><a id="originalClip" href="https://www.youtube.com/shorts/0JzJm--Ue9c" target="_blank" rel="noopener noreferrer">Watch the original 11-second Short ↗</a></p>
 <noscript><p>JavaScript runs the timing game. <a href="../Offbeat-Aliens.png">Try a silent rhythm puzzle instead →</a></p></noscript>
 <div id="game" hidden>
+<details id="midiPanel" hidden style="margin:12px 0">
+<summary style="font-weight:700;cursor:pointer;color:#83ffe3;padding:9px 0">Play with a MIDI keyboard or drum pad</summary>
+<p class="small">Try this duel with a partner. One taps the screen, the other plays a single key. Who remembers the longer gap?</p>
+<p class="small">Connect an input, choose Play beat and wait for your turn. Play four notes, one at a time. Only the timing counts. The web game uses note presses locally and sends no messages to your instrument.</p>
+<button id="midiConnect" type="button">Connect MIDI input</button>
+<div id="midiPick" hidden><label for="midiChoice">Input</label>
+<select id="midiChoice" style="display:block;width:100%;max-width:100%;color:#fff;font:inherit;background:#251944;padding:9px;border-radius:8px"></select></div>
+<p class="small" role="status" id="midiStatus"></p>
+<p class="small">Want to see your timing on a piano roll? <a href="?via=music">Start a solo round with MIDI export →</a></p>
+</details>
 <p id="dare" hidden></p>
 <div id="incoming" hidden><button id="theirBeat" type="button">▶ Hear their taps</button>
 <p class="small" id="theirGaps"></p></div>
