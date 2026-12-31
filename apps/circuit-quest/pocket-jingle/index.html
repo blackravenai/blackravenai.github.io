@@ -24,9 +24,26 @@
 <script defer src="build.js"></script>
 <link rel="stylesheet" href="../assets/carry.css">
 <script defer src="../assets/carry.js"></script>
-<script defer src="jingle.js?v=81da787308"></script>
+<script defer src="jingle.js?v=f0b8cdec68"></script>
 <link rel="stylesheet" href="../assets/puzzle-send.css">
 <script defer src="../assets/puzzle-send.js"></script>
+<style>
+#encore{margin:12px auto 16px;background:#130e29;border:1px solid #715b9e;border-radius:14px;padding:12px;line-height:1.36;text-align:left}
+#encore .enc-head{display:flex;align-items:center;gap:10px}
+#encore .enc-head strong{color:var(--cyan)}
+#encore .enc-head img{image-rendering:pixelated;flex-shrink:0}
+#encore small{margin:6px 0 0}
+#encore summary{padding:11px 0}
+#encore details{border-bottom:1px solid var(--border);margin:3px 0 12px}
+#encore .tracks{gap:8px;margin:10px 0}
+#encore .btn{font-size:.93rem;padding:9px 2px}
+#encore button[aria-pressed=true]{border-color:var(--gold)}
+#encore .enc-line{display:grid;grid-template-columns:6.3em 1fr;align-items:center;font:700 .92rem/1.1 ui-monospace,monospace;color:var(--cyan);margin-top:12px}
+#encore .enc-line+.enc-line{color:var(--pink)}
+#encore svg{width:100%;min-width:0}
+#encore path{stroke:currentColor;stroke-width:2;fill:none;vector-effect:non-scaling-stroke}
+#encGraph{padding-bottom:14px}
+</style>
 </head>
 <body>
 <main>
@@ -78,7 +95,27 @@
  </div>
  <div id="verdict" role="status"></div>
  <div id="reward" hidden>
-  <p>Turn those six notes into six flashes. <a href="#take">Get your LED project ↓</a></p>
+  <div id="encore">
+   <div class="enc-head"><img src="beetle.png" width="64" height="60" alt=""><div><strong>Clickbeetle’s encore</strong><br>“I changed one note. The light was my alibi.”</div></div>
+   <details id="encMystery">
+    <summary>Which pin gives away the swap?</summary>
+    <p>In this build, one pin lights an LED for each note. The other drives a buzzer. Which signal changes when the pitch changes?</p>
+    <div class="tracks"><button id="encLight" type="button">D12 · LED</button><button id="encSound" type="button">D8 · Buzzer</button></div>
+    <p id="encFeedback" role="status"></p>
+    <div id="encGraph" hidden>
+     <small id="encCaption"></small>
+     <div class="enc-line"><b id="encFirst"></b><svg viewBox="0 0 200 26" aria-hidden="true"><path id="traceA"/></svg></div>
+     <div class="enc-line"><b id="encSecond"></b><svg viewBox="0 0 200 26" aria-hidden="true"><path id="traceB"/></svg></div>
+     <small>Each line shows the first 10 milliseconds on D8. More cycles in the same time mean a higher note.</small>
+    </div>
+   </details>
+   <p>Try <b>Bug Hunt</b> in Circuit Quest, or <a href="#take">build the flashing LED ↓</a></p>
+   <div class="tracks" id="encStores">
+    <a class="btn gold" href="https://apps.apple.com/app/apple-store/id6819515995?pt=128392373&amp;ct=cq_encore&amp;mt=8">App Store ↗</a>
+    <a class="btn" href="https://play.google.com/store/apps/details?id=com.blackravenai.circuitquest&amp;referrer=utm_source%3Dcircuitquest%26utm_medium%3Dweb%26utm_campaign%3Dcq_encore">Google Play ↗</a>
+   </div>
+   <small>Free download · Optional purchases</small>
+  </div>
  </div>
  <div class="tinybar"><button id="another">New puzzle ↻</button><a href="#send">Challenge a friend ↓</a></div>
 </section>

@@ -189,6 +189,10 @@
     $('soundNote').textContent='';
     $('verdict').textContent='';
     $('reward').hidden=true;
+    if($('encore')){
+      $('encMystery').open=false;$('encGraph').hidden=true;$('encFeedback').textContent='';
+      for(const id of ['encLight','encSound'])$(id).setAttribute('aria-pressed','false');
+    }
     votes.forEach(btn=>{btn.removeAttribute('data-outcome');btn.setAttribute('aria-pressed','false');});
     $('change').value=String(altered+1);
     if(swap===riff[altered])swap=digits[(Number(swap)+1)%6];
@@ -249,6 +253,32 @@
   document.querySelectorAll('[data-preset]').forEach(btn=>{
     btn.onclick=()=>{riff=btn.dataset.preset;slot=0;refresh();hear(riff,'A');};
   });
+  // Plot an ideal square wave at the note frequency used by the exported sketch.
+  function trace(freq){
+    let line='M0 4',y=4;
+    for(let i=1;i*10000/freq<200;i++){
+      y=26-y;
+      line+=' H'+(i*10000/freq).toFixed(2)+' V'+y;
+    }
+    return line+' H200';
+  }
+  function encore(guess){
+    if($('reward').hidden)return;
+    const a=hz[Number(riff[altered])-1],b=hz[Number(swap)-1];
+    $('encLight').setAttribute('aria-pressed',String(!guess));
+    $('encSound').setAttribute('aria-pressed',String(guess));
+    $('encFeedback').textContent=(guess?'Caught! ':'Clickbeetle fooled you. ')+
+      'D12 lights for 240 ms either way. D8 switches '+(b>a?'faster':'slower')+' in B, so the pitch goes '+(b>a?'up':'down')+'.';
+    $('encCaption').textContent='Note '+(altered+1)+' · Buzzer signal model';
+    $('encFirst').textContent='A · '+a+' Hz';
+    $('encSecond').textContent='B · '+b+' Hz';
+    $('traceA').setAttribute('d',trace(a));$('traceB').setAttribute('d',trace(b));
+    $('encGraph').hidden=false;
+  }
+  if($('encore')){
+    $('encLight').onclick=()=>encore(false);
+    $('encSound').onclick=()=>encore(true);
+  }
   votes.forEach((btn,i)=>{
     btn.setAttribute('aria-label','Note '+(i+1));
     btn.onclick=()=>{
