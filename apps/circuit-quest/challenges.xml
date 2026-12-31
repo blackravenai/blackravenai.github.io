@@ -6,9 +6,16 @@
     <description>Short electronics puzzles for maker clubs, classrooms and curious beginners. Predict a result, test it in your browser and compare notes. No hardware needed. Made by BlackRaven AI LLC.</description>
     <language>en-us</language>
     <copyright>BlackRaven AI LLC</copyright>
-    <lastBuildDate>Thu, 31 Dec 2026 04:30:28 GMT</lastBuildDate>
+    <lastBuildDate>Thu, 31 Dec 2026 13:41:16 GMT</lastBuildDate>
     <atom:link rel="self" type="application/rss+xml" href="https://www.blackravenai.com/apps/circuit-quest/challenges.xml"/>
     <atom:link rel="hub" href="https://pubsubhubbub.appspot.com/"/>
+    <item>
+      <title>Four bookmarks hide one instruction. Can you read the dots and dashes?</title>
+      <link>https://www.blackravenai.com/apps/circuit-quest/morse/silent-stacks.html?via=feed</link>
+      <guid isPermaLink="true">https://www.blackravenai.com/apps/circuit-quest/morse/silent-stacks.html</guid>
+      <pubDate>Thu, 31 Dec 2026 13:41:16 GMT</pubDate>
+      <description>Give each friend a different bookmark. Decode one word each, then put the words in order and grab a book. Can you send the letter A with a light? Try one bright beat, one dark beat and three bright beats. Play Silent Stacks on a phone or print all four clues on one sheet. No sound or login needed.</description>
+    </item>
     <item>
       <title>Equal Time, Unequal Blinks. Can you beat a gap of six?</title>
       <link>https://www.blackravenai.com/apps/circuit-quest/blink-test/equal-time.html?via=feed</link>
