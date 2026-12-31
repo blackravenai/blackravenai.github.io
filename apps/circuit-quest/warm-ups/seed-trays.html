@@ -1,0 +1,153 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Two seed trays, one warning? | Circuit Quest</title>
+<meta name="description" content="Investigate two garden sensors with a free 10-minute classroom game. Predict which warning lamp turns on and test a boundary case. Includes a printable student sheet and teacher key.">
+<link rel="canonical" href="https://www.blackravenai.com/apps/circuit-quest/warm-ups/seed-trays.html">
+<style>
+*{box-sizing:border-box}html{color-scheme:dark;background:#0b0c1d;color:#fbfaff;font:16px/1.48 system-ui,sans-serif}
+body{margin:0;background:radial-gradient(ellipse at 90% 4%,#183641,transparent 44%)}
+main{max-width:570px;margin:auto;padding:18px 16px 36px}
+header,.row{display:flex;align-items:center;gap:10px;justify-content:space-between}
+header img{display:block;width:132px;height:auto;image-rendering:pixelated}
+small,#step,header span{font:bold .8rem/1.35 ui-monospace,monospace;letter-spacing:.05em;color:#a0f4cf}
+h1{font-size:clamp(2rem,8vw,2.8rem);line-height:1.04;letter-spacing:-.04em;margin:.65em 0 .24em}
+h1 span{color:#90f5bc}h2{font-size:1.23rem;margin:0 0 6px}p{margin:.5rem 0}
+a{color:#95e9ff;text-underline-offset:3px}
+.box,details{background:#191b33;border:1px solid #47486c;padding:16px;border-radius:18px;margin-top:16px}
+details{background:#15172b}summary{font-weight:730;cursor:pointer}
+.pair,#answers{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pair{margin:10px 0 14px}
+.tray{text-align:center;background:#0c1223;display:grid;justify-items:center;gap:2px;border-radius:12px;border:1px solid #3d4361;padding:10px 3px}
+.tray svg{width:100%;max-width:146px;display:block}
+.tray strong{font:bold 1.85rem ui-monospace,monospace;letter-spacing:.02em}
+.tray span{font-size:.91rem;color:#d1cfef}
+.tray i{font-style:normal;color:#c1c7d9;font-size:.8rem;font-weight:800;letter-spacing:.06em}
+.tray.on i{color:#ffdb7d}.tray.on{border-color:#ffcf60}.on .lamp{fill:#ffda73}
+button,.btn{cursor:pointer;border:1px solid #726998;border-radius:12px;padding:11px 9px;background:#332c54;color:#fff;font:700 1rem/1.3 system-ui;min-height:48px;text-decoration:none;text-align:center}
+.btn{flex:1;display:grid;place-items:center}button:not(:disabled):hover,.btn:hover{border-color:#acf8d6}button:disabled{cursor:default;color:#cbc7d6}
+#next,.correct:disabled{background:#a2f7cb;color:#12192a;border-color:#b6fce2}.wrong:disabled{border-color:#f8969e}
+#next,#print{width:100%;margin-top:10px}#reason{margin:10px 0 0}#reason:empty{display:none}
+:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.tip,footer{color:#c5c7e8;font-size:.9rem}footer{margin-top:18px}ol{padding-left:22px}li{margin:.55em 0}
+table{width:100%;border-collapse:collapse}th,td{text-align:left;border:1px solid;padding:6px}.paper,[hidden]{display:none}
+@media(max-width:360px){main{padding:12px 10px}.box,details{padding:11px}.tray span{font-size:.84rem}.pair,#answers{gap:7px}button,.btn{font-size:.92rem}}
+@media print{
+@page{margin:15mm}
+html,body,main,main *{color:#111!important;background:none!important;font-size:11pt}
+main{max-width:none;padding:0}header,.screen,.box,details,footer{display:none!important}.paper{display:block}
+p#intro{display:none}h1,h1 span{font-size:22pt;margin:0 0 10pt}h2{font-size:13pt;margin:12pt 0 6pt}td{height:27pt}tr{break-inside:avoid}p{margin:6pt 0}
+}
+</style></head><body><main>
+<header><a href="../"><img alt="Circuit Quest" src="data:image/png;base64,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"></a><span>GARDEN LAB<br>10 MINUTES</span></header>
+<h1>Two seed trays.<br><span>Which lamp lights?</span></h1>
+<p id="intro">Both sensors read 500. Does that mean both trays give the same warning?</p>
+<p class="screen">A lamp turns on only when its reading is <b>below</b> the number printed on that tray. A lower reading means drier soil in this model.</p>
+<section id="bench" class="box" hidden aria-label="Sensor challenge">
+<div class="row"><span id="step">TEST 1 / 4</span><span id="score">0 correct</span></div>
+<div class="pair"><div class="tray" id="tray0"><b>Herbs</b>
+<svg viewBox="0 0 72 35" shape-rendering="crispEdges" aria-hidden="true">
+<path fill="#224e54" d="M3 22h65v9H3zM6 31h59v2H6z"/><path fill="#ce815a" d="M3 19h65v4H3z"/><path fill="#f3af73" d="M6 18h59v2H6z"/>
+<g transform="translate(12 6)"><path fill="#63c892" d="M0 0h2v14H0z"/><path fill="#89edb7" d="M-6 0h5v2h2v3h-5V4h-2zM3 -3h5v4H6v2H2v-4h1z"/></g><g transform="translate(30 7)"><path fill="#63c892" d="M0 0h2v14H0z"/><path fill="#89edb7" d="M-6 0h5v2h2v3h-5V4h-2zM3 -3h5v4H6v2H2v-4h1z"/></g><g transform="translate(46 8)"><path fill="#63c892" d="M0 0h2v14H0z"/><path fill="#89edb7" d="M-6 0h5v2h2v3h-5V4h-2zM3 -3h5v4H6v2H2v-4h1z"/></g>
+<path fill="#8084a4" d="M60 9h2v17h-2z"/><path fill="#aaadd3" d="M57 4h8v10h-8z"/><path class="lamp" fill="#23223c" d="M58 5h6v6h-6z"/>
+</svg><i id="status0">LAMP ?</i><strong id="value0">500</strong><span>On below 450</span></div><div class="tray" id="tray1"><b>Seedlings</b>
+<svg viewBox="0 0 72 35" shape-rendering="crispEdges" aria-hidden="true">
+<path fill="#224e54" d="M3 22h65v9H3zM6 31h59v2H6z"/><path fill="#ce815a" d="M3 19h65v4H3z"/><path fill="#f3af73" d="M6 18h59v2H6z"/>
+<g transform="translate(12 12)"><path fill="#63c892" d="M0 0h2v14H0z"/><path fill="#cce67f" d="M-6 0h5v2h2v3h-5V4h-2zM3 -3h5v4H6v2H2v-4h1z"/></g><g transform="translate(30 13)"><path fill="#63c892" d="M0 0h2v14H0z"/><path fill="#cce67f" d="M-6 0h5v2h2v3h-5V4h-2zM3 -3h5v4H6v2H2v-4h1z"/></g><g transform="translate(46 14)"><path fill="#63c892" d="M0 0h2v14H0z"/><path fill="#cce67f" d="M-6 0h5v2h2v3h-5V4h-2zM3 -3h5v4H6v2H2v-4h1z"/></g>
+<path fill="#8084a4" d="M60 9h2v17h-2z"/><path fill="#aaadd3" d="M57 4h8v10h-8z"/><path class="lamp" fill="#23223c" d="M58 5h6v6h-6z"/>
+</svg><i id="status1">LAMP ?</i><strong id="value1">500</strong><span>On below 600</span></div></div>
+<h2 id="ask" tabindex="-1">Which lamp lights?</h2>
+<div id="answers" role="group" aria-labelledby="ask"><button>Herbs only</button><button>Seedlings only</button><button>Both</button><button>Neither</button></div>
+<p id="reason" role="status" tabindex="-1"></p>
+<button id="next" hidden>Next test →</button>
+</section>
+<section class="box" id="lab" hidden>
+<small>TRY A REAL DESIGN QUESTION</small>
+<h2>Can one sensor stand in for both?</h2>
+<p>Cover the herbs reading. The seedlings read 610. Could the herbs lamp still be on? Give two possible herb readings that prove your answer.</p>
+<details><summary>Compare answers</summary><p>Yes. A reading of 400 lights the herbs lamp. A reading of 500 leaves it off. Neither changes the seedling reading. One sensor cannot tell us both values.</p></details>
+<h2 style="margin-top:16px">Try Garden Monitor in Circuit Quest</h2>
+<p>Set both simulated trays to half moisture. Predict the lamps, then change just one probe.</p>
+<div class="row" id="stores"><a id="ios" class="btn" href="https://apps.apple.com/app/apple-store/id6819515995?pt=128392373&amp;ct=cq_seed_trays&amp;mt=8" rel="noopener noreferrer">App Store ↗</a><a id="android" class="btn" href="https://play.google.com/store/apps/details?id=com.blackravenai.circuitquest&amp;referrer=utm_source%3Dcircuitquest%26utm_medium%3Dweb%26utm_campaign%3Dcq_seed_trays" rel="noopener noreferrer">Google Play ↗</a></div>
+<p class="tip">The separate app is free to start with optional purchases. This whole lesson works without it.</p>
+</section>
+<details open id="guide"><summary>Run this with a class · Grades 5–8</summary>
+<p>Pairs need a pencil and two scraps of paper. No plants, electronics or login required.</p>
+<ol><li>Label one card “Herbs, below 450” and the other “Seedlings, below 600.” Each partner operates one lamp by raising or lowering a card.</li>
+<li>Call out the herb and seedling readings in order. Try 500 and 500, then 450 and 600, then 449 and 610, then 400 and 400. Ask what would change if “below” included “equal to.”</li>
+<li>Visit two spots in a school garden or imagine two planters, one shaded and one sunny. Where would you place a sensor in each? What could you check before trusting its reading?</li></ol>
+<details><summary>Teacher key · four predictions</summary><p>Seedlings only, neither, herbs only, both. At exactly 450 and 600, neither reading is below its threshold. If equality counted, both would light on that test.</p></details>
+</details>
+<button class="screen" id="print" hidden>Print student sheet · no answers</button>
+<section class="paper"><p>CIRCUIT QUEST • GARDEN LAB &nbsp;&nbsp; Name _______________________ Date __________</p>
+<h2>1 &nbsp; Run the garden monitor</h2>
+<p>A warning lamp turns on only if a reading is below its limit. Lower means drier in this model. The numbers are simulated sensor readings, not percentages or watering instructions.</p>
+<p>Label two cards. The herbs lamp lights below 450. The seedlings lamp lights below 600. Each partner holds one card. Raise your card if your lamp lights. Mark each lamp ON or OFF.</p>
+<table><thead><tr><th>Herbs</th><th>Seedlings</th><th>Herbs lamp</th><th>Seedlings lamp</th></tr></thead><tbody>
+<tr><td>500</td><td>500</td><td></td><td></td></tr><tr><td>450</td><td>600</td><td></td><td></td></tr><tr><td>449</td><td>610</td><td></td><td></td></tr><tr><td>400</td><td>400</td><td></td><td></td></tr>
+</tbody></table>
+<h2>2 &nbsp; Break the rule</h2>
+<p>A programmer changed “below” to “at or below.” Which test catches the change? Explain.</p>
+<p>____________________________________________________________________</p>
+<h2>3 &nbsp; Hide one reading</h2>
+<p>The seedlings read 610. Give two herb readings that would produce different warnings.</p>
+<p>____________________________________________________________________</p>
+<h2>4 &nbsp; Design a garden check</h2>
+<p>Choose two garden spots or sketch a sunny pot and a shaded pot. Where would you put the sensors? What would you check before trusting them?</p>
+<p>____________________________________________________________________</p><p>____________________________________________________________________</p>
+<p>Free lesson and teacher key &nbsp; www.blackravenai.com/apps/circuit-quest/warm-ups/seed-trays.html</p></section>
+<footer>These simulated readings are neither percentages nor advice on when to water. A real sensor may need calibration for its soil and site. <a href="https://extension.umn.edu/natural-resources/conservation/agricultural-soil-and-water/irrigation/soil-moisture-sensors-for-irrigation-scheduling">Read the University of Minnesota Extension guide</a>.<p>Created by Circuit Quest · BlackRaven AI LLC<br><a href="./">More free classroom challenges →</a></p></footer>
+</main>
+<script>
+(()=>{
+ const rounds=[[500,500],[450,600],[449,610],[400,400]],limits=[450,600],names=['Herbs','Seedlings']
+ const el=id=>document.getElementById(id),answer=Array.from(el('answers').children)
+ let step=0,score=0,locked=false
+ function setup(){
+  locked=false
+  el('intro').hidden=step!==0
+  el('step').textContent='TEST '+(step+1)+' / 4'
+  el('score').textContent=score+' correct'
+  el('lab').hidden=el('next').hidden=true
+  el('reason').textContent=''
+  el('ask').textContent=step===1?'What if both readings hit the limit?':'Which lamp lights?'
+  rounds[step].forEach((v,i)=>{
+   el('tray'+i).className='tray'
+   el('value'+i).textContent=v
+   el('status'+i).textContent='LAMP ?'
+  })
+  answer.forEach(b=>{b.disabled=false;b.className=''})
+ }
+ answer.forEach((b,j)=>b.onclick=()=>{
+  if(locked)return
+  locked=true
+  const row=rounds[step],on=row.map((v,i)=>v<limits[i]),right=on[0]?(on[1]?2:0):(on[1]?1:3)
+  if(j===right)score++
+  el('score').textContent=score+' correct'
+  const why=row.map((v,i)=>{
+   el('tray'+i).className=on[i]?'tray on':'tray'
+   el('status'+i).textContent=on[i]?'LAMP ON':'LAMP OFF'
+   return names[i]+': '+v+(on[i]?' is below ':v===limits[i]?' equals ':' is above ')+limits[i]+'.'
+  })
+  answer.forEach((a,i)=>{a.disabled=true;a.className=i===right?'correct':i===j?'wrong':''})
+  el('reason').textContent=(j===right?'Correct! ':'Answer: ')+answer[right].textContent+'. '+why.join(' ')+(step===1?' Equal is not below.':'')
+  el('next').hidden=false
+  el('next').textContent=step===3?'Play again':'Next test →'
+  el('lab').hidden=step!==3
+  el('reason').focus()
+ })
+ el('next').onclick=()=>{
+  if(!locked)return
+  step=(step+1)%4
+  if(!step)score=0
+  setup()
+  el('ask').textContent='Test '+(step+1)+'. Herbs '+rounds[step][0]+', seedlings '+rounds[step][1]+'. Which lamp lights?'
+  el('ask').focus()
+  el('bench').scrollIntoView({block:'start'})
+ }
+ el('guide').open=false
+ el('bench').hidden=el('print').hidden=false
+ el('print').onclick=()=>window.print()
+ setup()
+})()
+</script>
+</body></html>
