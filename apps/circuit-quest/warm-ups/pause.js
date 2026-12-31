@@ -37,6 +37,17 @@
       result: "The middle note went up. Give high a 1 and low a 0. Pip sent 101 and Bo sent 111. Just one bit flipped.",
       next: "../stop-on-gold/pass-the-blink/one-bad-beep.html#luna", label: "Play Luna’s rematch",
       transfer: "Turn a tune into a light pattern. Play Luna’s round and copy the build into Circuit Quest."
+    },
+    {
+      key: "last", name: "Last Second", seconds: "10.8", cue: 6.31,
+      start: "2026-12-31T11:00:00-06:00",
+      source: "last-second.mp4", poster: "last-second.png", track: "last-second.vtt",
+      question: "Which press lasts exactly one second?",
+      clue: "The counter adds one point every 10 milliseconds. A scored 80, B scored 120 and C scored 100. There are 1,000 milliseconds in a second.",
+      choices: ["A", "B", "C"], answer: 2,
+      result: "C hit 100. Each point is 10 milliseconds, so 100 points take exactly one second. A was 0.2 seconds short. B went 0.2 seconds over.",
+      next: "hold-for-100.html", label: "Can you hit 100?",
+      transfer: "In Circuit Quest, try First light → Blink a light. Tap along each time the LED turns on. Half a second on plus half a second off makes one whole second."
     }
   ];
   const get = id => document.getElementById("pause" + id);
@@ -55,6 +66,7 @@
   function select(show) {
     if (active === show) return;
     player.pause();
+    player.muted = true;
     active = show;
     get("Flag").textContent = show.name + " · " + show.seconds + " seconds";
     get("Question").textContent = show.question;
@@ -99,7 +111,7 @@
     select(show);
   }
   function route() {
-    if (!/^#pause(?:-(ghost|star|beep))?$/.test(location.hash)) {
+    if (!/^#pause(?:-(ghost|star|beep|last))?$/.test(location.hash)) {
       if (active) player.pause();
       return;
     }
