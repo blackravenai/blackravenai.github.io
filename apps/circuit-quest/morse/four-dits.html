@@ -1,0 +1,126 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Four dits, eight messages · Circuit Quest</title>
+<link rel="canonical" href="https://www.blackravenai.com/apps/circuit-quest/morse/four-dits.html">
+<meta name="description" content="Can you change a Morse message without adding a dot? Move three gaps, make eight messages, then give a friend one to solve. Includes printable partner cards.">
+<meta property="og:title" content="Four dots. What do they say?">
+<meta property="og:description" content="The trick is in the silence. Try a Morse puzzle from Circuit Quest.">
+<style>
+*{box-sizing:border-box}body{color:#f8f6ff;background:#0b1224;margin:auto;padding:20px 16px 34px;max-width:560px;font:16px/1.42 system-ui}header,.row,nav{display:flex;justify-content:space-between;align-items:center;gap:8px}header,small{font:700 12px/1.5 ui-monospace,monospace;color:#93efcd}img{width:124px;image-rendering:pixelated}h1{font-size:clamp(29px,7.5vw,42px);letter-spacing:-.04em;line-height:1.06;margin:22px 0 8px}p{color:#c0d0eb;margin:10px 0 15px}section{border:1px solid #354566;border-radius:17px;padding:15px;background:#17223b}h2{font-size:21px;line-height:1.15;margin:12px 0}#target{font:900 28px ui-monospace,monospace;letter-spacing:.12em;color:#ffcb76}
+#signal{display:grid;grid-template-columns:repeat(13,1fr);gap:3px;margin:16px 0 8px}i{background:#435979;height:32px;border-radius:3px}i.on{background:#ffd17d;box-shadow:0 0 8px #ffc95f44}i.blank{background:transparent;border:1px dashed #486080}button,summary,a{cursor:pointer}button{font:700 14px system-ui;min-height:48px;border:1px solid #50658f;border-radius:9px;background:#22355c;color:white;flex:1;padding:8px 3px}button[aria-pressed=true]{color:#0b1622;background:#91e1ff}button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid gold}#check{background:#90f9ca;border:none;color:#12193b}#note{font-size:15px;min-height:48px;color:#fff}#gaps{margin-top:15px}a{color:#81e2ff}summary{padding:13px 0;font-weight:700}footer,details{border-top:1px solid #384966;margin-top:17px;font-size:14px}footer{padding-top:15px}#cards{display:none}
+@media print{body{color:#111;background:white;font-size:11pt;max-width:none}main,header,details,footer{display:none}#cards{display:block}#cards p{color:black}.tile{display:grid;grid-template-columns:repeat(2,1fr);gap:6px}.card{border:1px dashed #444;padding:9pt;font:700 15pt monospace}.card p{font:10pt system-ui;margin:7pt 0}.card strong{letter-spacing:4pt}}
+
+[hidden]{display:none!important}h1{font-size:clamp(26px,7vw,38px)}#signal i{position:relative;background:#344d76}#signal i.on{background:#ffd17d}#signal i.blank{background:transparent;border:0}
+#signal i.on:after{content:'•';display:block;color:#523507;text-align:center;line-height:30px;font-size:20px}
+#signal i:not(.on,.blank){height:14px;margin:auto 0;border-radius:1px}#gaps button{line-height:1.5}#note{font-size:15px;margin:11px 0 1px;min-height:44px}
+#pass{margin-top:11px;width:100%;background:#18243c;color:#a4ddff}#guesses{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}#guesses button{font-family:ui-monospace,monospace;font-size:16px}
+#link{height:74px;width:100%;background:#0d1629;color:#b6f7e4;border:1px solid #526580;border-radius:8px;resize:none;padding:9px;font:14px/1.35 monospace;margin-top:8px}
+#puzzleActions{margin:14px 0 0}#mission{background:#142d32;border:1px solid #356366;margin-top:15px}#mission h2{margin-top:0}
+#mission p{font-size:15px}.stores{display:flex;flex-wrap:wrap;gap:8px}.stores a{color:#071c1b;background:#99f6cc;font-weight:720;text-decoration:none;border-radius:10px;padding:12px}
+#learn{display:flex;gap:8px;flex-wrap:wrap}#learn a{display:inline-block;padding:10px 0}#learn button{font-size:14px}#solution{color:#96f3ce}
+#key{display:flex;gap:6px;justify-content:space-between;font:700 15px/1.5 ui-monospace,monospace}
+#key span{color:#ffd17d;white-space:nowrap}
+@media(max-width:365px){body{padding:12px}section{padding:11px}button{font-size:13px}#key{font-size:13px}#guesses button{font-size:14px}#signal{gap:2px}}
+@page{margin:13mm}
+@media print{.card{break-inside:avoid}.tile{gap:9pt}.card p{font-size:15pt}#cards h1{font-size:22pt}#cards h2{font-size:15pt}}
+</style></head>
+<body><header><img alt="Circuit Quest" src="data:image/png;base64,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">MORSE LAB</header>
+<main><h1>Four dits, eight messages</h1>
+<p id="intro">Each short Morse signal is a dot, or dit. Keep all four dots and change the pauses to spell eight messages.</p>
+<section><div id="goal"><div class="row"><small>YOUR TARGET</small><small id="progress">0 / 8 solved</small></div>
+<h2>Send <span id="target">II</span></h2></div><h2 id="mystery" hidden>What does this signal say?</h2>
+<div id="signal" role="img" aria-label="Four dots"></div>
+<small>GOLD = DOT · BLUE = SILENCE</small><div id="editor">
+<div class="row" id="gaps"><button id="g0">Gap 1</button><button id="g1">Gap 2</button><button id="g2">Gap 3</button></div>
+<p>Tap a gap to change its length. One beat keeps dots together. Three beats start a new letter.</p>
+<nav><button id="check">Check signal</button><button id="skip">Next target →</button></nav></div>
+<div id="picker" hidden><p>Count dots in each group. Three blue beats mark a new letter.</p><div id="guesses"><button id="choice0">II</button><button id="choice1">ES</button><button id="choice2">SE</button><button id="choice3">H</button><button id="choice4">EIE</button><button id="choice5">IEE</button><button id="choice6">EEI</button><button id="choice7">EEEE</button></div></div>
+<p role="status" id="note">Start with the middle gap. Each I has two dots.</p>
+<button id="pass">Give this signal to a friend →</button>
+<div id="puzzleActions" hidden>
+<nav><button id="copy">Copy puzzle link</button><button id="return">Make your own</button></nav>
+<textarea id="link" hidden readonly aria-label="Puzzle link"></textarea><small id="copied" role="status"></small>
+</div></section>
+<p id="key"><b>KEY</b><span>E •</span><span>I ••</span><span>S •••</span><span>H ••••</span></p>
+<section id="mission" hidden><h2>Make the dots blink</h2>
+<p>Try an LED in the Circuit Quest simulator. For this signal, use a 200 ms blink for each dot. Leave the light off for <strong id="durations"></strong> between blinks, in order.</p>
+<details><summary>See the Arduino timing loop</summary><p>For a board with an active-high built-in LED, the long pause after dot four separates repeats.</p><pre id="code" style="font:12px/1.55 ui-monospace,monospace;white-space:pre-wrap;overflow-wrap:anywhere"></pre></details><div class="stores"><a target="_blank" rel="noopener noreferrer" href="https://apps.apple.com/app/apple-store/id6819515995?pt=128392373&amp;ct=cq_four_dits&amp;mt=8">App Store ↗</a>
+      <a target="_blank" rel="noopener noreferrer" href="https://play.google.com/store/apps/details?id=com.blackravenai.circuitquest&amp;referrer=utm_source%3Dcircuitquest%26utm_medium%3Dweb%26utm_campaign%3Dcq_four_dits">Google Play ↗</a></div><p>Free to start · Optional in-app purchases</p></section>
+<div id="learn"><button id="print">Print 8 cards</button><a href="https://www.blackravenai.com/apps/circuit-quest/morse/four-dits.html" download="Four-Dits.html">Save offline ↓</a></div>
+<noscript>Use the key on paper. Write four dots, then insert a break wherever you want a new letter. How many different groups can you make?</noscript></main>
+<details><summary>Try it in pairs or print eight cards</summary><p>Print this page and cut out the cards. One person takes a card and sends its pattern on a practice oscillator, or taps it out on a desk. The other writes what they hear. Swap jobs. If you disagree, point to the gap where a letter ended.</p><p>Each gap has two options. With three independent gaps that gives 2 × 2 × 2 = 8 messages. Each is a single group with no word spaces. This exercise isolates spacing. For listening practice, put the visual key away.</p></details>
+<footer><a href="https://www.blackravenai.com/apps/circuit-quest/morse/relay/?play=hi">Next challenge · Which robot said HI? →</a><p>Made by BlackRaven AI for Circuit Quest. This visual exercise runs offline. Links to the next challenge and stores need a connection.</p></footer>
+<div id="cards"><b>CIRCUIT QUEST &nbsp; / &nbsp; MORSE LAB</b><h1>Four dits, eight messages</h1><p>Cut the cards apart. Hide one card from a partner and send it. Each dot lasts one beat. Leave one silent beat between dots of the same letter and three between letters. Ask your partner what they heard, then trade places.</p><p>E = 1 dot &nbsp; / &nbsp; I = 2 &nbsp; / &nbsp; S = 3 &nbsp; / &nbsp; H = 4</p><div class="tile"><div class="card"><strong>H</strong><p>····</p></div><div class="card"><strong>ES</strong><p>· / ···</p></div><div class="card"><strong>II</strong><p>·· / ··</p></div><div class="card"><strong>SE</strong><p>··· / ·</p></div><div class="card"><strong>EEI</strong><p>· / · / ··</p></div><div class="card"><strong>EIE</strong><p>· / ·· / ·</p></div><div class="card"><strong>IEE</strong><p>·· / · / ·</p></div><div class="card"><strong>EEEE</strong><p>· / · / · / ·</p></div></div><h2>Why exactly eight?</h2><p>Each of three gaps has two possible lengths. Can you order the cards so only one gap changes from one card to the next?</p></div>
+<script>
+const $=s=>document.getElementById(s),words=['II','ES','SE','H','EIE','IEE','EEI','EEEE'],done=new Set()
+let idx=0, mask=0, guessing=false
+const activityURL="https://www.blackravenai.com/apps/circuit-quest/morse/four-dits.html"
+function selectMode(isQuiz){
+ guessing=isQuiz
+ $('goal').hidden=$('editor').hidden=$('pass').hidden=isQuiz
+ $('mystery').hidden=$('picker').hidden=$('puzzleActions').hidden=!isQuiz
+ $('mission').hidden=$('link').hidden=true
+ $('copied').textContent=''
+ $('intro').textContent=isQuiz?'Four Morse dots. Only the pauses tell you where each letter ends.':'Each short Morse signal is a dot, or dit. Keep all four dots and change the pauses to spell eight messages.'
+ $('note').textContent=isQuiz?'Pick a message. Use the key below.':'Try to match the target using only the gaps.'
+ $('link').value=activityURL+'#play-'+mask
+ draw()
+}
+function mission(){
+ $('durations').textContent=[0,1,2].map(i=>(mask&(1<<i)?600:200)+' ms').join(', ')
+ const off=[0,1,2].map(i=>(mask&(1<<i)?600:200))
+ $('code').textContent=`const int led = LED_BUILTIN;
+void setup() {
+  pinMode(led, OUTPUT);
+}
+void loop() {
+  int gaps[] = {
+    ${off.join(', ')}, 1400
+  };
+  for (int i=0; i<4; i++) {
+    digitalWrite(led, HIGH);
+    delay(200);
+    digitalWrite(led, LOW);
+    delay(gaps[i]);
+  }
+}`
+ $('mission').hidden=false
+}
+$('pass').onclick=()=>{selectMode(true);$('choice0').focus()}
+$('return').onclick=()=>{selectMode(false);$('g0').focus()}
+$('copy').onclick=async()=>{
+ const link=$('link')
+ try{await navigator.clipboard.writeText(link.value);$('copied').textContent='Link copied. Your friend gets the puzzle without the answer.'}
+ catch{link.hidden=false;link.focus();link.select();$('copied').textContent='Copy the selected link to share this puzzle.'}
+}
+$('print').onclick=()=>window.print()
+words.forEach((word,i)=>$('choice'+i).onclick=()=>{
+ const ok=word===read(mask).word
+ $('note').textContent=ok?'Correct! The four dots spell '+word+'.':word+' uses different pauses. Count the dots before the first long gap.'
+ if(ok)mission()
+})
+function read(m){
+ let dots=1,word='',pulse=[1]
+ for(let i=0;i<3;i++){
+  const cut=m&(1<<i)
+  if(cut){word+=' EISH'[dots];dots=0}
+  pulse.push(...(cut?[0,0,0]:[0]),1);dots++
+ }
+ return {word:word+' EISH'[dots],pulse}
+}
+function draw(){
+ $('target').textContent=words[idx]
+ const {pulse}=read(mask)
+ $('signal').innerHTML=Array.from({length:13},(_,i)=>'<i class="'+(pulse[i]===1?'on':i>=pulse.length?'blank':'')+'"></i>').join('')
+ $('signal').setAttribute('aria-label','Four dits. Gap lengths in beats are '+[0,1,2].map(i=>mask&(1<<i)?3:1).join(', '))
+ for(let i=0;i<3;i++){const b=$('g'+i),cut=!!(mask&(1<<i));b.innerHTML='Gap '+(i+1)+'<br>'+(cut?'3 beats':'1 beat');b.setAttribute('aria-pressed',String(cut))}
+}
+for(let i=0;i<3;i++)$('g'+i).onclick=()=>{mask^=1<<i;$('mission').hidden=true;draw();$('note').textContent='Read the groups, then check your signal.'}
+$('check').onclick=()=>{
+ const {word}=read(mask),right=word===words[idx]
+ if(right){done.add(word);mission()}
+ $('progress').textContent=done.size+' / 8 solved'
+ $('note').textContent=right?(done.size===8?'All eight solved! Try the six-dot challenge below.':'That reads '+word+'. Ready for the next target?'):'That reads '+word+'. Use a 3-beat gap wherever a new letter begins.'
+}
+$('skip').onclick=()=>{$('mission').hidden=true;do{idx=(idx+1)%8}while(done.size<8&&done.has(words[idx]));draw();$('note').textContent='Your gaps stayed put. What needs to change?'}
+const entry=/^#play-([0-7])$/.exec(location.hash)
+if(entry){mask=Number(entry[1]);selectMode(true)}else draw()
+</script></body></html>
