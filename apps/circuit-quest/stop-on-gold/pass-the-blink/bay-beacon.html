@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bay Beacon · Can you hear a number? | Circuit Quest</title>
+<meta name="description" content="Pilot a tiny rescue ship with three high or low notes. Learn binary by ear or read the signal on screen. A free three-round game for one player or a team.">
+<link rel="canonical" href="https://www.blackravenai.com/apps/circuit-quest/stop-on-gold/pass-the-blink/bay-beacon.html">
+<meta property="og:title" content="Bay Beacon · Three beeps. Eight landing bays.">
+<meta property="og:description" content="Can you land three ships without a wrong turn? Decode three notes with the numbers 4, 2 and 1.">
+<meta property="og:url" content="https://www.blackravenai.com/apps/circuit-quest/stop-on-gold/pass-the-blink/bay-beacon.html">
+<style>
+*{box-sizing:border-box}html{color-scheme:dark;background:#0a091a;color:#fbf9ff;font:16px/1.42 system-ui,sans-serif}
+body{margin:0;background:radial-gradient(ellipse at 75% 8%,#2b1c56,transparent 45%);min-height:100vh}
+main{width:min(100%,520px);padding:15px 16px 32px;margin:auto}
+header,.row,.line{display:flex;align-items:center;justify-content:space-between;gap:10px}header img{width:127px;height:auto;display:block;image-rendering:pixelated}
+h1,h2,p{margin:0}h1{font-size:clamp(2.15rem,9.4vw,3rem);line-height:1.08;letter-spacing:-.052em}h1 span{color:#ffdb70}
+h2{font-size:1.3rem;letter-spacing:-.02em}p{margin:.48rem 0}
+small,.muted,footer{color:#cbc4e5;font-size:.9rem}
+a{color:#7cebd3;text-underline-offset:4px}button,summary{cursor:pointer}
+button,.btn,input{font:700 1rem/1.22 system-ui,sans-serif;min-height:48px;color:inherit;border:1px solid #74669b;background:#312957;border-radius:12px;padding:.6rem;box-shadow:0 3px #080617;text-align:center;text-decoration:none}
+button:not(:disabled):hover,.btn:hover{border-color:#fff}button:active{transform:translateY(2px)}button:disabled{cursor:default;background:#1a1632;color:#bcb2d6;border-color:#4e456a;box-shadow:none}
+:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.row>*{flex:1}.btn{display:grid;place-items:center;background:#3d3269}button.primary{color:#19152a;background:#ffdc76;border-color:#fff0b6}
+.badge,.tag{letter-spacing:.08em;font:700 .79rem/1.3 ui-monospace,monospace;color:#8cecd8}.badge{border-radius:7px;border:1px solid #488579;padding:6px 9px}
+.sky{border-radius:18px 18px 0 0;padding:17px 16px 8px;background:radial-gradient(ellipse at 92% 86%,#583389,transparent 51%),#211940;position:relative;overflow:hidden}
+.ship{position:absolute;width:23%;right:4%;top:10%;image-rendering:pixelated}
+.box{background:#19162e;border-radius:19px;border:1px solid #514473;margin:14px 0}.inner{padding:13px 15px 16px}
+#receiver{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:13px}
+.lamp{background:#0e0c21;border:1px solid #4a406e;border-radius:12px;display:grid;place-items:center;padding:7px 0;gap:2px}
+.lamp b{font:800 1.6rem/1.1 ui-monospace,monospace}.lamp span{font-size:.85rem;letter-spacing:.07em;font-weight:700;color:#bdb4d7}
+.lamp.high{background:#183e41;border-color:#70ebcf}.high b,.high span{color:#92ffe6}.low b,.low span{color:#c8baf3}.lamp.flash{box-shadow:0 0 0 2px #ffdc76}
+#choices{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:8px}
+#choices button{font:bold 1.28rem ui-monospace,monospace;min-height:50px}
+#choices button.hit{color:#101e26;background:#76ebcb;border-color:#a0ffe8}#choices button.miss{background:#51233f;color:#ffc5d6}
+#feedback{min-height:2.8em;margin:12px 0 6px}#next,input,#share,#again{width:100%;margin-top:10px}
+#next[hidden],[hidden]{display:none!important}.line{margin:17px 0 0}.line b{font-size:.96rem}.line small{font-variant-numeric:tabular-nums}
+#examples{margin-top:15px}#examples button{min-height:44px;border:1px dashed #736797;background:#211b3b;font-size:.92rem}
+#lab,details{border:1px solid #524478;padding:14px;border-radius:16px;margin:15px 0;background:#211b39}
+summary{font-weight:700}footer{text-align:center;margin-top:22px}footer p{margin-top:13px}
+@media(max-width:365px){main{padding:10px}.inner,.sky{padding:11px}.ship{width:20%}.badge{font-size:.72rem}.line{gap:4px}button,.btn{font-size:.89rem}}
+</style></head>
+<body><main>
+<header><a href="https://www.blackravenai.com/apps/circuit-quest/"><img alt="Circuit Quest" src="data:image/png;base64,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"></a><span class="badge" id="stage">SHIP 1 / 3</span></header>
+<section class="box" aria-label="Decode the beacon">
+<div class="sky">
+<svg class="ship" viewBox="0 0 48 34" shape-rendering="crispEdges" aria-hidden="true">
+<path fill="#ffdd81" d="M4 3h1v1H4zM8 21h1v1H8zM41 8h1v1h-1zM17 1h1v1h-1zM41 25h1v1h-1zM2 11h5v1H2zM4 9h1v5H4zM37 2h5v1h-5zM39 0h1v5h-1z"/>
+<path fill="#130e29" d="M20 5h11v2h3v3h2v5h5v2h3v6h-4v2H13v-2H9v-6h3v-2h4v-5h2V7h2z"/>
+<path fill="#74e8db" d="M21 7h9v2h2v2h2v4H18v-4h2V9h1z"/><path fill="#faf7ff" d="M21 9h4v2h-4zM12 17h28v2H12z"/>
+<path fill="#b99bff" d="M11 19h31v2h-4v2H15v-2h-4z"/><path fill="#ffbd6a" d="M17 19h3v2h-3zM25 19h3v2h-3zM33 19h3v2h-3z"/>
+<path fill="#9d89f7" d="M20 26h13v1H20zM18 29h17v1H18zM16 32h21v1H16z"/><path fill="#141022" d="M23 12h2v2h-2zM29 12h2v2h-2z"/>
+</svg>
+<div class="tag">BINARY BY EAR</div><h1>Bay <span>Beacon</span></h1>
+<p>Three beeps. Eight bays. Where do we land?</p></div>
+<div class="inner">
+<div id="receiver" aria-label="Signal in order" role="group">
+<div class="lamp"><b>4</b><span>?</span></div><div class="lamp"><b>2</b><span>?</span></div><div class="lamp"><b>1</b><span>?</span></div></div>
+<div class="row"><button id="play" class="primary">▶ Play signal</button><button id="show">Read signal</button></div>
+<p id="signal" role="status" aria-atomic="true">Add the numbers above the high notes. Low notes count as zero.</p>
+<div class="line"><b>Choose a landing bay</b><small id="score">0 first tries</small></div>
+<div id="choices" role="group" aria-label="Landing bays"></div>
+<p id="feedback" role="status" aria-atomic="true"></p>
+<button id="next" class="primary" hidden>Next ship →</button>
+<div id="examples" class="row"><button id="low">Hear low</button><button id="high">Hear high</button></div>
+</div></section>
+<section id="lab" hidden><div class="tag">FROM SOUND TO LIGHT</div><h2>Can you blink the bay number?</h2>
+<p id="build"></p><p>Try the Blink project in Circuit Quest to see how an LED switches on and off.</p>
+<div class="row" id="stores"><a id="ios" class="btn" href="https://apps.apple.com/app/apple-store/id6819515995?pt=128392373&amp;ct=cq_bay_beacon&amp;mt=8" rel="noopener noreferrer">App Store ↗</a><a id="android" class="btn" href="https://play.google.com/store/apps/details?id=com.blackravenai.circuitquest&amp;referrer=utm_source%3Dcircuitquest%26utm_medium%3Dweb%26utm_campaign%3Dcq_bay_beacon" rel="noopener noreferrer">Google Play ↗</a></div>
+<p class="muted">Free to start with optional in-app purchases.</p>
+<button id="again">Fly three new signals</button></section>
+<button id="share">Copy a challenge for a friend</button><p class="muted" role="status" id="copied"></p>
+<input id="manual" readonly aria-label="Challenge to copy" hidden>
+<details><summary>Play in pairs without a screen</summary>
+<p>Write 4, 2, 1 in a row. The pilot looks away. The radio operator chooses a bay from 0 to 7 and circles the numbers that add up to it. For bay zero, circle nothing.</p>
+<p>Sing a high note for each circle and a low one for each blank, left to right. Or say “high” and “low.” The pilot names the bay. Switch jobs and try again.</p>
+<p>Example: low, high, high means 0 + 2 + 1, so land at bay 3. Written as bits, that’s 011. A bit can be 0 or 1.</p></details>
+<footer><a href="one-bad-beep.html">Which beep did Bo change? →</a><p>Made by Circuit Quest · BlackRaven AI LLC<br>Sound only plays when requested.</p></footer>
+<noscript>For the interactive game, enable JavaScript. You can still play in pairs using the instructions above.</noscript>
+</main>
+<script>
+(()=>{
+'use strict'
+const $=id=>document.getElementById(id),weights=[4,2,1],lamps=Array.from($('receiver').children)
+const series=[[5,2,0],[3,4,7],[1,6,3],[6,1,4],[2,7,5],[4,0,6],[7,3,2],[0,5,1]]
+const name='https://www.blackravenai.com/apps/circuit-quest/stop-on-gold/pass-the-blink/bay-beacon.html'
+let trip=/^#flight-[1-8]$/.test(location.hash)?Number(location.hash.slice(-1))-1:0
+let round=0,score=0,tries=0,solved=false,armed=false,ctx,bus,run=0,started=false
+const target=()=>series[trip][round],bits=()=>weights.map(w=>Number(Boolean(target()&w)))
+const pads=Array.from({length:8},(_,i)=>{
+ const b=document.createElement('button')
+ b.textContent=i;b.setAttribute('aria-label','Bay '+i);b.onclick=()=>choose(i);$('choices').appendChild(b);return b
+})
+function stop(){
+ run++
+ if(bus){bus.disconnect();bus=null}
+ lamps.forEach(l=>l.classList.remove('flash'))
+}
+function reveal(){
+ const notes=bits().map(b=>b?'High':'Low')
+ lamps.forEach((l,i)=>{l.className='lamp '+notes[i].toLowerCase();l.children[1].textContent=notes[i]})
+ $('signal').textContent='Signal: '+notes.join(', ')+'. Add only the highs.'
+}
+function arm(){
+ if(!armed&&!solved){armed=true;pads.forEach(b=>b.disabled=false);$('feedback').textContent='Pick a bay from 0 to 7.'}
+}
+function read(){stop();reveal();arm()}
+async function play(sample){
+ stop()
+ const token=run,isSignal=sample===undefined,pattern=isSignal?bits():[sample]
+ try{
+  if(!ctx)ctx=new (window.AudioContext||window.webkitAudioContext)()
+  if(ctx.state!=='running')await ctx.resume()
+  if(token!==run)return
+  if(ctx.state!=='running')throw Error()
+  bus=ctx.createGain();bus.connect(ctx.destination)
+  pattern.forEach((b,i)=>{
+   const osc=ctx.createOscillator(),env=ctx.createGain(),at=ctx.currentTime+.08+i*.54
+   osc.frequency.value=b?660:330
+   env.gain.setValueAtTime(0,at);env.gain.linearRampToValueAtTime(.12,at+.02)
+   env.gain.setValueAtTime(.12,at+.26);env.gain.linearRampToValueAtTime(0,at+.30)
+   osc.connect(env);env.connect(bus);osc.start(at);osc.stop(at+.32)
+   if(isSignal){
+    setTimeout(()=>{if(run===token)lamps[i].classList.add('flash')},80+i*540)
+    setTimeout(()=>{if(run===token)lamps[i].classList.remove('flash')},390+i*540)
+   }
+  })
+  if(isSignal){$('play').textContent='▶ Replay';setTimeout(()=>{if(run===token)arm()},1480)}
+ }catch{if(token===run){read();$('signal').textContent='Audio unavailable. '+$('signal').textContent}}
+}
+function init(){
+ stop();solved=false;armed=false;tries=0
+ $('stage').textContent='SHIP '+(round+1)+' / 3'
+ $('lab').hidden=$('next').hidden=$('manual').hidden=true
+ $('play').textContent='▶ Play signal'
+ $('signal').textContent='Add the numbers above the high notes. Low notes count as zero.'
+ $('feedback').textContent='Play or read the signal to unlock the bays.'
+ $('copied').textContent=''
+ $('score').textContent=score+' first '+(score===1?'try':'tries')
+ lamps.forEach(l=>{l.className='lamp';l.children[1].textContent='?'})
+ pads.forEach((b,i)=>{b.className='';b.disabled=true;b.setAttribute('aria-label','Bay '+i)})
+ if(started)$('play').focus()
+ started=true
+}
+function choose(i){
+ if(!armed||solved)return
+ stop();tries++
+ if(i!==target()){
+  pads[i].className='miss';pads[i].setAttribute('aria-label','Bay '+i+', tried')
+  reveal()
+  const k=weights.findIndex(w=>Boolean(i&w)!==Boolean(target()&w))
+  $('feedback').textContent='Try again. Note '+(k+1)+' is '+(bits()[k]?'high, so include '+weights[k]+'.':'low, so leave out '+weights[k]+'.')
+  return
+ }
+ solved=true;if(tries===1)score++
+ reveal()
+ const value=bits().map((b,k)=>b*weights[k]).join(' + '),code=bits().join('')
+ pads[i].className='hit'
+ $('feedback').textContent='Landed! '+code.split('').join(' ')+' in binary gives '+value+' = '+i+'.'
+ $('score').textContent=score+' first '+(score===1?'try':'tries')
+ if(round<2){$('next').hidden=false;$('next').focus()}
+ else{
+  $('stage').textContent='3 LANDED'
+  $('feedback').textContent+=' You got '+score+' of 3 on the first try.'
+  $('lab').hidden=false
+  $('build').textContent='Bay '+i+' is '+code+'. For three equal beats, set the LED '+bits().map(b=>b?'on':'off').join(', ')+'. '+(i===0?'Three dark beats still carry a message.':'Each beat carries one bit.')
+  $('feedback').tabIndex=-1;$('feedback').focus()
+ }
+ pads.forEach(b=>b.disabled=true)
+}
+$('play').onclick=()=>play()
+$('high').onclick=()=>play(1);$('low').onclick=()=>play(0);$('show').onclick=read
+$('next').onclick=()=>{if(solved&&round<2){round++;init()}}
+$('again').onclick=()=>{trip=(trip+1)%series.length;round=score=0;history.replaceState(null,'','#flight-'+(trip+1));init()}
+$('share').onclick=async()=>{
+ const text='Three beeps. Eight bays. Can you land all three ships on your first try? '+name+'#flight-'+(trip+1)
+ try{await navigator.clipboard.writeText(text);$('copied').textContent='Copied this flight. Your friend gets the same signals, without the answers.'}
+ catch{$('manual').hidden=false;$('manual').value=text;$('manual').focus();$('manual').select();$('copied').textContent='Copy the selected challenge.'}
+}
+window.addEventListener('pagehide',stop)
+init()
+})()
+
+</script>
+</body></html>
