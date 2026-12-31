@@ -7,6 +7,14 @@
 <link rel="canonical" href="https://www.blackravenai.com/apps/circuit-quest/gameplay/wanted.html">
 <style>
 *{box-sizing:border-box}body{margin:0;background:#100b20;color:#f9f4ff;font:17px/1.48 system-ui,sans-serif}main{width:min(92%,640px);margin:auto;padding:16px 0 46px}header,nav,.row,.stores{display:flex;gap:10px;align-items:center;justify-content:space-between}header img{width:137px}img{image-rendering:pixelated}a{color:#75f3d8;text-underline-offset:4px}h1,h2,h3,p{margin:0 0 10px}h1{font-size:clamp(1.85rem,6vw,2.65rem);letter-spacing:-.047em;line-height:1.1}h2{font-size:1.5rem;line-height:1.15}h3{font-size:1.15rem}.tag,.score{font:800 .84rem/1.4 ui-monospace,monospace;letter-spacing:.075em;color:#ffcf55;text-transform:uppercase}.tag{margin:19px 0 7px}article,#end{background:#231a40;padding:clamp(13px,3vw,23px);border:1px solid #59437d;border-radius:18px;margin:14px 0}article{background:radial-gradient(ellipse at 10% 0,#44266b,transparent 50%),#21183c}article img{width:clamp(75px,18vw,110px);align-self:center}article .row{justify-content:flex-start;gap:6%;margin-bottom:12px}.quip{color:#8effe2;font-weight:660;line-height:1.24;margin:0}nav{padding:0 0 8px}nav a,button,.stores a,.action{display:grid;place-items:center;text-align:center;background:#372856;color:#fff;min-height:50px;padding:.6rem;border-radius:11px;border:1px solid #9478c6;text-decoration:none;font:720 1rem/1.2 system-ui;cursor:pointer}nav a{flex:1;font:800 1rem ui-monospace,monospace;min-height:44px}nav a[aria-current=true],.action,.stores a:first-child{color:#170e27;background:#ffcf55;border-color:#ffcf55}nav a.done:not([aria-current=true]){background:#76f4d2;color:#140d26}button:hover,a:hover{border-color:#fff}button:focus-visible,a:focus-visible{outline:3px solid #fff;outline-offset:3px}.choices,.stores{display:grid;grid-template-columns:1fr 1fr;align-items:stretch;gap:8px}#result{margin:10px 0 0}#result:empty{margin:0}.action{margin-top:12px;width:100%}.choices button[aria-pressed=true]{border:2px solid #ffd96b}.small,footer{font-size:.9rem;color:#d5cae8}video{display:block;width:min(220px,90%);max-height:50vh;margin:14px auto;border-radius:11px}summary{cursor:pointer;color:#85eedc;padding:12px 0;font-weight:650}details{margin:14px 0;border-bottom:1px solid #503970}footer{margin:24px 0}#end{scroll-margin:20px}#end p.small{margin:10px 0 0}[hidden]{display:none!important}@media(max-width:360px){body{font-size:16px}.choices button{font-size:.94rem}.tag{font-size:.74rem}h2{font-size:1.32rem}}
+#arcade{padding:16px;margin:22px 0;background:#21183c;border:1px solid #644f90;border-radius:18px;scroll-margin:12px}
+#arcade .tag{margin-top:0}#arcade .quip{margin:12px 0}#arcade .row{font-size:1rem;flex-wrap:wrap}#arcade summary{line-height:1.2}
+#filters{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:13px 0 6px}
+#filters button[aria-pressed=true]{color:#140f28;background:#ffcf55}
+.tape{display:grid;grid-template-columns:repeat(16,1fr);gap:2px;background:#100b20;height:61px;margin:5px 0 12px;padding:6px;border-radius:6px;align-items:end}
+.sample{display:block;background:#614399;border-radius:2px;text-align:center;color:#1b0c29;font:bold clamp(10px,3.1vw,15px)/1.6 system-ui;min-width:0}
+.s0{height:19%}.s1{height:100%;background:#b7a0ff}.s1:not(:empty){background:#ffcf55}.cleared{color:#83ffe3;font-weight:750}
+#replay{display:inline-block;padding:9px 0;font-weight:bold}
 </style></head>
 <body><main>
 <header><a href="../"><img width="137" alt="Circuit Quest" src="../resistor-challenge/circuit-quest-pixel-wordmark.png"></a><a href="#end">Get the app ↓</a></header>
@@ -22,6 +30,7 @@
 <div class="row"><span class="score" id="score"></span><a id="dare" href="#share">Challenge a friend</a></div>
 <p role="status" id="feedback" class="small"></p>
 </div>
+<a id="replay" href="#arcade" hidden>Bonus round · Fix the coin counter ↓</a>
 <p class="small">A browser puzzle from the makers of Circuit Quest. Your score stays on this page.</p>
 <section id="end"><h2 id="outcome">Take a turn in Bug Hunt</h2><p>Start with <b>First light → Blink a light</b>. Then look for Flipwick in Bug Hunt. In the app, a correct circuit can land an attack.</p>
 <div class="stores"><a href="https://apps.apple.com/app/apple-store/id6819515995?pt=128392373&amp;ct=cq_wanted&amp;mt=8">App Store ↗</a><a href="https://play.google.com/store/apps/details?id=com.blackravenai.circuitquest&amp;referrer=utm_source%3Dcircuitquest%26utm_medium%3Dweb%26utm_campaign%3Dcq_wanted">Google Play ↗</a></div>
@@ -29,6 +38,53 @@
 <details><summary>Watch 8 seconds of actual gameplay</summary>
 <video controls muted playsinline preload="none" width="1080" height="1920" style="height:auto" poster="../resistor-challenge/recorded-move-poster.webp" aria-label="One Bug Hunt move"><source src="../resistor-challenge/recorded-move.mp4" type="video/mp4"><track kind="captions" src="../resistor-challenge/recorded-move.en.vtt" srclang="en" label="English" default></video></details>
 </section>
+<section id="arcade" hidden aria-labelledby="coin-title">
+<p class="tag">Bounce Imp · Bonus round</p>
+<h2 id="coin-title">One tap. Five coins?</h2>
+<p class="quip">“I fixed your arcade machine. Everyone wins now.”</p>
+<p>You run the arcade. Fix the coin counter without losing a fast double tap.</p>
+<p class="small">Each block is one reading. The switch must stay down for several readings to score, then up just as long to reset. Choose how many in a row.</p>
+<div id="filters" role="group" aria-label="Matching readings needed"><button>1</button><button>2</button><button>3</button><button>4</button></div>
+<p class="small">High bar = down · Low bar = up · ★ = coin</p>
+<div class="row"><b>Single tap</b><span id="single"></span></div>
+<div role="img" id="tape1" class="tape"></div>
+<div class="row"><b>Double tap</b><span id="double"></span></div>
+<div role="img" id="tape2" class="tape"></div>
+<p id="verdict" role="status" aria-atomic="true"></p>
+<details><summary>How does this work in real life?</summary><p>Metal contacts can spring apart and touch again before they settle. Checking for a stable input filters out short glitches. This is called debouncing. A longer wait can miss quick taps. The right delay depends on the switch and how often you read it.</p></details>
+<a id="arcade-next" href="#rowlock">Take on the four suspects ↑</a> · <a href="#end">Find Bug Hunt in the app</a>
+</section>
+<script>
+(()=>{
+ const id=n=>document.getElementById(n),keys=Array.from(id('filters').children)
+ function play(bits,need,track,out,target){
+  let stable='0',run=0,coins=0,html='',where=[]
+  for(let i=0;i<bits.length;i++){
+   const current=bits[i];let paid=false
+   run=current===stable?0:run+1
+   if(run===need){
+    stable=current;run=0
+    if(stable==='1'){coins++;paid=true;where.push(i+1)}
+   }
+   html+='<span class="sample s'+current+'">'+(paid?'★':'')+'</span>'
+  }
+  id(track).innerHTML=html
+  id(track).setAttribute('aria-label','Switch readings, 1 means down. '+bits.split('').join(' ')+'. Coins on readings '+(where.join(', ')||'none')+'.')
+  id(out).textContent=coins+' / '+target+' coins'
+  id(out).className=coins===target?'cleared':''
+  return coins
+ }
+ function choose(need){
+  keys.forEach((b,k)=>b.setAttribute('aria-pressed',String(k+1===need)))
+  const a=play('1010101011110000',need,'tape1','single',1),b=play('1100111000111000',need,'tape2','double',2)
+  const msg=a===1&&b===2?'Arcade saved! Three readings ignore the early chatter and catch both fast taps.':b<2?'Too slow! The fast presses last only three readings. Shorten the wait.':a===1?'Almost! Two down readings at the start of the double tap still sneak in an extra coin.':'Bounce Imp is making a fortune. Try a longer wait.'
+  id('verdict').textContent='Single tap pays '+a+'. Double tap pays '+b+'. '+msg
+  id('verdict').className=a===1&&b===2?'cleared':''
+ }
+ keys.forEach((b,k)=>b.onclick=()=>choose(k+1))
+ choose(1);id('arcade').hidden=false;id('replay').hidden=false
+})()
+</script>
 <h2>Why the bugs work</h2>
 <p>Two players both say “my button is haunted.” One gets points without touching it. The other presses once and gets five. Ask <em>when</em> the extra points arrive. That one detail changes the fix.</p>
 <details><summary>Rowlock · Bridge two strips</summary><p>One metal clip joins those five holes. Move one leg to a different, unconnected strip so the current has to cross the resistor.</p></details><details><summary>Flipwick · The LED</summary><p>The flat edge usually marks the negative side of a round LED. Point it toward ground. A plain resistor works either way.</p></details><details><summary>Floatling · Enable a pull-up</summary><p>A pull-up holds the idle input HIGH. Pressing the button gives it a path to ground, so it reads LOW.</p></details><details><summary>Bounce Imp · Wait for stability</summary><p>Debounce the switch. Accept a new state only after it stays steady for a short interval. Score once on the transition to pressed, then wait for a stable release.</p></details>
