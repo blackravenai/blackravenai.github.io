@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wanted! Four circuit bugs you can beat in one move | Circuit Quest</title>
+<meta name="description" content="Solve four beginner electronics puzzles. Outsmart a breadboard golem, flip a sulking LED and catch two button bugs. Then watch a real turn of Bug Hunt.">
+<meta property="og:image" content="https://www.blackravenai.com/apps/circuit-quest/gameplay/rowlock.png">
+<link rel="canonical" href="https://www.blackravenai.com/apps/circuit-quest/gameplay/wanted.html">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#100b20;color:#f9f4ff;font:17px/1.48 system-ui,sans-serif}main{width:min(92%,640px);margin:auto;padding:16px 0 46px}header,nav,.row,.stores{display:flex;gap:10px;align-items:center;justify-content:space-between}header img{width:137px}img{image-rendering:pixelated}a{color:#75f3d8;text-underline-offset:4px}h1,h2,h3,p{margin:0 0 10px}h1{font-size:clamp(1.85rem,6vw,2.65rem);letter-spacing:-.047em;line-height:1.1}h2{font-size:1.5rem;line-height:1.15}h3{font-size:1.15rem}.tag,.score{font:800 .84rem/1.4 ui-monospace,monospace;letter-spacing:.075em;color:#ffcf55;text-transform:uppercase}.tag{margin:19px 0 7px}article,#end{background:#231a40;padding:clamp(13px,3vw,23px);border:1px solid #59437d;border-radius:18px;margin:14px 0}article{background:radial-gradient(ellipse at 10% 0,#44266b,transparent 50%),#21183c}article img{width:clamp(75px,18vw,110px);align-self:center}article .row{justify-content:flex-start;gap:6%;margin-bottom:12px}.quip{color:#8effe2;font-weight:660;line-height:1.24;margin:0}nav{padding:0 0 8px}nav a,button,.stores a,.action{display:grid;place-items:center;text-align:center;background:#372856;color:#fff;min-height:50px;padding:.6rem;border-radius:11px;border:1px solid #9478c6;text-decoration:none;font:720 1rem/1.2 system-ui;cursor:pointer}nav a{flex:1;font:800 1rem ui-monospace,monospace;min-height:44px}nav a[aria-current=true],.action,.stores a:first-child{color:#170e27;background:#ffcf55;border-color:#ffcf55}nav a.done:not([aria-current=true]){background:#76f4d2;color:#140d26}button:hover,a:hover{border-color:#fff}button:focus-visible,a:focus-visible{outline:3px solid #fff;outline-offset:3px}.choices,.stores{display:grid;grid-template-columns:1fr 1fr;align-items:stretch;gap:8px}#result{margin:10px 0 0}#result:empty{margin:0}.action{margin-top:12px;width:100%}.choices button[aria-pressed=true]{border:2px solid #ffd96b}.small,footer{font-size:.9rem;color:#d5cae8}video{display:block;width:min(220px,90%);max-height:50vh;margin:14px auto;border-radius:11px}summary{cursor:pointer;color:#85eedc;padding:12px 0;font-weight:650}details{margin:14px 0;border-bottom:1px solid #503970}footer{margin:24px 0}#end{scroll-margin:20px}#end p.small{margin:10px 0 0}[hidden]{display:none!important}@media(max-width:360px){body{font-size:16px}.choices button{font-size:.94rem}.tag{font-size:.74rem}h2{font-size:1.32rem}}
+</style></head>
+<body><main>
+<header><a href="../"><img width="137" alt="Circuit Quest" src="../resistor-challenge/circuit-quest-pixel-wordmark.png"></a><a href="#end">Get the app ↓</a></header>
+<p class="tag">Bug Hunt · Field guide</p>
+<h1>Four circuit mistakes. Four monsters.</h1>
+<p>Four suspects. One move each. Can you get all four on your first try?</p>
+<nav aria-label="Choose a suspect"><a href="#rowlock" aria-label="Suspect 1, Rowlock">01</a><a href="#flipwick" aria-label="Suspect 2, Flipwick">02</a><a href="#floatling" aria-label="Suspect 3, Floatling">03</a><a href="#bounce-imp" aria-label="Suspect 4, Bounce Imp">04</a></nav>
+<div id="game" hidden>
+<article aria-label="Bug challenge"><div class="row"><img alt="" id="sprite"><div><h2 id="name" tabindex="-1"></h2><p id="quip" class="quip"></p></div></div>
+<p id="question"></p><div id="choices" class="choices" role="group" aria-labelledby="question"><button></button><button></button></div>
+<p role="status" aria-atomic="true" id="result"></p><button class="action" id="next" hidden>Next suspect →</button>
+</article>
+<div class="row"><span class="score" id="score"></span><a id="dare" href="#share">Challenge a friend</a></div>
+<p role="status" id="feedback" class="small"></p>
+</div>
+<p class="small">A browser puzzle from the makers of Circuit Quest. Your score stays on this page.</p>
+<section id="end"><h2 id="outcome">Take a turn in Bug Hunt</h2><p>Start with <b>First light → Blink a light</b>. Then look for Flipwick in Bug Hunt. In the app, a correct circuit can land an attack.</p>
+<div class="stores"><a href="https://apps.apple.com/app/apple-store/id6819515995?pt=128392373&amp;ct=cq_wanted&amp;mt=8">App Store ↗</a><a href="https://play.google.com/store/apps/details?id=com.blackravenai.circuitquest&amp;referrer=utm_source%3Dcircuitquest%26utm_medium%3Dweb%26utm_campaign%3Dcq_wanted">Google Play ↗</a></div>
+<p class="small">Free to start · Optional purchases · No kit required</p>
+<details><summary>Watch 8 seconds of actual gameplay</summary>
+<video controls muted playsinline preload="none" width="1080" height="1920" style="height:auto" poster="../resistor-challenge/recorded-move-poster.webp" aria-label="One Bug Hunt move"><source src="../resistor-challenge/recorded-move.mp4" type="video/mp4"><track kind="captions" src="../resistor-challenge/recorded-move.en.vtt" srclang="en" label="English" default></video></details>
+</section>
+<h2>Why the bugs work</h2>
+<p>Two players both say “my button is haunted.” One gets points without touching it. The other presses once and gets five. Ask <em>when</em> the extra points arrive. That one detail changes the fix.</p>
+<details><summary>Rowlock · Bridge two strips</summary><p>One metal clip joins those five holes. Move one leg to a different, unconnected strip so the current has to cross the resistor.</p></details><details><summary>Flipwick · The LED</summary><p>The flat edge usually marks the negative side of a round LED. Point it toward ground. A plain resistor works either way.</p></details><details><summary>Floatling · Enable a pull-up</summary><p>A pull-up holds the idle input HIGH. Pressing the button gives it a path to ground, so it reads LOW.</p></details><details><summary>Bounce Imp · Wait for stability</summary><p>Debounce the switch. Accept a new state only after it stays steady for a short interval. Score once on the transition to pressed, then wait for a stable release.</p></details>
+<footer>Made by BlackRaven AI · <a href="./">Try the resistor swap →</a></footer>
+<script>const cards=[{"id": "rowlock", "img": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABIAAAASCAYAAABWzo5XAAAABHNCSVQICAgIfAhkiAAAAAFzUkdCAK7OHOkAAAEpSURBVDiNY2RAA1ysov/RxbCBb79fMyLzUThcrKL/71x/RYw5DCqaYiiGMWFTlFKUgpcmCLhYRf8/u/P/f9SJX/9hbBhGF0MPAqwu2mArjVfs8af7GPIs2Ay6c/0Vg4qmGIOKphhxXkEPbAZKY41YzfgMZeRiFf3/NSIOLsi9YhEDoSSgoinGEHD4KZy/wVYaEtg7r1yHYxgglAQuLt8Hxwy4Yo2BgYHB2NiE4fOWQIat/AIMkm9tGfqd3jJMXzqDYU7fHKzqcRp09uwZBl6f9QzeHz8wPBc+zFC4T5ghMzoDZ6LEGtjEhBEyQI9BBgak1O3ll4yTxhbLWNPR/pMn8brI0dwcf+5noCBBYg3s4pomhuKaJrgGmCZkcXSAUR7hshmfHAMDAwMA2BSx8KZATVYAAAAASUVORK5CYII=", "name": "Rowlock", "quip": "“I made your resistor optional.”", "q": "Both resistor legs sit in the same five-hole breadboard strip. Which move removes the shortcut?", "options": ["Slide along the strip", "Bridge two strips"], "correct": 1, "why": "One metal clip joins those five holes. Move one leg to a different, unconnected strip so the current has to cross the resistor."}, {"id": "flipwick", "img": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAABHNCSVQICAgIfAhkiAAAAAFzUkdCAK7OHOkAAADLSURBVDiNpVKtDsIwGLwuK2LV4ymwSBKeYWpqAsszIPBYgkNUTeHnSJCzTfYQ052ZGGqkP1+Xkp1qL3f33dcUcJDxfLpcH5PLh5DECkPhfwWsbkCBzYeM59F7A8Aw9gwAUpN87fZR5kK1foO5hS6rRbOo5W865jfw6ssbRC3Dd8OTuAQAiM3WnurcTe3qFdIloYlQMBkgaukZKI4OOJygiVBdVmhU5/HMJTKeT/r+Bj5Pi29Uh0K11v6gvvIw9kycj1FmsoHZxA2mdF9fPk/YtzV/cAAAAABJRU5ErkJggg==", "name": "Flipwick", "quip": "“I prefer the dark.”", "q": "A new round LED stays dark. Its flat edge faces positive. The wires and series resistor check out. Power is off. What do you turn around?", "options": ["The LED", "The resistor"], "correct": 0, "why": "The flat edge usually marks the negative side of a round LED. Point it toward ground. A plain resistor works either way."}, {"id": "floatling", "img": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAABHNCSVQICAgIfAhkiAAAAAFzUkdCAK7OHOkAAADISURBVDiNY2TAArhYRf9jE//2+zUjuhiGABer6P87119h08+goimGYQgKB6ZZUhnCf36XsCGM2DRj04jLECZ0yed3IQpUNMVQNCDzkQGGATAQcPgpXj4MsGATRA9EXIGK1QWS+67B2ehOR5aDAUYGPFEH04xL7tvv14xYvUDI6XdX4/ECIYCsGasB2KILWUw5FIupXKyi/5/d+f8flgdgfGxih9sRYhiGoPOjH9diKEbnw72ALadhA+jqcAbit9+vGZXmSRE0GAAvm2tPjwUS0AAAAABJRU5ErkJggg==", "name": "Floatling", "quip": "“Your button has a ghost.”", "q": "A button connects an input pin to ground when pressed. When nobody touches it, the pin floats and the score climbs. Your move?", "options": ["Enable a pull-up", "Read twice as fast"], "correct": 0, "why": "A pull-up holds the idle input HIGH. Pressing the button gives it a path to ground, so it reads LOW."}, {"id": "bounce-imp", "img": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAABHNCSVQICAgIfAhkiAAAAAFzUkdCAK7OHOkAAAC6SURBVDiNY2CAAi5W0f8MRAJktUy4JIjRzMDAwMBIqgEMDAwM336/hutjQZf8GhGHVzP3ikUofCasqhb1EOMQ3AZws4mhGMK9YhFOQ7G7AGYIHj4MYIQBA5ZwwBcu2L2AFlC4xPC6AF0DLlfA45OUlMiAlBZQXODg6UdQY31DNYOjuTn1XMDIwMDA8P+kzX9G8yMohhXXNKFo6G2pQ0nCMD0oeQEZEGMIAwMDA9P/kzYYTidW8/+TNv8BjUVJs3tVh+EAAAAASUVORK5CYII=", "name": "Bounce Imp", "quip": "“One press. Five points. You’re welcome.”", "q": "The input is stable at rest. Each press makes the switch contacts chatter for a few milliseconds. How do you score once?", "options": ["Count every change", "Wait for stability"], "correct": 1, "why": "Debounce the switch. Accept a new state only after it stays steady for a short interval. Score once on the transition to pressed, then wait for a stable release."}];
+const get=id=>document.getElementById(id),answers=[...get('choices').children],links=[...document.querySelectorAll('nav a')],marks=new Map()
+let active
+const resultText=()=>[...marks.values()].filter(Boolean).length+' / '+marks.size+' first try'
+function route(){
+ const i=cards.findIndex(c=>location.hash==='#'+c.id)
+ if(i===-1&&location.hash)return
+ show(Math.max(i,0))
+}
+function show(i){
+ const c=cards[i];active=i
+ get('game').hidden=false
+ get('name').textContent=c.name;get('sprite').src=c.img
+ get('quip').textContent=c.quip;get('question').textContent=c.q
+ get('feedback').textContent=''
+ links.forEach((a,k)=>{a.setAttribute('aria-current',String(k===i));a.className=marks.has(k)?'done':''})
+ answers.forEach((b,k)=>{b.textContent=c.options[k];b.setAttribute('aria-pressed','false');b.onclick=()=>{
+   if(!marks.has(i))marks.set(i,k===c.correct)
+   for(const btn of answers)btn.setAttribute('aria-pressed',String(btn===b))
+   links[i].className='done'
+   get('result').textContent=(k===c.correct?'Hit! ':'Miss! ')+c.why
+   get('next').hidden=false;get('next').textContent=marks.size===4?'See your score ↓':'Next suspect →'
+   get('score').textContent=resultText()
+   if(marks.size===4)get('outcome').textContent=resultText()+'. Your next fight is in Bug Hunt.'
+ }})
+ get('score').textContent=marks.size?resultText():'4 bugs at large'
+ get('result').textContent=marks.has(i)?c.why:''
+ get('next').hidden=!marks.has(i);get('next').textContent=marks.size===4?'See your score ↓':'Next suspect →'
+}
+get('next').onclick=()=>{
+ if(marks.size===4){location.hash='end';return}
+ let n=(active+1)%4;while(marks.has(n))n=(n+1)%4
+ location.hash=cards[n].id
+}
+get('dare').onclick=async e=>{e.preventDefault();const c=cards[active],url='https://www.blackravenai.com/apps/circuit-quest/gameplay/wanted.html#'+c.id
+ try{await navigator.clipboard.writeText(c.name+' says '+c.quip+' Can you beat all four? '+url);get('feedback').textContent='Challenge copied. No answers included.'}
+ catch{get('feedback').textContent=url;get('feedback').style.overflowWrap='anywhere'}
+}
+window.addEventListener('hashchange',()=>{route();if(cards.some(c=>'#'+c.id===location.hash)){get('name').focus({preventScroll:true});get('game').scrollIntoView({block:'nearest'})}})
+show(0);route()
+</script></main></body></html>
