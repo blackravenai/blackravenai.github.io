@@ -1,0 +1,67 @@
+<!doctype html><html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#0b1020">
+<title>Equal Time, Unequal Blinks • Circuit Quest</title>
+<link rel="icon" href="../assets/icon.png">
+<link rel="canonical" href="https://www.blackravenai.com/apps/circuit-quest/blink-test/equal-time.html">
+<meta name="description" content="Can two LEDs shine for 24 seconds each but blink at different speeds? Beat a gap of six blinks in this free, no-flash timing puzzle.">
+<link rel="alternate" type="application/rss+xml" href="../challenges.xml" title="Circuit Quest electronics warm-ups">
+<style>
+*{box-sizing:border-box}body{margin:auto;padding:23px 17px 42px;max-width:560px;background:#0b1020;color:#f4f7ff;font:16px/1.42 system-ui;color-scheme:dark}
+header,.row,.board,nav,.ticks{display:flex;justify-content:space-between;align-items:center;gap:9px}header,.ticks,.row b,small,nav{font:700 12px/1.35 ui-monospace,monospace;letter-spacing:.045em}header{color:#76ffcd}
+h1{font-size:clamp(30px,8vw,44px);line-height:1.03;letter-spacing:-.045em;margin:.6em 0 .3em}p{margin:9px 0 14px;color:#c2cce1}strong{color:white}
+.row{margin:14px 0 8px}.row b{font-size:15px;flex:1;color:var(--c)}.row b:before{content:"";display:inline-block;width:12px;height:12px;background:currentColor;box-shadow:0 0 13px color-mix(in srgb,currentColor 45%,transparent);margin-right:7px}
+section{padding:0 14px 11px;border-radius:14px;background:#141d32;border:1px solid #293854;margin:10px 0}.red{--c:#ff8297}.blue{--c:#81caff}
+label{font-size:12px;color:#ced8ec}select,button,summary,a{cursor:pointer}select,button{font:inherit;color:inherit;background:#1c2b47;border:1px solid #43577b;border-radius:9px;min-height:44px;padding:6px 10px}select{font-size:18px;margin-left:4px;font-weight:700}
+.track{display:grid;grid-template-columns:repeat(60,1fr);gap:1px;height:25px}.track i{background:#344059}.track .on{background:var(--c)}.ticks{color:#afbdd5;margin:4px 0 6px;font-size:11px}
+.result{font-size:14px}.board{background:#10312f;border:1px solid #205b51;padding:14px;border-radius:13px;color:#84f8cd;align-items:flex-start}.board span{font-weight:600}#gap{font-size:35px;font-weight:900;line-height:1}#msg{flex:1;font-size:15px}
+nav{margin-top:10px}button{font-size:14px}summary{padding:13px 0;font-weight:650}details{border-bottom:1px solid #283752}a{color:#81e5ff}footer{font-size:14px;margin-top:22px}footer p{font-size:12px}small{font-size:11px;color:#bac7df}a:focus-visible,button:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid gold;outline-offset:2px}
+
+header img{display:block;image-rendering:pixelated}.stores{display:flex;flex-wrap:wrap;gap:9px;margin:10px 0}.stores a{background:#83f4cb;color:#0b1b29;border-radius:9px;font-weight:700;padding:12px 16px;text-decoration:none}footer{border-top:1px solid #354155;padding-top:16px}footer p{font-size:14px}nav small{text-align:center}select{min-width:48px}
+@media(max-width:380px){body{padding:14px 10px 34px}.row,nav{gap:5px}section{padding:0 9px 9px}button{padding:4px 7px;font-size:13px}select{padding:4px}.row b{font-size:13px}nav small{font-size:10px}header small{font-size:10px}}
+</style>
+<header><a href="../"><img src="../resistor-challenge/circuit-quest-pixel-wordmark.png" alt="Circuit Quest" width="126" height="35"></a><small>LED TIMING LAB</small></header>
+<h1>Equal time,<br>unequal blinks</h1>
+<p>At the start, red blinks 12 times and blue blinks 6. Both glow for <strong>24 seconds</strong>. Can you beat that gap of 6 while keeping their total on-times equal?</p>
+<p>Use four different digits from 1 to 9. Each on/off cycle must fit exactly into 60 seconds. Each bar marks one second.</p>
+<noscript>Enable JavaScript to change the lights, or try the puzzle on paper and check the proof below.</noscript><main id="cards"></main>
+<div class="board" role="status" aria-live="polite" aria-atomic="true"><span id="gap">–</span><span id="msg"></span></div>
+<nav><button id="reset">Start over</button><small id="best">BEST GAP · —</small><button id="flip">Swap colors</button></nav>
+<details><summary>Give me a hint</summary><p>Try a three-second cycle. How could you stretch both its on and off times by the same factor? The fraction of time on stays the same.</p></details>
+<details><summary>Why does this work?</summary><p>An LED that spends 2 seconds on and 3 off is on for 2 out of every 5 seconds. That’s a 40% <strong>duty cycle</strong>. Double both times and it still spends 40% of the minute on, but it blinks half as often.</p><p>Partner challenge — Pick a new pair of times for red. Can a friend match its duty cycle with different digits for blue? Try it on paper before you change the bars.</p></details>
+<details><summary>Reveal the maximum and proof</summary><p><strong>15 blinks apart.</strong> Set red to 1 second on and 2 off. Set blue to 4 on and 8 off. Red blinks 20 times and blue blinks 5 times. Both shine for 20 seconds.</p><p>With distinct digits the shortest cycle lasts 3 seconds. If even the faster light takes 4 seconds or more, it can blink at most 15 times. The other blinks at least once, so the gap falls below 15.</p><p>A 3-second cycle uses 1 and 2. To keep the same fraction on, the longer cycle must also use one number and its double. The largest possible pair is 4 and 8. That caps the cycle at 12 seconds, or 5 blinks in a minute.</p><p><strong>Try the reverse.</strong> Keep the gap at 15 but make each light shine for 40 seconds.</p></details>
+<footer><a href="./">Next round · Same speed, different blink →</a>
+<p><strong>Can you time three lights?</strong> Build a traffic light in the Circuit Quest simulator. Free to start with optional in-app purchases.</p><div class="stores"><a href="https://apps.apple.com/app/apple-store/id6819515995?pt=128392373&amp;ct=cq_equal_time&amp;mt=8">App Store ↗</a><a href="https://play.google.com/store/apps/details?id=com.blackravenai.circuitquest&amp;referrer=utm_source%3Dcircuitquest%26utm_medium%3Dweb%26utm_campaign%3Dcq_equal_time">Google Play ↗</a></div>
+<p>Made by BlackRaven AI for Circuit Quest. No flashing lights or login. Your best gap resets when you restart or reload.</p><a href="../warm-ups/">All electronics puzzles →</a></footer>
+<script>
+function measure(a,b){
+ const t=a+b, n=Math.floor(60/t), remainder=60%t
+ return {n,remainder,lit:n*a+Math.min(remainder,a),steps:Array.from({length:60},(_,i)=>i%t<a)}
+}
+function compare(d){
+ const rows=[measure(d[0],d[1]),measure(d[2],d[3])]
+ let msg='',gap=null
+ if(new Set(d).size<4)msg='A digit appears twice. Use four different digits.'
+ else if(rows.some(r=>r.remainder))msg='A cycle runs past the finish. Try lengths that divide 60 evenly.'
+ else if(rows[0].lit!==rows[1].lit)msg='Match the total seconds on. The two lights differ by '+Math.abs(rows[0].lit-rows[1].lit)+' s.'
+ else {gap=Math.abs(rows[0].n-rows[1].n);msg=gap===15?'Blinks apart. Maximum reached! Can you explain why?':'Blinks apart. Both lights shine for '+rows[0].lit+' s. Can you widen the gap?'}
+ return {rows,msg,gap}
+}
+const by=id=>document.getElementById(id), colors=['Red','Blue']
+by('cards').innerHTML=colors.map(c=>'<section class="'+c.toLowerCase()+'"><div class="row"><b>'+c+'</b>'+['On','Off'].map(t=>'<label>'+t+'<select aria-label="'+c+' '+t+' seconds">'+Array.from({length:9},(_,i)=>'<option>'+(i+1)+'</option>').join('')+'</select></label>').join('')+'</div><div aria-hidden="true" class="track"></div><div class="ticks"><span>0</span><span>15</span><span>30</span><span>45</span><span>60s</span></div><div class="result"></div></section>').join('')
+const boxes=Array.from(document.querySelectorAll('select'))
+let best=null
+function draw(){
+ const {rows,msg,gap}=compare(boxes.map(b=>Number(b.value)))
+ rows.forEach((r,i)=>{
+  document.querySelectorAll('.track')[i].innerHTML=r.steps.map(x=>x?'<i class="on"></i>':'<i></i>').join('')
+  document.querySelectorAll('.result')[i].textContent=r.n+' full blinks · '+r.lit+' s on'+(r.remainder?' · partial cycle':'')
+ })
+ if(gap!==null)best=Math.max(best||0,gap)
+ by('gap').textContent=gap??'–';by('msg').textContent=msg;by('best').textContent='BEST GAP · '+(best??'—')
+}
+function setDigits(d){boxes.forEach((b,i)=>b.value=d[i]);draw()}
+function reset(){best=null;setDigits([2,3,4,6])}
+boxes.forEach(b=>b.onchange=draw)
+by('flip').onclick=()=>setDigits([2,3,0,1].map(i=>boxes[i].value))
+by('reset').onclick=reset;reset()
+</script></html>
