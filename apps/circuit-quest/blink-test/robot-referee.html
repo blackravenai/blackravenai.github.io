@@ -34,6 +34,22 @@ small{color:#b1bfd9}#review{margin-top:14px;background:#142341;border-radius:14p
 #paper .cell:nth-child(13){border-right:2px solid currentColor}
 @media screen and (max-width:450px){#paper .boxes{grid-template-columns:repeat(10,minmax(0,1fr))}}
 @media print{#paper .cell{border:1px solid #222;background:none;color:black;font-size:9pt;min-height:23pt}#paper .cell[aria-pressed=true]{background:none;color:black}#paper .cell:nth-child(13){border-right:2pt solid black}}
+#finish{display:none}
+@media screen{body:has(#finish:target)>:not(#finish){display:none}#finish:target{display:block}#finish .paperOnly{display:none}}
+#finish .badge{color:#9ef5c6;font:700 12px ui-monospace,monospace}
+#finish .picks{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#finish header a{color:#92eeff;padding:12px 2px}
+#finish #readout{border:1px solid #3a526d;background:#121f37;border-radius:15px;padding:14px;margin:13px 0}
+#finish #judgement{color:#9ef5c6;font:700 16px ui-monospace,monospace}
+#finish h2{margin-top:16px;font-size:21px}#finish p{font-size:15px}
+#finish .beats{display:grid;grid-template-columns:repeat(10,1fr);gap:3px;margin:6px 0 13px}
+.beats span{font:700 14px/28px monospace;text-align:center;border-radius:4px;border:1px solid #576c92;color:#abbad2}
+.beats span.on{background:var(--c);color:#10192e}.beats span.mark{outline:2px solid #fff;outline-offset:1px}
+#finish .timer{display:flex;align-items:center;gap:8px;margin:7px 0}#finish input{font:700 17px monospace;border-radius:8px;background:#091022;border:1px solid #718ab4;padding:11px;width:47%;min-width:0;color:white}#finish input:focus{outline:2px solid gold}
+#finish .wide{width:100%;background:#9ef5c6;color:#10192e}#finish #scoreline{font-size:19px;margin:6px 0}#finish #explain{margin-bottom:6px}
+#finish #shareUrl:not([hidden]){width:100%;font:13px/1.4 monospace;color:#cef2ff;overflow-wrap:anywhere;display:block;padding:10px 0}
+#finish #validation{color:#ffce92}#finish #build{border-top:1px solid #304968;padding-top:14px;margin-top:16px}#finish footer{margin-top:13px}
+@media print{body:has(#finish:target)>:not(#finish){display:none!important}#finish:target{display:block!important}#finish .digital,#finish .tools,#finish .stores,#finish footer,#finish header{display:none!important}#finish *{color:black!important;background:white!important}#finish h1{font-size:24pt}#finish article{border:1pt solid black}#finish .bot{display:none}#finish .grid{display:grid;grid-template-columns:repeat(10,1fr);margin:6pt 0 14pt}#finish .grid span{border:1px solid black;height:30pt;padding:2pt;font-size:8pt}}
 </style></head><body>
 <header id="game"><img alt="Circuit Quest" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAkcAAACjCAYAAACACbpKAAAI3UlEQVR4nO3dvXLbVhoGYBxFauLalVyl3iozFhpexVbb0BeQUce0tn6cctllfAFm42qvgg3pmVRbp3PlOm7kEDscaWY/CdQMQRLE3/PMoAhCkcDBIfzyAB9Oylrix7OXRdYh3+6+pqa3AQA4vJMa3hMAoLOEIwCAQDgCAAiEIwCAQDgCAAiEIwCAQDgCAAiEIwCAQDgCAAiEIwCAILVlOpC//vWmng35+O/tX/vm161f+uLTx0qbYboRAOgGI0cAAIFwBAAQCEcAAMFp/A+oU7EYVboP7cBuUj6/burDi8Vo/dlXbd+nmrazd8ezCv2+uX5fR9unfH7we3WdH9p3fjByBAAQCEcAAIFwBAAQCEcAAIFwBAAQqFZjGJbnV8V4sqlq5ibNpp2oehrEPm1ryPs+9HZqeJ+K8WRjBVyaTWubcWInfTz2R9x3I0cAALuOHFWZL622udLqVGEetr8qvvWLTx+LPs7DVixGJ50I2esWPdl4CE6KxejR9yDl8+9H2y46eTz1e+g3l9XY17tOPDTw9Zf7peztwxJ1JpwOVvPHU7+HHhOOaJ/P5/fLNn5Z1r017Mvx1E70xW2WZb+V1n64eFf6UVLHufnDxXavK/b/PSQc0T7rqyUrgze94XhqJ3oh5fPV+uz8dH0xzkvranHEfxfaf68IAMARCUcAAIHLavBEMZ5s/F6k2VQVWwc5ntoJqhKOoOzumUZxI1Q3OZ7aCSpxWY0ueZ9l2dmThe5yPLUT/aliO2vw3Hy25bLezq0YOaJLVk8vbRWXo+a2hn05ntqJHkizaamK7Zjn5jpueTByBAAwqJGjN7/WMn0IANBP/Q9H9FrK56nKzNk04OLL/VJ2VVyOdpt6ZnmeZctX2VDp91Avl9UAAALhCAAgEI4AAALhCAAgEI4AAALVavRSmk1N9TFMN2k2vc4GSr+HwzByBAAQCEcAAIFwBAAQuOdo16lGAIBeEo7otGIxKo41NQO0hX4P9XJZDQAgEI4AAALhCAAgEI4AAALhCAAgUK0GTxTjycYKOFMz0Gf6PfyfkSMAgEA4AgAIXFZjX6ssy/4urS3SOng/fphi2vJ5jeu/Otn42pNiMdq9zxae7diYbdu+hj6S8vn37PD0+6bUdX6AQEdiLymf32ZZtl4eKcaT6yzLrh6tvFxs96avv9wvZW8fluqW51m2fLXTn7KnKm1fTx85eCrW77dup/V5YL084vxA27msBgAQCEcAAIFwBAAQCEcAAIEbsqnLpmqeH1rY3MXDttKOtj94HynGk43nuTSbHquKTb+HjhGOqEWaTUtVbMXlaMs67aO6TbNpqZqGZtq+pj5y98z6w1ex6ffbtlOpiq2l54cb54dhclkNACAQjgAAAuEIACAQjgAAgtMfz17WchPci08f63jbQahyTL7dfe3MhGEpn2/c1mI8aeONmM1NozDg7exjH+njPtVhyO3U9PeuDqnjx9PIEQBAIBwBAATCEQBAIBwBAATCEQBAkOqqVuM4ulStBgBdYOQIACAQjgAAAuEIACAQjgAAgtOsgv/843WVl7Ojf/73s7YDgIYYOQIACIQjAIBAOAIACIQjAIBAOAIA2LVaDfZRLEZNTlVzk/L5dVMfXixG68++amqf6mj7lM9TR9qpj/2pE9M+6SPN9RH2Y+QIACAQjgAAAuEIACAQjgAAAuEIACBIP5697ETVA5t9u/t68IqhXlbYLM+zbPlq0/+5SbNp7RUltVRhVdinWtr+93zj6jSbpt5XqzXfn7px3tZHGusj7MfIEQBAIBwBAAQeAgnQAsVitP6x6gcrtIAvIkA7vMuy7G7LBaiRkSP2UssNtJ/P75dt/LLc7nUXX+6XsqvicnRV95QHNKhKf9pWkYa77827zbLst9LaDxfrcPl2p/NDFR8u+tVH2Eg4on3WdTgrJxb0J9+lspTPV+szROm0Mc5L62rh3DQILqsBAATCEQBAIBwBAATCEQBAcFrX9BOLP/6s9Hj7/OefOnUHbt/3r6XeP1SqRAcvay7Gk+LQ02LQmf60r+PcFNzOfW9jFdsxH3tw1rM+Mmiq1eiSVZpNv8cVxeWoua2hd/1pQHq372k2LVWxHfP80Lf2HDqX1QAAAuEIACBwWQ3otwpPR6/gJuXz9dPhD+bh/UrvWYwn5afQXy56te/QNkaOAAAC4QgAIBCOAAAC4QgAIBCOAAAC1WoAVS3Pr4rxZFO1102aTQ9bxXb/fo/es7gcVXpCf1f3HZpi5AgAIBCOAAAC4QgAIBCOAAACN2QD/fb5/H45pCJlTUr5fOMGFOPJ7jdq1zAlyXPbCW0nHAH9to4LK/9GA9tzWQ0AIBCOAAAC4QgAIBCOAAACN2QDQ/U+y7LbA7/nKmtQmk13vvO8jilJnque22c74RiEI2CoVmk2/d70RgDt47IaAEBg5IhDXEb4u7S2SOvg/XjoPG05ar/+q5ONrz0pFqPTrj647+Dqaqe+qaedVimfH/QSWrEYnXTmB2vfvkvwhBMoe0n5/HbTfRvFeHK9fmLuTk/gff3lfil7+7BUtzzPsuWrrCkpn6/bY708op2OoI7+lGU3m47nnt6VvjNt1PB3CY6hG79SAACORDgCAAiEIwCAQDgCAAjckM0xq9h+aOuc7U1vBB2zPD8pxpPTZ56dNNT+5LtEbwhH1CLNpqUqtjqewHsAt2k2PXTV0dYePvu6A+1002Q7tdBzlW51VLF1RaPfJTgkl9UAAAIjRzvKf/7JU9AAoIeMHAEABEaOGIYKU0ikfG4yUoABE444mpTPN16KLMaT3W9ArmdKktS7duqIStOs9MyQ970uQ/4usR+X1QAAAuEIACAQjgAAAuEIACBwQzY88cy0EOunWatiAxiA2qpyFn/8WakawEMV2UWxqGGqjd/zjavTbOrBnwAD4LIaAEAgHAEABMIRAEAgHAEABKrV6DTTAwBwaEaOAAAC4QgAIBCOAAAC4QgAIBCOAAAC1Wr0kqk+ANiVkSMAgEA4AgAAAAAAAAAAAAAAAAAAgOyQ/gcFIexNqpwlVAAAAABJRU5ErkJggg==">ROBOT REFEREE</header>
 <main>
@@ -58,15 +74,53 @@ small{color:#b1bfd9}#review{margin-top:14px;background:#142341;border-radius:14p
 <p>Both lights spend 40% of each full cycle on. That fraction is called the <strong>duty cycle</strong>.</p>
 <strong>Make an LED blink in Circuit Quest</strong><p>Try the simulator, then wire up a button. Free to start with optional in-app purchases.</p><div class="stores"><a href="https://apps.apple.com/app/apple-store/id6819515995?pt=128392373&amp;ct=cq_robot_ref&amp;mt=8">App Store ↗</a><a href="https://play.google.com/store/apps/details?id=com.blackravenai.circuitquest&amp;referrer=utm_source%3Dcircuitquest%26utm_medium%3Dweb%26utm_campaign%3Dcq_robot_ref">Google Play ↗</a></div>
 </section></main>
-<div class="tools"><a href="#paper">Student worksheet</a><a href="https://www.blackravenai.com/apps/circuit-quest/blink-test/robot-referee.html" download="Robot-Referee.html">Save offline ↓</a></div>
+<div class="tools"><a href="#paper">Student worksheet</a><a href="#finish">Bonus · One more second →</a><a href="https://www.blackravenai.com/apps/circuit-quest/blink-test/robot-referee.html" download="Robot-Referee.html">Save offline ↓</a></div>
 <details id="key"><summary>Teacher key &amp; five-minute activity</summary><p>Give each partner a robot. Have them mark seconds 1 to 17 on paper and shade the seconds their light is on. Pause at 13, compare the totals, then find the next tie. Open the student worksheet to mark seconds on screen. Clear marks before printing a blank copy.</p><p>At 60 seconds each light has been on for 40% of the minute, or 24 seconds. At 13 seconds the second cycle of B is still in progress. A has scored 6 and B has scored 7. Compare the next four scores for A and B in order — 6–8, 6–8, 7–8, 8–8. The first tie after 13 is at 17 seconds.</p><p>Engineers call the fraction of each cycle spent on the duty cycle. Both robots have the same duty cycle. Can A ever pull ahead? Compare the patterns across one full 10-second repeat.</p></details>
 <footer>Made by BlackRaven AI for Circuit Quest. No login, sound or flashing lights. The game works offline. Links to other activities and stores need a connection. <a href="https://www.blackravenai.com/apps/circuit-quest/blink-test/equal-time.html?via=robotreferee">Try the timing puzzle online →</a></footer>
-<section id="paper"><div class="tools"><a href="#game">← Play the game</a><button type="button" id="print">Print worksheet</button></div><strong>Circuit Quest &nbsp; / &nbsp; RATIOS AND RATES</strong><h1>Robot Referee</h1><p class="name">Name _________________________________ &nbsp; Date __________</p><p>Two robots turn their lights on together. A repeats 2 seconds on and 3 off. B repeats 4 seconds on and 6 off. Each scores one point for every full second its light is on.</p>
+<section id="paper"><div class="tools"><a href="#game">← Play the game</a><button type="button" id="print">Print worksheet</button><a href="#finish">Bonus · One more second →</a></div><strong>Circuit Quest &nbsp; / &nbsp; RATIOS AND RATES</strong><h1>Robot Referee</h1><p class="name">Name _________________________________ &nbsp; Date __________</p><p>Two robots turn their lights on together. A repeats 2 seconds on and 3 off. B repeats 4 seconds on and 6 off. Each scores one point for every full second its light is on.</p>
 <h2>1. Who wins after a minute?</h2><p>Circle your prediction.    A    /    B    /    Tie      Show how you worked out both scores.</p><div class="line"></div><div class="line"></div><br>
 <h2>2. What if we stop after 13 seconds?</h2><p>Shade a box for each second the light is on. Stop at 13 and compare scores. Leave the last four boxes for later.</p>
 <div class="tools"><span>Tap a box to mark it. Tap again to undo.</span><button id="clear">Clear marks</button></div><b>Robot A</b><div class="boxes"><button class="cell" id="cellA1" aria-label="Robot A, second 1" aria-pressed="false">1</button><button class="cell" id="cellA2" aria-label="Robot A, second 2" aria-pressed="false">2</button><button class="cell" id="cellA3" aria-label="Robot A, second 3" aria-pressed="false">3</button><button class="cell" id="cellA4" aria-label="Robot A, second 4" aria-pressed="false">4</button><button class="cell" id="cellA5" aria-label="Robot A, second 5" aria-pressed="false">5</button><button class="cell" id="cellA6" aria-label="Robot A, second 6" aria-pressed="false">6</button><button class="cell" id="cellA7" aria-label="Robot A, second 7" aria-pressed="false">7</button><button class="cell" id="cellA8" aria-label="Robot A, second 8" aria-pressed="false">8</button><button class="cell" id="cellA9" aria-label="Robot A, second 9" aria-pressed="false">9</button><button class="cell" id="cellA10" aria-label="Robot A, second 10" aria-pressed="false">10</button><button class="cell" id="cellA11" aria-label="Robot A, second 11" aria-pressed="false">11</button><button class="cell" id="cellA12" aria-label="Robot A, second 12" aria-pressed="false">12</button><button class="cell" id="cellA13" aria-label="Robot A, second 13" aria-pressed="false">13</button><button class="cell" id="cellA14" aria-label="Robot A, second 14" aria-pressed="false">14</button><button class="cell" id="cellA15" aria-label="Robot A, second 15" aria-pressed="false">15</button><button class="cell" id="cellA16" aria-label="Robot A, second 16" aria-pressed="false">16</button><button class="cell" id="cellA17" aria-label="Robot A, second 17" aria-pressed="false">17</button></div><b>Robot B</b><div class="boxes"><button class="cell" id="cellB1" aria-label="Robot B, second 1" aria-pressed="false">1</button><button class="cell" id="cellB2" aria-label="Robot B, second 2" aria-pressed="false">2</button><button class="cell" id="cellB3" aria-label="Robot B, second 3" aria-pressed="false">3</button><button class="cell" id="cellB4" aria-label="Robot B, second 4" aria-pressed="false">4</button><button class="cell" id="cellB5" aria-label="Robot B, second 5" aria-pressed="false">5</button><button class="cell" id="cellB6" aria-label="Robot B, second 6" aria-pressed="false">6</button><button class="cell" id="cellB7" aria-label="Robot B, second 7" aria-pressed="false">7</button><button class="cell" id="cellB8" aria-label="Robot B, second 8" aria-pressed="false">8</button><button class="cell" id="cellB9" aria-label="Robot B, second 9" aria-pressed="false">9</button><button class="cell" id="cellB10" aria-label="Robot B, second 10" aria-pressed="false">10</button><button class="cell" id="cellB11" aria-label="Robot B, second 11" aria-pressed="false">11</button><button class="cell" id="cellB12" aria-label="Robot B, second 12" aria-pressed="false">12</button><button class="cell" id="cellB13" aria-label="Robot B, second 13" aria-pressed="false">13</button><button class="cell" id="cellB14" aria-label="Robot B, second 14" aria-pressed="false">14</button><button class="cell" id="cellB15" aria-label="Robot B, second 15" aria-pressed="false">15</button><button class="cell" id="cellB16" aria-label="Robot B, second 16" aria-pressed="false">16</button><button class="cell" id="cellB17" aria-label="Robot B, second 17" aria-pressed="false">17</button></div>
 <p>A scores _______ &nbsp; B scores _______ &nbsp; Who wins? ___________________</p>
 <h2>3. When is the next tie?</h2><p>Complete the remaining boxes. Find the first tie after second 13. Explain why a longer blink can make a difference in a short round.</p><div class="line"></div><div class="line"></div><div class="line"></div></section>
+<section id="finish">
+<header><img alt="Circuit Quest" src="data:image/png;base64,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"><a href="#game">← Main game</a></header>
+<div class="paperOnly">CIRCUIT QUEST &nbsp; / &nbsp; ROBOT REFEREE</div>
+<div class="badge">PHOTO FINISH &nbsp; / &nbsp; ONE MORE SECOND</div>
+<h1 id="clock">2,026 seconds in…</h1>
+<p>Both robots started together. Each full second with a light on earns one point. The lights keep repeating their patterns.</p>
+<div class="teams"><article class="a"><svg class="bot" viewBox="0 0 10 8" aria-hidden="true"><path d="M4 0h2v2h3v1h1v4H8v1H2V7H0V3h1V2h3z"/><path fill="#171f35" d="M2 3h2v2H2zm4 0h2v2H6zM3 6h4v1H3z"/></svg><b>Robot A</b><span>2 s on · 3 s off</span><div class="points" id="beforeA">? points</div></article>
+<article class="b"><svg class="bot" viewBox="0 0 10 8" aria-hidden="true"><path d="M1 0h1v2h6V0h1v3h1v4H8v1H2V7H0V3h1z"/><path fill="#171f35" d="M1 3h8v2H1zM3 6h4v1H3z"/><path d="M3 3h1v1H3zM6 3h1v1H6z"/></svg><b>Robot B</b><span>4 s on · 6 s off</span><div class="points" id="beforeB">? points</div></article></div>
+<h2 id="finalCall">Who scores in second 2,027?</h2>
+<div class="paperOnly">
+<p>Circle one &nbsp; A only &nbsp; / &nbsp; B only &nbsp; / &nbsp; Both &nbsp; / &nbsp; Neither</p>
+<h2>Prove it with just ten boxes</h2>
+<p>Shade the seconds when each light is on. Draw a ring around the second that settles the question. After ten seconds, both patterns start over.</p>
+<b>Robot A</b><div class="grid"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span></div><b>Robot B</b><div class="grid"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span></div>
+<h2>What is the new score?</h2>
+<p>A ___________ &nbsp; &nbsp; B ___________</p>
+<p>Explain how you used a ten-second pattern to predict the next point.</p>
+<div class="line"></div><div class="line"></div><div class="line"></div>
+<h2>Pass it on</h2><p>Choose another starting time. Give a partner your puzzle. How could they check your answer without counting from the start?</p>
+<div class="line"></div><div class="line"></div>
+</div>
+<div class="digital">
+<div class="picks"><button id="pick1">A only</button><button id="pick2">B only</button><button id="pick3">Both</button><button id="pick0">Neither</button></div>
+<div id="readout" hidden><div role="status"><strong id="judgement"></strong><div id="scoreline"></div></div>
+<p id="explain"></p><small>+ POINT &nbsp; · &nbsp; – DARK &nbsp; · &nbsp; OUTLINE = NEXT SECOND</small>
+<div class="a"><b>Robot A</b><div class="beats" id="patternA" aria-hidden="true"></div></div>
+<div class="b"><b>Robot B</b><div class="beats" id="patternB" aria-hidden="true"></div></div>
+<p id="groupHint"></p><button class="wide" id="another">One more second →</button>
+</div>
+<h2>Set a trap for a friend</h2>
+<label for="startAt">Seconds already played (0–9,998)</label>
+<div class="timer"><input id="startAt" type="text" inputmode="numeric" maxlength="6" value="2026" autocomplete="off"><button id="setTime">Set clock</button></div>
+<div id="validation" role="status"></div>
+<div class="tools"><button id="sendPuzzle">Copy puzzle link</button><button id="printFinish">Print puzzle</button></div>
+<div id="copyStatus" role="status"></div><a id="shareUrl" hidden></a>
+<section id="build" hidden><strong>Make a light follow your timing</strong><p>Try an LED build in the Circuit Quest simulator. What happens if you double both the on and off times?</p><div class="stores"><a href="https://apps.apple.com/app/apple-store/id6819515995?pt=128392373&amp;ct=cq_photo_finish&amp;mt=8">App Store ↗</a><a href="https://play.google.com/store/apps/details?id=com.blackravenai.circuitquest&amp;referrer=utm_source%3Dcircuitquest%26utm_medium%3Dweb%26utm_campaign%3Dcq_photo_finish">Google Play ↗</a></div><small>Free to start · Optional in-app purchases</small></section>
+<footer>Made by BlackRaven AI for Circuit Quest. No sign-in required.</footer>
+</div></section>
 <script>
 const $=id=>document.getElementById(id)
 const rounds=[
@@ -117,4 +171,60 @@ function vote(k){
 }
 $('next').onclick=()=>{show((index+1)%3);$('choices').children[0].focus()}
 show(0)
+const numberText=n=>n.toLocaleString('en-US')
+const robotScore=(n,d)=>Math.floor(n/(5*d))*2*d+Math.min(n%(5*d),2*d)
+const nextPair=n=>Number(n%5<2)+2*Number(n%10<4)
+const validClock=s=>/^\d{1,4}$/.test(s)&&Number(s)<=9998
+const seed=new URLSearchParams(location.search).get('clock')
+let elapsed=validClock(seed)?Number(seed):2026
+const options=['Neither','A only','B only','Both']
+function resetBonus(n){
+ elapsed=n
+ $('clock').textContent=numberText(n)+(n===1?' second in…':' seconds in…')
+ $('startAt').value=String(n)
+ $('finalCall').textContent='Who scores in second '+numberText(n+1)+'?'
+ for(const [tag,d]of [['A',1],['B',2]]){
+  const v=robotScore(n,d)
+  $('before'+tag).textContent=numberText(v)+(v===1?' point':' points')
+ }
+ for(let i=0;i<4;i++)$('pick'+i).setAttribute('aria-pressed','false')
+ $('readout').hidden=$('build').hidden=$('shareUrl').hidden=true
+ $('copyStatus').textContent=$('shareUrl').textContent=$('validation').textContent=''
+ $('shareUrl').removeAttribute('href')
+}
+function decide(k){
+ const n=elapsed,j=nextPair(n),t=n+1,a=robotScore(t,1),b=robotScore(t,2),p=n%10+1
+ for(let i=0;i<4;i++)$('pick'+i).setAttribute('aria-pressed',String(i===k))
+ $('readout').hidden=$('build').hidden=false
+ $('judgement').textContent=(j===k?'You called it! ':'Check the lights. ')+options[j]
+ $('scoreline').textContent='A '+numberText(a)+' · B '+numberText(b)+' — '+(a===b?'Tie':'B leads by '+(b-a))
+ $('explain').textContent='Second '+numberText(t)+' lands in box '+p+' of the ten-second pattern. '+['Both lights are off.','A is on and B is off.','B is on and A is off.','Both lights are on.'][j]
+ for(const [tag,d]of [['A',1],['B',2]])$('pattern'+tag).innerHTML=bits(10,d).map((on,i)=>'<span class="'+(on?'on ':'')+(i===p-1?'mark':'')+'">'+(on?'+':'–')+'</span>').join('')
+ const q=Math.floor(n/10)
+ $('groupHint').textContent='Every ten seconds each robot earns four points. '+(q===0?'You’re still in the first block.':numberText(q)+' × 4 = '+numberText(4*q)+' each before this block. Count the + signs up to and including the outlined box.')
+ $('another').textContent=n===9998?'Back to 2,026 →':'One more second →'
+}
+for(let i=0;i<4;i++)$('pick'+i).onclick=()=>decide(i)
+function setBonus(){
+ const value=$('startAt').value.trim()
+ if(!validClock(value)){$('validation').textContent='Enter a whole number from 0 to 9998.';return false}
+ const n=Number(value)
+ if(n!==elapsed)resetBonus(n)
+ $('validation').textContent=''
+ return true
+}
+function topBonus(){$('finish').scrollIntoView();$('pick1').focus({preventScroll:true})}
+$('setTime').onclick=()=>{if(setBonus()){resetBonus(elapsed);topBonus()}}
+$('startAt').oninput=()=>{$('copyStatus').textContent='';$('shareUrl').hidden=true;$('validation').textContent=''}
+$('startAt').onkeydown=e=>{if(e.key==='Enter')$('setTime').click()}
+$('another').onclick=()=>{resetBonus(elapsed===9998?2026:elapsed+1);topBonus()}
+$('sendPuzzle').onclick=async()=>{
+ if(!setBonus())return
+ const address='https://www.blackravenai.com/apps/circuit-quest/blink-test/robot-referee.html?clock='+elapsed+'#finish'
+ $('shareUrl').textContent=$('shareUrl').href=address;$('shareUrl').hidden=false
+ try{await navigator.clipboard.writeText(address);$('copyStatus').textContent='Copied. The answer stays hidden.'}
+ catch{$('copyStatus').textContent='Copy the link below to share this round.'}
+}
+$('printFinish').onclick=()=>{if(setBonus())window.print()}
+resetBonus(elapsed)
 </script></body></html>
