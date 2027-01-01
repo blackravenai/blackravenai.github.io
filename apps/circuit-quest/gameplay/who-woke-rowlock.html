@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Who woke Rowlock? • A logic game for the whole room | Circuit Quest</title>
+<meta name="description" content="Two people act as switches. Can your team identify the sleeping golem’s secret rule in two tests? A free, one-screen lesson in AND, OR and XOR.">
+<meta name="theme-color" content="#11112b">
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--dim:#c7c6e4;--mint:#79ffe1;--gold:#ffda74;--coral:#ffab97;--night:#101024}
+body{margin:0;background:radial-gradient(ellipse at 50% 0,#362461 0,#100f25 75%);color:#fffafd;min-height:100svh;font:clamp(16px,1.3vw,22px)/1.4 system-ui,sans-serif}
+main{width:min(94%,920px);margin:auto;padding:14px 0 36px}
+h1,h2,p{margin:0}h1{font-size:clamp(1.65rem,5vw,3.25rem);line-height:1.1;letter-spacing:-.045em}
+header,.line,nav{display:flex;align-items:center;justify-content:space-between;gap:.5rem}
+header{font:800 .83em ui-monospace,monospace;color:var(--gold);margin:0 0 .8rem}
+header img{width:128px}
+img{image-rendering:pixelated}
+#brief{color:var(--dim);margin:.35em 0 .7em}
+#stage{display:grid;grid-template-columns:1fr 1.16fr 1fr;align-items:center;gap:clamp(6px,2vw,18px)}
+button{font:inherit;font-weight:750;cursor:pointer;background:#27224a;color:#fff;border:2px solid #60578a;border-radius:14px;min-height:47px;padding:.55em}
+button:focus-visible,summary:focus-visible{outline:3px solid #fff;outline-offset:3px}
+button:active{transform:translateY(2px)}
+button:disabled{cursor:default;opacity:.62}
+#stage button{padding:.55em .1em;font-size:.94em;box-shadow:0 4px #0c0a21}
+#stage button strong{display:block;font:bold clamp(2.35rem,9vh,6rem)/1.05 ui-monospace,monospace}
+#stage [aria-pressed=true]{background:#164443;color:var(--mint);border-color:var(--mint)}
+#guard{text-align:center;color:var(--gold);font-size:1em;font-weight:850}
+#guard img{display:block;margin:0 auto .25em;width:clamp(67px,12vh,130px);max-width:76%}
+#guard.alarm{color:var(--coral)}
+#guard.sleep{color:var(--mint)}
+#test,#next{width:100%;background:var(--gold);border-color:var(--gold);color:var(--night);margin:.85em 0 .55em;font-size:1.12em}
+#clues{display:flex;gap:.4em;flex-wrap:wrap;justify-content:center;min-height:2.3em}
+#clues span{background:#1a1735;border:1px solid #5d5278;border-radius:8px;padding:.35em .55em;font:bold .94em/1.25 ui-monospace,monospace}
+#answer{min-height:2.8em;color:var(--mint);font-weight:650;text-align:center;display:grid;align-items:center}
+#choose{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(5px,1.5vw,14px)}
+#choose button{padding:.48em .16em;font-size:.94em}
+#choose b{display:block;color:var(--gold);font-size:1.18em}
+#choose .winner{border-color:var(--mint);background:#124244;opacity:1}
+summary{cursor:pointer;font-weight:750;color:var(--mint);padding:.65em 0}
+details{margin-top:1em;border-top:1px solid #5d547e;color:var(--dim)}
+details p{margin-bottom:.6em}
+details b{color:white}
+footer{font-size:.85em;color:var(--dim);margin:.8em 0}
+[hidden]{display:none!important}
+@media(max-width:490px){#answer{font-size:.94rem;min-height:3.1em}#choose button{font-size:.86rem}header img{width:104px}#clues span{font-size:.8em}#guard{font-size:.89em}}
+@media(prefers-reduced-motion:no-preference){.alarm img{animation:bump .25s ease-out}@keyframes bump{50%{transform:translateY(-9px) rotate(-6deg)}}}
+@media print{body{background:none;color:#111}main{max-width:100%}#stage,#test,#next,#answer,#clues,#choose,header,summary,footer,details+details{display:none}#brief,details,details b{color:#111}details,details>*{display:block!important}#print{display:block!important}#print table{width:100%;border-collapse:collapse}#print td,#print th{padding:.8em;border:1px solid #222}#print p{margin:.8em 0}}
+</style></head>
+<body><main>
+<header><img src="data:image/png;base64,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" alt="Circuit Quest"><span id="round">TEAM LOGIC</span></header>
+<h1>Who woke Rowlock?</h1>
+<p id="brief">Two players are switches. Hand up = 1. Hand down = 0. Match their hands, test the alarm and find the secret rule.</p>
+<noscript>Use the paper game in the host guide below.</noscript>
+<section id="stage" aria-label="Set the two switches">
+<button id="a" aria-pressed="true">Left<strong>1</strong><span>UP</span></button>
+<div id="guard"><img alt="" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABIAAAASCAYAAABWzo5XAAAABHNCSVQICAgIfAhkiAAAAAFzUkdCAK7OHOkAAAEpSURBVDiNY2RAA1ysov/RxbCBb79fMyLzUThcrKL/71x/RYw5DCqaYiiGMWFTlFKUgpcmCLhYRf8/u/P/f9SJX/9hbBhGF0MPAqwu2mArjVfs8af7GPIs2Ay6c/0Vg4qmGIOKphhxXkEPbAZKY41YzfgMZeRiFf3/NSIOLsi9YhEDoSSgoinGEHD4KZy/wVYaEtg7r1yHYxgglAQuLt8Hxwy4Yo2BgYHB2NiE4fOWQIat/AIMkm9tGfqd3jJMXzqDYU7fHKzqcRp09uwZBl6f9QzeHz8wPBc+zFC4T5ghMzoDZ6LEGtjEhBEyQI9BBgak1O3ll4yTxhbLWNPR/pMn8brI0dwcf+5noCBBYg3s4pomhuKaJrgGmCZkcXSAUR7hshmfHAMDAwMA2BSx8KZATVYAAAAASUVORK5CYII="><span id="mood">?</span></div>
+<button id="b" aria-pressed="false">Right<strong>0</strong><span>DOWN</span></button>
+</section>
+<button id="test">Test 10</button>
+<div id="clues" aria-label="Test results" aria-live="polite"></div>
+<p id="answer" role="status">Which rule makes Rowlock wake up? Aim for two tests or fewer.</p>
+<section id="choose" aria-label="Rowlock wakes when these hands are up">
+<button id="opt0"><b>AND</b>Both</button>
+<button id="opt1"><b>OR</b>At least one</button>
+<button id="opt2"><b>XOR</b>Exactly one</button>
+</section>
+<button id="next" hidden>New mystery →</button>
+<details id="guide"><summary>Host a three-minute round · No kit needed</summary>
+<div>
+<p><b>1. Pick two switches.</b> Invite two players to show a hand up or down, call out one or zero, or point to a number. Everyone else plays detective. One device runs the whole game.</p>
+<p><b>2. Try one hand up.</b> Tap Left and Right to match the players. Ask the room what would happen under each rule, then press Test. Nobody needs to make a sound.</p>
+<p><b>3. Find the rule.</b> Cross out rules that disagree with the result. If two still fit, ask which pair of hands would separate them. Tap the rule when only one fits. Swap the players and start again.</p>
+<p><b>Play on paper.</b> One person secretly chooses a rule and announces “awake” or “asleep” after each pair of hands. The rest of the room gets two tests to prove the rule. Can they do it without ever trying 00?</p>
+</div>
+</details>
+<details><summary>Host key · Why two tests work</summary>
+<p>Try 10. If Rowlock sleeps, it must be AND. If Rowlock wakes, it could be OR or XOR. Now test 11. OR still wakes, but XOR sleeps because both hands are up. Starting with 00 tells you nothing. All three rules sleep.</p>
+</details>
+<section id="print" hidden><h2>Detective sheet</h2><p>Circle your mystery rule after testing. AND = both hands up. OR = at least one. XOR = exactly one.</p><table><tr><th>Test</th><th>Left</th><th>Right</th><th>Awake or asleep?</th><th>Rule ruled out</th></tr><tr><td>1</td><td></td><td></td><td></td><td></td></tr><tr><td>2</td><td></td><td></td><td></td><td></td></tr></table><p>We chose AND / OR / XOR because __________________________________</p><p>What would happen with 01? Explain. __________________________________</p><p>Circuit Quest · Tiptoe Tower classroom game</p></section>
+<footer>A free Tiptoe Tower activity by Circuit Quest. No sign-in. Play without audio. Print for a paper detective sheet.</footer>
+<script>
+'use strict';
+const $=k=>document.getElementById(k),bits=[1,0],names=['AND','OR','XOR'],why=['both hands must be up','one or both hands must be up','exactly one hand must be up'];
+let n=0,secret=0,done=false,seen=new Map(),wrong=false;
+function woke(k,x){let count=Number(x[0])+Number(x[1]);return [count===2,count>=1,count===1][k]}
+function fits(){return [0,1,2].filter(k=>[...seen].every(([x,y])=>woke(k,x)===y))}
+function draw(){
+ for(let i=0;i<2;i++){
+  let el=$(i?'b':'a');el.disabled=done;el.setAttribute('aria-pressed',String(Boolean(bits[i])));
+  el.querySelector('strong').textContent=bits[i];el.querySelector('span').textContent=bits[i]?'UP':'DOWN'
+ }
+ let x=bits.join(''),stored=seen.has(x);
+ $('guard').className=!stored?'':seen.get(x)?'alarm':'sleep';
+ $('mood').textContent=!stored?'?':seen.get(x)?'AWAKE!':'ASLEEP';
+ $('test').textContent=(stored?'Tested ':'Test ')+x;$('test').disabled=done||stored;
+ $('round').textContent='ROUND '+n+' · '+seen.size+' TEST'+(seen.size===1?'':'S')
+}
+function reset(){
+ n++;secret=Math.floor(Math.random()*3);done=wrong=false;bits[0]=1;bits[1]=0;seen.clear();
+ $('clues').replaceChildren();$('next').hidden=true;
+ $('answer').textContent='Which rule makes Rowlock wake up? Aim for two tests or fewer.';
+ for(let k=0;k<3;k++){$('opt'+k).disabled=false;$('opt'+k).className=''}
+ draw();if(n>1)$('test').focus()
+}
+for(let i=0;i<2;i++)$(i?'b':'a').onclick=()=>{if(!done){bits[i]^=1;draw()}};
+$('test').onclick=()=>{
+ let x=bits.join('');if(done||seen.has(x))return;
+ let result=woke(secret,x);seen.set(x,result);
+ const chip=document.createElement('span');chip.textContent=x+(result?' · AWAKE':' · ASLEEP');$('clues').append(chip);
+ let left=fits().length;
+ $('answer').textContent=left===1?'One rule fits. Which one?':left===3?'All three rules fit. Try raising a hand.':'Two rules fit. Which new test could separate them?';
+ draw()
+};
+function solve(k){
+ if(done)return;
+ let possible=fits();
+ if(!seen.size){$('answer').textContent='Test a pair of hands first.';return}
+ if(!possible.includes(k)){
+  wrong=true;let [x,y]=[...seen].find(([t,v])=>woke(k,t)!==v);
+  $('answer').textContent=names[k]+' would '+(y?'sleep':'wake')+' on '+x+'. Check the clue and try again.';return
+ }
+ if(possible.length>1){$('answer').textContent='That fits, but another rule fits too. Test a different pair.';return}
+ done=true;$('answer').textContent=(seen.size<=2&&!wrong?'★ ':'')+'Solved! '+names[k]+' means '+why[k]+'.';
+ for(let j=0;j<3;j++)$('opt'+j).disabled=true;
+ $('opt'+k).className='winner';$('next').hidden=false;draw();$('next').focus({preventScroll:true})
+}
+for(let i=0;i<3;i++)$('opt'+i).onclick=()=>solve(i);
+$('next').onclick=reset;
+let wasOpen=false;
+window.addEventListener('beforeprint',()=>{wasOpen=$('guide').open;$('guide').open=true});
+window.addEventListener('afterprint',()=>{$('guide').open=wasOpen});
+reset()
+</script></main></body></html>
