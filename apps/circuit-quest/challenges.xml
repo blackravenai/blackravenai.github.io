@@ -6,9 +6,16 @@
     <description>Short electronics puzzles for maker clubs, classrooms and curious beginners. Predict a result, test it in your browser and compare notes. No hardware needed. Made by BlackRaven AI LLC.</description>
     <language>en-us</language>
     <copyright>BlackRaven AI LLC</copyright>
-    <lastBuildDate>Thu, 31 Dec 2026 13:41:16 GMT</lastBuildDate>
+    <lastBuildDate>Fri, 01 Jan 2027 18:29:29 GMT</lastBuildDate>
     <atom:link rel="self" type="application/rss+xml" href="https://www.blackravenai.com/apps/circuit-quest/challenges.xml"/>
     <atom:link rel="hub" href="https://pubsubhubbub.appspot.com/"/>
+    <item>
+      <title>A sleeping golem, two switches and a tile marked 10</title>
+      <link>https://www.blackravenai.com/apps/circuit-quest/gameplay/tiptoe-tower.html?via=feed</link>
+      <guid isPermaLink="true">https://www.blackravenai.com/apps/circuit-quest/gameplay/tiptoe-tower.html</guid>
+      <pubDate>Fri, 01 Jan 2027 18:29:29 GMT</pubDate>
+      <description>Can you step on 10 without waking Rowlock? The left switch is on. The right one is off. On the AND floor you can walk right past him. On the OR floor the same tile wakes him. Now try 11 on the XOR floor. Will two switches make twice the noise or none at all? Find a quiet path through all three floors in Tiptoe Tower. For a group, use the classroom link below the board and let two people be the switches.</description>
+    </item>
     <item>
       <title>Four bookmarks hide one instruction. Can you read the dots and dashes?</title>
       <link>https://www.blackravenai.com/apps/circuit-quest/morse/silent-stacks.html?via=feed</link>

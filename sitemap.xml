@@ -604,4 +604,34 @@
   </url>
   <url><loc>https://www.blackravenai.com/apps/circuit-quest/stop-on-gold/pass-the-blink/static.html</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://www.blackravenai.com/apps/circuit-quest/gameplay/wanted.html</loc><lastmod>2026-12-31</lastmod></url>
+  <url>
+    <loc>https://www.blackravenai.com/apps/circuit-quest/gameplay/switch-showdown.html</loc>
+    <image:image>
+      <image:loc>https://www.blackravenai.com/apps/circuit-quest/gameplay/switch-showdown.png</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.blackravenai.com/apps/circuit-quest/gameplay/tiptoe-tower.html</loc>
+    <image:image>
+      <image:loc>https://www.blackravenai.com/apps/circuit-quest/gameplay/tiptoe-tower.png</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.blackravenai.com/apps/circuit-quest/gameplay/who-woke-rowlock.html</loc>
+  </url>
+  <url>
+    <loc>https://www.blackravenai.com/apps/circuit-quest/pocket-jingle/wave-race.html</loc>
+    <image:image>
+      <image:loc>https://www.blackravenai.com/apps/circuit-quest/pocket-jingle/cover.png</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.blackravenai.com/apps/circuit-quest/warm-ups/one-bit-arcade.html</loc>
+  </url>
+  <url>
+    <loc>https://www.blackravenai.com/apps/circuit-quest/warm-ups/tap-duel/fifth-tap.html</loc>
+  </url>
+  <url>
+    <loc>https://www.blackravenai.com/apps/circuit-quest/warm-ups/tomato-bot.html</loc>
+  </url>
 </urlset>
