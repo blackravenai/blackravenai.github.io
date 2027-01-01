@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Stuck Note · A three-player pitch game | Circuit Quest</title>
+<meta name="description" content="A robot choir has one stuck singer. Conduct two three-note phrases with hand signs and discover why testing both high and low matters. Play solo or with a class.">
+<link rel="canonical" href="https://www.blackravenai.com/apps/circuit-quest/stop-on-gold/pass-the-blink/stuck-note.html">
+<meta name="theme-color" content="#0a1021">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0a1021;color:#f6f7ff;font:17px/1.45 system-ui,sans-serif;--mint:#66f5c2;--gold:#ffd77c;--line:#344265}main{max-width:710px;margin:auto;padding:22px clamp(13px,4vw,32px) 50px}
+header,.pair{display:flex;align-items:center;justify-content:space-between;gap:9px;flex-wrap:wrap}
+header,small,.flag,.tag{font:800 13px/1.45 ui-monospace,monospace;letter-spacing:1px;text-transform:uppercase}header,small{color:var(--mint)}.flag{color:var(--gold)}
+h1{font-size:clamp(34px,7vw,56px);letter-spacing:-1.8px;line-height:1.08;margin:19px 0 8px}h2{font-size:1.12em;margin:.4em 0}p{margin:6px 0;color:#ced9ee}b{color:#fff}
+#stage{margin:18px 0 14px;background:#121d37;border:1px solid var(--line);border-radius:18px;padding:clamp(12px,3vw,22px)}
+.row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:7px 0 12px}
+.note{border:1px solid #415070;border-radius:10px;text-align:center;display:grid;align-content:center;justify-items:center;font:800 clamp(14px,3.8vw,19px) ui-monospace,monospace;gap:5px;background:#1b2949;min-height:47px}
+.up{color:var(--mint)}.down{color:#97c7ff}.singer{padding:10px 0;min-height:110px;background:repeating-linear-gradient(0deg,#151e37,#151e37 22px,#223055 23px)}
+svg{width:54px;height:56px;display:block;fill:currentColor}svg .ink{fill:#101932}.singer.down svg{transform:translateY(8px)}.singer.up svg{transform:translateY(-6px)}.tag{letter-spacing:.5px;color:#becce7}
+button,summary{font:700 16px/1.3 system-ui;cursor:pointer;min-height:46px;touch-action:manipulation}
+button{color:#eff4ff;background:#24355b;border:1px solid #586c97;border-radius:10px;padding:10px 7px}button:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offset:3px}button:enabled:hover{border-color:#fff;filter:brightness(1.12)}
+.primary{background:var(--mint);color:#0b2528;border:0;width:100%}
+#clue{min-height:3em;margin:8px 0 12px}#clue strong{color:var(--gold)}
+#log{font-size:15px;color:#ced9ee}#log p{padding:7px 0;border-bottom:1px solid var(--line)}
+.hit{outline:2px solid var(--gold);background:#332a2f;color:var(--gold)}
+details{padding:12px 0;border-bottom:1px solid var(--line)}summary{padding:11px 0}li{margin:.55em 0}ol{padding-left:1.25em}
+footer{font-size:13px;color:#aabada;margin-top:20px}table{border-collapse:collapse;width:100%;margin:15px 0}th,td{border:1px solid #727e94;padding:6px;text-align:left}
+#printout,[hidden]{display:none!important}
+@media print{body{background:white;color:black;font:12pt/1.3 sans-serif}main{padding:0;max-width:none}main>*:not(#printout){display:none!important}#printout{display:block!important}#printout *{color:black}h1{font-size:22pt}td{height:2.7em}tr{break-inside:avoid}}
+</style>
+</head>
+<body>
+<main>
+<header><span>Circuit Quest / Music Lab</span><span class="flag" id="count">01 / 06</span></header>
+<h1>The Stuck Note</h1>
+<p>One robot can only sing <b>high</b> or only sing <b>low</b>. Can you catch it in two tries?</p>
+<noscript><p>Try this round on paper. Sing high, low, high. All three robots copy you. Now sing low, high, low. They sing low, low, low. Which robot is stuck?</p><details><summary>Answer</summary>Robot 2 stayed low. You had to ask it for a high note to catch it.</details></noscript>
+<section id="stage" hidden aria-label="Robot choir">
+<div class="pair"><small id="test">Test 1</small><span class="tag">You · sing or sign</span></div>
+<div class="row" id="call"></div>
+<div class="tag">Robots · copy their hand signs</div>
+<div class="row" id="echo"></div>
+<div id="log"></div>
+<div id="clue" role="status" aria-live="polite"></div>
+<button id="advance" class="primary">Show their echo</button>
+<div id="picks" hidden>
+<h2>Which robot is stuck?</h2>
+<div class="row"><button>Robot 1</button><button>Robot 2</button><button>Robot 3</button></div>
+</div>
+</section>
+<p><b>↑ High</b> · Hand near your head &nbsp; <b>↓ Low</b> · Hand in your lap. Point up or down instead if you like. You supply the sound, or play silently.</p>
+<details><summary>Conduct a class in two minutes</summary>
+<ol><li>Give three volunteers one beat each, left to right. Everyone signs or sings the top row on three steady beats. Pick two comfortable pitches.</li>
+<li>Reveal the echo. Point to each volunteer in turn. They perform their robot’s note. Keep the tempo steady.</li>
+<li>Switch every note for test two. Have the class vote with one, two or three fingers. Ask, “Did our robot stay high or stay low?”</li>
+<li>Let the class perform the repaired echo. Swap conductors for the next round.</li></ol>
+<p>Why flip every note? A switch stuck at 1 can pass a test that asks for 1. Ask for 0 as well. Engineers use the same idea to uncover stuck signals.</p>
+<button id="print">Print six rounds and teacher key</button>
+</details>
+<footer>One Bad Beep · A free classroom game by Circuit Quest, BlackRaven AI LLC</footer>
+<section id="printout">
+<h1>The Stuck Note</h1><p>Three singers, one beat each. Sign high near your head or low in your lap. The conductor gives a call and the three robots echo it. Read each row aloud twice, first test A, then test B. Keep this sheet with the conductor.</p>
+<p><b>H = high = 1 &nbsp; · &nbsp; L = low = 0</b></p>
+<table><thead><tr><th>Round</th><th>A · call → echo</th><th>B · call → echo</th><th>Robot / stuck pitch</th></tr></thead><tbody id="cards"></tbody></table>
+<h2>Vote and repair</h2><p>Hold up one, two or three fingers. Which robot failed to copy? Sign the note it kept singing. Now give a perfect echo together. Switch conductors.</p>
+<p>Why might a perfectly matched echo hide a fault? Try asking for both high and low at every position.</p>
+<hr><h2>Teacher key · fold under</h2><p id="key"></p>
+<p>A switch stuck high can copy a high note. A switch stuck low can copy a low note. The second test asks for the opposite value at every position, so a stuck switch cannot pass both.</p><p>Circuit Quest · BlackRaven AI LLC</p>
+</section>
+</main>
+<script>
+'use strict';
+const el=id=>document.getElementById(id);
+const rounds=[['101',1,0],['001',0,1],['011',2,1],['110',2,0],['100',1,1],['010',0,0]];
+const phrase=(r,t)=>[...r[0]].map(v=>Number(v)^t);
+const reply=(r,t)=>phrase(r,t).map((v,i)=>i===r[1]?r[2]:v);
+const nameOf=v=>v?'High':'Low', marks=v=>v?'↑ High':'↓ Low';
+const faces=v=>'<svg aria-hidden="true" viewBox="0 0 18 18" shape-rendering="crispEdges"><path d="M8 1h2v3H8zM3 4h12v1h1v8h-1v1H3v-1H2V5h1zM0 7h1v4H0zm17 0h1v4h-1zM4 15h3v2H4zm7 0h3v2h-3z"/><path class="ink" d="M4 6h10v6H4z"/><path d="M6 7h2v3H6zm4 0h2v3h-2z"/><path d="'+(v?'M8 10h2v2H8z':'M7 11h4v1H7z')+'"/></svg>';
+let index=0,step=0;
+const picks=[...el('picks').querySelectorAll('button')];
+function display(){
+ const r=rounds[index],t=Number(step>=2),shown=step%2===1||step===4;
+ el('count').textContent='0'+(index+1)+' / 06';
+ el('test').textContent='Test '+(t+1);
+ el('call').innerHTML=phrase(r,t).map(v=>'<div class="note '+(v?'up':'down')+'">'+marks(v)+'</div>').join('');
+ el('echo').innerHTML=reply(r,t).map((v,i)=>'<div class="note singer '+(shown?(v?'up':'down'):'')+(step===4&&i===r[1]?' hit':'')+'"><span class="tag">Bot '+(i+1)+'</span>'+faces(shown?v:0)+(shown?marks(v):'?')+'</div>').join('');
+ let history='';
+ for(let j=0;j<Math.min(2,Math.floor((step+1)/2));j++){
+  const row=a=>a.map(nameOf).join(' · ');
+  history+='<p><b>'+(j+1)+'</b> &nbsp; '+row(phrase(r,j))+' → '+row(reply(r,j))+'</p>';
+ }
+ el('log').innerHTML=history;
+ el('picks').hidden=step!==3;
+ el('advance').hidden=step===3;
+ el('advance').textContent=['Show their echo','Flip all three notes','Show the second echo','',index===5?'Play again':'Next round →'][step];
+ const matched=phrase(r,0)[r[1]]===r[2];
+ el('clue').textContent=['Perform the top row from left to right. Ready for the robots?',matched?'A perfect echo! Could a stuck robot still be hiding?':'One wrong note. Try its opposite and watch the same robot.', 'Each robot now has to sing the opposite note. Perform the top row again.', 'Look at the two echoes. One robot sang the same note both times.'][step]||'';
+ if(step===4){
+  const evidence=matched?1:0;
+  el('clue').innerHTML='<strong>Robot '+(r[1]+1)+' was stuck '+nameOf(r[2]).toLowerCase()+' ('+r[2]+').</strong> In test '+(evidence+1)+', we asked for '+nameOf(1-r[2]).toLowerCase()+' and got '+nameOf(r[2]).toLowerCase()+'. Sing the repair → '+phrase(r,evidence).map(nameOf).join(' · ')+'.'+(index===5?' All six solved!':'');
+ }
+}
+el('advance').onclick=()=>{
+ if(step===4){step=0;index=(index+1)%rounds.length}else step++;
+ display();if(step===3)picks[0].focus();
+};
+picks.forEach((b,i)=>b.onclick=()=>{
+ if(step!==3)return;
+ if(i!==rounds[index][1]){el('clue').textContent='Robot '+(i+1)+' sang both high and low. Find the one whose pitch never changed.';return}
+ step=4;display();el('advance').focus({preventScroll:true});
+});
+const letters=a=>a.map(v=>v?'H':'L').join(' ');
+el('cards').innerHTML=rounds.map((r,i)=>'<tr><td>'+(i+1)+'</td>'+[0,1].map(t=>'<td>'+letters(phrase(r,t))+' → '+letters(reply(r,t))+'</td>').join('')+'<td></td></tr>').join('');
+el('key').textContent=rounds.map((r,i)=>'Round '+(i+1)+' · Bot '+(r[1]+1)+' stuck '+nameOf(r[2]).toLowerCase()).join('  /  ');
+el('print').onclick=()=>window.print();display();el('stage').hidden=false;
+</script>
+</body></html>
