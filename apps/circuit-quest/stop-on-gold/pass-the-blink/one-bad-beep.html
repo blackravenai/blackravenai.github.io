@@ -171,6 +171,18 @@ FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
 OTHER DEALINGS IN THE FONT SOFTWARE.
 
 */
+#patch{padding:0;margin:12px 0 0;border-top:1px dashed #7868a1}
+#patch summary{padding:13px 0 4px;color:var(--ice);text-align:center}
+#patch[open]{padding-bottom:10px;border-bottom:1px dashed #7868a1}
+#bits{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+#bits button{display:grid;gap:5px;padding:9px 4px;background:#2c2044;color:var(--rose);font:1.5rem/1 Pixel,monospace}
+#bits button:before{content:"";width:13px;height:13px;margin:auto;background:currentColor;box-shadow:0 0 12px currentColor;border-radius:3px}
+#bits button[aria-pressed=true]{color:#87ffd2;background:#193b43}
+#bits button small{font:650 .78rem/1.25 system-ui,sans-serif}
+#patchTask strong,#unlock{color:var(--gold)}
+#hint{font-size:.94rem;color:var(--faint)}
+#take{scroll-margin:1em}
+#take #stores{margin:.65em 0 .75em}
 </style>
 <link rel="alternate" type="application/rss+xml" title="Circuit Quest | Electronics warm-ups" href="https://www.blackravenai.com/apps/circuit-quest/challenges.xml">
 <meta property="og:image:alt" content="Pip plays three robot beeps. Bo has three hidden notes. Which one did Bo change?">
@@ -210,6 +222,13 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
  <p id="answer" role="status"></p>
  <div class="row"><button id="again">Hear that pair</button><button id="next">Next round →</button></div>
 </div>
+<details id="patch" hidden>
+ <summary>Bonus stage · Bo strikes again</summary>
+ <p id="patchTask"></p>
+ <div id="bits" role="group" aria-label="Three switches, left to right"></div>
+ <p id="hint" role="status"></p>
+ <a id="unlock" href="#take" hidden>Turn Pip’s tune into lights ↓</a>
+</details>
 <p id="score">0 right · 0 played</p>
 </section>
 <button id="share">Challenge a friend to this round ↗</button>
@@ -233,7 +252,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
  <p id="swap"></p>
  <p id="returnHint" class="tip" hidden>Need Circuit Quest? Get the app, then come back here to copy the project.</p>
  <div class="row" id="stores"><a id="ios" class="btn" href="https://apps.apple.com/app/apple-store/id6819515995?pt=128392373&amp;ct=cq_bad_beep&amp;mt=8" rel="noopener noreferrer">App Store ↗</a><a id="android" class="btn" href="https://play.google.com/store/apps/details?id=com.blackravenai.circuitquest&amp;referrer=utm_source%3Dcircuitquest%26utm_medium%3Dweb%26utm_campaign%3Dcq_bad_beep" rel="noopener noreferrer">Google Play ↗</a></div>
- <p class="tip">The listening game runs here. The optional app simulates the lights. Free download with optional in-app purchases. The app may show ads. Store links include a campaign label.</p>
+ <p class="tip" id="appInfo">Simulate the lights in Circuit Quest. Free download with optional purchases and ads. Store links include a campaign label.</p>
  <a id="backRound" hidden>Play this round from the start →</a>
 </section>
 <p><a class="btn" href="https://www.blackravenai.com/apps/circuit-quest/stop-on-gold/pass-the-blink/bay-beacon.html">Hear three notes and land a ship →</a></p>
@@ -280,6 +299,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
    $('score').textContent=score+' right · '+(round+Number(solved))+' played';
  }
  function begin(){
+   $('patch').hidden=true;$('patch').open=false;
+   for(const id of ['ios','android'])$(id).href=$(id).href.replace('cq_beep_patch','cq_bad_beep');
    revision++;solved=shown=false;stop();
    current=cards[(Math.max(start,0)+round)%cards.length];
    $('share').textContent='Challenge a friend to this round ↗';
@@ -328,6 +349,48 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
      mark();
    }catch{if(ticket===job){stop();$('status').textContent='No sound here. Choose Show pitches to play visually.';}}
  }
+ function bonus(){
+   const panel=$('patch'), switches=$('bits'), fault=current.flip;
+   panel.hidden=false;panel.open=false;switches.replaceChildren();
+   $('unlock').hidden=true;
+   const target=current.tunes[0].split('').map(v=>1-Number(v));
+   const sent=target.map((x,i)=>x^Number(i===fault));
+   const state=sent.slice(),digits=state=>state.join('');
+   const goal=document.createElement('strong');
+   goal.textContent=digits(target);
+   $('patchTask').replaceChildren('Bo flipped the same switch in a new message. Restore ',goal,' with one tap.');
+   $('hint').textContent='1 means high. 0 means low. Which switch is wrong?';
+   const hint=['first','middle','last'];
+   for(let i=0;i<3;i++){
+     const b=document.createElement('button');
+     b.type='button';
+     function update(){
+       const label=document.createElement('small');
+       label.textContent=state[i]?'High':'Low';
+       b.replaceChildren(String(state[i]),label);
+       b.setAttribute('aria-pressed',String(Boolean(state[i])));
+       b.setAttribute('aria-label',hint[i]+' switch, '+state[i]+', '+label.textContent);
+     }
+     update();
+     b.onclick=()=>{
+       if(i!==fault){
+         $('hint').textContent='The '+hint[i]+' switch already matches. Compare '+digits(sent)+' with '+digits(target)+' again.';
+         return;
+       }
+       if(!$('unlock').hidden)return;
+       state[i]^=1;update();
+       const mask=[0,1,2].map(n=>Number(n===fault)).join('');
+       $('hint').textContent='Signal restored! '+digits(sent)+' XOR '+mask+' = '+digits(target)+'. A 1 in the mask flips that bit. A 0 leaves it alone.';
+       $('unlock').hidden=false;
+       for(const node of switches.children){
+         node.setAttribute('aria-disabled','true');
+         node.onclick=null;
+       }
+       if(!classRound)for(const id of ['ios','android'])$(id).href=$(id).href.replace('cq_bad_beep','cq_beep_patch');
+     };
+     switches.appendChild(b);
+   }
+ }
  function choose(i){
    if(solved)return;
    revision++;$('shared').textContent='';$('manual').hidden=true;
@@ -341,22 +404,23 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
    refreshScore();
    if(round===7)$('share').textContent='Challenge a friend to all eight ↗';
    $('next').textContent=round===7?'Play again ↻':'Next round →';
-   $('result').hidden=false;
+   $('result').hidden=false;bonus();
    offer();
  }
  function offer(){
    const n=current.flip,[a,b]=current.tunes;
    const token=current.name.toLowerCase();
-   $('take').querySelector('h2').textContent=current.name+' · Make it blink';
+   $('take').querySelector('h2').textContent=current.name+' · Build it in Circuit Quest';
    if(transfer){
      $('progress').textContent='Light project';
      $('listening').hidden=$('share').hidden=$('host').hidden=true;
      document.querySelector('.lead').textContent='You have the light project for '+current.name+'.';
      $('backRound').hidden=false;$('backRound').href=home+'#'+token;
      $('returnHint').hidden=false;
-     $('recipe').after($('returnHint'),$('stores'));
+     $('recipe').after($('returnHint'),$('stores'),$('appInfo'));
      for(const id of ['ios','android'])$(id).href=$(id).href.replace('cq_bad_beep','cq_beep_phone');
    }else{
+     $('recipe').after($('stores'),$('appInfo'));
      $('which').textContent='Take '+current.name+' with you';
      $('code').src=JSON.parse($('codes').textContent)[current.name];
      $('handoff').href=$('get').href=home+'?build='+token;
