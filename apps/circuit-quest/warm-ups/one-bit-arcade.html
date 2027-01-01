@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>One Bit Arcade · Crack the vault | Circuit Quest</title>
+<meta name="description" content="Three lamps. Four locks. Crack the vault with as few flips as possible, then challenge a friend to the same code. A free binary puzzle from Circuit Quest.">
+<meta name="theme-color" content="#090e1b">
+<link rel="canonical" href="https://www.blackravenai.com/apps/circuit-quest/warm-ups/one-bit-arcade.html">
+<style>
+@font-face{font-family:Pixel;src:url('../assets/pixelify.woff2') format('woff2');font-display:swap}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;color:#f1f6ff;background:radial-gradient(ellipse at 50% 14%,#182046,transparent 65%),#090e1b;min-height:100vh;font:16px/1.4 system-ui,sans-serif;color-scheme:dark}
+main{width:min(100%,490px);margin:auto;padding:14px 14px 44px}
+header,.line,.row,.bits{display:flex;align-items:center;justify-content:space-between;gap:9px}
+img{width:135px;display:block}
+a{color:#95f5ec;text-underline-offset:4px}
+h1,h2,.digits b,.bits b,.score{font:normal clamp(32px,9vw,44px)/1.08 Pixel,monospace;margin:3px 0 9px}
+p{margin:8px 0 14px}
+.label{color:#a8a3ff;text-transform:uppercase;font:bold 13px/1.5 monospace;letter-spacing:1.6px;margin:14px 0 2px}
+.panel{padding:14px;background:#10192e;border:2px solid #394b70;border-radius:17px;box-shadow:0 5px #040a15}
+.digits{display:flex;gap:6px}
+.digits b{position:relative;background:#1c2a44;border:2px solid transparent;border-radius:9px;text-align:center;color:#acbed6;flex:1;padding:8px 0 12px}
+.digits .target{border-color:#ffd272;color:#ffd272;background:#392c22}
+.digits .done{color:#80fadb;background:#0c3736}
+.digits .done:after,.digits .target:after{position:absolute;bottom:3px;left:0;right:0;font:700 10px monospace;content:'OPEN'}
+.digits .target:after{content:'NEXT'}
+.line{font:bold 15px monospace;color:#ced9ec}
+.score{color:#fff;font-size:30px;margin:0}
+#goal{color:#ffd272}
+button,.btn,input{font:600 15px/1.28 system-ui;min-height:46px;padding:9px 8px;border:1px solid #455d80;border-radius:11px;background:#1c2b46;color:inherit;text-align:center;cursor:pointer;text-decoration:none;touch-action:manipulation}
+.row>*{flex:1}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.bits{margin:13px 0}
+.bits button{flex:1;box-shadow:0 4px #030918;font:bold 14px monospace;color:#c2cde0}
+.bits b{display:block;margin:6px 0 0}
+.bits button:before{content:'';display:block;margin:4px auto 5px;width:29px;height:29px;background:#0a1122;border:2px solid #657590;border-radius:50%}
+.bits [aria-pressed=true]{background:#0b353e;color:#7dffe2;border-color:#4edccb}
+.bits [aria-pressed=true]:before{background:#89ffe9;border-color:white;box-shadow:0 0 18px #3fffd3,inset 2px 3px #fff}
+button:active{transform:translateY(2px)}
+#status{min-height:3em;color:#eaeeff;margin:10px 0}
+#math{color:#94f9e1;font:bold 17px monospace}
+details{margin:16px 0}
+summary{cursor:pointer;color:#bfcbff}
+.win,.btn{background:#82f7d9;color:#071c25;border-color:#82f7d9}
+small,footer{display:block;margin:14px 0;color:#b7c7e2}
+input{width:100%}
+#win h2{font-size:31px;color:#88ffe6}
+#next{margin-top:16px}
+</style>
+</head>
+<body><main>
+<header><a href="../"><img src="../resistor-challenge/circuit-quest-pixel-wordmark.png" alt="Circuit Quest"></a><a href="../#clips">More puzzles</a></header>
+<p class="label">One Bit Arcade &nbsp;/&nbsp; Web quest</p>
+<h1>Crack the vault</h1>
+<p>Tap a lamp to flip it. Add the lit numbers to match each gold digit, left to right.</p>
+<noscript>Turn on JavaScript to play. Or use three coins worth 4, 2 and 1. Start with 4 and 1 heads up. Make 2, 0, 2, then 7 by flipping one coin at a time.</noscript>
+<section class="panel" aria-label="Vault">
+<div class="digits" id="locks"></div>
+<div id="play">
+<div class="line">Score <strong class="score" id="score"></strong> → Target <strong class="score" id="goal"></strong></div>
+<div class="bits"><button data-bit="4"><b>4</b><span></span></button><button data-bit="2"><b>2</b><span></span></button><button data-bit="1"><b>1</b><span></span></button></div>
+</div>
+<div id="win" hidden><h2 tabindex="-1" id="award">Vault open!</h2></div>
+<div class="line"><span id="math"></span><span id="turns"></span></div>
+<p role="status" id="status"></p>
+<div class="row"><button id="reset">Restart</button><button id="hint">Get a hint</button><button id="again" class="win" hidden>New code →</button></div>
+<div id="challenge" hidden>
+<p id="lesson"></p>
+<button id="copy">Copy a challenge for a friend</button>
+<input id="manual" readonly aria-label="Puzzle link" hidden>
+<small id="copied" role="status"></small>
+</div>
+</section>
+<section class="panel" id="next" hidden>
+<p class="label">Next quest &nbsp;/&nbsp; In the app</p>
+<h2>Send Pip a signal</h2>
+<p>Use the same binary trick to flip switches and send a message to Pip in Circuit Quest.</p>
+<div class="row"><a class="btn" href="https://apps.apple.com/app/apple-store/id6819515995?pt=128392373&amp;ct=cq_bit_vault&amp;mt=8">App Store ↗</a><a class="btn" href="https://play.google.com/store/apps/details?id=com.blackravenai.circuitquest&amp;referrer=utm_source%3Dcircuitquest%26utm_medium%3Dweb%26utm_campaign%3Dcq_bit_vault">Google Play ↗</a></div>
+<small>Free to start. Optional purchases. Store links include a campaign label.</small>
+</section>
+<details><summary>How do three lamps make eight scores?</summary><p>Each lamp is one bit. It can be on or off. Three lamps give 2 × 2 × 2 = 8 patterns, from all off (0) to all on (7).</p><p>Try it offline with three coins worth 4, 2 and 1. Count heads only. Start at 5. Can a friend beat your flip count?</p></details>
+<footer><a href="midnight.html">Try the four-light midnight counter →</a></footer>
+<script>
+(()=>{
+const $=s=>document.getElementById(s),bits=[4,2,1],buttons=[...document.querySelectorAll('[data-bit]')],codes=['2027','6170','3142','7061','2417','4036'];
+let code,score,i,n,par,run=0;
+function start(){
+ run++;
+ code=codes.includes(location.hash.slice(1))?location.hash.slice(1):codes[0];
+ score=5;i=0;n=0;par=0;
+ let prev=score;
+ for(const digit of code){par+=bits.filter(b=>(prev^Number(digit))&b).length;prev=Number(digit)}
+ $('copied').textContent='';$('manual').hidden=true;
+ $('locks').replaceChildren(...[...code].map(c=>{let el=document.createElement('b');el.textContent=c;return el}));
+ draw('Start at 5. Make '+code[0]+' first. Can you open all four locks in '+par+' flips?');
+}
+function draw(msg){
+ const won=i===4;
+ [...$('locks').children].forEach((b,j)=>{b.className=j<i?'done':j===i?'target':'';b.setAttribute('aria-label',code[j]+(j<i?' open':j===i?' next':' locked'))});
+ buttons.forEach((b,j)=>{let on=!!(score&bits[j]);b.setAttribute('aria-pressed',String(on));b.lastElementChild.textContent=on?'ON':'OFF'});
+ $('score').textContent=score;$('goal').textContent=code[i]||'';
+ $('math').textContent=score?bits.filter(b=>score&b).join(' + ')+(score&(score-1)?' = '+score:' on'):'All off = 0';
+ $('turns').textContent=n+(n===1?' flip':' flips');
+ $('status').textContent=msg;
+ $('win').hidden=$('next').hidden=$('challenge').hidden=$('again').hidden=!won;
+ $('hint').hidden=$('play').hidden=won;
+ if(won){
+ $('award').textContent=n===par?'★ Perfect vault!':'Vault open!';
+ $('lesson').textContent='One lamp changes one bit. From 5 (4 + 1) to 6 (4 + 2), the 4 stays on. You need two flips, even though the score goes up by just one.';
+ $('award').focus();
+ }
+}
+buttons.forEach((b,j)=>b.onclick=()=>{
+ if(i===4)return;
+ score^=bits[j];n++;
+ const unlocked=score===Number(code[i]);
+ if(unlocked)i++;
+ if(i===4)draw('Code '+code+' cracked in '+n+' flips. '+(n===par?'That’s the fewest possible!':'Try for '+par+' flips.'));
+ else draw((unlocked?'Lock '+i+' open! ':'')+'Score '+score+'. Aim for '+code[i]+'. '+(n<par?par-n+' left for a perfect run.':'Keep going to open the vault.'));
+});
+$('hint').onclick=()=>{const goal=Number(code[i]),b=bits.find(b=>(score^goal)&b);$('status').textContent='Make '+goal+' with '+(goal?bits.filter(b=>goal&b).join(' + '):'all lamps off')+'. Turn '+b+((score&b)?' off.':' on.')};
+$('reset').onclick=start;
+$('again').onclick=()=>{location.hash=codes[(codes.indexOf(code)+1)%codes.length]};
+$('copy').onclick=async()=>{
+ const r=run,url='https://www.blackravenai.com/apps/circuit-quest/warm-ups/one-bit-arcade.html#'+code;
+ try{await navigator.clipboard.writeText('Three lamps, four locks. I cracked '+code+' in '+n+' flips. Can you do it in '+par+'? '+url);if(r===run)$('copied').textContent='Challenge copied.'}
+ catch{if(r!==run)return;$('manual').hidden=false;$('manual').value=url;$('manual').select();$('copied').textContent='Copy the selected link to share this code.'}
+};
+window.addEventListener('hashchange',start);start();
+})();
+</script>
+</main></body></html>
