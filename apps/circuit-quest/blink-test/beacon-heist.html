@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#100f26">
+<title>Beacon Heist · The lighthouse logic game by Circuit Quest</title>
+<meta name="description" content="Pirates copied the harbor signal. Use two scans to spot the true lighthouse in a three-round electronics puzzle. Play free on a phone or a computer.">
+<link rel="canonical" href="https://www.blackravenai.com/apps/circuit-quest/blink-test/beacon-heist.html">
+<meta property="og:title" content="Beacon Heist · Four towers. Two scans. One real signal.">
+<meta property="og:image" content="https://www.blackravenai.com/apps/circuit-quest/blink-test/beacon-heist.png">
+<meta property="og:image:width" content="1280"><meta property="og:image:height" content="720">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#100f26;color:#fff7ec;font:16px/1.43 system-ui,sans-serif;--mint:#84f2d9;--gold:#ffda83;--muted:#d1d4f6;--ink:#161731;--stroke:#4d4e7e}
+main{max-width:706px;margin:auto;padding:15px clamp(12px,3vw,24px) 38px}
+header,.line{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+header img{image-rendering:pixelated;width:119px;height:auto;display:block}
+h1{font:1000 clamp(29px,7vw,46px)/1.1 system-ui;letter-spacing:-1.6px;text-transform:uppercase;color:var(--gold);text-shadow:0 3px #75396e;margin:16px 0 7px}
+h2{font-size:1.12rem;line-height:1.18;margin:6px 0}p{margin:6px 0;color:var(--muted)}strong{color:#fff}small,header,.mono{font:700 13px/1.4 ui-monospace,monospace;letter-spacing:.2px}
+header,small,.mono,a{color:var(--mint)}.sky{display:block;width:100%;height:auto;image-rendering:pixelated;border-radius:12px 12px 0 0}
+#target{padding:10px 12px;border:1px solid var(--stroke);border-radius:10px;background:#252348;margin:14px 0 4px}
+#target strong{font:800 clamp(13px,3.9vw,18px) ui-monospace,monospace}
+#cards,#tools{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
+#tools{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:8px 0 12px}
+button,.go{padding:10px 4px;border-radius:10px;font:bold 16px/1.3 system-ui;min-height:47px;border:1px solid #686598;color:#fff;background:#2a2950;cursor:pointer;touch-action:manipulation}
+button:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+button:hover:enabled{border-color:var(--mint);filter:brightness(1.12)}
+#cards button{border-radius:0 0 10px 10px;padding:6px 2px;display:grid;place-items:center;gap:3px;font:900 21px ui-monospace,monospace}
+#cards span{font-size:clamp(11px,3vw,15px);font-weight:600;color:#e0defc;white-space:nowrap}
+#cards button:disabled{cursor:default}#cards button.win,#cards button.win span,.go{background:var(--mint);color:#11282d;border-color:var(--mint)}
+#cards button.miss{background:#593049;border-color:#ff94a3}#tools button:disabled{color:var(--mint);border-color:var(--mint);background:#162c3b;cursor:default}
+#tools button.unused:disabled{color:#aeadd0;border-color:#444269;background:var(--ink)}
+#hint{font-size:15px;min-height:2.7em;color:#eff1ff;margin:11px 0 4px}
+#detail{margin:8px 0 14px;padding:10px 13px;background:#212242;border-radius:11px}
+.track{height:11px;background:#484b77;display:flex;gap:0;margin:5px 0 9px}.track i{display:block;background:var(--gold)}
+.track i:last-child{background:#9664be}.track i:first-child{background:var(--gold)}
+.go{display:block;text-align:center;text-decoration:none;width:100%}summary{padding:11px 0;cursor:pointer;font-weight:700}
+details,.box{border-top:1px solid #38395c;margin-top:15px}
+.box{padding-top:18px}footer{font-size:13px;color:#aeafcc;margin-top:19px}.stores{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}.stores a{min-width:122px;padding:10px 13px;border:1px solid var(--stroke);border-radius:8px;font-weight:bold;text-decoration:none;text-align:center}
+[hidden]{display:none!important}@media(max-width:380px){#tools button{font-size:14px}#cards span{font-size:11px}header img{width:98px}header{font-size:12px}}
+</style></head>
+<body><main>
+<header><a href="../" aria-label="Circuit Quest home"><img src="../resistor-challenge/circuit-quest-pixel-wordmark.png" alt="Circuit Quest" width="119" height="33"></a><span id="score">PORT 1 / 3 · 0 STARS</span></header>
+<h1>Beacon Heist</h1>
+<p>Pirates copied the harbor light. Each fake matches <strong>one</strong> reading. Scan twice and pick the real tower.</p>
+<noscript><p>Try this on paper. A flashes for 2 seconds and rests for half a second. B swaps those times. Both repeat every 2.5 seconds. Which test tells them apart?</p><details><summary>Check</summary>Measure how long the light stays on. Counting flashes misses the swap.</details></noscript>
+<section id="board" hidden aria-label="Harbor scan">
+<div id="target" class="line"><small>WANTED</small><strong id="values"></strong></div>
+<img alt="" src="data:image/png;base64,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" class="sky" width="320" height="83">
+<div id="cards"><button>A</button><button>B</button><button>C</button><button>D</button></div>
+<p id="hint" role="status"></p>
+<div id="tools"><button>On time</button><button>Off time</button><button>Full cycle</button></div>
+<div id="detail" hidden></div><button type="button" id="next" class="go" hidden>Next port →</button>
+</section>
+<details><summary>How to read the scanner</summary>
+<p><strong>On</strong> is the length of a flash. <strong>Off</strong> is the dark gap after it. A <strong>cycle</strong> is the sum of those two times, from one flash starting to the next. All readings are in milliseconds (ms). A second is 1,000 ms.</p>
+<p>Pick two different scans. Read each tower’s numbers from top to bottom in the same order as your scans. Only one tower matches both targets. First try earns a star. You can retry without losing progress.</p>
+<p><strong>Two players?</strong> Each choose a different scan. Point to the two possible towers after each scan. Which tower did you both pick?</p></details>
+<section id="build" class="box" hidden><small>MAKE THE DECOY · OPTIONAL APP CHALLENGE</small>
+<h2>Can you fool a blink counter?</h2>
+<p>The red and green LEDs flash 24 times a minute. One stays on four times as long. Switch their roles without touching the delays.</p>
+<div class="stores"><a href="https://apps.apple.com/app/apple-store/id6819515995?pt=128392373&amp;ct=cq_beacon_heist&amp;mt=8" target="_blank" rel="noopener">App Store ↗</a><a href="https://play.google.com/store/apps/details?id=com.blackravenai.circuitquest&amp;referrer=utm_source%3Dcircuitquest%26utm_medium%3Dweb%26utm_campaign%3Dcq_beacon_heist" target="_blank" rel="noopener">Google Play ↗</a></div>
+<p>In the Circuit Quest app, open <strong>Bench → Import</strong> and load <a href="twin-blinks.ohm.json" download="twin-blinks.ohm.json">Twin Blinks ↓</a>. <a href="./#build">See the build steps and solution →</a></p>
+</section>
+<footer>A free web game by Circuit Quest · BlackRaven AI LLC. These are simulated signals. The separate app offers optional purchases. Store links have a campaign label. <a href="./">Play The Blink Test</a></footer>
+</main>
+<script>
+'use strict';
+const $=s=>document.getElementById(s),labels=['A','B','C','D'],scans=['On','Off','Cycle'];
+const cards=Array.from($('cards').children),tools=Array.from($('tools').children);
+const ports=[[2000,500,250],[300,700,100],[750,450,150]];
+const signal=(a,b)=>[a,b,a+b];
+const mk=([a,b,d])=>[signal(a,b),signal(a,b+d),signal(a+d,b),signal(b,a)];
+let port=0,stars=0,grid,used,solved,misses;
+function prepare(){
+ grid=mk(ports[port]);
+ for(let i=3;i>0;i--){let j=Math.floor(Math.random()*(i+1));[grid[i],grid[j]]=[grid[j],grid[i]]}
+ used=[];solved=false;misses=new Set();
+ $('detail').hidden=$('next').hidden=true;
+ $('values').textContent=ports[port][0]+' on + '+ports[port][1]+' off';
+ $('hint').textContent='Select your first scan below. All readings are in ms.';
+ render();
+}
+function render(){
+ $('score').textContent='PORT '+(port+1)+' / 3 · '+stars+(stars===1?' STAR':' STARS');
+ cards.forEach((c,i)=>{
+  c.disabled=solved||used.length<2||misses.has(i);
+  c.className=solved&&correct(i)?'win':misses.has(i)?'miss':'';
+  c.innerHTML=labels[i]+(used.length?used.map(x=>'<span>'+scans[x]+' '+grid[i][x]+'</span>').join(''):'<span>?</span>');
+  c.setAttribute('aria-label','Tower '+labels[i]+used.map(x=>', '+scans[x]+' '+grid[i][x]+' milliseconds').join(''));
+ });
+ tools.forEach((c,i)=>{c.disabled=used.length===2||used.includes(i);c.className=used.includes(i)?'':'unused';c.textContent=(used.includes(i)?'✓ ':'')+['On time','Off time','Full cycle'][i]});
+}
+const target=()=>signal(...ports[port]);
+const correct=i=>used.every(x=>grid[i][x]===target()[x]);
+tools.forEach((c,i)=>c.onclick=()=>{
+ if(used.length===2||used.includes(i))return;
+ used.push(i);render();
+ $('hint').textContent='Find '+used.map(x=>scans[x]+' '+target()[x]+' ms').join(' and ')+'. '+(used.length===1?'Two towers match. Choose one more scan.':'Which tower matches both? Tap A, B, C or D.');
+ if(used.length===2)cards[0].focus({preventScroll:true});
+});
+cards.forEach((c,i)=>c.onclick=()=>{
+ if(solved||used.length!==2||misses.has(i))return;
+ let fail=used.find(x=>grid[i][x]!==target()[x]);
+ if(fail!==undefined){
+  misses.add(i);render();$('hint').textContent=labels[i]+' fails the '+scans[fail].toLowerCase()+' test. You measured '+grid[i][fail]+' ms. You need '+target()[fail]+' ms. Try again.';return;
+ }
+ if(!misses.size)stars++;
+ solved=true;render();
+ const fake=grid.findIndex((g,j)=>j!==i&&g[2]===grid[i][2]),[a,b,t]=grid[i];
+ $('hint').textContent=labels[i]+' is real. '+(misses.size?'You caught the fake!':'★ First try!')+(port===2?' Three ports safe.':'');
+ const tape=j=>'<div class="mono">'+labels[j]+' · '+grid[j][0]+' on + '+grid[j][1]+' off</div><div class="track" aria-hidden="true"><i style="width:'+grid[j][0]/t*100+'%"></i><i style="flex:1"></i></div>';
+ $('detail').innerHTML='<h2>Same speed. Different flash.</h2>'+tape(i)+tape(fake)+'<p>Both repeat every '+t+' ms. The yellow strip shows time on. '+labels[i]+' is lit for '+(100*a/t)+'% of each cycle. '+labels[fake]+' is lit for '+(100*b/t)+'%. That fraction is the <strong>duty cycle</strong>.</p>';
+ $('detail').hidden=$('next').hidden=false;
+ $('next').textContent=port===2?'Play again →':'Next port →';
+ if(port===2)$('build').hidden=false;
+});
+$('next').onclick=()=>{if(!solved)return;port=(port+1)%3;if(!port){stars=0;$('build').hidden=true}prepare();$('values').scrollIntoView({block:'nearest'});tools[0].focus({preventScroll:true})};
+prepare();$('board').hidden=false;
+</script></body></html>
