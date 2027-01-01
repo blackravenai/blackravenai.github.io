@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090d21">
+<title>Four taps. Five points? · Circuit Quest</title>
+<meta name="description" content="Catch a bouncing arcade switch in a free two-round electronics puzzle. Read the button log, then block a phantom point without losing a real tap.">
+<link rel="canonical" href="https://www.blackravenai.com/apps/circuit-quest/warm-ups/tap-duel/fifth-tap.html">
+<style>
+@font-face{font-family:Pixel;src:url('../../assets/pixelify.woff2') format('woff2');font-display:swap}
+:root{color-scheme:dark;--ink:#090d21;--panel:#191f40;--gold:#ffdf62;--mint:#6bf2de;--pink:#ff96ad;--grey:#bec9ea}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 50% 6%,#342142,transparent 31rem),var(--ink);color:#f2f6ff;font:500 1rem/1.42 system-ui,sans-serif}
+main{width:min(93%,32rem);margin:auto;padding:16px 0 44px}
+a{color:var(--mint);text-underline-offset:.18em}
+header,.pair,footer{display:flex;align-items:center;justify-content:space-between;gap:8px}
+header img{display:block;width:clamp(105px,32vw,138px)}
+header span, .tag{font:normal 1.02rem/1.1 Pixel,monospace;color:var(--pink);letter-spacing:.02em}
+h1,h2{font:normal clamp(2.15rem,8.8vw,3.2rem)/1 Pixel,monospace;letter-spacing:-.03em;text-wrap:balance;margin:.32em 0;color:var(--gold)}
+h2{font-size:1.8rem}
+p{margin:.5em 0 .7em}
+.card{background:var(--panel);border:1px solid #545b85;box-shadow:0 4px #030511;border-radius:17px;padding:clamp(12px,3.7vw,18px);margin:12px 0 16px}
+[hidden]{display:none!important}
+#marquee{display:flex;align-items:center;gap:14px;margin-top:14px}
+#marquee img{width:23%;image-rendering:pixelated}
+#marquee h1{font-size:clamp(2rem,8.35vw,3.1rem);margin:0}
+#marquee b{color:var(--pink);font-weight:400}
+#board{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+button,.store{border:1px solid #727da7;border-radius:10px;padding:10px 6px;min-height:48px;color:white;background:#30385f;cursor:pointer;font:700 1rem/1.23 system-ui,sans-serif;text-align:center;flex:1;box-shadow:0 3px #090d21;touch-action:manipulation}
+button:hover{border-color:var(--mint)}
+button:active{transform:translateY(2px)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+#board button{background:#0b122e;font:normal 1.18rem Pixel,monospace;color:var(--mint)}
+#board button[aria-pressed=true],#choices button[aria-pressed=true]{border-color:var(--gold);color:var(--gold);box-shadow:0 0 0 1px var(--gold)}
+#board span{display:block;font:600 .88rem/1.2 system-ui,sans-serif;color:white}
+#board svg{display:block;width:100%;height:25px;margin:4px auto 8px}
+#choices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+small,footer{display:block;font-size:.87rem;color:var(--grey);margin-top:12px}
+#status{color:var(--gold);margin-top:12px}
+#status:empty{margin:0}
+#count{color:var(--mint);font:normal 1.1rem Pixel,monospace}
+#result{border-top:1px dashed #737c99;margin-top:12px}
+.store{display:flex;align-items:center;justify-content:center;text-decoration:none;background:var(--mint);color:var(--ink);font-size:.95rem}
+#fallback{width:100%;padding:10px;margin-top:12px}
+footer{text-align:center}
+footer a{display:inline-block;padding:8px}
+@media(max-width:360px){header span{font-size:.85rem}#board span{font-size:.8rem}#choices button{font-size:.87rem}}
+</style>
+</head>
+<body><main>
+<header><a href="../../"><img src="../../resistor-challenge/circuit-quest-pixel-wordmark.png" alt="Circuit Quest"></a><span>THE FIFTH TAP</span></header>
+<div id="marquee"><img src="bo.png" alt="Bo"><h1>Four taps.<br><b>Five points?</b></h1></div>
+<p>Bo swears he hit the arcade button four times. The machine gives a point every time the switch closes.</p>
+<section class="card" aria-label="Switch detective">
+<div class="pair"><span class="tag" id="step">01 / 02</span><span id="count">SCORE 05</span></div>
+<h2 id="question" tabindex="-1">Which tap scored twice?</h2>
+<p id="hint">Each peak starts when the switch closes. Times are milliseconds from the first tap.</p>
+<div id="board"></div>
+<noscript>This puzzle needs JavaScript. A bouncing switch can close twice on one press. Debouncing can filter the extra closure.</noscript>
+<div id="choices" hidden></div>
+<div id="status" role="status"></div>
+<div id="result" hidden>
+<h2 tabindex="-1" id="victory">Fair fight restored!</h2>
+<p id="lesson"></p>
+<div class="pair"><button id="share">Copy puzzle</button><button id="again">New round</button></div>
+<input id="fallback" aria-label="Puzzle link" readonly hidden>
+<small id="sent" role="status"></small>
+</div></section>
+<section id="mission" class="card" hidden>
+<span class="tag">NEXT QUEST · IN THE APP</span>
+<h2>Beat the next bug.</h2>
+<p>In Circuit Quest, try Signal Chain to make a button control a light. Then diagnose a faulty circuit to land an attack in Bug Hunt.</p>
+<div class="pair">
+<a class="store" href="https://apps.apple.com/app/apple-store/id6819515995?pt=128392373&amp;ct=cq_fifth_tap&amp;mt=8" rel="noreferrer">App Store ↗</a>
+<a class="store" href="https://play.google.com/store/apps/details?id=com.blackravenai.circuitquest&amp;referrer=utm_source%3Dcircuitquest%26utm_medium%3Dweb%26utm_campaign%3Dcq_fifth_tap" rel="noreferrer">Google Play ↗</a>
+</div><small>Free download · Optional in-app purchases</small>
+</section>
+<footer><a href="./">Play Tap Duel</a> · <a href="../../haunted-button/">A button that presses itself?</a><br>Free web puzzle by the Circuit Quest team.<br>Simulated switch log. Peaks are sketches, not to scale.</footer>
+</main>
+<script>
+(()=>{
+const $=id=>document.getElementById(id),say=s=>$('status').textContent=s;
+const cases=[[0,150,500,690,2,6],[0,230,380,560,0,7],[0,200,370,520,3,8],[0,160,400,590,1,5]];
+let n=/^#[1-4]$/.test(location.hash)?Number(location.hash.slice(1))-1:0;
+let hits,index,bounce,stage;
+function round(){
+ const c=cases[n];index=c[4];bounce=c[5];stage=1;hits=[];
+ $('step').textContent='01 / 02';$('count').textContent='SCORE 05';
+ $('question').textContent='Which tap scored twice?';
+ $('hint').textContent='Each peak starts when the switch closes. Times are milliseconds from the first tap.';
+ $('board').replaceChildren();$('choices').replaceChildren();say('');$('sent').textContent='';
+ for(const id of ['choices','result','mission','fallback'])$(id).hidden=true;
+ $('board').hidden=false;
+ c.slice(0,4).forEach((ms,i)=>{
+  const double=i===index,times=double?[ms,ms+bounce]:[ms];hits.push(...times);
+  const b=document.createElement('button');b.innerHTML='TAP 0'+(i+1)+'<svg viewBox="0 0 100 26" aria-hidden="true"><path d="M0 23 H15 V3 '+(double?'H30 V23 H45 V3 ':'')+'H79 V23 H100" stroke="currentColor" stroke-width="3" fill="none"/></svg><span>'+times.join(' &amp; ')+' ms</span>';
+  b.onclick=()=>{if(stage!==1)return;
+   for(const a of $('board').children)a.setAttribute('aria-pressed',String(a===b));
+   if(!double){say('Only one closure at '+ms+' ms. Look for two peaks in one tap.');return}
+   stage=2;$('board').hidden=true;$('choices').hidden=false;say('');
+   $('step').textContent='02 / 02';$('question').textContent='Block the extra point.';
+   $('hint').textContent='Tap '+(i+1)+' bounced. The contacts closed again '+bounce+' ms later. After each point, ignore new closures for a moment. Which pause keeps all four real taps?';
+   const row=document.createElement('small');row.style.gridColumn='1 / -1';row.style.margin='0 0 8px';row.textContent='Button log in ms · '+hits.join(' → ');$('choices').append(row);
+   for(const t of [[2,12,300],[300,2,12],[12,300,2],[2,300,12]][n]){
+    const choice=document.createElement('button');choice.textContent=t+' ms';choice.onclick=()=>test(t,choice);$('choices').append(choice);
+   }
+   $('question').focus();
+  };$('board').append(b);
+ });
+}
+function test(t,b){
+ if(stage!==2)return;
+ const kept=[];for(const time of hits)if(!kept.length||time-kept[kept.length-1]>=t)kept.push(time);
+ $('count').textContent='SCORE 0'+kept.length;
+ for(const a of $('choices').querySelectorAll('button'))a.setAttribute('aria-pressed',String(a===b));
+ if(kept.length>4)return say('5 points. The switch bounced after '+bounce+' ms, when your pause was already over. Try longer.');
+ if(kept.length<4)return say(kept.length+' points. The next real tap at '+hits.find(x=>!kept.includes(x)&&x!==cases[n][index]+bounce)+' ms got blocked too. Try shorter.');
+ stage=3;say('');$('step').textContent='02 / 02 · CLEAR';
+ $('choices').hidden=true;$('question').textContent='Tap '+(index+1)+' bounced.';$('hint').textContent='Four points kept at '+kept.join(', ')+' ms.';
+ $('result').hidden=$('mission').hidden=false;
+ $('lesson').textContent='The 12 ms pause caught the extra closure at '+(cases[n][index]+bounce)+' ms. All four real presses got through. This is one way to debounce a button. The right timing depends on the switch.';
+ $('victory').focus();
+}
+$('again').onclick=()=>{n=(n+1)%cases.length;history.replaceState(null,'','#'+(n+1));round();$('question').focus()};
+$('share').onclick=async()=>{const url=document.querySelector('link[rel=canonical]').href+'#'+(n+1);try{await navigator.clipboard.writeText(url);$('sent').textContent='Puzzle copied. See who can fix the score.'}catch{$('fallback').hidden=false;$('fallback').value=url;$('fallback').select();$('sent').textContent='Copy this link to challenge a friend.'}};
+round();
+})();
+</script></body></html>
