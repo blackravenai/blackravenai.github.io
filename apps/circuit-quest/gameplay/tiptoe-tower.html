@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tiptoe Tower • Daily logic puzzle from Circuit Quest</title>
+<meta name="description" content="Sneak past a sleeping golem. Climb three floors by keeping the AND, OR and XOR alarms silent. A new free logic puzzle every day at 00:00 UTC.">
+<link rel="canonical" href="https://www.blackravenai.com/apps/circuit-quest/gameplay/tiptoe-tower.html">
+<meta name="theme-color" content="#100d24">
+<meta property="og:title" content="Tiptoe Tower · Can you get past the golem?">
+<meta property="og:description" content="One sleeping guard. Three floors. Can you make all 24 moves without waking it?">
+<meta property="og:image" content="https://www.blackravenai.com/apps/circuit-quest/gameplay/tiptoe-tower.png">
+<meta property="og:image:alt" content="Rowlock sleeps above a staircase of two-bit tiles. One tile trips the alarm.">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+@font-face{font-family:Pixel;src:url(../assets/pixelify.woff2) format('woff2');font-display:swap}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+:root{color-scheme:dark;--mint:#7efadd;--gold:#ffda78;--alert:#ffab9b;--sub:#cbc5ee;--bg:#100d24}
+body{margin:0;background:radial-gradient(ellipse at 50% 23%,#302153,transparent 61%),var(--bg);font:16px/1.4 system-ui,sans-serif;color:#fff9ff;min-height:100vh}
+main{width:min(93%,490px);margin:auto;padding:13px 0 36px}
+header,.line,.row{display:flex;align-items:center;justify-content:space-between;gap:9px}
+header img{display:block;width:115px}img{image-rendering:pixelated}
+a{color:var(--mint);text-underline-offset:3px}
+h1,h2,p{margin:0}
+h1,h2{line-height:1.12;font-family:Pixel,system-ui,sans-serif;font-weight:700}
+h1{font-size:clamp(1.95rem,8vw,2.8rem);letter-spacing:-.03em}
+h2{font-size:1.6rem;color:var(--gold)}
+.label,#date,#score,#level{font:700 .83rem/1.4 ui-monospace,monospace;color:var(--gold);letter-spacing:.03em}
+#date{text-align:right;font-size:.78rem}
+#guard{width:66px;height:66px}
+.guard{display:flex;align-items:center;gap:1px;font:bold 1.1rem Pixel,monospace;color:var(--gold)}
+#hero{margin:9px 0}
+#hero p{font-size:.95rem;color:var(--sub)}
+.panel{border-radius:18px;background:#15102de8;border:1px solid #645298;box-shadow:0 5px #08071d;padding:12px}
+#rule{margin:5px 0 1px;font-weight:650;line-height:1.3}
+#rule b{color:var(--alert)}
+#guide{color:var(--sub);font-size:.88rem;margin-top:4px}
+#grid{width:min(100%,43svh,374px);min-width:min(100%,258px);margin:11px auto 8px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(5px,1.6vw,9px)}
+button,.store{font:inherit;cursor:pointer;font-weight:750;border:0;border-radius:10px;min-height:44px;background:var(--mint);color:var(--bg);padding:9px 13px}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid white;outline-offset:3px}
+.tile{padding:0;display:grid;place-items:center;aspect-ratio:1;min-height:0;min-width:0;position:relative;border:2px solid transparent;font:bold clamp(1.02rem,5.3vw,1.45rem)/1 ui-monospace,monospace;letter-spacing:.035em;border-radius:9px}
+.tile:disabled{cursor:default;opacity:1;color:#b9afda;background:#2a2147}
+.tile:not(:disabled){box-shadow:0 4px #379f92}
+.tile:not(:disabled):active{transform:translateY(2px)}
+.tile[data-arrow]::after{content:attr(data-arrow);position:absolute;right:2px;top:0;font-size:.72rem}
+.tile.goal{border-color:var(--gold)}
+.tile.goal::before{content:'★';font-size:.68rem;line-height:1;position:absolute;top:1px;left:2px;color:var(--gold)}
+.tile.goal:enabled::before{color:#362246}
+.tile.on{background:var(--gold);color:#191128;font-size:.92rem}
+.tile.past{color:var(--mint);background:#18313e}
+.tile.trap{background:var(--alert);color:#20142b}
+#hint{font-size:.96em;min-height:2.9em;display:flex;align-items:center;justify-content:center;text-align:center;color:var(--mint);font-weight:600}
+.alarm #hint,.alarm .guard{color:var(--alert)}
+#next{display:block;width:100%;background:var(--gold)}
+#finish,.quest{display:grid;gap:12px}
+#finish{margin:12px 0}
+#summary{font-weight:700}
+.row>*{flex:1;text-align:center}
+.store{text-decoration:none}
+.other{background:#392c5c;color:#f2eaff}
+details,footer{margin:16px 3px 0;color:var(--sub);font-size:.93rem}
+summary{cursor:pointer;color:var(--mint);font-weight:650;padding:6px 0}
+details p{margin:8px 0}
+video{width:min(70%,246px);height:auto;display:block;margin:10px auto}
+small{color:var(--sub)}
+textarea{width:100%;font:inherit;min-height:8em}
+@media(max-width:365px){#guard{width:47px;height:47px}#date,#score,#level{font-size:.73rem}.store,button{font-size:.89rem;padding:9px 6px}}
+@media(prefers-reduced-motion:no-preference){@keyframes z{to{transform:translateY(-7px)}}.guard span{animation:z 1.3s ease-in-out alternate infinite}.alarm .guard span{animation:none}}
+</style></head><body><main>
+<header><a href="../"><img alt="Circuit Quest" src="../resistor-challenge/circuit-quest-pixel-wordmark.png"></a><span id="date">DAILY LOGIC PUZZLE</span></header>
+<div id="hero" class="line"><div><h1>Tiptoe Tower</h1><p>Reach the star without waking Rowlock.</p></div><div class="guard" aria-hidden="true"><img id="guard" alt="" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABIAAAASCAYAAABWzo5XAAAABHNCSVQICAgIfAhkiAAAAAFzUkdCAK7OHOkAAAEpSURBVDiNY2RAA1ysov/RxbCBb79fMyLzUThcrKL/71x/RYw5DCqaYiiGMWFTlFKUgpcmCLhYRf8/u/P/f9SJX/9hbBhGF0MPAqwu2mArjVfs8af7GPIs2Ay6c/0Vg4qmGIOKphhxXkEPbAZKY41YzfgMZeRiFf3/NSIOLsi9YhEDoSSgoinGEHD4KZy/wVYaEtg7r1yHYxgglAQuLt8Hxwy4Yo2BgYHB2NiE4fOWQIat/AIMkm9tGfqd3jJMXzqDYU7fHKzqcRp09uwZBl6f9QzeHz8wPBc+zFC4T5ghMzoDZ6LEGtjEhBEyQI9BBgak1O3ll4yTxhbLWNPR/pMn8brI0dwcf+5noCBBYg3s4pomhuKaJrgGmCZkcXSAUR7hshmfHAMDAwMA2BSx8KZATVYAAAAASUVORK5CYII="><span id="sleep">Zz</span></div></div>
+<noscript>Enable JavaScript to play. On paper, try this instead. Which pair would wake an AND alarm, 10 or 11? Only 11 has both switches on.</noscript>
+<section id="play" class="panel" aria-label="Escape the tower">
+<div class="line"><span id="level"></span><span id="score"></span></div>
+<p id="rule"></p>
+<p id="guide">1 is on. 0 is off. Pick a mint tile ↑ or →.</p>
+<div id="grid" role="group" aria-label="Start bottom left and climb to the top right"></div>
+<p id="hint" role="status" aria-live="polite"></p>
+<button id="next" hidden>Climb</button>
+</section>
+<section id="finish" hidden>
+<div class="panel quest">
+<h2 id="won" tabindex="-1">Tower cleared!</h2>
+<p id="summary"></p><p id="breakdown"></p>
+<div class="row"><button id="share">Copy challenge</button><button class="other" id="again">Replay</button></div>
+<div id="notice" role="status"></div><textarea id="manual" readonly hidden aria-label="Copy your challenge"></textarea>
+</div>
+<div class="panel quest"><div class="label">NEXT QUEST • IN THE APP</div>
+<h2>Now take on the bugs.</h2>
+<p>In Circuit Quest’s Bug Hunt, spot a wiring fault or build the circuit to land a hit.</p>
+<div class="row"><a class="store" href="https://apps.apple.com/app/apple-store/id6819515995?pt=128392373&amp;ct=cq_tiptoe&amp;mt=8">App Store ↗</a><a class="store" href="https://play.google.com/store/apps/details?id=com.blackravenai.circuitquest&amp;referrer=utm_source%3Dcircuitquest%26utm_medium%3Dweb%26utm_campaign%3Dcq_tiptoe">Google Play ↗</a></div>
+<small>Free to start · Optional purchases · Free iPhone play can show ads. Store links include a campaign label.</small>
+<details><summary>Watch 8 seconds of actual gameplay</summary>
+<video controls muted playsinline preload="none" width="1080" height="1920" style="height:auto" poster="../resistor-challenge/recorded-move-poster.webp" aria-label="One Bug Hunt move"><source src="../resistor-challenge/recorded-move.mp4" type="video/mp4"><track kind="captions" src="../resistor-challenge/recorded-move.en.vtt" srclang="en" label="English" default></video></details>
+</div></section>
+<details><summary>How do I read a tile?</summary>
+<p>Read 10 as two switches. The first is on and the second is off. Each tile runs both switches through the floor’s logic gate. If the output is 1, the alarm sounds in the story and you stay put. No audio plays.</p>
+<p><b>AND</b> wakes the guard only on 11. <b>OR</b> wakes it on 01, 10 or 11. <b>XOR</b> wakes it on 01 or 10. Try 11 on XOR. Two switches on cancel each other out.</p>
+<p>Tap a highlighted tile or use ↑ and →. Try to finish with zero alarms on all three floors. An alarm won’t erase your progress.</p>
+</details>
+<footer>A free browser puzzle by the makers of Circuit Quest. Three new floors every day at 00:00 UTC. Everyone gets the same daily tower. Reload to start fresh.<p><a href="switch-showdown.html">Duel a friend</a> · <a href="wanted.html">Meet Rowlock</a> · <a href="../">Circuit Quest</a></p></footer>
+<script>
+'use strict';
+const $=s=>document.getElementById(s),day=new Date().toISOString().slice(0,10),pairs=['00','01','10','11'];
+const gates=[['AND','both switches are on',['11']],['OR','at least one switch is on',['01','10','11']],['XOR','exactly one switch is on',['01','10']]];
+function tower(stamp,f){
+ let seed=Number(stamp.replaceAll('-',''))+100000000*f;
+ function draw(n){seed=(Math.imul(1664525,seed)+1013904223)>>>0;return Math.floor(seed/4294967296*n)}
+ let path;
+ do{
+  path=[-5,-5,-5,1,1,1];
+  for(let i=5;i>0;i--){let k=draw(i+1);[path[i],path[k]]=[path[k],path[i]]}
+  path.push(...(draw(2)?[1,-5]:[-5,1]))
+ }while(path.some((v,i)=>v===path[i+1]&&v===path[i+2]));
+ const danger=gates[f][2],safe=pairs.filter(p=>!danger.includes(p)),pick=a=>a[draw(a.length)];
+ let tiles=Array.from({length:25},()=>pick(pairs)),at=20;
+ for(let delta of path){
+  let alternative=delta===1?-5:1;
+  if((alternative===1&&at%5!==4)||(alternative===-5&&at>=5))tiles[at+alternative]=pick(danger);
+  at+=delta;tiles[at]=pick(safe)
+ }
+ return tiles
+}
+let floor,at,tiles,trail,alarms,burnt,finished;
+const sum=()=>alarms.reduce((a,b)=>a+b,0);
+function render(message){
+ $('score').textContent='ALARMS · '+sum();
+ $('level').textContent='FLOOR '+(floor+1)+'/3 · '+gates[floor][0];
+ $('rule').innerHTML='<b>Alarm if</b> '+gates[floor][1]+'.';
+ $('hint').textContent=message;
+ const grid=$('grid'); grid.replaceChildren();
+ for(let i=0;i<25;i++){
+  const el=document.createElement('button'),up=i===at-5,right=i===at+1&&at%5!==4,can=(up||right)&&at!==4;
+  el.className='tile'+(i===4?' goal':'');
+  el.disabled=!can||burnt.has(i);
+  el.textContent=tiles[i];
+  let label=(up?'Up':right?'Right':'Tile')+' '+tiles[i].split('').join(' ')+(i===4?', star':'');
+  if(i===at){el.textContent=at===4?'★':'YOU';el.classList.add('on');label='You are here'}
+  else if(trail.has(i)){el.textContent='✓';el.classList.add('past');label='Passed'}
+  else if(burnt.has(i)){el.classList.add('trap');label+=' alarm'}
+  else if(can)el.dataset.arrow=up?'↑':'→';
+  el.setAttribute('aria-label',label);
+  el.onclick=()=>step(i);
+  grid.append(el)
+ }
+}
+function step(i){
+ if(finished||at===4||burnt.has(i)||!(i===at-5||i===at+1&&at%5!==4)||i<0)return;
+ const value=tiles[i],trip=gates[floor][2].includes(value);
+ document.body.classList.toggle('alarm',trip);$('sleep').textContent=trip?'!!':'Zz';
+ let message='';
+ if(trip){
+  burnt.add(i);alarms[floor]++;
+  message='Caught! '+value+' trips '+gates[floor][0]+'. Try the other tile.'
+ }else{
+  trail.add(at);at=i;
+  message=value+' is quiet. '+(floor===2&&value==='11'?'XOR only hears a single 1.':'Keep going!');
+  if(at===4){
+   message=['AND only trips on 11.','OR sleeps only on 00.','XOR sleeps when both bits match.'][floor];
+   $('next').hidden=false;$('next').textContent=floor===2?'Open the vault →':'Climb to '+gates[floor+1][0]+' →'
+  }
+ }
+ render(message);
+ if(at===4)$('next').focus({preventScroll:true});
+ else $('grid').querySelector(':enabled').focus({preventScroll:true})
+}
+function start(f){
+ floor=f;at=20;trail=new Set();burnt=new Set();tiles=tower(day,f);
+ document.body.classList.remove('alarm');$('sleep').textContent='Zz';$('next').hidden=true;
+ render(['Start at YOU. Is 11 safe?','Same switches. New rule.','Two ON switches can be quiet here.'][f]);
+ if(f||document.activeElement===$('again'))$('grid').querySelector(':enabled').focus({preventScroll:true})
+}
+function reset(){
+ finished=false;alarms=[0,0,0];$('play').hidden=false;$('finish').hidden=true;
+ $('notice').textContent='';$('manual').hidden=true;start(0)
+}
+$('next').onclick=()=>{
+ if(at!==4||finished)return;
+ if(floor<2){start(floor+1);return}
+ finished=true;$('play').hidden=true;$('finish').hidden=false;
+ $('won').textContent=sum()?'Vault opened!':'Silent run!';$('won').focus({preventScroll:true});
+ $('summary').textContent='24 steps · '+sum()+' alarm'+(sum()===1?'':'s')+'. '+(sum()?'Can you finish without a single alarm?':'Rowlock slept through all three floors.');
+ $('breakdown').textContent=gates.map((g,i)=>g[0]+' · '+alarms[i]).join('   /   ')
+};
+$('again').onclick=()=>{document.querySelector('video').pause();reset();$('grid').querySelector(':enabled').focus()};
+$('share').onclick=async()=>{
+ const msg='Tiptoe Tower · '+day+' UTC\n'+gates.map((g,i)=>g[0]+' '+(alarms[i]?'🔔'.repeat(alarms[i]):'🌙')).join('  ')+'\nCan you sneak past all three alarms?\nhttps://www.blackravenai.com/apps/circuit-quest/gameplay/tiptoe-tower.html';
+ try{await navigator.clipboard.writeText(msg);$('notice').textContent='Challenge copied.'}
+ catch{ $('manual').hidden=false;$('manual').value=msg;$('manual').select();$('notice').textContent='Select and copy this challenge.' }
+};
+document.addEventListener('keydown',e=>{
+ if(finished||at===4||e.repeat||e.ctrlKey||e.metaKey||e.altKey||!['ArrowUp','ArrowRight'].includes(e.key)||e.target.closest?.('details,footer,header'))return;
+ e.preventDefault();step(at+(e.key==='ArrowUp'?-5:1))
+});
+$('date').textContent='DAILY · '+day;reset();
+</script></main></body></html>
