@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090d21">
+<title>Tomato Bot · Can you fool an AND gate? | Circuit Quest</title>
+<meta name="description" content="A robot put a grape in the tomato soup. Give it one more sensor and beat a surprise second round in this free logic puzzle.">
+<link rel="canonical" href="https://www.blackravenai.com/apps/circuit-quest/warm-ups/tomato-bot.html">
+<style>
+@font-face{font-family:Pixel;src:url('../assets/pixelify.woff2') format('woff2');font-display:swap}
+:root{color-scheme:dark;--ink:#090d21;--panel:#191f40;--gold:#ffdf62;--mint:#6bf2de;--pink:#ff96ad;--grey:#bec9ea}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 50% 6%,#342142,transparent 31rem),var(--ink);color:#f2f6ff;font:500 1rem/1.42 system-ui,sans-serif}
+main{width:min(93%,32rem);margin:auto;padding:16px 0 44px}
+a{color:var(--mint);text-underline-offset:.18em}
+header,.pair,footer{display:flex;align-items:center;justify-content:space-between;gap:8px}
+header img{display:block;width:clamp(105px,32vw,138px)}
+header span, .tag{font:normal 1.02rem/1.1 Pixel,monospace;color:var(--pink);letter-spacing:.02em}
+h1,h2{font:normal clamp(2.15rem,8.8vw,3.2rem)/1 Pixel,monospace;letter-spacing:-.03em;text-wrap:balance;margin:.32em 0;color:var(--gold)}
+h2{font-size:1.8rem}
+p{margin:.5em 0 .7em}
+.card{background:var(--panel);border:1px solid #545b85;box-shadow:0 4px #030511;border-radius:17px;padding:clamp(12px,3.7vw,18px);margin:12px 0 16px}
+#scene{display:flex;align-items:center;justify-content:space-around;background:radial-gradient(#444062 1px,transparent 1px) 0 0 / 15px 15px,#10132b;border-radius:12px;margin-bottom:12px}
+figure{margin:0;text-align:center;padding:6px 0 8px;font-weight:bold}
+figure svg{display:block;height:70px;width:75px;margin:auto}
+figcaption{font-size:.9rem}
+#bot{width:23%;height:auto}
+table{width:100%;border-collapse:collapse;color:var(--grey);font-variant-numeric:tabular-nums;font-size:.93rem}
+td,th{text-align:center;padding:5px 1px;border-bottom:1px solid #3d446b}
+th:first-child{text-align:left}
+th{color:#f2f6ff}
+#gate{display:block;text-align:center;color:var(--mint);font:normal 1.22rem Pixel,monospace;margin-top:11px}
+button,.store{border:1px solid #737ca5;border-radius:10px;padding:.66rem .5rem;min-height:46px;color:#f2f6ff;background:#30385f;font:700 .98rem/1.2 system-ui,sans-serif;cursor:pointer;display:flex;align-items:center;justify-content:center;flex:1;text-align:center}
+button:hover,.store:hover{border-color:var(--mint)}
+:focus-visible{outline:3px solid white;outline-offset:3px}
+button[aria-pressed=true],#next,.store{background:var(--gold);color:var(--ink);border-color:transparent}
+#next{width:100%;margin-top:.8rem}
+#choices{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+#choices.final{grid-template-columns:1fr 1fr}
+#message{margin-top:10px;color:var(--pink)}
+#message.win{color:var(--mint)}
+#message:empty{margin:0}
+.store{background:var(--mint);text-decoration:none}
+small,footer{color:var(--grey);font-size:.86rem}
+small{display:block;margin-top:.75em}
+footer{flex-wrap:wrap}
+[hidden]{display:none!important}
+@media(max-width:370px){#choices button{font-size:.9rem}#choices{grid-template-columns:1fr 1fr}#choices:not(.final) button:last-child{grid-column:span 2}header span{font-size:.9rem}}
+</style>
+</head>
+<body><main>
+<header><a href="../"><img src="../resistor-challenge/circuit-quest-pixel-wordmark.png" alt="Circuit Quest"></a><span>SALAD SECURITY</span></header>
+<h1>Who put a grape in my soup?</h1>
+<p>Tomato Bot lets anything red <b>AND</b> round into the pot. The grape passed both checks.</p>
+<section class="card" aria-label="Sensor readings">
+<div id="scene">
+<figure>
+<svg viewBox="0 0 24 24" shape-rendering="crispEdges" aria-hidden="true"><g id="tomato"><path fill="#bd2446" d="M5 6h14v2h2v3h1v7h-2v2h-3v2H7v-2H4v-2H2v-8h1V8h2z"/><path fill="#fa4937" d="M5 6h14v2h2v7h-2v2h-3v2H6v-1H3V9h2z"/><path fill="#ff9676" d="M5 9h4v2H7v3H5z"/><path fill="#85de73" d="M11 2h2v3h6v2h-5v2h-4V7H5V5h6z"/></g></svg>
+<figcaption id="fruit">Tomato</figcaption></figure>
+<svg id="bot" viewBox="0 0 40 32" shape-rendering="crispEdges" aria-hidden="true"><path fill="#b99afd" d="M4 3h32v3h3v16h-3v3H23v3h6v3H11v-3h6v-3H4v-3H1V6h3z"/><path fill="#090d21" d="M5 7h30v14H5z"/><path id="eyes" fill="#ff96ad" d="M10 12h6v3h-6zm14 0h6v3h-6z"/></svg>
+<figure><svg viewBox="0 0 24 24" shape-rendering="crispEdges" aria-hidden="true"><path fill="#57bd72" d="M11 5h2v8h-2z"/><path fill="#8f164b" d="M9 10h6v1h2v2h1v6h-2v2H8v-2H6v-6h1v-2h2z"/><path fill="#eb315b" d="M9 10h6v2h2v5h-2v2H8v-2H6v-4h2v-2h1z"/><path fill="#ffc3d1" d="M8 12h3v2H8z"/></svg><figcaption>Red grape</figcaption></figure>
+</div>
+<table aria-label="Readings for these two samples"><thead><tr><th>Sensor</th><th id="left">Tomato</th><th>Grape</th></tr></thead>
+<tbody><tr><th scope="row">Red</th><td>Yes</td><td>Yes</td></tr><tr><th scope="row">Round</th><td>Yes</td><td>Yes</td></tr><tr><th scope="row">Smooth</th><td>Yes</td><td>Yes</td></tr><tr><th scope="row">Width</th><td id="size">6 cm</td><td>2 cm</td></tr></tbody></table>
+<span id="gate">RED AND ROUND</span>
+</section>
+<noscript>Try adding “wider than 3 cm”. That keeps this tomato and rejects the grape. Would it also keep a 2 cm cherry tomato? Both small fruits have the same readings, so the robot needs another clue.</noscript>
+<section id="play" hidden>
+<div class="tag" id="stage">01 / 02 · PATCH THE BOT</div>
+<p id="ask" tabindex="-1">Add one more AND check. Which keeps this tomato and stops the grape?</p>
+<div id="choices" role="group" aria-labelledby="ask"></div>
+<div role="status" id="message"></div>
+<button id="next" hidden>Test the patch →</button>
+</section>
+<section id="end" class="card" hidden>
+<div class="tag">02 / 02 · LUNCH SAVED</div>
+<h2 tabindex="-1">Give the bot a button.</h2>
+<p>Try a manual override. In Circuit Quest, build a button-controlled light. Pretend the light means “send this one to the cook”.</p>
+<div class="pair">
+<a class="store" href="https://apps.apple.com/app/apple-store/id6819515995?pt=128392373&amp;ct=cq_tomato_bot&amp;mt=8" rel="noreferrer">App Store ↗</a>
+<a class="store" href="https://play.google.com/store/apps/details?id=com.blackravenai.circuitquest&amp;referrer=utm_source%3Dcircuitquest%26utm_medium%3Dweb%26utm_campaign%3Dcq_tomato_bot" rel="noreferrer">Google Play ↗</a>
+</div>
+<small>Tomato Bot is a separate browser puzzle. The app has a free circuit simulator, optional purchases and ads. Links use a campaign label.</small>
+</section>
+<footer><a href="../#clips">More challenges →</a><button id="reset" hidden>Play again</button></footer>
+<small>Made by the Circuit Quest team at BlackRaven AI LLC.</small>
+</main>
+<script>
+(()=>{
+ const $=id=>document.getElementById(id), choices=$('choices');
+ const questions=[
+  [['Smooth','Under 3 cm','Over 3 cm'],2,['Both are smooth. The grape is still in your soup.','That keeps the grape and throws out the tomato. Your bot has invented grape soup.','That works for this pair. An AND gate only says yes when every input is yes.']],
+  [['Change the width limit','Get a new clue'],1,['Both measure 2 cm. Any width limit treats them the same.','You caught it! Identical inputs give the same output. A person could check the label on the crate and press a button.']]
+ ];
+ function round(i){
+  const [names,answer,replies]=questions[i];
+  let won=false;
+  $('play').hidden=false;
+  $('stage').textContent=i?'02 / 02 · SURPRISE DELIVERY':'01 / 02 · PATCH THE BOT';
+  $('size').textContent=i?'2 cm':'6 cm';
+  $('tomato').setAttribute('transform',i?'translate(5 9) scale(.57)':'scale(1)');
+  $('fruit').textContent=$('left').textContent=i?'Cherry tomato':'Tomato';
+  $('ask').textContent=i?'The patch blocks a cherry tomato, too. Can the same sensors tell these two apart?':'Add one more AND check. Which keeps this tomato and stops the grape?';
+  $('message').textContent='';$('message').className='';
+  $('gate').textContent=i?'RED AND ROUND AND > 3 cm':'RED AND ROUND';
+  $('eyes').setAttribute('fill','#ff96ad');
+  choices.className=i?'final':'';choices.replaceChildren();
+  $('next').hidden=$('end').hidden=$('reset').hidden=true;
+  names.forEach((name,k)=>{
+   const b=document.createElement('button');b.textContent=name;b.setAttribute('aria-pressed','false');
+   b.onclick=()=>{
+    if(won)return;
+    for(const node of choices.children)node.setAttribute('aria-pressed',String(node===b));
+    won=k===answer;
+    $('message').textContent=replies[k];
+    if(!i)$('gate').textContent='RED AND ROUND AND '+['SMOOTH','< 3 cm','> 3 cm'][k];
+    if(!won)return;
+    $('message').className='win';
+    $('eyes').setAttribute('fill','#6bf2de');
+    for(const node of choices.children)node.setAttribute('aria-disabled','true');
+    if(!i)$('next').hidden=false;
+    else{$('end').hidden=$('reset').hidden=false;$('gate').textContent='SAME INPUTS · SAME OUTPUT'}
+   };choices.appendChild(b);
+  });
+ }
+ $('next').onclick=()=>{round(1);$('ask').focus({preventScroll:true});$('scene').scrollIntoView({block:'start'})};
+ $('reset').onclick=()=>{round(0);$('ask').focus({preventScroll:true});document.querySelector('h1').scrollIntoView({block:'start'})};
+ round(0);
+})();
+</script>
+</body></html>
