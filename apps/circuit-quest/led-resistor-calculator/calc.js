@@ -243,7 +243,8 @@ function calculate(p) {
   function route(event) {
     const hash = location.hash;
     const incoming = decode(hash), swap = hash === "#swap", active = !!incoming || swap;
-    const label = swap ? "cq_led_swap" : incoming ? "cq_led_duel" :
+    const label = location.search === "?via=sarc27" ? "cq_sarc27" :
+      swap ? "cq_led_swap" : incoming ? "cq_led_duel" :
       location.search === "?via=print" && hash === "#vote" ? "cq_led_print" : "cq_led_range";
     stores.forEach(([a,url]) => { a.href = url.replace("cq_led_range",label); });
     el("duel").hidden = !active;
