@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Switch Showdown • Circuit Quest</title>
+<meta name="theme-color" content="#0c0b1b">
+<meta name="description" content="Both switches are ON. Can the lamp stay dark? Face a friend in five logic gate duels, or put the whole room to the test. Free browser game.">
+<meta property="og:title" content="Switch Showdown · Will it light?">
+<meta property="og:description" content="Two players. Five rounds. One very suspicious lamp. Pick ON or OFF before the reveal.">
+<meta property="og:image" content="https://www.blackravenai.com/apps/circuit-quest/gameplay/rowlock.png">
+<link rel="canonical" href="https://www.blackravenai.com/apps/circuit-quest/gameplay/switch-showdown.html">
+<style>
+@font-face{font-family:Pixel;src:url(../assets/pixelify.woff2) format('woff2');font-display:swap}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+:root{color-scheme:dark;--gold:#ffdc7a;--mint:#79ffe0;--peach:#ff9e86;--dim:#c0bddc;--edge:#444368}
+body{margin:0;background:radial-gradient(ellipse at 50% 14%,#292253,transparent 60%),#0c0b1b;color:#fffcff;font:clamp(16px,1.5vw,22px)/1.36 system-ui,sans-serif;min-height:100vh}
+a{color:var(--mint);text-underline-offset:4px}
+main{width:min(95%,1040px);margin:auto;padding:12px 0 40px;text-align:center}
+header,nav,.players,.pair,.row,.pad,.meta{display:flex;align-items:center;justify-content:space-between;gap:10px}
+header img{width:clamp(102px,14vw,156px);display:block}
+header b,.eyebrow,.meta,#pip{font:bold clamp(12px,1.2vw,18px)/1.4 monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--gold)}
+button,.btn,input{font:600 .95em/1.2 system-ui;min-height:45px;color:#fcfaff;background:#211f39;border:1px solid #585376;padding:10px 14px;border-radius:10px;cursor:pointer;touch-action:manipulation;text-decoration:none}
+button:enabled:hover,.btn:hover{border-color:white;filter:brightness(1.15)}
+button:active{transform:translateY(2px)}
+:focus-visible{outline:3px solid #fff;outline-offset:3px}
+nav{gap:0;border:1px solid var(--edge);border-radius:10px;background:#0e0c21}
+nav button{background:none;border:0;font-size:.85em;color:var(--dim)}
+nav [aria-pressed=true]{background:#5743a2;color:white}
+h1,h2,.pixels,#output,.gate,.pad button{font:normal clamp(30px,4.5vw,59px)/1.05 Pixel,monospace;margin:0}
+h1:focus,h2:focus{outline:none}h1{font-size:clamp(28px,3.6vw,48px)}
+h2{font-size:clamp(26px,3.2vw,42px);color:var(--gold)}
+p{margin:10px 0}
+.meta{margin:14px 0 10px}
+#pip{display:flex;gap:5px}
+#pip i{width:clamp(12px,1.5vw,19px);height:10px;background:#393353;border-radius:2px}
+#pip i.open{background:var(--mint)}
+#pip i.now{background:var(--gold)}
+.arena{background:linear-gradient(#13152ced,#141029ed),repeating-linear-gradient(90deg,#535478 0 1px,transparent 1px 24px),repeating-linear-gradient(0deg,#535478 0 1px,transparent 1px 24px);border-radius:18px;border:2px solid var(--edge);padding:clamp(11px,1.6vw,22px);box-shadow:0 6px #080719}
+#rule{color:#e3dbff;font-size:clamp(17px,2.1vw,28px);margin:5px auto 12px}
+.circuit{display:grid;grid-template-columns:1.4fr .62fr 1.15fr .62fr min(21%,105px);align-items:center;width:min(100%,740px);margin:0 auto}
+.inputs{display:grid;gap:10px}
+.line{display:flex;gap:10px;justify-content:center;align-items:center;background:#211f33;border:2px solid #62597f;border-radius:10px;min-height:44px;font:bold clamp(14px,2.1vw,26px) monospace;color:#c1bddb}
+.lit{color:var(--gold);background:#34273a;border-color:#f9b658}
+.line:before{content:'';width:.72em;height:.72em;border-radius:50%;background:#6c698b}
+.lit:before,.lamp.on{background:#ffe579;box-shadow:0 0 17px #fba833,inset 2px 3px #fff9ca}
+.feed{height:54px;border-block:4px solid #827bb6}
+.wire{border-top:4px solid #827bb6}
+.gate{padding:19px 0;font-size:clamp(24px,3.9vw,51px);color:var(--mint);background:#182d3b;border:3px solid #50cdbf;border-radius:14px 37px 37px 14px}
+.lamp{display:grid;place-items:center;aspect-ratio:1;width:min(100%,105px);margin:0;border:4px solid #827bb6;border-radius:50%;background:#232444;color:white}
+.lamp.on{color:#24172d;border-color:#ffe579}
+#output{font-size:clamp(22px,3.3vw,45px)}
+.players{align-items:stretch;gap:clamp(6px,1.8vw,24px);margin:17px auto 0}
+.player{--accent:var(--mint);flex:1;min-width:0;padding:10px;border-radius:14px;border:1px solid var(--accent);background:#142635}
+.player+ .player{--accent:var(--peach);background:#321e31}
+.player .row{justify-content:center;color:var(--accent);gap:8px}
+.player img{width:clamp(32px,4.4vw,66px);image-rendering:pixelated}
+.player .pixels{font-size:clamp(21px,2.9vw,41px)}
+.pad{margin-top:9px;gap:8px}
+.pad button{flex:1;font-size:clamp(21px,2.6vw,37px);color:#101322;background:var(--accent);border:none;box-shadow:0 4px 0 #070916;min-height:54px;padding:6px}
+.pad small{font:bold 15px monospace;color:#101322;border:1px solid #12132596;padding:1px 5px;border-radius:4px;vertical-align:middle}
+.pad button:disabled{color:#cbc8d8;background:#38344e}
+.pad .right:disabled{color:#111329;background:var(--gold)}
+#note{margin:14px auto 0;font-size:clamp(16px,1.8vw,25px)}
+#advance,.hot{display:inline-block;background:var(--gold);border-color:var(--gold);color:#141326;font-weight:800}
+#advance{margin-top:12px;min-width:190px}
+#room{margin:18px auto 4px;font-size:clamp(18px,2.7vw,34px)}
+#result{margin:16px auto 0}
+#stores{margin:18px auto 0;max-width:730px;padding:18px;border:1px solid #6e6597;border-radius:15px;background:#1b1730}
+#stores img{width:164px;border-radius:10px;display:block;margin:auto}
+#transfer{margin:14px auto 0}
+#transfer span{display:block;margin-bottom:10px}
+.pair{justify-content:center;flex-wrap:wrap;margin:12px 0}
+#manual{width:100%}
+footer{margin:18px auto 0;color:var(--dim);font-size:.88em}
+footer summary{cursor:pointer;padding:10px;color:#ded5ff}
+footer details{max-width:680px;margin:auto}
+small{font-size:.8em;color:var(--dim)}
+@media(max-width:620px){
+header b{display:none}nav button{padding:8px 10px;font-size:14px}.player{padding:7px}.pad{gap:5px}.pad small{display:none}.meta{margin:10px 0}.line{gap:4px;min-height:37px}.feed{height:47px}.gate{padding:15px 0}.players{margin-top:14px}.player .row{gap:5px}.player .pixels{font-size:clamp(17px,4.8vw,26px)}.pad button{padding:5px 2px}.player img{width:28px}.hot,.btn{padding-inline:11px}#transfer{display:none}#stores{padding:12px}}
+@media(max-height:620px) and (min-width:621px){.arena{padding:9px}.meta{margin:6px 0}header img{width:100px}.players{margin-top:10px}.player{padding:6px}.player img{width:35px}.pad{margin-top:4px}.pad button{min-height:41px}h1{font-size:30px}#note{margin-top:9px}}
+</style>
+</head>
+<body><main>
+<header><a href="../"><img src="../resistor-challenge/circuit-quest-pixel-wordmark.png" alt="Circuit Quest"></a><b>Switch Showdown</b>
+<nav aria-label="Mode. Changing mode restarts the game."><button id="duo" aria-pressed="true">Duel</button><button id="solo" aria-pressed="false">Solo</button><button id="tv" aria-pressed="false">Room</button></nav></header>
+<noscript>Use JavaScript to play. For a paper round, ask what happens when both inputs are on. AND and OR turn the lamp on. XOR leaves it off.</noscript>
+<div class="meta"><span id="round"></span><span id="pip" aria-hidden="true"></span><span id="mode"></span></div>
+<section class="arena">
+<h1 id="question" tabindex="-1">Will the lamp light?</h1>
+<p id="rule"></p>
+<div class="circuit">
+<div class="inputs"><div id="a" class="line"></div><div id="b" class="line"></div></div>
+<div class="feed"></div><div class="gate" id="gate"></div><div class="wire"></div><div id="bulb" class="lamp"><span id="output">?</span></div>
+</div>
+<div class="players" id="players">
+<section class="player" aria-label="Left side">
+<div class="row"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAABHNCSVQICAgIfAhkiAAAAAFzUkdCAK7OHOkAAADLSURBVDiNpVKtDsIwGLwuK2LV4ymwSBKeYWpqAsszIPBYgkNUTeHnSJCzTfYQ052ZGGqkP1+Xkp1qL3f33dcUcJDxfLpcH5PLh5DECkPhfwWsbkCBzYeM59F7A8Aw9gwAUpN87fZR5kK1foO5hS6rRbOo5W865jfw6ssbRC3Dd8OTuAQAiM3WnurcTe3qFdIloYlQMBkgaukZKI4OOJygiVBdVmhU5/HMJTKeT/r+Bj5Pi29Uh0K11v6gvvIw9kycj1FmsoHZxA2mdF9fPk/YtzV/cAAAAABJRU5ErkJggg==" alt=""><span class="pixels" id="left"></span></div>
+<div class="pad"><button aria-label="Left ON">ON <small>A</small></button><button aria-label="Left OFF">OFF <small>S</small></button></div>
+</section>
+<section class="player" id="second" aria-label="Right side">
+<div class="row"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAABHNCSVQICAgIfAhkiAAAAAFzUkdCAK7OHOkAAAC6SURBVDiNY2CAAi5W0f8MRAJktUy4JIjRzMDAwMBIqgEMDAwM336/hutjQZf8GhGHVzP3ikUofCasqhb1EOMQ3AZws4mhGMK9YhFOQ7G7AGYIHj4MYIQBA5ZwwBcu2L2AFlC4xPC6AF0DLlfA45OUlMiAlBZQXODg6UdQY31DNYOjuTn1XMDIwMDA8P+kzX9G8yMohhXXNKFo6G2pQ0nCMD0oeQEZEGMIAwMDA9P/kzYYTidW8/+TNv8BjUVJs3tVh+EAAAAASUVORK5CYII=" alt=""><span class="pixels" id="right"></span></div>
+<div class="pad"><button aria-label="Right ON">ON <small>K</small></button><button aria-label="Right OFF">OFF <small>L</small></button></div>
+</section>
+</div>
+<div id="room" hidden>Open hand for ON. Fist for OFF.</div>
+<div id="note" role="status" aria-atomic="true"></div>
+<button id="advance" hidden>Next round →</button>
+<div id="result" hidden><h2 id="award" tabindex="-1"></h2><div class="pair"><button id="again" class="hot">Rematch</button><button id="share">Challenge a friend</button></div>
+<input type="text" readonly hidden id="manual" aria-label="Copy the challenge"><span id="copied" role="status"></span></div>
+</section>
+<section id="stores" hidden>
+<div class="eyebrow">Next quest · In the app</div>
+<h2>Fight a real circuit bug</h2>
+<p>In Circuit Quest’s Bug Hunt, spot the wiring fault or assemble a circuit to land a hit.</p>
+<div class="pair"><a class="btn hot" href="https://apps.apple.com/app/apple-store/id6819515995?pt=128392373&amp;ct=cq_switch_duel&amp;mt=8">App Store ↗</a><a class="btn hot" href="https://play.google.com/store/apps/details?id=com.blackravenai.circuitquest&amp;referrer=utm_source%3Dcircuitquest%26utm_medium%3Dweb%26utm_campaign%3Dcq_switch_duel">Google Play ↗</a></div>
+<small>Free to start · Optional purchases · iPhone free play may show ads. Links include a campaign label.</small>
+<div id="transfer"><span>Scan to choose your store on your phone</span><img id="qr" src="data:image/png;base64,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" alt="QR code to open these download options on a phone"></div>
+</section>
+<footer>
+<div class="pair"><a href="../haunted-button/banana-vs-spoon.html">Try the secret switch</a> · <a href="wanted.html">Meet the bugs</a></div>
+<details><summary>How to play on a TV or in a club</summary>
+<p>Mirror one browser on a shared screen. Select Room, read the rule and count to three. Everyone votes together. Choose Reveal to see the answer. Count one point per correct vote.</p>
+<p>In Duel, share one keyboard or touchscreen. Left uses A for ON and S for OFF. Right uses K for ON and L for OFF. Each right call earns a point. Switching modes resets the match.</p>
+<p>For an extra challenge, explain why OR and XOR agree when only one input is on. What happens when you turn both on?</p></details>
+<p>Switch Showdown is a free web game by the makers of Circuit Quest. Scores stay on this page.</p>
+</footer>
+<script>
+(()=>{
+const $=id=>document.getElementById(id),pads=[...document.querySelectorAll('.pad button')],modes=['duo','solo','tv'],keys=['a','s','k','l'];
+const rules={AND:'Both switches must be ON.',OR:'At least one switch must be ON.',XOR:'Exactly one switch must be ON.'};
+const sets=[
+ [['XOR',1,1],['OR',1,0],['AND',0,1],['AND',1,1],['XOR',0,1]],
+ [['OR',1,1],['XOR',1,0],['AND',0,0],['XOR',1,1],['OR',0,0]],
+ [['AND',1,0],['OR',0,0],['XOR',0,1],['OR',1,1],['XOR',1,1]],
+ [['XOR',0,0],['AND',1,1],['OR',0,1],['AND',1,0],['XOR',1,0]]
+];
+const base='https://www.blackravenai.com/apps/circuit-quest/gameplay/switch-showdown.html';
+let mode='duo',deck=0,round,points,picks,revealed,g,x,y,correct,revision=0;
+const word=b=>b?'ON':'OFF', names=['Left','Right'];
+function pointsLine(){for(let i=0;i<2;i++)$(i?'right':'left').textContent=(mode==='solo'?'Score':names[i])+' · '+points[i]+'/5'}
+function begin(){
+ revision++;round=0;points=[0,0];
+ for(const id of modes)$(id).setAttribute('aria-pressed',String(mode===id));
+ $('mode').textContent={tv:'Room vote',solo:'Solo',duo:'2 players'}[mode];
+ $('players').hidden=mode==='tv';$('second').hidden=mode==='solo';$('room').hidden=mode!=='tv';
+ $('result').hidden=$('manual').hidden=$('stores').hidden=true;
+ $('copied').textContent='';draw();
+}
+function draw(){
+ picks=[null,null];revealed=false;
+ [g,x,y]=sets[deck][round];correct=g==='AND'?x&&y:g==='OR'?x||y:x^y;
+ $('round').textContent='Round '+(round+1)+' / 5';
+ $('pip').replaceChildren(...sets[deck].map((_,i)=>{let e=document.createElement('i');e.className=i<round?'open':i===round?'now':'';return e}));
+ $('question').textContent=round===4?'Final round. ON or OFF?':'Will the lamp light?';
+ $('gate').textContent=g;$('rule').textContent=g+' · '+rules[g];
+ for(const [id,v] of [['a',x],['b',y]]){$(id).textContent=(id==='a'?'1':'2')+' · '+word(v);$(id).classList.toggle('lit',!!v)}
+ $('bulb').classList.remove('on');$('output').textContent='?';
+ pads.forEach((b,i)=>{b.disabled=false;b.classList.remove('right');b.firstChild.textContent=(i%2?'OFF':'ON')+' ';b.lastElementChild.hidden=false});
+ $('advance').hidden=mode!=='tv';$('advance').textContent='Reveal';
+ $('note').textContent={tv:'Vote together on three. Keep your own score.',solo:'Predict the output. One point per correct call.',duo:'Take a side. Pick ON or OFF at the same time.'}[mode];pointsLine();
+}
+function vote(n){
+ let side=n>>1;
+ if(mode==='tv'||revealed||picks[side]!==null||(mode==='solo'&&side))return;
+ picks[side]=1-(n%2);
+ for(let b of pads.slice(side*2,side*2+2)){b.disabled=true;b.firstChild.textContent='•';b.lastElementChild.hidden=true}
+ if(mode==='solo'||!picks.includes(null)) reveal();
+ else $('note').textContent=names[side]+' locked in. Your turn, '+names[1-side]+'.';
+}
+function reveal(){
+ if(revealed)return;revealed=true;
+ $('output').textContent=word(correct);$('bulb').classList.toggle('on',!!correct);
+ const count=x+y,why=['Neither switch is ON','One switch is ON','Both switches are ON'][count];
+ let info=why+'. '+g+' gives '+word(correct)+'.';
+ if(mode!=='tv'){
+ let hits=[];
+ picks.forEach((pick,i)=>{if(pick===null)return;
+ let hit=pick===correct;if(hit){points[i]++;hits.push(names[i])}
+ for(let b of pads.slice(i*2,i*2+2)){b.firstChild.textContent='–'}
+ let b=pads[2*i+1-pick];b.firstChild.textContent=word(pick)+(hit?' ✓':' ✕');b.classList.toggle('right',hit);
+ });
+ pointsLine();
+ info+=(mode==='solo'?(hits.length?' +1 point!':' No point.'):(hits.length===2?' Both score!':hits.length?' '+hits[0]+' scores!':' No points.'));
+ }
+ $('note').textContent=info;
+ $('pip').children[round].className='open';
+ if(round<4){$('advance').hidden=false;$('advance').textContent='Next round →';$('advance').focus({preventScroll:true});return}
+ $('advance').hidden=true;$('stores').hidden=$('result').hidden=false;
+ $('award').textContent=mode==='tv'?'Who got all five?':mode==='solo'?'Score · '+points[0]+' / 5':(points[0]===points[1]?'Draw!':(points[0]>points[1]?'Left':'Right')+' wins!')+'  '+points[0]+' – '+points[1];
+ $('award').focus({preventScroll:true});
+}
+$('advance').onclick=()=>{if(!revealed){if(mode==='tv')reveal();return}if(round<4){round++;draw();if(mode!=='tv')$('question').focus({preventScroll:true})}};
+pads.forEach((b,i)=>b.onclick=()=>vote(i));
+for(const id of modes)$(id).onclick=()=>{if(mode!==id){mode=id;begin();if(mode==='tv')$('advance').focus({preventScroll:true})}};
+document.addEventListener('keydown',e=>{
+ if(e.repeat||e.altKey||e.ctrlKey||e.metaKey||e.target.tagName==='INPUT')return;
+ let n=keys.indexOf(e.key.toLowerCase());if(n>=0)vote(n);
+});
+$('again').onclick=()=>{deck=(deck+1)%sets.length;history.replaceState(null,'','#set'+(deck+1));begin();$('question').focus()};
+$('share').onclick=async()=>{
+ const v=revision,link=base+'#set'+(deck+1),line='Will the lamp light? Try the same five rounds in Circuit Quest’s Switch Showdown. '+link;
+ try{await navigator.clipboard.writeText(line);if(v===revision)$('copied').textContent='Challenge copied.'}
+ catch{if(v!==revision)return;$('manual').hidden=false;$('manual').value=link;$('manual').select();$('copied').textContent='Copy this round link.'}
+};
+const match=location.hash.match(/^#set([1-4])$/);
+deck=match?Number(match[1])-1:0;begin();
+if(location.hash==='#phone'){
+ $('stores').hidden=false;$('transfer').hidden=true;
+ document.querySelectorAll('#stores a').forEach(a=>a.href=a.href.replace('cq_switch_duel','cq_duel_phone'));
+ $('stores').scrollIntoView();
+}
+})();
+</script></main></body></html>
