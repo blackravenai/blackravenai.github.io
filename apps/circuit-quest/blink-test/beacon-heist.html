@@ -37,10 +37,26 @@ button:hover:enabled{border-color:var(--mint);filter:brightness(1.12)}
 details,.box{border-top:1px solid #38395c;margin-top:15px}
 .box{padding-top:18px}footer{font-size:13px;color:#aeafcc;margin-top:19px}.stores{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}.stores a{min-width:122px;padding:10px 13px;border:1px solid var(--stroke);border-radius:8px;font-weight:bold;text-decoration:none;text-align:center}
 [hidden]{display:none!important}@media(max-width:380px){#tools button{font-size:14px}#cards span{font-size:11px}header img{width:98px}header{font-size:12px}}
+
+#take {display:grid;grid-template-columns:150px 1fr;align-items:center;gap:18px;margin:15px 0;padding:14px;background:#211f41;border:1px solid #4d4e7e;border-radius:14px}
+#take img{width:150px;height:150px;image-rendering:pixelated;border-radius:5px}
+#take strong{font-size:18px;color:var(--gold)}
+#build h2{font-size:1.45rem}
+#build ol{padding-left:1.35em;color:var(--muted)}
+#build li{margin:.45em 0}
+#clipboard{resize:vertical;min-width:100%;max-width:100%;border:1px solid var(--stroke);color:#dcdeff;background:var(--ink);padding:10px;font:16px/1.25 monospace}
+#copyState{color:var(--mint);font-size:15px}
+#phoneTitle{margin-top:8px}
+#pulse{display:grid;grid-template-columns:70px 1fr;column-gap:8px;align-items:center;padding:13px;background:#1c1b38;border-radius:10px;margin:13px 0}
+#pulse span{font:700 14px ui-monospace,monospace;color:var(--muted)}
+#pulse .track{height:14px;background:#393758;margin:8px 0}
+#pulse .red{background:#ff858a;width:20%}
+#pulse .green{background:var(--mint);width:80%}
+@media(max-width:560px){#take{display:none}}
 </style></head>
 <body><main>
 <header><a href="../" aria-label="Circuit Quest home"><img src="../resistor-challenge/circuit-quest-pixel-wordmark.png" alt="Circuit Quest" width="119" height="33"></a><span id="score">PORT 1 / 3 · 0 STARS</span></header>
-<h1>Beacon Heist</h1>
+<div id="playArea"><h1>Beacon Heist</h1>
 <p>Pirates copied the harbor light. Each fake matches <strong>one</strong> reading. Scan twice and pick the real tower.</p>
 <noscript><p>Try this on paper. A flashes for 2 seconds and rests for half a second. B swaps those times. Both repeat every 2.5 seconds. Which test tells them apart?</p><details><summary>Check</summary>Measure how long the light stays on. Counting flashes misses the swap.</details></noscript>
 <section id="board" hidden aria-label="Harbor scan">
@@ -55,11 +71,25 @@ details,.box{border-top:1px solid #38395c;margin-top:15px}
 <p><strong>On</strong> is the length of a flash. <strong>Off</strong> is the dark gap after it. A <strong>cycle</strong> is the sum of those two times, from one flash starting to the next. All readings are in milliseconds (ms). A second is 1,000 ms.</p>
 <p>Pick two different scans. Read each tower’s numbers from top to bottom in the same order as your scans. Only one tower matches both targets. First try earns a star. You can retry without losing progress.</p>
 <p><strong>Two players?</strong> Each choose a different scan. Point to the two possible towers after each scan. Which tower did you both pick?</p></details>
-<section id="build" class="box" hidden><small>MAKE THE DECOY · OPTIONAL APP CHALLENGE</small>
-<h2>Can you fool a blink counter?</h2>
+</div><section id="build" class="box" hidden><small>MAKE THE DECOY · OPTIONAL APP CHALLENGE</small>
+<h2 id="phoneTitle">Can you fool a blink counter?</h2>
 <p>The red and green LEDs flash 24 times a minute. One stays on four times as long. Switch their roles without touching the delays.</p>
+<div id="pulse" role="img" aria-label="One cycle lasts 2500 milliseconds. Red is on for 500 milliseconds and green for 2000.">
+<span>Red 20%</span><div class="track"><i class="red"></i></div>
+<span>Green 80%</span><div class="track"><i class="green"></i></div></div>
+<div id="take"><img width="150" height="150" src="data:image/png;base64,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" alt="Scan to open the Twin Blinks project on your phone">
+<div><strong>Move the build to your phone</strong><p>Scan to open this project and both app stores. You can pick up here without replaying the game.</p></div></div>
+<p id="returnNote">Have Circuit Quest? Copy the project below. Getting the app first? Return to this tab after installing.</p>
 <div class="stores"><a href="https://apps.apple.com/app/apple-store/id6819515995?pt=128392373&amp;ct=cq_beacon_heist&amp;mt=8" target="_blank" rel="noopener">App Store ↗</a><a href="https://play.google.com/store/apps/details?id=com.blackravenai.circuitquest&amp;referrer=utm_source%3Dcircuitquest%26utm_medium%3Dweb%26utm_campaign%3Dcq_beacon_heist" target="_blank" rel="noopener">Google Play ↗</a></div>
-<p>In the Circuit Quest app, open <strong>Bench → Import</strong> and load <a href="twin-blinks.ohm.json" download="twin-blinks.ohm.json">Twin Blinks ↓</a>. <a href="./#build">See the build steps and solution →</a></p>
+<button type="button" class="go" id="copyTwin">Copy Twin Blinks</button>
+<p id="copyState" role="status"></p>
+<textarea id="clipboard" rows="4" aria-label="Twin Blinks project text" readonly hidden></textarea>
+<ol><li>In Circuit Quest, open <strong>Bench → Import</strong>. Paste the project or open the <a href="twin-blinks.ohm.json" download="twin-blinks.ohm.json">saved file ↓</a>.</li>
+<li>Choose <strong>Add to your builds → Open designer</strong>.</li>
+<li>Go to <strong>Test → My code → Run simulation</strong>. Watch which light goes dark first.</li></ol>
+<details><summary>Show the two-number trick</summary><p>Swap 13 and 12 on the two <code>const int</code> lines and run the simulation again. Green goes dark first now. The delays stay the same, so both lights still blink 24 times a minute.</p></details>
+<p><a href="./#build">Open the full Blink lesson →</a></p>
+<p id="backToGame" hidden><a href="beacon-heist.html">Play Beacon Heist →</a></p>
 </section>
 <footer>A free web game by Circuit Quest · BlackRaven AI LLC. These are simulated signals. The separate app offers optional purchases. Store links have a campaign label. <a href="./">Play The Blink Test</a></footer>
 </main>
@@ -116,4 +146,32 @@ cards.forEach((c,i)=>c.onclick=()=>{
 });
 $('next').onclick=()=>{if(!solved)return;port=(port+1)%3;if(!port){stars=0;$('build').hidden=true}prepare();$('values').scrollIntoView({block:'nearest'});tools[0].focus({preventScroll:true})};
 prepare();$('board').hidden=false;
+
+const twin="{\n  \"format\": \"ohm.build\",\n  \"version\": 1,\n  \"catalogVersion\": 1,\n  \"build\": {\n    \"name\": \"Twin Blinks\",\n    \"summary\": \"The Blink Test, round one. In Test, choose My code. Both LEDs come on together. Which one goes dark first? Swap the two pin numbers to switch their roles.\",\n    \"difficulty\": \"starter\",\n    \"icon\": \"bulb\",\n    \"accent\": \"flux\",\n    \"supplyVoltage\": 5,\n    \"simProgram\": \"blink\",\n    \"placements\": [\n      {\n        \"ref\": \"UNO\",\n        \"partId\": \"arduino-uno\",\n        \"slot\": {\n          \"surface\": \"free\",\n          \"col\": 0\n        },\n        \"position\": [\n          0,\n          0,\n          0\n        ]\n      },\n      {\n        \"ref\": \"BB\",\n        \"partId\": \"breadboard-half\",\n        \"slot\": {\n          \"surface\": \"free\",\n          \"col\": 0\n        },\n        \"position\": [\n          0,\n          0,\n          0\n        ]\n      },\n      {\n        \"ref\": \"R1\",\n        \"partId\": \"resistor\",\n        \"slot\": {\n          \"surface\": \"breadboard\",\n          \"col\": 10,\n          \"row\": \"e\"\n        },\n        \"position\": [\n          -5.5,\n          0,\n          0\n        ],\n        \"value\": 220\n      },\n      {\n        \"ref\": \"LED1\",\n        \"partId\": \"led-red\",\n        \"slot\": {\n          \"surface\": \"breadboard\",\n          \"col\": 12,\n          \"row\": \"e\"\n        },\n        \"position\": [\n          -3.5,\n          0,\n          0\n        ]\n      },\n      {\n        \"ref\": \"R2\",\n        \"partId\": \"resistor\",\n        \"slot\": {\n          \"surface\": \"breadboard\",\n          \"col\": 18,\n          \"row\": \"e\"\n        },\n        \"position\": [\n          2.5,\n          0,\n          0\n        ],\n        \"value\": 220\n      },\n      {\n        \"ref\": \"LED2\",\n        \"partId\": \"led-green\",\n        \"slot\": {\n          \"surface\": \"breadboard\",\n          \"col\": 20,\n          \"row\": \"e\"\n        },\n        \"position\": [\n          4.5,\n          0,\n          0\n        ]\n      }\n    ],\n    \"connections\": [\n      {\n        \"from\": {\n          \"p\": 0,\n          \"pin\": \"D13\"\n        },\n        \"to\": {\n          \"p\": 2,\n          \"pin\": \"a\"\n        },\n        \"color\": \"#5ac8fa\",\n        \"kind\": \"wire\"\n      },\n      {\n        \"from\": {\n          \"p\": 2,\n          \"pin\": \"b\"\n        },\n        \"to\": {\n          \"p\": 3,\n          \"pin\": \"anode\"\n        },\n        \"color\": \"#ffc93c\",\n        \"kind\": \"wire\"\n      },\n      {\n        \"from\": {\n          \"p\": 3,\n          \"pin\": \"cathode\"\n        },\n        \"to\": {\n          \"p\": 0,\n          \"pin\": \"GND\"\n        },\n        \"color\": \"#2b3446\",\n        \"kind\": \"wire\"\n      },\n      {\n        \"from\": {\n          \"p\": 0,\n          \"pin\": \"D12\"\n        },\n        \"to\": {\n          \"p\": 4,\n          \"pin\": \"a\"\n        },\n        \"color\": \"#5ac8fa\",\n        \"kind\": \"wire\"\n      },\n      {\n        \"from\": {\n          \"p\": 4,\n          \"pin\": \"b\"\n        },\n        \"to\": {\n          \"p\": 5,\n          \"pin\": \"anode\"\n        },\n        \"color\": \"#28bd80\",\n        \"kind\": \"wire\"\n      },\n      {\n        \"from\": {\n          \"p\": 5,\n          \"pin\": \"cathode\"\n        },\n        \"to\": {\n          \"p\": 0,\n          \"pin\": \"GND2\"\n        },\n        \"color\": \"#2b3446\",\n        \"kind\": \"wire\"\n      }\n    ],\n    \"code\": \"// Twin Blinks | Circuit Quest\\n// Pin 13 = red (A). Pin 12 = green (B).\\n// Swap the two numbers below and run again.\\nconst int SHORT_LED = 13;\\nconst int LONG_LED = 12;\\n\\nvoid setup() {\\n  pinMode(SHORT_LED, OUTPUT);\\n  pinMode(LONG_LED, OUTPUT);\\n}\\n\\nvoid loop() {\\n  while (true) {\\n    digitalWrite(SHORT_LED, HIGH);\\n    digitalWrite(LONG_LED, HIGH);\\n    delay(500);   // Both on for half a second.\\n    digitalWrite(SHORT_LED, LOW);\\n    delay(1500);  // Only the long pulse is still on.\\n    digitalWrite(LONG_LED, LOW);\\n    delay(500);   // Both off before the next blink.\\n  }\\n}\",\n    \"tags\": [\n      \"timing\",\n      \"led\"\n    ],\n    \"estMinutes\": 3\n  }\n}\n";
+$('copyTwin').onclick=async()=>{
+ const field=$('clipboard');
+ try{
+  await navigator.clipboard.writeText(twin);
+  field.hidden=true;
+  $('copyState').textContent='Copied. Open Bench → Import in Circuit Quest and paste.';
+ }catch{
+  field.value=twin;field.hidden=false;field.focus();field.select();
+  $('copyState').textContent='Copy the selected project text or use the saved file below.';
+ }
+};
+function phoneMode(){
+ const active=location.hash==='#on-phone';
+ $('playArea').hidden=active;
+ $('build').hidden=!(active||(solved&&port===2));
+ $('take').hidden=active;
+ $('backToGame').hidden=!active;
+ $('score').textContent=active?'TWIN BLINKS':'';
+ if(!active)render();
+ $('phoneTitle').textContent=active?'Twin Blinks':'Can you fool a blink counter?';
+ for(const a of document.querySelectorAll('.stores a')){
+  a.href=a.href.replace(/cq_beacon_(scan|heist)/,active?'cq_beacon_scan':'cq_beacon_heist');
+ }
+}
+window.addEventListener('hashchange',phoneMode);
+phoneMode();
 </script></body></html>

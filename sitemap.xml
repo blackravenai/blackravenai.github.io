@@ -634,4 +634,11 @@
   <url>
     <loc>https://www.blackravenai.com/apps/circuit-quest/warm-ups/tomato-bot.html</loc>
   </url>
+  <url>
+    <loc>https://www.blackravenai.com/apps/circuit-quest/stop-on-gold/pass-the-blink/stuck-note.html</loc>
+  </url>
+  <url>
+    <loc>https://www.blackravenai.com/apps/circuit-quest/blink-test/beacon-heist.html</loc>
+    <image:image><image:loc>https://www.blackravenai.com/apps/circuit-quest/blink-test/beacon-heist.png</image:loc></image:image>
+  </url>
 </urlset>
