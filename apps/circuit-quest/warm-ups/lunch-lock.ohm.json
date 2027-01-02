@@ -1,0 +1,192 @@
+{
+  "format": "ohm.build",
+  "version": 1,
+  "catalogVersion": 1,
+  "build": {
+    "name": "Tomato Bot - Lunch Lock",
+    "summary": "BTN1 toggles approval from the cook. BTN2 toggles the bowl sensor. Light the green LED only when both are on.",
+    "difficulty": "starter",
+    "icon": "button",
+    "accent": "signal",
+    "supplyVoltage": 5,
+    "simProgram": "none",
+    "placements": [
+      {
+        "ref": "UNO",
+        "partId": "arduino-uno",
+        "slot": {
+          "surface": "free",
+          "col": 0
+        },
+        "position": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "ref": "BB",
+        "partId": "breadboard-half",
+        "slot": {
+          "surface": "free",
+          "col": 0
+        },
+        "position": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "ref": "BTN1",
+        "partId": "pushbutton",
+        "slot": {
+          "surface": "breadboard",
+          "col": 6,
+          "row": "e"
+        },
+        "position": [
+          -9.5,
+          0,
+          0
+        ]
+      },
+      {
+        "ref": "R1",
+        "partId": "resistor",
+        "slot": {
+          "surface": "breadboard",
+          "col": 12,
+          "row": "e"
+        },
+        "position": [
+          -3.5,
+          0,
+          0
+        ],
+        "value": 330
+      },
+      {
+        "ref": "LED1",
+        "partId": "led-green",
+        "slot": {
+          "surface": "breadboard",
+          "col": 14,
+          "row": "e"
+        },
+        "position": [
+          -1.5,
+          0,
+          0
+        ]
+      },
+      {
+        "ref": "BTN2",
+        "partId": "pushbutton",
+        "slot": {
+          "surface": "breadboard",
+          "col": 21,
+          "row": "e"
+        },
+        "position": [
+          5.5,
+          0,
+          0
+        ]
+      }
+    ],
+    "connections": [
+      {
+        "from": {
+          "p": 0,
+          "pin": "D2"
+        },
+        "to": {
+          "p": 2,
+          "pin": "a"
+        },
+        "color": "#5ac8fa",
+        "kind": "wire"
+      },
+      {
+        "from": {
+          "p": 2,
+          "pin": "b"
+        },
+        "to": {
+          "p": 0,
+          "pin": "GND"
+        },
+        "color": "#2b3446",
+        "kind": "wire"
+      },
+      {
+        "from": {
+          "p": 0,
+          "pin": "D9"
+        },
+        "to": {
+          "p": 3,
+          "pin": "a"
+        },
+        "color": "#5ac8fa",
+        "kind": "wire"
+      },
+      {
+        "from": {
+          "p": 3,
+          "pin": "b"
+        },
+        "to": {
+          "p": 4,
+          "pin": "anode"
+        },
+        "color": "#5be37d",
+        "kind": "wire"
+      },
+      {
+        "from": {
+          "p": 4,
+          "pin": "cathode"
+        },
+        "to": {
+          "p": 0,
+          "pin": "GND2"
+        },
+        "color": "#2b3446",
+        "kind": "wire"
+      },
+      {
+        "from": {
+          "p": 0,
+          "pin": "D3"
+        },
+        "to": {
+          "p": 5,
+          "pin": "a"
+        },
+        "color": "#ab85ec",
+        "kind": "wire"
+      },
+      {
+        "from": {
+          "p": 5,
+          "pin": "b"
+        },
+        "to": {
+          "p": 0,
+          "pin": "GND3"
+        },
+        "color": "#2b3446",
+        "kind": "wire"
+      }
+    ],
+    "code": "// Tomato Bot - Lunch Lock | Circuit Quest\n// Tap BTN1 (approved) or BTN2 (bowlReady). Each press flips one stored choice.\n// Swap the expression on the lamp line. What changes when both are on?\nconst int BTN1 = 2, BTN2 = 3, LED = 9;\nbool approved = false, bowlReady = false;\nbool lastA = false, lastB = false;\n\nvoid setup() {\n  pinMode(BTN1, INPUT_PULLUP);\n  pinMode(BTN2, INPUT_PULLUP);\n  pinMode(LED, OUTPUT);\n}\n\nvoid loop() {\n  bool nowA = digitalRead(BTN1) == LOW;\n  bool nowB = digitalRead(BTN2) == LOW;\n  if (nowA && !lastA) approved = !approved;\n  if (nowB && !lastB) bowlReady = !bowlReady;\n  lastA = nowA;\n  lastB = nowB;\n  bool lamp = approved && bowlReady;\n  digitalWrite(LED, lamp ? HIGH : LOW);\n  delay(10);\n}\n",
+    "tags": [
+      "button",
+      "led",
+      "logic"
+    ],
+    "estMinutes": 3
+  }
+}

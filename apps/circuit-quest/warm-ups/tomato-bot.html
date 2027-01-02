@@ -47,6 +47,12 @@ small{display:block;margin-top:.75em}
 footer{flex-wrap:wrap}
 [hidden]{display:none!important}
 @media(max-width:370px){#choices button{font-size:.9rem}#choices{grid-template-columns:1fr 1fr}#choices:not(.final) button:last-child{grid-column:span 2}header span{font-size:.9rem}}
+#lock{border:1px dashed #636f9e;background:#10132b;border-radius:13px;padding:12px;margin:16px 0}
+#meter{font-size:.9rem;color:var(--mint)}.reading{display:flex;align-items:center;gap:10px;margin:16px 0 6px;font-weight:700}
+#led{width:17px;height:17px;border:2px solid #8791be;background:#343a57;flex-shrink:0}
+#led.on{background:#6bffc6;border-color:#9fffe7;box-shadow:0 0 18px #47edb580}
+#manual{width:100%;font-size:1rem;background:var(--ink);color:white}ol{padding-left:1.25em}li{margin:.5rem 0}summary{color:var(--gold);cursor:pointer;font-weight:700;padding:7px 0}code{overflow-wrap:anywhere}#notice:empty{display:none}
+@media(max-width:385px){#end button,#end .store{font-size:.9rem;padding:9px 3px}}
 </style>
 </head>
 <body><main>
@@ -75,12 +81,27 @@ footer{flex-wrap:wrap}
 </section>
 <section id="end" class="card" hidden>
 <div class="tag">02 / 02 · LUNCH SAVED</div>
-<h2 tabindex="-1">Give the bot a button.</h2>
-<p>Try a manual override. In Circuit Quest, build a button-controlled light. Pretend the light means “send this one to the cook”.</p>
+<h2 id="lunch" tabindex="-1">One last kitchen disaster</h2>
+<p>The cook approved the tomato. The bowl is missing. If the robot pours now, the floor gets lunch.</p>
+<div id="lock">
+ <div class="tag">BONUS · LUNCH LOCK</div>
+ <p>Turn on the green light. Then take the bowl away. Does the light go out?</p>
+ <div class="pair"><button id="cook" aria-pressed="true">Cook · Yes</button><button id="bowl" aria-pressed="false">Bowl · No</button></div>
+ <div class="reading" role="status"><i aria-hidden="true" id="led"></i><span id="pour">OFF · Waiting for the bowl</span></div>
+ <div id="meter">1 / 4 combinations tested</div>
+</div>
+<h2>Build your own Lunch Lock</h2>
+<p>In Circuit Quest, BTN1 is the cook and BTN2 is the bowl. Start with both off. Tap each once, then remove the bowl with one more tap on BTN2.</p>
 <div class="pair">
 <a class="store" href="https://apps.apple.com/app/apple-store/id6819515995?pt=128392373&amp;ct=cq_tomato_bot&amp;mt=8" rel="noreferrer">App Store ↗</a>
 <a class="store" href="https://play.google.com/store/apps/details?id=com.blackravenai.circuitquest&amp;referrer=utm_source%3Dcircuitquest%26utm_medium%3Dweb%26utm_campaign%3Dcq_tomato_bot" rel="noreferrer">Google Play ↗</a>
 </div>
+<p>Installing first? Come back here for the project.</p>
+<div class="pair"><button id="copy">Copy project</button><a class="store" href="lunch-lock.ohm.json" download="lunch-lock.ohm.json">Save file ↓</a></div>
+<p id="notice" role="status"></p>
+<textarea aria-label="Lunch Lock project to copy" readonly rows="4" id="manual" hidden></textarea>
+<ol><li>Open <b>Bench → Import</b> in Circuit Quest. Paste or select the saved file.</li><li>Choose <b>Add to your builds → Open designer</b>.</li><li>Open <b>Test → My code</b> and run the simulation.</li></ol>
+<details><summary>Bonus bug · Make the floor lunch</summary><p>In the simulator, change <code>approved &amp;&amp; bowlReady</code> to <code>approved || bowlReady</code>. Run it again. Tap just BTN1. OR accepts either signal, so now even an empty counter gets served. Switch back to AND to fix it.</p></details>
 <small>Tomato Bot is a separate browser puzzle. The app has a free circuit simulator, optional purchases and ads. Links use a campaign label.</small>
 </section>
 <footer><a href="../#clips">More challenges →</a><button id="reset" hidden>Play again</button></footer>
@@ -89,11 +110,43 @@ footer{flex-wrap:wrap}
 <script>
 (()=>{
  const $=id=>document.getElementById(id), choices=$('choices');
+ const project="{\n  \"format\": \"ohm.build\",\n  \"version\": 1,\n  \"catalogVersion\": 1,\n  \"build\": {\n    \"name\": \"Tomato Bot - Lunch Lock\",\n    \"summary\": \"BTN1 toggles approval from the cook. BTN2 toggles the bowl sensor. Light the green LED only when both are on.\",\n    \"difficulty\": \"starter\",\n    \"icon\": \"button\",\n    \"accent\": \"signal\",\n    \"supplyVoltage\": 5,\n    \"simProgram\": \"none\",\n    \"placements\": [\n      {\n        \"ref\": \"UNO\",\n        \"partId\": \"arduino-uno\",\n        \"slot\": {\n          \"surface\": \"free\",\n          \"col\": 0\n        },\n        \"position\": [\n          0,\n          0,\n          0\n        ]\n      },\n      {\n        \"ref\": \"BB\",\n        \"partId\": \"breadboard-half\",\n        \"slot\": {\n          \"surface\": \"free\",\n          \"col\": 0\n        },\n        \"position\": [\n          0,\n          0,\n          0\n        ]\n      },\n      {\n        \"ref\": \"BTN1\",\n        \"partId\": \"pushbutton\",\n        \"slot\": {\n          \"surface\": \"breadboard\",\n          \"col\": 6,\n          \"row\": \"e\"\n        },\n        \"position\": [\n          -9.5,\n          0,\n          0\n        ]\n      },\n      {\n        \"ref\": \"R1\",\n        \"partId\": \"resistor\",\n        \"slot\": {\n          \"surface\": \"breadboard\",\n          \"col\": 12,\n          \"row\": \"e\"\n        },\n        \"position\": [\n          -3.5,\n          0,\n          0\n        ],\n        \"value\": 330\n      },\n      {\n        \"ref\": \"LED1\",\n        \"partId\": \"led-green\",\n        \"slot\": {\n          \"surface\": \"breadboard\",\n          \"col\": 14,\n          \"row\": \"e\"\n        },\n        \"position\": [\n          -1.5,\n          0,\n          0\n        ]\n      },\n      {\n        \"ref\": \"BTN2\",\n        \"partId\": \"pushbutton\",\n        \"slot\": {\n          \"surface\": \"breadboard\",\n          \"col\": 21,\n          \"row\": \"e\"\n        },\n        \"position\": [\n          5.5,\n          0,\n          0\n        ]\n      }\n    ],\n    \"connections\": [\n      {\n        \"from\": {\n          \"p\": 0,\n          \"pin\": \"D2\"\n        },\n        \"to\": {\n          \"p\": 2,\n          \"pin\": \"a\"\n        },\n        \"color\": \"#5ac8fa\",\n        \"kind\": \"wire\"\n      },\n      {\n        \"from\": {\n          \"p\": 2,\n          \"pin\": \"b\"\n        },\n        \"to\": {\n          \"p\": 0,\n          \"pin\": \"GND\"\n        },\n        \"color\": \"#2b3446\",\n        \"kind\": \"wire\"\n      },\n      {\n        \"from\": {\n          \"p\": 0,\n          \"pin\": \"D9\"\n        },\n        \"to\": {\n          \"p\": 3,\n          \"pin\": \"a\"\n        },\n        \"color\": \"#5ac8fa\",\n        \"kind\": \"wire\"\n      },\n      {\n        \"from\": {\n          \"p\": 3,\n          \"pin\": \"b\"\n        },\n        \"to\": {\n          \"p\": 4,\n          \"pin\": \"anode\"\n        },\n        \"color\": \"#5be37d\",\n        \"kind\": \"wire\"\n      },\n      {\n        \"from\": {\n          \"p\": 4,\n          \"pin\": \"cathode\"\n        },\n        \"to\": {\n          \"p\": 0,\n          \"pin\": \"GND2\"\n        },\n        \"color\": \"#2b3446\",\n        \"kind\": \"wire\"\n      },\n      {\n        \"from\": {\n          \"p\": 0,\n          \"pin\": \"D3\"\n        },\n        \"to\": {\n          \"p\": 5,\n          \"pin\": \"a\"\n        },\n        \"color\": \"#ab85ec\",\n        \"kind\": \"wire\"\n      },\n      {\n        \"from\": {\n          \"p\": 5,\n          \"pin\": \"b\"\n        },\n        \"to\": {\n          \"p\": 0,\n          \"pin\": \"GND3\"\n        },\n        \"color\": \"#2b3446\",\n        \"kind\": \"wire\"\n      }\n    ],\n    \"code\": \"// Tomato Bot - Lunch Lock | Circuit Quest\\n// Tap BTN1 (approved) or BTN2 (bowlReady). Each press flips one stored choice.\\n// Swap the expression on the lamp line. What changes when both are on?\\nconst int BTN1 = 2, BTN2 = 3, LED = 9;\\nbool approved = false, bowlReady = false;\\nbool lastA = false, lastB = false;\\n\\nvoid setup() {\\n  pinMode(BTN1, INPUT_PULLUP);\\n  pinMode(BTN2, INPUT_PULLUP);\\n  pinMode(LED, OUTPUT);\\n}\\n\\nvoid loop() {\\n  bool nowA = digitalRead(BTN1) == LOW;\\n  bool nowB = digitalRead(BTN2) == LOW;\\n  if (nowA && !lastA) approved = !approved;\\n  if (nowB && !lastB) bowlReady = !bowlReady;\\n  lastA = nowA;\\n  lastB = nowB;\\n  bool lamp = approved && bowlReady;\\n  digitalWrite(LED, lamp ? HIGH : LOW);\\n  delay(10);\\n}\\n\",\n    \"tags\": [\n      \"button\",\n      \"led\",\n      \"logic\"\n    ],\n    \"estMinutes\": 3\n  }\n}\n";
+ if(new URLSearchParams(location.search).get('via')==='youtube'){
+  for(const link of document.querySelectorAll('#end a[href*="cq_tomato_bot"]')){
+   link.href=link.href.replace('cq_tomato_bot','cq_yt_tomato').replace('utm_source%3Dcircuitquest','utm_source%3Dyoutube').replace('utm_medium%3Dweb','utm_medium%3Dorganic');
+  }
+ }
+ const used=new Set();
+ let cook=true,bowl=false;
+ function renderLock(){
+  used.add(2*Number(cook)+Number(bowl));
+  for(const [name,id,value] of [['Cook','cook',cook],['Bowl','bowl',bowl]]){
+   $(id).textContent=name+' · '+(value?'Yes':'No');
+   $(id).setAttribute('aria-pressed',String(value));
+  }
+  $('led').classList.toggle('on',cook&&bowl);
+  $('pour').textContent=cook&&bowl?'ON · Serve the soup!':cook?'OFF · Waiting for the bowl':bowl?'OFF · Ask the cook':'OFF · No cook or bowl';
+  $('meter').textContent=used.size===4?'★ 4 / 4 tested. Only YES + YES serves the soup.':used.size+' / 4 combinations tested';
+ }
+ $('cook').onclick=()=>{cook=!cook;renderLock()};
+ $('bowl').onclick=()=>{bowl=!bowl;renderLock()};
+ $('copy').onclick=async()=>{
+  const field=$('manual');
+  try{
+   await navigator.clipboard.writeText(project);
+   field.hidden=true;
+   $('notice').textContent='Copied. In Circuit Quest, open Bench → Import.';
+  }catch{
+   field.value=project;field.hidden=false;field.focus();field.select();
+   $('notice').textContent='Copy the selected text or use Save file.';
+  }
+ };
  const questions=[
   [['Smooth','Under 3 cm','Over 3 cm'],2,['Both are smooth. The grape is still in your soup.','That keeps the grape and throws out the tomato. Your bot has invented grape soup.','That works for this pair. An AND gate only says yes when every input is yes.']],
   [['Change the width limit','Get a new clue'],1,['Both measure 2 cm. Any width limit treats them the same.','You caught it! Identical inputs give the same output. A person could check the label on the crate and press a button.']]
  ];
  function round(i){
+  used.clear();cook=true;bowl=false;renderLock();$('manual').hidden=true;$('notice').textContent='';
   const [names,answer,replies]=questions[i];
   let won=false;
   $('play').hidden=false;
@@ -120,7 +173,7 @@ footer{flex-wrap:wrap}
     $('eyes').setAttribute('fill','#6bf2de');
     for(const node of choices.children)node.setAttribute('aria-disabled','true');
     if(!i)$('next').hidden=false;
-    else{$('end').hidden=$('reset').hidden=false;$('gate').textContent='SAME INPUTS · SAME OUTPUT'}
+    else{$('end').hidden=$('reset').hidden=false;$('gate').textContent='SAME INPUTS · SAME OUTPUT';$('lunch').focus({preventScroll:true});$('message').scrollIntoView({block:'start'})}
    };choices.appendChild(b);
   });
  }
