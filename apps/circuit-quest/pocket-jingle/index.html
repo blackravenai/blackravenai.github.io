@@ -200,5 +200,20 @@
 <div id="feedback" hidden><button id="dismiss" aria-label="Close message">×</button><p id="status" role="status"></p><textarea id="manual" rows="4" aria-label="Copy manually" readonly hidden></textarea></div>
 <footer><a href="../morse/relay/">Listen for the gap in Morse Relay →</a><p>Made by BlackRaven AI LLC for Circuit Quest. This independent activity runs locally. No microphone, account or parts required. No affiliation with Arduino.</p></footer>
 </main>
+<script>
+(() => {
+  // Only the standard store pair on a direct referral. Never store or forward the referrer.
+  if (!document.referrer || location.search || location.hash) return;
+  let origin;
+  try { origin = new URL(document.referrer).origin; } catch { return; }
+  if (!['https://buildingbeats.org','https://www.buildingbeats.org'].includes(origin)) return;
+  for (const link of document.querySelectorAll('#stores a[href*="cq_pocket_riff"]')) {
+    link.href = link.href.replace('cq_pocket_riff','cq_bb_jingle');
+    const img = link.querySelector('img');
+    img.src = 'bb-' + img.getAttribute('src');
+  }
+})();
+</script>
+
 </body>
 </html>
