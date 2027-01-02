@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Nope Machine · An unplugged robotics game for groups | Circuit Quest</title>
+<meta name="theme-color" content="#0b1021">
+<meta name="description" content="Play the button, the robot or the detective. Solve an eight-beat timing mystery in five minutes. A free printable group game with no equipment.">
+<link rel="canonical" href="https://www.blackravenai.com/apps/circuit-quest/warm-ups/robot-chorus.html">
+<meta property="og:image" content="https://www.blackravenai.com/apps/circuit-quest/warm-ups/missing-press.png">
+<style>
+@font-face{font-family:Pixel;src:url('../assets/pixelify.woff2') format('woff2');font-display:swap}
+*{box-sizing:border-box}
+:root{color-scheme:dark;--ink:#f3f4ff;--soft:#c3cce5;--mint:#78f6d8;--sun:#ffdf7c;--pink:#ffa3bc;--edge:#394468;--deep:#0b1021}
+body{margin:0;background:radial-gradient(ellipse 440px 310px at 60% 7%,#29204a,transparent),var(--deep);color:var(--ink);font:16px/1.42 system-ui,sans-serif}
+main{max-width:696px;padding:20px clamp(14px,4vw,30px) 36px;margin:auto}
+header,.flex,.hero,.actions{display:flex;align-items:center;justify-content:space-between;gap:10px}
+header img{width:116px;display:block}
+header,.tag,small{font:bold 13px/1.3 ui-monospace,monospace;letter-spacing:.055em;color:var(--mint)}
+.hero{margin:20px 0 8px}
+h1,h2{font:700 25px/1.05 Pixel,system-ui,sans-serif;margin:0;color:var(--sun);text-wrap:balance}
+h1{font-size:clamp(35px,7vw,50px)}
+svg{width:clamp(88px,23vw,129px);flex:none}
+p{margin:6px 0}
+.lead{font-weight:650;font-size:18px;margin-bottom:16px}
+section{margin-top:21px}
+ul{list-style:none;padding:0;margin:12px 0}
+li{display:grid;grid-template-columns:90px 1fr;gap:9px;padding:8px 0;border-top:1px solid var(--edge)}
+li b{color:var(--mint)}
+li:first-child b,.tap{color:var(--pink)}
+li:last-child b{color:var(--sun)}
+.board{background:#131b34;border:1px solid var(--edge);border-radius:16px;padding:14px;margin:15px 0}
+.grid{display:grid;grid-template-columns:repeat(8,1fr);gap:5px;margin:8px 0;text-align:center;font:700 clamp(12px,3.5vw,18px)/1.3 ui-monospace,monospace}
+.grid span{min-width:0;display:block;border-radius:6px;padding:10px 0;background:#263253}
+.grid .tap{border:1px solid var(--pink);background:#44233d}
+.grid small{display:block;font-size:13px;color:var(--soft);padding-bottom:5px}
+.grid .say{font-size:clamp(10px,2.6vw,16px);background:var(--mint);color:#071929}
+.grid .busy{background:#412e50;color:var(--sun)}
+#out{margin-bottom:0}
+button,a{font:inherit;color:var(--mint);text-underline-offset:3px}
+button{cursor:pointer;border:1px solid var(--edge);font-weight:700;font-size:15px;border-radius:10px;background:#222c4c;min-height:44px;padding:9px 15px}
+:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+button:hover{border-color:var(--sun)}
+#show{background:var(--mint);color:#09172c;flex:1}
+.actions{margin-top:14px;flex-wrap:wrap}
+#choices{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+#choices button{flex:1;min-width:44px}
+#choices [aria-pressed=true]{background:var(--pink);color:var(--deep)}
+.note,footer{color:var(--soft);font-size:14px}
+footer{border-top:1px solid var(--edge);padding-top:13px;margin-top:22px}
+.key,[hidden]{display:none!important}
+@media(max-width:425px){.grid{gap:3px}.board{padding:12px 8px}li{grid-template-columns:79px 1fr;gap:6px}header img{width:93px}header{font-size:11px}svg{width:78px}h1{font-size:32px}.lead{font-size:17px}}
+@media print{
+ @page{margin:12mm}
+ :root{color-scheme:light;--ink:#14142b;--deep:#fff;--soft:#242441;--edge:#7f8099;--sun:#372665;--mint:#03485a;--pink:#811145}
+ body{font-size:11pt;background:none}main{max-width:none;padding:0}
+ header img{width:105px;filter:brightness(.45)}svg{width:90px}h1{font-size:28pt}
+ h2{font-size:17pt}li{padding:4px 0}.hero,ul,section,.board,footer{margin:10px 0}
+ .board,.grid span{background:none!important;border:1px solid var(--edge)}.board{padding:10px}
+ .grid .tap{border:2px solid}.grid span{padding:4px 0}
+ .key{display:block!important}.screen,#answer,#out,#choices{display:none!important}
+ footer,.note{font-size:10pt}a{color:inherit}
+}
+</style></head><body>
+<main>
+<header><img src="../resistor-challenge/circuit-quest-pixel-wordmark.png" alt="Circuit Quest"><span>5 MIN • 3+ PLAYERS</span></header>
+<div class="hero"><div><div class="tag">ROBOT THEATRE</div><h1>The Nope Machine</h1></div>
+<svg viewBox="0 0 57 38" shape-rendering="crispEdges" aria-hidden="true">
+<path fill="#10152c" d="M4 35h48v3H4z"/><path fill="#f6c772" d="M15 7h2v8h-2zM13 4h6v5h-6z"/>
+<path fill="#9472ef" d="M5 13h23v2h3v4h3v8h-3v6h-3v2H5v-2H2V16h3z"/>
+<path fill="#cbb1ff" d="M5 13h23v3H5zM2 16h3v12H2z"/><path fill="#121d38" d="M6 18h21v12H6z"/>
+<path fill="#78f6d8" d="M9 21h5v3H9zm10 0h5v3h-5zm-6 5h7v2h-7z"/>
+<path fill="#ffdf7c" d="M32 1h22v2h2v11h-2v2H39l-5 4v-4h-2v-2h-2V3h2z"/>
+<path fill="#18203c" d="M34 12V5h2v2h1v1h1V5h2v7h-2v-2h-1V9h-1v3zm8-7h5v7h-5zm2 2v3h1V7zm5-2h2v4h-2zm0 5h2v2h-2z" fill-rule="evenodd"/>
+<path fill="#ff97b1" d="M39 27h11v5H39z"/><path fill="#a9b8f3" d="M37 32h15v3H37z"/></svg></div>
+<p class="lead">You press the button twice. The robot says “NOPE” once. Can your crew make it say it twice?</p>
+<section><h2>01 · Cast the crew</h2>
+<p>Count slowly from 1 to 8 together. Pause after each number for the Button, then the Robot. Use voices or gestures.</p>
+<ul><li><b>Button</b><span>Read the strip below. Say “tap” or “up” on each beat, or show a fist for TAP and an open palm for UP.</span></li>
+<li><b>Robot</b><span>Start ready. On a TAP, say “NOPE” or shake your head. Ignore the next <strong>two beats</strong> while you reset. Then you must hear or see an UP before you can answer again.</span></li>
+<li><b>Detectives</b><span>Count the replies. Which beats did the robot miss? Swap roles after each run.</span></li></ul>
+<p class="note">Online? Share just the strip and take turns. In a room? The leader can call the sequence from paper. No kit, phone or sign-in needed.</p></section>
+<section><h2>02 · Catch the missing tap</h2>
+<div class="board"><div class="tag">BUTTON / EIGHT BEATS</div>
+<div class="grid" id="strip"><span><small>1</small>UP</span><span class="tap"><small>2</small>TAP</span><span><small>3</small>UP</span><span class="tap"><small>4</small>TAP</span><span><small>5</small>UP</span><span><small>6</small>UP</span><span><small>7</small>UP</span><span><small>8</small>UP</span></div>
+<div id="out" hidden class="grid" aria-label="Robot responses"></div>
+<div class="screen actions"><button id="show">Reveal the robot</button><button id="reset">Reset</button></div>
+<p id="answer" role="status"></p></div>
+<p><b>Move only the second tap.</b> What’s the earliest beat that makes the robot reply twice? Vote first, then act it out.</p>
+<div id="choices" role="group" aria-label="Second tap position"></div>
+<p class="key"><b>Leader’s key ·</b> TAP on 2 and 4 gets one NOPE. The robot misses 3 and 4. Beat 5 must be UP to get ready again. The earliest winning pair is 2 and 6.</p>
+</section>
+<section><h2>03 · Break the rule</h2>
+<p>Give a detective one job. If a tap arrives while the robot is busy, remember it. Call it back on beat 6, after the robot hears UP on 5. Try 2 and 4 again. What changed?</p>
+<p class="note">That detective is a one-slot memory called a buffer. In a real circuit, a program can miss a button press if it’s busy moving a motor. The beats here are a simplified model.</p>
+</section>
+<footer><div class="screen flex"><a href="missing-press.html?via=chorus">Investigate the simulated robot →</a><button id="print">Print</button></div>
+<p>Free group activity from Circuit Quest · BlackRaven AI LLC</p><span class="key">www.blackravenai.com/apps/circuit-quest/warm-ups/robot-chorus.html</span></footer>
+<noscript>The robot is busy on beats 3 and 4 and needs UP on 5. Try 2 and 6 to get two replies.</noscript>
+</main>
+<script>
+const el=id=>document.getElementById(id)
+function choose(beat){
+ for (const [i,node] of [...el('strip').children].entries()){
+  const tap=i+1===beat||i===1
+  node.className=tap?'tap':''
+  node.lastChild.textContent=tap?'TAP':'UP'
+ }
+ for (const b of el('choices').children) b.setAttribute('aria-pressed',String(+b.textContent===beat))
+ el('out').hidden=true
+ el('answer').textContent=''
+ el('show').textContent='Reveal the robot'
+}
+for(let beat=4;beat<=8;beat++){
+ const b=document.createElement('button')
+ b.textContent=beat;b.setAttribute('aria-label','Tap on beat '+beat)
+ b.onclick=()=>{choose(beat);el('answer').textContent='Try taps on 2 and '+beat+'. Then reveal the robot.'}
+ el('choices').append(b)
+}
+el('show').onclick=()=>{
+ if(!el('out').hidden){el('out').hidden=true;el('answer').textContent='';el('show').textContent='Reveal the robot';return}
+ let busy=0,ready=true,replies=[],reason=''
+ el('out').replaceChildren()
+ for(const [i,node] of [...el('strip').children].entries()){
+  const tap=node.className==='tap',box=document.createElement('span')
+  if(busy){box.textContent='…';box.className='busy';busy--;if(tap) reason='Beat 4 falls inside the two busy beats.'}
+  else if(!ready&&tap){box.textContent='–';reason='On beat 5 the robot is listening again, but it hasn’t seen UP yet.'}
+  else if(tap){replies.push(i+1);box.textContent='NOPE';box.className='say';ready=false;busy=2}
+  else{ready=true;box.textContent='✓'}
+  el('out').append(box)
+ }
+ el('answer').textContent=(replies.length===1?'One NOPE on beat 2. '+reason:'Two NOPEs on beats 2 and '+replies[1]+'. '+(replies[1]===6?'That’s the earliest pair!':'Can you move the second tap earlier?'))+'   ·   … busy   ✓ ready   – waiting for UP'
+ el('out').hidden=false;el('show').textContent='Hide the robot'
+}
+el('reset').onclick=()=>choose(4)
+el('print').onclick=()=>window.print()
+window.addEventListener('beforeprint',()=>{window.shown=!el('out').hidden;window.preprint=+document.querySelector('[aria-pressed=true]').textContent;choose(4)})
+window.addEventListener('afterprint',()=>{choose(window.preprint||4);if(window.shown)el('show').click()})
+choose(4)
+</script></body></html>

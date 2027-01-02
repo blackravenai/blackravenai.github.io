@@ -81,8 +81,12 @@ footer,details,.fine{font-size:14px;color:#bcc6e7}details,footer{margin-top:18px
 <button id="reset">Play again</button></section>
 <details><summary>Where did the timing come from?</summary>
 <p>We ran the compiled Arduino sketch for The Useless Machine in Circuit Quest’s simulator. We sampled the button and two servo commands every 10 milliseconds. Each colored bar marks an active signal. Drag the slider or step between changes to investigate.</p><p>The cutaway is schematic. The angle readout shows the servo commands. The drawings simplify the angles. This puzzle models a virtual machine.</p></details>
+<p class="fine"><a href="robot-chorus.html">Playing in a group? Act it out in five minutes →</a></p>
 <footer>Made by the Circuit Quest team at BlackRaven AI LLC. <a href="../#clips">More challenges →</a></footer>
 </main><script>
+if(new URLSearchParams(location.search).get('via')==='chorus'){
+ for(const link of document.querySelectorAll('a.store'))link.href=link.href.replace('cq_missing_press','cq_robot_chorus')
+}
 const cases = {"hold":[{"t":0,"held":false,"arm":0,"lid":0},{"t":200,"held":true,"lid":0,"arm":0},{"t":210,"held":true,"lid":85,"arm":0},{"t":650,"held":true,"lid":85,"arm":100},{"t":1210,"held":true,"lid":85,"arm":0},{"t":1650,"held":true,"lid":0,"arm":0},{"t":3200,"held":false,"lid":0,"arm":0}],"early":[{"t":0,"held":false,"arm":0,"lid":0},{"t":200,"held":true,"lid":0,"arm":0},{"t":210,"held":true,"lid":85,"arm":0},{"t":390,"held":false,"lid":85,"arm":0},{"t":650,"held":false,"lid":85,"arm":100},{"t":940,"held":true,"lid":85,"arm":100},{"t":1150,"held":false,"lid":85,"arm":100},{"t":1210,"held":false,"lid":85,"arm":0},{"t":1650,"held":false,"lid":0,"arm":0}],"late":[{"t":0,"held":false,"arm":0,"lid":0},{"t":200,"held":true,"lid":0,"arm":0},{"t":210,"held":true,"lid":85,"arm":0},{"t":390,"held":false,"lid":85,"arm":0},{"t":650,"held":false,"lid":85,"arm":100},{"t":1210,"held":false,"lid":85,"arm":0},{"t":1650,"held":false,"lid":0,"arm":0},{"t":1950,"held":true,"lid":85,"arm":0},{"t":2180,"held":false,"lid":85,"arm":0},{"t":2410,"held":false,"lid":85,"arm":100},{"t":2950,"held":false,"lid":85,"arm":0},{"t":3410,"held":false,"lid":0,"arm":0}]};
 const $=id=>document.getElementById(id);
 const flow=[
