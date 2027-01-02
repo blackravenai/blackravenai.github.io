@@ -648,4 +648,11 @@
     <loc>https://www.blackravenai.com/apps/circuit-quest/warm-ups/missing-press.html</loc>
     <image:image><image:loc>https://www.blackravenai.com/apps/circuit-quest/warm-ups/missing-press.png</image:loc></image:image>
   </url>
+  <url>
+    <loc>https://www.blackravenai.com/apps/circuit-quest/warm-ups/robot-chorus.html</loc>
+  </url>
+  <url>
+    <loc>https://www.blackravenai.com/apps/circuit-quest/warm-ups/night-freight.html</loc>
+    <image:image><image:loc>https://www.blackravenai.com/apps/circuit-quest/warm-ups/night-freight.png</image:loc></image:image>
+  </url>
 </urlset>
