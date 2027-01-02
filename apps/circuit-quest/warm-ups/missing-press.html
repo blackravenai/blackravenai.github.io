@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Missing Press · A Circuit Quest robot mystery</title>
+<meta name="theme-color" content="#0c1025">
+<meta name="description" content="Two taps. One very stubborn box. Investigate a missing button press with three recordings from Circuit Quest’s Arduino simulator.">
+<link rel="canonical" href="https://www.blackravenai.com/apps/circuit-quest/warm-ups/missing-press.html">
+<meta property="og:title" content="The Missing Press · Where did the second tap go?">
+<meta property="og:image" content="https://www.blackravenai.com/apps/circuit-quest/warm-ups/missing-press.png">
+<style>
+@font-face{font-family:Pixel;src:url('../assets/pixelify.woff2') format('woff2');font-display:swap}
+*{box-sizing:border-box}
+:root{color-scheme:dark;--gold:#ffdf75;--mint:#70f4da;--pink:#ff94ac;--line:#41496d;--dark:#0c1025}
+body{background:radial-gradient(ellipse 370px 245px at 52% 12%,#2e2452,transparent),var(--dark);color:#faf5ff;font:16px/1.4 system-ui,sans-serif;margin:0}
+main{max-width:548px;margin:auto;padding:14px clamp(12px,3vw,18px) 45px}header,.row{display:flex;align-items:center;justify-content:space-between;gap:7px}
+header img{display:block;width:114px;height:auto}header,small{font:700 13px/1.3 ui-monospace,monospace;color:var(--mint)}
+h1,h2{font:normal clamp(29px,8.5vw,43px)/1.02 Pixel,monospace;margin:13px 0 8px;color:var(--gold);text-wrap:balance}h2{font-size:27px}
+p{margin:7px 0 11px}a{color:var(--mint);text-underline-offset:3px}
+.panel{border:1px solid var(--line);border-radius:16px;padding:9px 12px 12px;background:#171d39;margin:11px 0 14px;box-shadow:0 4px #050916}
+svg{display:block;width:100%;height:auto;max-height:188px}
+button,.store{display:block;font:700 16px/1.2 system-ui;cursor:pointer;min-height:45px;border-radius:10px;color:white;background:#30375d;padding:10px 9px;border:1px solid #636e98;touch-action:manipulation;text-align:center;text-decoration:none}
+.row button,.store{flex:1}button:hover,.store:hover{border-color:var(--mint)}button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+button:disabled{opacity:.7;cursor:default}.go,.store,button.chosen:disabled{color:#10142b;background:var(--mint);border-color:transparent;opacity:1}
+#note{color:var(--mint);font-weight:650}#go{width:100%;margin:10px 0 5px}#go:disabled{background:#30375d;color:#ccc}
+.sig{display:grid;grid-template-columns:56px 1fr;align-items:center;gap:5px 9px;font:700 12px ui-monospace,monospace}
+.lane{height:16px;position:relative;background:#0d1129;border-radius:3px}
+.lane b{display:block;position:absolute;top:1px;bottom:1px;background:var(--mint)}
+.lane:first-of-type b{background:var(--gold)}#armLane b{background:#c7a0ff}.lane:after{content:"";height:22px;position:absolute;left:var(--pos,0%);width:2px;top:-3px;background:white}
+#seek{display:block;accent-color:var(--gold);width:100%;margin:0;height:32px;cursor:ew-resize}
+#read{font:600 13px/1.3 ui-monospace,monospace;color:#e0e5ff;min-height:1.4em}
+#blurb{font-weight:700;font-size:17px}#verdict{margin:9px 0 0;color:#f0eaff}
+#answers{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#actions button{min-height:40px;font-size:14px;padding:7px}
+#result{border-top:1px solid var(--line);margin-top:17px;padding-top:16px}
+footer,details,.fine{font-size:14px;color:#bcc6e7}details,footer{margin-top:18px}summary{cursor:pointer;font-weight:700;color:#e4e8ff}
+#reset{margin-top:14px}#case{letter-spacing:1px}code{color:var(--gold)}[hidden]{display:none!important}
+@media(max-width:365px){#read{font-size:11px}#actions button{font-size:13px}button{font-size:15px}.panel{padding:8px}header img{width:99px}}
+</style></head><body><main>
+<header><a href="../"><img src="../resistor-challenge/circuit-quest-pixel-wordmark.png" alt="Circuit Quest"></a><span id="case">CASE 1 / 3</span></header>
+<h1>The Missing Press</h1>
+<p>Meet a box with one job. Push its button and a tiny arm pops out to say <b>NO.</b></p>
+<div class="panel">
+<div class="row"><small id="mode">THE USELESS MACHINE</small><small id="time">0.00 s</small></div>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 140" role="img" aria-label="Cutaway of a purple robot box with a hinged lid and a folding arm" shape-rendering="crispEdges">
+<defs><pattern id="dots" width="12" height="12" patternUnits="userSpaceOnUse"><rect width="2" height="2" fill="#35395c"/></pattern></defs>
+<path fill="url(#dots)" d="M0 0H320V140H0z"/><path fill="#0d1028" d="M42 126h235v7H42z"/>
+<g fill="#6550aa"><path d="M62 76h150v48H62zM70 124h22v5H70zM184 124h21v5h-21z"/></g>
+<path fill="#27233e" d="M70 75h134v42H70z"/>
+<path fill="#403371" d="M76 82h119v4H76zM78 109h118v3H78z"/>
+<path fill="#9580ea" d="M60 72h12v47h132V72h10v52H60z"/>
+<g id="lid" transform="rotate(0 65 71)"><path fill="#523e93" d="M59 62h156v12H59z"/><path fill="#c6aaff" d="M58 59h158v9H58z"/><path fill="#f6dfff" d="M67 59h139v3H67z"/></g>
+<path fill="#d5c6ff" d="M60 66h11v10H60z"/><path fill="#473c86" d="M63 69h5v4h-5z"/>
+<g id="arm" transform="rotate(0 146 103)">
+<path fill="#dd763f" d="M94 94h55v12H94z"/><path fill="#ffd374" d="M94 93h56v7H94z"/>
+<path fill="#f18b5e" d="M84 90h14v19H84z"/><path fill="#fff6cf" d="M81 88h14v17H81zM82 105h7v10h-7z"/>
+</g>
+<path fill="#3b436e" d="M132 96h28v18h-28z"/><path fill="#79f6d3" d="M138 95h16v15h-16z"/><path fill="#19203a" d="M143 100h6v6h-6z"/>
+<path fill="#d0baff" d="M224 97h40v9h-40z"/><path fill="#675198" d="M224 106h40v17h-40z"/>
+<path id="key" fill="#ff829c" d="M230 85h28v12h-28z"/><path fill="#ffe3f2" d="M236 111h16v3h-16z"/>
+<g id="no" visibility="hidden"><path fill="#ffda77" d="M186 6h67v32h-55v5h-8v6h-6V37h-6V12h8z"/><path fill="#201631" d="M193 14h4v4h4v4h4v-8h4v16h-4v-4h-4v-4h-4v8h-4zM214 14h14v16h-14zM234 14h5v10h-5zM234 26h5v4h-5z"/><path fill="#ffda77" d="M218 18h6v8h-6z"/></g>
+<path fill="#83e0cf" d="M26 46h4v4h4v4h-4v4h-4v-4h-4v-4h4zM282 61h3v3h3v3h-3v3h-3v-3h-3v-3h3z"/>
+</svg>
+<div id="scope" hidden>
+<div class="sig"><span>PRESS</span><div class="lane" id="pressLane"></div><span>LID UP</span><div class="lane" id="lidLane"></div><span>ARM OUT</span><div class="lane" id="armLane"></div></div>
+<input type="range" id="seek" min="0" max="3800" step="10" value="0" aria-label="Inspect the recording in milliseconds">
+<div id="read"></div><div class="row" id="actions"><button id="prev">← Event</button><button id="play">Play</button><button id="next">Event →</button></div>
+</div></div>
+<noscript>Try this on paper. Open the lid, reach out, retract, then close. Which two steps would collide if you swapped them? Closing before retraction traps the arm.</noscript>
+<div id="quiz" hidden>
+<div id="blurb" tabindex="-1"></div><p id="question"></p>
+<div id="answers"></div><div id="verdict" role="status"></div>
+<button id="go" class="go" hidden>Next →</button>
+</div>
+<section id="result" hidden>
+<small>★ CASE CLOSED</small>
+<h2>One button. Two servos.</h2>
+<p>In Circuit Quest, find <b>The Useless Machine</b> in Missions. Run the simulation, hold the button and watch the lid clear the arm. Can you make the second tap count?</p>
+<div class="row"><a class="store" href="https://apps.apple.com/app/apple-store/id6819515995?pt=128392373&amp;ct=cq_missing_press&amp;mt=8">App Store ↗</a><a class="store" href="https://play.google.com/store/apps/details?id=com.blackravenai.circuitquest&amp;referrer=utm_source%3Dcircuitquest%26utm_medium%3Dweb%26utm_campaign%3Dcq_missing_press">Google Play ↗</a></div>
+<p class="fine">The web mystery is free. The app has optional purchases. Plus unlocks the full mission collection. <a href="../#plus">See free and Plus options</a>.</p>
+<a href="tomato-bot.html">Next case · Who put a grape in my soup? →</a>
+<button id="reset">Play again</button></section>
+<details><summary>Where did the timing come from?</summary>
+<p>We ran the compiled Arduino sketch for The Useless Machine in Circuit Quest’s simulator. We sampled the button and two servo commands every 10 milliseconds. Each colored bar marks an active signal. Drag the slider or step between changes to investigate.</p><p>The cutaway is schematic. The angle readout shows the servo commands. The drawings simplify the angles. This puzzle models a virtual machine.</p></details>
+<footer>Made by the Circuit Quest team at BlackRaven AI LLC. <a href="../#clips">More challenges →</a></footer>
+</main><script>
+const cases = {"hold":[{"t":0,"held":false,"arm":0,"lid":0},{"t":200,"held":true,"lid":0,"arm":0},{"t":210,"held":true,"lid":85,"arm":0},{"t":650,"held":true,"lid":85,"arm":100},{"t":1210,"held":true,"lid":85,"arm":0},{"t":1650,"held":true,"lid":0,"arm":0},{"t":3200,"held":false,"lid":0,"arm":0}],"early":[{"t":0,"held":false,"arm":0,"lid":0},{"t":200,"held":true,"lid":0,"arm":0},{"t":210,"held":true,"lid":85,"arm":0},{"t":390,"held":false,"lid":85,"arm":0},{"t":650,"held":false,"lid":85,"arm":100},{"t":940,"held":true,"lid":85,"arm":100},{"t":1150,"held":false,"lid":85,"arm":100},{"t":1210,"held":false,"lid":85,"arm":0},{"t":1650,"held":false,"lid":0,"arm":0}],"late":[{"t":0,"held":false,"arm":0,"lid":0},{"t":200,"held":true,"lid":0,"arm":0},{"t":210,"held":true,"lid":85,"arm":0},{"t":390,"held":false,"lid":85,"arm":0},{"t":650,"held":false,"lid":85,"arm":100},{"t":1210,"held":false,"lid":85,"arm":0},{"t":1650,"held":false,"lid":0,"arm":0},{"t":1950,"held":true,"lid":85,"arm":0},{"t":2180,"held":false,"lid":85,"arm":0},{"t":2410,"held":false,"lid":85,"arm":100},{"t":2950,"held":false,"lid":85,"arm":0},{"t":3410,"held":false,"lid":0,"arm":0}]};
+const $=id=>document.getElementById(id);
+const flow=[
+ ['hold','The stubborn switch','You hold the button for three full seconds. How often does the arm pop out?',['Once','At least twice'],0,'The program looks for a new press. Keeping the button down never creates another one.','Try a double tap →'],
+ ['early','Two taps. Count the comebacks.','You tap again while the arm is out. Will the robot say NO twice?',['Yes, twice','No, just once'],1,'The second tap starts and ends while the program is busy with the first move. See that yellow bar with no second lift? It didn’t check the button during that tap.','Move the second tap →'],
+ ['late','Same two taps. New timing.','This time you wait until the lid shuts and the robot checks the released button. How many times does the arm pop out?',['Once','Twice'],1,'Two separate presses, two refusals. The program saw the release between taps. That gave the robot a fresh start.','']
+];
+let i=0,records=[],ts=0,raf=0,won=false;
+function stop(){cancelAnimationFrame(raf);raf=0;$('play').textContent=ts>=3800?'Replay':'Play'}
+function show(t){
+ ts=Math.max(0,Math.min(3800,Math.round(t/10)*10));
+ const r=records.findLast(x=>x.t<=ts);
+ $('seek').value=ts;$('scope').style.setProperty('--pos',(ts/38)+'%');
+ $('lid').setAttribute('transform',r.lid?'translate(65 71) rotate(-37) scale(.57 1) translate(-65 -71)':'rotate(0 65 71)');
+ $('arm').setAttribute('transform','rotate('+r.arm+' 146 103)');
+ $('no').setAttribute('visibility',r.arm?'visible':'hidden');
+ $('key').setAttribute('transform',r.held?'translate(0 9)':'translate(0 0)');
+ $('key').setAttribute('fill',r.held?'#ffdf75':'#ff829c');
+ $('time').textContent=(ts/1000).toFixed(2)+' s';
+ $('read').textContent=(r.held?'Down':'Up')+' · Lid '+r.lid+'° · Arm '+r.arm+'°';
+ $('prev').disabled=ts===0;$('next').disabled=ts===3800;
+ if(!raf)$('play').textContent=ts>=3800?'Replay':'Play';
+}
+function play(){
+ if(raf){stop();return}
+ if(ts>=3800)show(0);
+ const base=performance.now()-ts;
+ function tick(t){show(t-base);if(ts<3800)raf=requestAnimationFrame(tick);else stop()}
+ $('play').textContent='Pause';raf=requestAnimationFrame(tick)
+}
+function load(n){
+ i=n;won=false;stop();
+ const [name,title,q,options,right,note,after]=flow[i];
+ records=cases[name];show(0);
+ $('case').textContent='CASE '+(i+1)+' / 3';
+ $('scope').hidden=$('go').hidden=$('result').hidden=true;
+ $('mode').textContent='THE USELESS MACHINE';$('quiz').hidden=false;
+ $('blurb').textContent=title;$('question').textContent=q;$('answers').replaceChildren();$('verdict').replaceChildren();
+ options.forEach((text,j)=>{
+ const b=document.createElement('button');b.textContent=text;$('answers').append(b);
+ b.onclick=()=>{
+  if(won)return;won=true;
+  for(const x of $('answers').children)x.disabled=true;
+  b.className='chosen';
+  for(const [id,key] of [['pressLane','held'],['lidLane','lid'],['armLane','arm']]){
+   const lane=$(id);lane.replaceChildren();
+   records.forEach((r,k)=>{
+    if(r[key]){
+     const mark=document.createElement('b');mark.style.left=r.t/38+'%';mark.style.width=((records[k+1]?.t??3800)-r.t)/38+'%';lane.append(mark)
+    }
+   })
+  }
+  const first=records.find(r=>r.arm>0);
+  $('mode').textContent='SIMULATOR REPLAY';$('scope').hidden=false;
+  const verdict=document.createElement('b');verdict.id='note';verdict.textContent=(j===right?'You got it. ':'Plot twist. ')+options[right]+'. ';
+  $('verdict').append(verdict,note);
+  if(i===2){$('result').hidden=false;$('case').textContent='★ SOLVED'}
+  else{$('go').hidden=false;$('go').textContent=after}
+  show(i===1?900:first.t);
+  $('play').focus({preventScroll:true});$('mode').scrollIntoView({block:'start'});
+  if(!window.matchMedia || !matchMedia('(prefers-reduced-motion: reduce)').matches){show(0);play()}
+ };
+ })
+}
+$('prev').onclick=()=>{stop();show(records.findLast(x=>x.t<ts)?.t??0)};
+$('next').onclick=()=>{stop();show(records.find(x=>x.t>ts)?.t??3800)};
+$('play').onclick=play;$('seek').oninput=e=>{stop();show(+e.target.value)};
+$('go').onclick=()=>{if(i<2&&won){load(i+1);$('blurb').focus({preventScroll:true});$('mode').scrollIntoView({block:'start'})}};
+$('reset').onclick=()=>{load(0);document.querySelector('h1').scrollIntoView();$('blurb').focus({preventScroll:true})};
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
+load(0);
+</script></body></html>

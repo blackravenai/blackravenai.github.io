@@ -641,4 +641,11 @@
     <loc>https://www.blackravenai.com/apps/circuit-quest/blink-test/beacon-heist.html</loc>
     <image:image><image:loc>https://www.blackravenai.com/apps/circuit-quest/blink-test/beacon-heist.png</image:loc></image:image>
   </url>
+  <url>
+    <loc>https://www.blackravenai.com/apps/circuit-quest/blink-test/keepers-clock.html</loc>
+  </url>
+  <url>
+    <loc>https://www.blackravenai.com/apps/circuit-quest/warm-ups/missing-press.html</loc>
+    <image:image><image:loc>https://www.blackravenai.com/apps/circuit-quest/warm-ups/missing-press.png</image:loc></image:image>
+  </url>
 </urlset>
