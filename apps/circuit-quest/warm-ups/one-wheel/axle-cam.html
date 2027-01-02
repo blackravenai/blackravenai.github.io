@@ -1,0 +1,89 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Axle Cam • Can you read a robot turn? | Circuit Quest</title>
+<meta name="description" content="Play three robot replays in slow motion. Spot the pivot, unlock the drive commands and try the steering trick with a pencil.">
+<link rel="canonical" href="https://www.blackravenai.com/apps/circuit-quest/warm-ups/one-wheel/axle-cam.html">
+<meta property="og:title" content="Axle Cam • Two bots turned left. Only one spun in place.">
+<meta property="og:description" content="Scrub the replay. Follow the hubs. Make three calls as the arena referee.">
+<meta property="og:image" content="https://www.blackravenai.com/apps/circuit-quest/warm-ups/one-wheel/axle-cam.png">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+@font-face{font-family:pixel;src:url(../../assets/pixelify.woff2)}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#29214f,transparent 62%),#090b1b;color:#fff7de;font:16px/1.42 system-ui,sans-serif}main{width:min(100%,485px);padding:14px;margin:auto}header,nav,.bar,.options{display:flex;align-items:center;justify-content:space-between;gap:7px}img{display:block;width:132px}b,small,output{font:700 13px/1.25 monospace;letter-spacing:.06em;color:#74ffcf}h1,h2{font:700 2.5rem/1 pixel,monospace;margin:12px 0 5px}h2{font-size:1.5rem}p{margin:6px 0 12px}header>a{color:#ffc767}section{border:2px solid #514584;border-radius:12px;background:#171630;padding:12px;margin:10px 0}svg{width:100%;display:block;border-radius:6px;background:#0c122b}button,nav a{cursor:pointer;background:#332b62;color:#fff5dd;font:700 1rem system-ui;padding:10px 5px;border:1px solid #7268ae;border-bottom:3px solid #7866be;border-radius:7px;flex:1;min-height:45px;text-align:center}button:hover,nav a:hover{background:#4b418b}button:focus-visible,input:focus-visible,a:focus-visible{outline:3px dashed #ffd677;outline-offset:2px}button:disabled{cursor:default;background:#232040;color:#c5c0d8}button.hit,#next{background:#77ffcf;color:#0d1e23;border-color:#329c80}button.miss{color:#ff9399;border-color:currentColor}#next{width:100%}.bar{margin:9px 0}#play{flex:none;width:85px}input{flex:1;width:0;accent-color:#ffcb62;min-height:40px;margin:0}output{width:38px;text-align:right;color:#ffdb77}a{color:#7effdb}#hint,footer{font-size:.88rem;color:#c9c6e1}#result{color:#ffda7a}#result:empty{margin:0}summary{cursor:pointer;font-weight:700}details{margin:16px 0}footer{margin-bottom:24px}strong{color:#ffd778}#tally{color:#ffd778;font-size:1.25rem}nav a{text-decoration:none}.row{display:flex;justify-content:space-between;align-items:center;padding-bottom:6px}
+</style></head>
+<body><main><header><a href="../../"><img alt="Circuit Quest" src="../../resistor-challenge/circuit-quest-pixel-wordmark.png"></a><b>ARENA REPLAY</b></header>
+<h1>Axle Cam</h1><p>Two bots turned left. Only one spun in place. You’re the ref.</p>
+<section aria-label="Replay booth">
+<div class="row"><b id="round"></b><b id="tally" aria-live="polite"></b></div>
+<svg viewBox="0 0 340 210" role="img" aria-labelledby="alt" xmlns="http://www.w3.org/2000/svg"><title id="alt">Robot facing up. L and R mark the wheel hubs. M is the midpoint.</title>
+<defs><pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse" x="10"><path d="M0 20V0H20" stroke="#37426e" stroke-width="1.3" fill="none"/></pattern>
+<pattern id="track" width="4" height="7" patternUnits="userSpaceOnUse"><rect width="4" height="7" fill="#0b0e20"/><rect width="4" height="4" fill="#535a81"/></pattern>
+<g id="tire"><rect x="-10" y="-23" width="20" height="46" fill="url(#track)" stroke="#aaa9cf" stroke-width="2"/></g>
+<g id="frame"><use href="#tire" x="-40"/><use href="#tire" x="40"/><path d="M-31-21H-25V-29H25V-21H31V22H24V28H-24V22H-31Z" fill="#8260e0" stroke="#cbb8ff" stroke-width="2"/><path d="M-23-13H23V13H-23Z" fill="#211b49"/><path d="M-12-16L0-27L12-16Z" fill="#fff09c"/><path d="M-17 16H-9V23H-17ZM9 16H17V23H9Z" fill="#ff9f8c"/></g></defs>
+<rect width="340" height="210" fill="url(#grid)"/><path d="M10 36V10H36M304 10H330V36M10 174V200H36M304 200H330V174" stroke="#8173cf" stroke-width="3" fill="none"/>
+<g fill="#b4bde0" font-family="monospace" font-weight="bold" font-size="11"><text x="21" y="28">CAM 01</text><text x="264" y="28" id="angle">0°</text><text x="170" y="192" text-anchor="middle" id="drive">◀   DRAG TO REWIND   ▶</text></g>
+<use href="#frame" x="170" y="120" opacity=".26"/>
+<g id="bot"><use href="#frame" x="170" y="120"/></g><g id="dots"></g>
+</svg>
+<div class="bar"><button id="play">Play</button><input type="range" min="0" max="100" value="0" aria-label="Scrub replay" id="seek"><output id="time" for="seek">0%</output></div>
+<h2>Which dot stayed put?</h2><p id="hint">L and R are the wheel hubs. M is halfway between.</p>
+<div class="options"><button>Left</button><button>Middle</button><button>Right</button></div>
+<p id="result" role="status"></p><button id="next" hidden>Next replay →</button>
+<noscript>Enable JavaScript to play, or try the pencil trick below.</noscript>
+</section>
+<details><summary>Try it with a pencil</summary><p>Lay a pencil across your desk. Pin one end with a finger and turn the pencil a quarter turn. Now pin the middle and turn it again. Same change in direction. How far did the middle move each time?</p><p>We model two wheels rolling without slipping on a flat floor. Real tires can slide. A pivot alone doesn’t prove a motor failed.</p></details>
+<p><a href="./">Take the controls in One Wheel Run →</a></p>
+<section><small>FROM THE REPLAY TO THE BUILD</small><h2>Make a robot chase a line</h2>
+<p>In Circuit Quest, find <strong>Line-Following Robot</strong> under Hub → Missions. Trace the left sensor to the <em>right</em> motor. With just that sensor over the line, the bot pivots left.</p>
+<p>The mission switches each motor on or off. The spin here needs reverse, an extra move for this web game.</p>
+<nav><a href="https://apps.apple.com/app/apple-store/id6819515995?pt=128392373&amp;ct=cq_axle_cam&amp;mt=8">App Store ↗</a><a href="https://play.google.com/store/apps/details?id=com.blackravenai.circuitquest&amp;referrer=utm_source%3Dcircuitquest%26utm_medium%3Dweb%26utm_campaign%3Dcq_axle_cam">Google Play ↗</a></nav></section>
+<footer>Free web game by Circuit Quest · BlackRaven AI. Score stays on this page. The separate app is free to start. Full mission access requires Plus outside the free rotation. Store links include a campaign label.</footer>
+<script>
+const el=id=>document.getElementById(id),choices=[...document.querySelectorAll('.options button')],labels=['L','M','R'],colors=['#7bffce','#ffdc74','#ff9fac'];
+const cases=[
+ ['KICKSTAND','LEFT HOLD   /   RIGHT FORWARD','The right wheel rolls around the parked left wheel. Watch the middle sweep an arc.'],
+ ['TURNTABLE','LEFT BACK   /   RIGHT FORWARD','Equal speeds in opposite directions. Both wheels move, but the middle stays put.'],
+ ['SWITCHBACK','LEFT FORWARD   /   RIGHT HOLD','The left wheel rolls and the right wheel holds. The nose swings right.']
+];
+let frame=0,run=0,x=0,score=0,answered=false,order=[0,1,2];
+const dot=i=>130+40*i, sign=()=>order[run]===2?1:-1;
+function draw(v){
+ x=Math.max(0,Math.min(100,v));el('seek').value=Math.round(x);el('time').textContent=Math.round(x)+'%';
+ const k=order[run],a=sign()*x*.9,c=dot(k),r=a*Math.PI/180;
+ el('bot').setAttribute('transform','rotate('+a+' '+c+' 120)');
+ el('angle').textContent=Math.round(Math.abs(a))+'° '+(a===0?'':a<0?'L':'R');
+ const coords=labels.map((l,i)=>[c+(dot(i)-c)*Math.cos(r),120+(dot(i)-c)*Math.sin(r)]);
+ el('alt').textContent=coords.map(([u,y],i)=>labels[i]+' moved '+Math.round(Math.hypot(u-dot(i),y-120))+' units').join(', ');
+ el('seek').setAttribute('aria-valuetext',Math.round(x)+'% • '+el('alt').textContent);
+ el('dots').innerHTML=coords.map(([u,y],i)=>{
+ const d=Math.abs(c-dot(i)),col=colors[i];
+ return '<g fill="none" stroke="'+col+'"><circle cx="'+dot(i)+'" cy="120" r="11" stroke-dasharray="3 3"/>'+(d?'<path d="M'+dot(i)+' 120A'+d+' '+d+' 0 0 '+(a>0?1:0)+' '+u+' '+y+'" stroke-dasharray="3 4" stroke-width="2"/>':answered?'<circle cx="'+c+'" cy="120" r="15" stroke-width="2"/>':'')+'<circle cx="'+u+'" cy="'+y+'" r="9" fill="'+col+'"/></g><text text-anchor="middle" x="'+u+'" y="'+(y+4)+'" font-family="monospace" font-size="12" font-weight="bold" fill="#110d28">'+labels[i]+'</text>';
+ }).join('');
+ if(!frame)el('play').textContent=x===100?'Replay':'Play';
+}
+function stop(){cancelAnimationFrame(frame);frame=0;el('play').textContent=x===100?'Replay':'Play'}
+function play(){
+ if(frame){stop();return}
+ if(x>=100)draw(0);
+ const start=performance.now()-x*25;
+ function tick(t){draw((t-start)/25);if(x>=100)stop();else frame=requestAnimationFrame(tick)}
+ frame=requestAnimationFrame(tick);el('play').textContent='Pause';
+}
+function begin(){
+ stop();answered=false;el('round').textContent='TURN 0'+(run+1)+' / 03';el('tally').textContent='★'.repeat(score)+'☆'.repeat(3-score);
+ el('next').hidden=true;el('result').textContent='';el('drive').textContent='◀   DRAG TO REWIND   ▶';
+ choices.forEach(b=>{b.disabled=false;b.className=''});draw(0);
+ if(!matchMedia('(prefers-reduced-motion: reduce)').matches)play();
+}
+el('play').onclick=play;el('seek').oninput=e=>{stop();draw(+e.target.value)};
+choices.forEach((b,i)=>b.onclick=()=>{
+ if(answered)return;
+ if(x<1){el('result').textContent='Play or drag the replay before you call it.';return}
+ stop();answered=true;const k=order[run],ok=k===i;score+=Number(ok);
+ choices.forEach((n,j)=>{n.disabled=true;n.className=j===k?'hit':j===i?'miss':''});
+ el('tally').textContent='★'.repeat(score)+'☆'.repeat(3-score);
+ el('result').textContent=(ok?'Good call! ':'Watch '+labels[k]+'. ')+cases[k][2]+(run===2?' Final score '+score+'/3.':'');
+ el('round').textContent=cases[k][0];el('drive').textContent=cases[k][1];draw(100);
+ el('next').hidden=false;el('next').textContent=run===2?'Rematch ↻':'Next replay →';el('next').focus({preventScroll:true});
+});
+el('next').onclick=()=>{if(++run===3){score=run=0;order=order[0]===0?[1,0,2]:[0,1,2]}begin();el('play').focus({preventScroll:true})};
+begin();
+</script></main></body></html>
