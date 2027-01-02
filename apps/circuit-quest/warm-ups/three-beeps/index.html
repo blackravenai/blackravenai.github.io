@@ -45,6 +45,15 @@ section{margin:18px 0;padding:19px;border-radius:16px;background:#211c3c}#win{bo
 [hidden]{display:none!important}
 @media(max-width:385px){.pairs{gap:6px}.pairs button{padding:8px 6px;gap:6px;font-size:.82rem}.pin{min-width:23px;min-height:28px}.lock{padding:7px}#code{font-size:1.4rem}#try{padding:8px 12px}}
 @media(prefers-reduced-motion:no-preference){#win{animation:pop .3s ease-out}@keyframes pop{from{opacity:.4;transform:translateY(6px)}}}
+#scope{margin:6px auto 14px;max-width:400px;padding:10px;background:#100f23;border-radius:13px;border:1px solid #504783}
+#scope svg{display:block;width:100%;height:auto}
+#scope strong{color:#ffdc7c;font:700 .87rem/1.2 monospace}
+#scope small{display:block;color:#dbd3f0;text-align:center;font-size:.85rem}
+#win h3{font:600 1.48rem/1.1 Pixel,system-ui;color:#ffdd78}
+#challenge{margin-top:12px;width:100%;background:#372963;border-color:#a698e8}
+#fallback{width:100%;padding:10px;color:inherit;background:#110f24;border-radius:9px;font:inherit}
+#copied:empty{margin:0}#why{font-size:.94rem}
+@media(max-width:410px){#win{padding:12px}#win .row{gap:6px}#win .btn{padding:8px;font-size:.94rem}}
 </style>
 </head>
 <body>
@@ -62,11 +71,15 @@ section{margin:18px 0;padding:19px;border-radius:16px;background:#211c3c}#win{bo
 <section id="win" hidden>
 <h2 tabindex="-1" id="open">Safe open!</h2>
 <p id="why"></p>
-<p><a href="https://www.youtube.com/shorts/Bnqg0ZQ1ols">See the hidden connections in 18 seconds on YouTube ↗</a></p>
-<h3>Can you make an LED blink?</h3>
-<p>Open Circuit Quest and pick the Blink project. Watch where the resistor legs go.</p>
+<div id="scope" hidden><strong id="scanTitle"></strong><svg id="board" role="img" viewBox="0 0 320 144" xmlns="http://www.w3.org/2000/svg"></svg><small id="key"></small></div>
+<h3>Next quest · Light the LED</h3>
+<p>Open <strong>Blink a Light</strong> in Circuit Quest. Find the 220 Ω resistor. Can you trace the path from pin 13 through it to the LED?</p>
 <div class="row"><a class="btn hot" href="https://apps.apple.com/app/apple-store/id6819515995?pt=128392373&amp;ct=cq_three_beeps&amp;mt=8">App Store ↗</a><a class="btn hot" href="https://play.google.com/store/apps/details?id=com.blackravenai.circuitquest&amp;referrer=utm_source%3Dcircuitquest%26utm_medium%3Dweb%26utm_campaign%3Dcq_three_beeps">Google Play ↗</a></div>
 <p class="muted">Free to start with optional purchases. Store links identify this puzzle. Your picks stay on this device.</p>
+<button id="challenge">Challenge a friend</button>
+<p id="copied" role="status"></p>
+<textarea id="fallback" aria-label="Score and link to copy" readonly hidden rows="4"></textarea>
+<p><a href="https://www.youtube.com/shorts/Bnqg0ZQ1ols">See the hidden connections in 18 seconds on YouTube ↗</a></p>
 </section>
 <details><summary>Hint · What does a9 mean?</summary>
 <div class="tip"><p>The letter and number locate a hole. For each number, one strip connects <strong>a b c d e</strong> and another connects <strong>f g h i j</strong>. The gap breaks the path between e and f.</p><p>A beep means both holes touch the same strip. Sound is optional in the <a href="../../breadboard-basics/beep/">virtual tester</a>. This puzzle is silent.</p></div></details>
@@ -114,6 +127,44 @@ section{margin:18px 0;padding:19px;border-radius:16px;background:#211c3c}#win{bo
     return rows
   }
   let seed, cards, picked, finished, revision = 0
+  const friend=base+'?via=friend'
+  if(new URLSearchParams(location.search).get('via')==='friend'){
+    $('win').querySelectorAll('a[href*="cq_three_beeps"]').forEach(link=>{
+      link.href=link.href.replace('cq_three_beeps','cq_safe_friend')
+    })
+  }
+  let attempts=0
+  function scan(indices,won){
+    const marked=new Set(indices.flatMap(i=>cards[i]))
+    const letters='abcdefghij'
+    const x=i=>36+i*26+(i>=5?26:0)
+    const strip=h=>h.slice(1)+'-'+Number(h[0]>='f')
+    const strips=new Set([...marked].map(strip))
+    let out='<g fill="#ddd8ff" font-family="monospace" font-size="14" text-anchor="middle">'
+    for(let i=0;i<10;i++)out+='<text x="'+x(i)+'" y="15">'+letters[i]+'</text>'
+    out+='<path d="M166 21V138" stroke="#9388b8" stroke-dasharray="3 4"/>'
+    for(let n=9;n<=12;n++){
+      const y=36+(n-9)*30
+      out+='<text x="12" y="'+(y+5)+'">'+n+'</text>'
+      for(let side=0;side<=1;side++){
+        const on=strips.has(n+'-'+side)
+        const tint=on?(won?'#70f3c6':'#ffcd77'):'#494363'
+        out+='<rect x="'+(x(side*5)-10)+'" y="'+(y-9)+'" width="124" height="18" rx="5" fill="'+tint+'"/>'
+        for(let i=side*5;i<side*5+5;i++){
+          const mark=marked.has(letters[i]+n)
+          out+='<circle cx="'+x(i)+'" cy="'+y+'" r="'+(mark?7:4)+'" fill="#100f23"/>'
+          if(mark)out+='<circle cx="'+x(i)+'" cy="'+y+'" r="3.5" fill="#fff7dc"/>'
+        }
+      }
+    }
+    $('board').innerHTML=out+'</g>'
+    $('board').setAttribute('aria-label',(won?'Shared strips for ':'Separate strips for ')+indices.map(i=>cards[i].join(' and ')).join(', '))
+    $('scanTitle').textContent=won?'X-RAY  /  SAFE OPEN':'X-RAY  /  CARD '+(indices[0]+1)
+    $('key').textContent=won?'White dots mark the holes in your winning pairs.':'One white dot on each of two separate strips.'
+    const parent=won?$('win'):$('game')
+    parent.insertBefore($('scope'),won?$('why').nextSibling:null)
+    $('scope').hidden=false
+  }
   function show() {
     for (const [i,node] of [...$('cards').children].entries()) {
       const active = picked.includes(i)
@@ -128,6 +179,7 @@ section{margin:18px 0;padding:19px;border-radius:16px;background:#211c3c}#win{bo
   }
   function choose(i) {
     if (finished) return
+    $('scope').hidden=true
     if (picked.includes(i)) picked=picked.filter(n=>n!==i)
     else if (picked.length===3) {
       $('feedback').textContent='Tap a selected card to swap it out.'
@@ -144,6 +196,9 @@ section{margin:18px 0;padding:19px;border-radius:16px;background:#211c3c}#win{bo
     cards=deck(seed)
     picked=[]
     finished=false
+    attempts=0
+    $('scope').hidden=$('fallback').hidden=true
+    $('fallback').value=$('copied').textContent=''
     $('edition').textContent=seed ? 'Pocket escape · Lock '+seed : 'Pocket escape · Print edition'
     $('paper').hidden=!seed
     $('win').hidden=true
@@ -165,18 +220,22 @@ section{margin:18px 0;padding:19px;border-radius:16px;background:#211c3c}#win{bo
   }
   $('try').onclick=()=>{
     if (finished || picked.length!==3) return
+    attempts++
     const miss=picked.find(i=>!same(...cards[i]))
     if (miss!==undefined) {
       const [a,b]=cards[miss]
       picked=picked.filter(n=>n!==miss)
       show()
       $('feedback').textContent='Card '+(miss+1)+' stays silent. '+a+' and '+b+(a.slice(1)!==b.slice(1)?' have different numbers.':' sit across the gap.')+' Try another card.'
+      scan([miss],false)
       $('cards').children[miss].focus({preventScroll:true})
       return
     }
     finished=true
     show()
-    $('feedback').textContent='All three pairs beep.'
+    scan(picked,true)
+    $('feedback').textContent=attempts===1?'First try! All three pairs beep.':'Safe cracked in '+attempts+' tries.'
+    $('challenge').textContent=attempts===1?'Copy my first-try challenge':'Copy my '+attempts+'-try challenge'
     $('open').textContent='Safe open! Code '+picked.map(n=>n+1).join('')
     $('why').textContent=picked.map(i=>cards[i].join(' + ')).join(', ')+'. Each pair has the same number on the same side of the gap.'
     $('win').hidden=false
@@ -185,6 +244,24 @@ section{margin:18px 0;padding:19px;border-radius:16px;background:#211c3c}#win{bo
   $('shuffle').onclick=()=>{
     const next=1+Math.floor(Math.random()*9999)
     location.hash='lock-'+(seed===next ? 1+next%9999 : next)
+  }
+  $('challenge').onclick=async()=>{
+    if(!finished)return
+    const at=revision
+    const message='Three Beeps 🔓 I cracked the safe '+(attempts===1?'on my first try. Can you match it?':'in '+attempts+' tries. Can you beat me?')+' '+friend+(seed?'#lock-'+seed:'')
+    try{
+      await navigator.clipboard.writeText(message)
+      if(at===revision){
+        $('copied').textContent='Score and puzzle link copied. The combination stays secret.'
+        $('fallback').hidden=true
+      }
+    }catch{
+      if(at!==revision)return
+      $('copied').textContent='Copy your challenge below. No answers included.'
+      $('fallback').value=message
+      $('fallback').hidden=false
+      $('fallback').select()
+    }
   }
   $('share').onclick=async()=>{
     const link=base+(seed?'#lock-'+seed:'')
