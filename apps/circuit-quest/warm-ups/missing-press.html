@@ -87,6 +87,20 @@ footer,details,.fine{font-size:14px;color:#bcc6e7}details,footer{margin-top:18px
 if(new URLSearchParams(location.search).get('via')==='chorus'){
  for(const link of document.querySelectorAll('a.store'))link.href=link.href.replace('cq_missing_press','cq_robot_chorus')
 }
+// Only carry the tagged channel path. Never forward a visitor's query or tag shared puzzle URLs.
+(()=>{
+ if (location.search || !document.referrer) return;
+ let source;
+ try { source=new URL(document.referrer); } catch { return; }
+ if (source.origin!=='https://www.blackravenai.com' || source.pathname!=='/apps/circuit-quest/' ||
+     source.searchParams.get('utm_source')!=='youtube' || source.searchParams.get('utm_medium')!=='social' ||
+     source.searchParams.get('utm_campaign')!=='cq_yt_replay') return;
+ for(const a of document.querySelectorAll('a.store')){
+   if((a.hostname==='apps.apple.com'||a.hostname==='play.google.com') && a.href.includes('cq_missing_press')){
+     a.href=a.href.replace('cq_missing_press','cq_replay_path').replace('utm_source%3Dcircuitquest','utm_source%3Dyoutube').replace('utm_medium%3Dweb','utm_medium%3Dsocial');
+   }
+ }
+})();
 const cases = {"hold":[{"t":0,"held":false,"arm":0,"lid":0},{"t":200,"held":true,"lid":0,"arm":0},{"t":210,"held":true,"lid":85,"arm":0},{"t":650,"held":true,"lid":85,"arm":100},{"t":1210,"held":true,"lid":85,"arm":0},{"t":1650,"held":true,"lid":0,"arm":0},{"t":3200,"held":false,"lid":0,"arm":0}],"early":[{"t":0,"held":false,"arm":0,"lid":0},{"t":200,"held":true,"lid":0,"arm":0},{"t":210,"held":true,"lid":85,"arm":0},{"t":390,"held":false,"lid":85,"arm":0},{"t":650,"held":false,"lid":85,"arm":100},{"t":940,"held":true,"lid":85,"arm":100},{"t":1150,"held":false,"lid":85,"arm":100},{"t":1210,"held":false,"lid":85,"arm":0},{"t":1650,"held":false,"lid":0,"arm":0}],"late":[{"t":0,"held":false,"arm":0,"lid":0},{"t":200,"held":true,"lid":0,"arm":0},{"t":210,"held":true,"lid":85,"arm":0},{"t":390,"held":false,"lid":85,"arm":0},{"t":650,"held":false,"lid":85,"arm":100},{"t":1210,"held":false,"lid":85,"arm":0},{"t":1650,"held":false,"lid":0,"arm":0},{"t":1950,"held":true,"lid":85,"arm":0},{"t":2180,"held":false,"lid":85,"arm":0},{"t":2410,"held":false,"lid":85,"arm":100},{"t":2950,"held":false,"lid":85,"arm":0},{"t":3410,"held":false,"lid":0,"arm":0}]};
 const $=id=>document.getElementById(id);
 const flow=[
