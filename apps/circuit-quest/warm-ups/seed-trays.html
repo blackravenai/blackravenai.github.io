@@ -77,6 +77,7 @@ p#intro{display:none}h1,h1 span{font-size:22pt;margin:0 0 10pt}h2{font-size:13pt
 <li>Visit two spots in a school garden or imagine two planters, one shaded and one sunny. Where would you place a sensor in each? What could you check before trusting its reading?</li></ol>
 <details><summary>Teacher key · four predictions</summary><p>Seedlings only, neither, herbs only, both. At exactly 450 and 600, neither reading is below its threshold. If equality counted, both would light on that test.</p></details>
 </details>
+<p class="screen"><a href="../blink-to-bloom.html">Blink to Bloom · Follow six free in-app builds from a blinking light to a plant waterer →</a></p>
 <button class="screen" id="print" hidden>Print student sheet · no answers</button>
 <section class="paper"><p>CIRCUIT QUEST • GARDEN LAB &nbsp;&nbsp; Name _______________________ Date __________</p>
 <h2>1 &nbsp; Run the garden monitor</h2>
@@ -144,7 +145,7 @@ p#intro{display:none}h1,h1 span{font-size:22pt;margin:0 0 10pt}h2{font-size:13pt
   el('ask').focus()
   el('bench').scrollIntoView({block:'start'})
  }
- el('guide').open=false
+ el('guide').open=location.hash==='#guide'
  el('bench').hidden=el('print').hidden=false
  el('print').onclick=()=>window.print()
  setup()

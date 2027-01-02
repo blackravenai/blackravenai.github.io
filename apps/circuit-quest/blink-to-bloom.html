@@ -1,0 +1,93 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Blink to Bloom • Six beginner electronics projects in Circuit Quest</title>
+<meta name="description" content="Start with a blinking LED. Finish with a plant that waters itself. Follow six free Circuit Quest builds and grow a pixel flower as you go.">
+<link rel="canonical" href="https://www.blackravenai.com/apps/circuit-quest/blink-to-bloom.html">
+<meta property="og:title" content="Blink to Bloom • Your first six Circuit Quest builds">
+<meta property="og:description" content="One LED. One thirsty plant. Six free electronics builds on your phone.">
+<meta property="og:image" content="https://www.blackravenai.com/apps/circuit-quest/blink-to-bloom.png">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+@font-face{font-family:Pixel;src:url(assets/pixelify.woff2)}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 20%,#272250,transparent 75%),#0c0b20;color:#fff6dd;font:16px/1.44 system-ui,sans-serif}main{max-width:536px;padding:16px;margin:auto}header,.caption,nav{display:flex;align-items:center;gap:9px;justify-content:space-between}header img{width:128px;display:block}strong,small,output{color:#ffdb7d}small,output{font:700 13px monospace;letter-spacing:.06em}h1,h2{font:700 clamp(2.12rem,10vw,3rem)/1.06 Pixel,monospace;margin:13px 0 5px}h2{font-size:1.55rem;margin-top:0}p{margin:7px 0 13px}a{color:#83f6d6}section{border:2px solid #7166ad;border-radius:15px;background:#1a1937;padding:14px;margin-bottom:14px}section#garden{padding:0;overflow:hidden;background:#11112b}canvas{display:block;width:100%;image-rendering:pixelated}.caption{padding:10px 13px;background:#211d45}#bar{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;padding:0 9px 10px;background:#211d45}#bar i{background:#474068;height:6px}#bar i.on{background:#7ef3bb}nav a,button{font:700 1rem system-ui;flex:1;text-align:center;padding:11px 5px;background:#79f1cc;color:#11142e;border-radius:9px;min-height:46px;border:0;border-bottom:3px solid #2f9786;text-decoration:none;cursor:pointer}nav a:hover,button:hover{background:#fff4cb}summary{padding:10px 0;color:#94f4e4;cursor:pointer;font-weight:bold;min-height:44px}a:focus-visible,summary:focus-visible,input:focus-visible,button:focus-visible{outline:3px solid #ffce65;outline-offset:2px}li{padding:3px 0}ol{padding-left:21px;margin:5px 0}#cards{display:grid;gap:9px}label{display:grid;grid-template-columns:40px auto;align-items:start;padding:12px;background:#211d44;border:1px solid #524c80;border-radius:12px;cursor:pointer}label:has(:checked){border-color:#63dbb3;background:#133535}input{appearance:auto;width:25px;height:25px;margin:2px 0;accent-color:#6affc5;cursor:pointer}label strong{display:block;font-size:1.03rem;margin-bottom:3px}label span{color:#e5e3ff}#count{color:#92ffd1}footer,.fine{font-size:.91rem;line-height:1.52;color:#cbc8e0}footer{padding:15px 0}#share{width:100%;margin-top:14px}#manual{width:100%;height:45px;background:#0f0c27;color:#fff}#status:empty{margin:0}.group{margin:14px 0 2px}#progress:not([hidden]){position:sticky;top:0;z-index:1;display:flex;align-items:center;gap:10px;background:#13132b;padding:8px 3px;border-bottom:2px solid #7661a9;margin-bottom:10px}#mini{width:32%;max-width:144px}#next{display:block;margin:0;font-weight:700;scroll-margin-top:14px}label{scroll-margin-top:115px}#badge{margin:0 0 15px;font-size:.96rem;color:#9effd1}#guide{margin:10px 0 0}#guide strong{color:#94f4e4}
+@media print{body{background:#0c0b20;print-color-adjust:exact}main{max-width:100%;padding:0;font-size:11pt}#progress,#garden,#share,#manual,#status,footer,nav,#next,#badge,details,.fine{display:none}label{break-inside:avoid}h1{font-size:22pt}section{padding:8px}#cards{gap:5px}.group{margin:5px 0}label{padding:7px}}
+</style></head><body>
+<main><header><a href="./"><img src="resistor-challenge/circuit-quest-pixel-wordmark.png" alt="Circuit Quest"></a><small>FIELD GUIDE 01</small></header>
+<h1>Blink to Bloom</h1>
+<p>Your first circuit blinks. Your sixth waters a plant. Build all six in Circuit Quest and check them off here to grow your pixel flower.</p>
+<section id="garden" hidden><canvas id="art" width="168" height="54" aria-hidden="true"></canvas><div class="caption" aria-live="polite"><small id="stage">SEED</small><output id="count">0 / 6 BUILDS</output></div><div id="bar" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div></section>
+<section><h2>Get your first blink</h2>
+<ol><li>At <strong>Pip’s beacon</strong>, turn on the switches that add up to the target. Send both codes, then tap <strong>Run my first circuit</strong>.</li>
+<li>Watch the red LED. Half a second on, half a second off. That’s one blink per second.</li>
+<li>Tap <strong>Wire it</strong> while the light runs. Follow the guided steps and checks, then tap <strong>Finish build</strong> to complete the station.</li></ol>
+<details id="guide"><summary>Already past the beacon?</summary><p>Look for <strong>Blink a Light</strong> in the app. Run the simulation, then open the build guide. The Hub can point you to the next build in the chain.</p><p>Stuck on the beacon? A target of 5 takes the 4 and 1 switches together.</p></details>
+<nav aria-label="Get Circuit Quest"><a href="https://apps.apple.com/app/apple-store/id6819515995?pt=128392373&amp;ct=cq_blink_bloom&amp;mt=8">App Store ↗</a><a href="https://play.google.com/store/apps/details?id=com.blackravenai.circuitquest&amp;referrer=utm_source%3Dcircuitquest%26utm_medium%3Dweb%26utm_campaign%3Dcq_blink_bloom">Google Play ↗</a></nav>
+<p class="fine">All six templates are free. Simulate on your phone without a kit or account. Circuit Quest has optional purchases.</p></section>
+<h2>Grow your garden</h2>
+<p id="badge">This checklist is separate from the app. Your checkmarks live in this page’s link.</p>
+<div id="progress" hidden><canvas width="168" height="54" id="mini" aria-hidden="true"></canvas><a id="next" hidden href="#one">Next build ↓</a></div>
+<div id="cards">
+<small class="group">SIGNAL CHAIN</small>
+<label id="one"><input type="checkbox"><span><strong>01 · Blink a Light</strong>Count three flashes. Which pin switches the light? Look for 13 in the code.</span></label>
+<label id="two"><input type="checkbox"><span><strong>02 · Button-Controlled Light</strong>Hold the button, then release it. You decide how long the light stays on.</span></label>
+<label id="three"><input type="checkbox"><span><strong>03 · Traffic Light</strong>Watch a full cycle. Red and green each get three seconds. Yellow gets just one.</span></label>
+<small class="group">SENSOR CHAIN</small>
+<label id="four"><input type="checkbox"><span><strong>04 · Automatic Night Light</strong>Set the light level near dusk. Adjust the dial until the lamp comes on.</span></label>
+<label id="five"><input type="checkbox"><span><strong>05 · Garden Monitor</strong>Dry just one virtual tray. Make its warning light glow while the other stays dark.</span></label>
+<label id="six"><input type="checkbox"><span><strong>06 · Plant Waterer</strong>Leave the virtual soil dry. Watch for a one-second dose, then three seconds of soak time. Make the soil wet during a dose to stop it early.</span></label>
+</div>
+<p><a href="#garden" id="see" hidden>See your plant ↑</a></p>
+<button id="share" hidden>Copy my garden link</button><p id="status" role="status"></p><input type="text" id="manual" hidden readonly aria-label="Link to your garden">
+<p><a href="warm-ups/seed-trays.html">Try the two-tray classroom activity in your browser →</a></p>
+<details><summary>Why does the pump wait?</summary><p>A dry reading can last longer than a dose. The timer gives water time to soak in before another decision. The lamp you learned to switch in the first build is now a signal that the pump is running.</p></details>
+<footer>Progress card by Circuit Quest · BlackRaven AI LLC. The flower grows on this page only. Copy or bookmark your link to keep the checks. Anyone with it can see the six marks. No profile or app data is attached. Store links carry a campaign label. Timing examples describe simulations.</footer>
+<noscript>Use the list as a printed checklist. The flower and link need JavaScript.</noscript>
+</main>
+<script>
+function paint(ctx,n){
+ const box=(x,y,w,h,col)=>{ctx.fillStyle=col;ctx.fillRect(x,y,w,h)}
+ const sky=['#151534','#1a1b44','#282254','#3d2960','#50316d','#593972','#583872']
+ const leaf='#65f0ae',sel='#2cb483',sun='#ffcf64',pale='#fff5ad',orchid='#ff83b5'
+ box(0,0,168,54,sky[n]);box(0,33,168,12,'#393162')
+ for(let i=0;i<27;i++)box(2+((i*61)%162),(i*17)%32,1,1,i%3?'#9c9ccb':'#fff8cc')
+ for(let x=0;x<168;x+=8){let h=3+((x*11)%13);box(x,45-h,8,h,'#29234c')}
+ for(let x of [6,40,126,160])box(x,0,2,46,'#494675')
+ box(0,45,168,9,'#110f26');box(0,44,168,2,'#666198')
+ for(let x of [16,22,28,136,142,148]){box(x,40,4,4,'#101025');box(x+1,41,2,2,(x<40?x-16:x-136+18)<6*n?sun:'#66548f')}
+ box(67,32,34,6,'#ffa574');box(70,38,28,10,'#c46158');box(72,48,24,2,'#7f4153');box(70,32,28,2,'#562f43')
+ box(72,38,3,9,'#ee8362');box(78,40,2,3,'#1d132d');box(88,40,2,3,'#1d132d');box(82,43,4,1,'#1d132d')
+ if(!n){box(82,30,4,3,sun);box(83,29,2,1,pale)}
+ if(n){let y=[0,28,24,19,15,13,11][n];box(83,y,2,33-y,sel)
+ for(let j=0;j<Math.min(n,4);j++){let side=j%2?1:-1,yy=30-j*4
+ for(let i=0;i<4;i++)box(83+side*(i*2+1),yy-i,3,3,i<2?sel:leaf)}
+ if(n>=4){box(81,y-2,6,5,orchid);box(83,y-4,2,3,sun)}
+ if(n===6){for(let [dx,dy]of [[-3,-8],[-3,2],[-8,-3],[2,-3]]){box(84+dx,y+dy,6,6,orchid);box(85+dx,y+dy,4,2,'#ffb4cc')}box(81,y-3,6,6,sun);box(82,y-2,2,2,pale)}}
+ for(let x of [52,111]){box(x,25,2,12,'#89a0bd');box(x+4,25,2,12,'#89a0bd');box(x-2,21,10,6,n?'#ff697c':'#8d3e65');box(x,18,6,4,n?'#ff8792':'#b45678');box(x-4,27,14,1,'#f6adb3');if(n){box(x,21,2,3,pale);box(x-4,14,1,3,sun);box(x+9,14,1,3,sun)}}
+ if(n===6)for(let [x,y]of [[66,12],[102,8],[36,24],[130,27],[62,33],[119,7]]){box(x,y-2,1,5,pale);box(x-2,y,5,1,pale)}
+}
+const $=id=>document.getElementById(id),inputs=Array.from(document.querySelectorAll('#cards input')),stages=['SEED','FIRST SPROUT','TWO LEAVES','STEM','BUD','ALMOST THERE','IN BLOOM']
+function draw(){
+ const n=inputs.filter(i=>i.checked).length
+ paint($('art').getContext('2d'),n);paint($('mini').getContext('2d'),n)
+ $('stage').textContent=stages[n];$('count').textContent=n+' / 6 BUILDS'
+ Array.from($('bar').children).forEach((e,i)=>e.classList.toggle('on',i<n))
+ let t=inputs.find(i=>!i.checked)
+ $('next').textContent=t?'Next up · '+t.nextElementSibling.querySelector('strong').textContent+' ↓':'All six checked · See your flower ↑'
+ $('next').href=t?'#'+t.parentElement.id:'#garden'
+ $('see').textContent=(n===6?'See your flower':stages[n]+' · '+n+' of 6')+' ↑'
+ $('manual').hidden=true;$('status').textContent=''
+}
+function link(){
+ return document.querySelector('link[rel=canonical]').href+'?garden='+inputs.map(i=>Number(i.checked)).join('')
+}
+let code=new URLSearchParams(location.search).get('garden')||''
+inputs.forEach((e,i)=>{
+ e.checked=/^[01]{6}$/.test(code)&&code[i]==='1'
+ e.onchange=()=>{draw();try{history.replaceState(null,'',link())}catch{}}
+})
+$('share').onclick=async()=>{
+ const url=link()
+ try{await navigator.clipboard.writeText(url);if(url===link())$('status').textContent='Copied with your progress. Bookmark the link or send it to a friend.'}
+ catch{if(url!==link())return;$('manual').value=url;$('manual').hidden=false;$('manual').select();$('status').textContent='Copy this link to keep your progress.'}
+}
+draw();for(let id of ['share','next','garden','see','progress'])$(id).hidden=false
+</script></body></html>
